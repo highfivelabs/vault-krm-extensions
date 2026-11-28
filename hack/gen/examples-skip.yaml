@@ -1,0 +1,13 @@
+# Upjet references that gen/examples.py (krm-rest-runtime) would turn into
+# examples/<Kind>/with-<Target>.yaml, but that don't hold here, with why.
+upjet:
+  PluginPinnedVersion: >-
+    name and type take the Plugin's, but version must be one the catalog
+    holds for it (Upjet takes it from the plugin's version), and Plugin's
+    example registers it with no version; Vault refuses a pin to a version
+    not in the catalog. The fake takes any.
+  KmipSecretRole: >-
+    scope takes the KmipSecretScope's spec.scope, as Vault's path does, but
+    the role's example has a placeholder tls_client_key_type (Vault takes
+    rsa or ec), and neither example mounts the KMIP engine they name (an
+    Enterprise engine). The fake takes it.
