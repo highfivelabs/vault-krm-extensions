@@ -14,6 +14,8 @@ import (
 var Vendor = &rest.Vendor{
 	Name:           "vault",
 	DefaultBaseURL: "", // every Connection names its Vault
+	// No AllowedHosts: A Vault is the customer's own, at any host; under the
+	// "public" endpoint policy (--endpoints), any public https host.
 	CredentialKeys: []string{"token"},
 	Authorize: func(r *http.Request, c map[string]string) {
 		r.Header.Set("X-Vault-Token", c["token"])
