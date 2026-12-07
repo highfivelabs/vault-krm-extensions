@@ -3,9 +3,9 @@
  "generatedBy": "factory upjet sync (upjet/README.md in highfivelabs/factory)",
  "provider": {
   "repo": "upbound/provider-vault",
-  "tag": "v4.1.0",
-  "commit": "a9976d21e9c6071faded8abb251ba761e99f34f5",
-  "commitDate": "2026-10-21T08:16:51Z",
+  "tag": "v4.1.1",
+  "commit": "0f3c7d139f7dbb152d265f316009e3e275a3302a",
+  "commitDate": "2026-11-25T13:16:16Z",
   "licence": "Apache-2.0"
  },
  "join": "types.yaml terraform",

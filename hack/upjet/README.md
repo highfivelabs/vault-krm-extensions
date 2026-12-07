@@ -17,7 +17,7 @@ Terraform's documentation, only the field paths are kept.
 
 | File | Provider | Release | Commit | Licence |
 | --- | --- | --- | --- | --- |
-| [`provider-vault.json`](provider-vault.json) | [upbound/provider-vault](https://github.com/upbound/provider-vault) | v4.1.0 | `a9976d21e9c6` | Apache-2.0 |
+| [`provider-vault.json`](provider-vault.json) | [upbound/provider-vault](https://github.com/upbound/provider-vault) | v4.1.1 | `0f3c7d139f7d` | Apache-2.0 |
 
 Each provider is its authors' work, licensed under the licence named
 above; the facts here are derived from its source at the commit named.
