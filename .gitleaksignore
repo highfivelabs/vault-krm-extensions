@@ -43,3 +43,4 @@
 3638e1b6be5c1c7b8a2a74b454173fb6f014625a:hack/live/cassettes/Token.token.vault.hfl.dev.json:generic-api-key:8
 3638e1b6be5c1c7b8a2a74b454173fb6f014625a:hack/live/live.yaml:generic-api-key:200
 3638e1b6be5c1c7b8a2a74b454173fb6f014625a:hack/live/live.yaml:generic-api-key:201
+hack/live/cassettes/RaftAutopilot.raft.vault.hfl.dev.json:generic-api-key:10

@@ -15,6 +15,11 @@ secret: krm-live-vault          # JSON: {"token": "...", "baseURL": "https://<va
 target: Vault dev server
 version: {path: /sys/health, field: version}
 
+connections:
+  raft:                         # a second Vault, on Integrated Storage (Raft)
+    baseURL: "{{cred:raftURL}}"
+    creds: {token: "{{cred:raftToken}}"}
+
 before:
 - {method: POST, path: "/sys/mounts/{{run}}-kv", body: {type: kv, options: {version: "1"}}}
 - {method: POST, path: "/sys/mounts/{{run}}-pki", body: {type: pki}}
@@ -218,22 +223,6 @@ kinds:
   change: {args: [b]}
   drift: [c]
   driftFull: true
-
-- kind: GcpSecretImpersonatedAccount
-  before:
-  - {method: POST, path: "/sys/mounts/{{run}}-gcp", body: {type: gcp}}
-  - {method: POST, path: "/{{run}}-gcp/config", body: {credentials: "{{cred:gcpCredentials}}"}}
-  after:
-  - {method: DELETE, path: "/sys/mounts/{{run}}-gcp", ok: [404]}
-  replaceSample: true
-  spec:
-    gcpMountPath: "{{run}}-gcp"
-    name: "{{name}}"
-    service_account_email: "{{cred:gcpServiceAccountEmail}}"
-    token_scopes: [https://www.googleapis.com/auth/cloud-platform]
-    ttl: "1h"
-  change: {token_scopes: [https://www.googleapis.com/auth/userinfo.email]}
-  drift: [https://www.googleapis.com/auth/devstorage.read_only]
 
 - kind: PluginPinnedVersion
   before:
@@ -444,6 +433,27 @@ kinds:
   replaceSample: true
   spec: {name: "{{name}}", allowed_client_id: "{{name}}-client"}
 
+# A service account library on an LDAP secrets mount made for it, against
+# the sandbox's OpenLDAP and one of its users.
+- kind: LdapSecretBackendLibrarySet
+  before:
+  - {method: POST, path: "/sys/mounts/{{name}}-ldap", body: {type: ldap}}
+  - {method: POST, path: "/{{name}}-ldap/config", body: {url: "ldap://openldap:389", binddn: "cn=admin,dc=example,dc=org", bindpass: hfl-live-not-a-secret, userdn: "ou=people,dc=example,dc=org", userattr: cn, schema: openldap}}
+  after:
+  - {method: DELETE, path: "/sys/mounts/{{name}}-ldap", ok: [404]}
+  replaceSample: true
+  spec: {ldapMountPath: "{{name}}-ldap", name: "{{name}}", service_account_names: [hfl-live-a], ttl: "1h", max_ttl: "2h"}
+  change: {ttl: "30m"}
+  drift: "15m"
+
+# Autopilot's settings on the Raft server.
+- kind: RaftAutopilot
+  connection: raft
+  replaceSample: true
+  spec: {cleanup_dead_servers: false, max_trailing_logs: 500}
+  change: {max_trailing_logs: 600}
+  drift: 700
+
 # Not run. The sandbox is Vault's open-source dev server (in-memory storage):
 # Enterprise features answer 404 there ("enterprise-only feature", or
 # "plugin not found in the catalog" for an Enterprise plugin's mount, or
@@ -509,14 +519,13 @@ kinds:
 - {kind: TransformTransformationTokenizationStore, skip: "Vault Enterprise only (Transform secrets engine, Advanced Data Protection): needs a Vault Enterprise license (KLIVE3), and an external SQL database for the store; mounting transform on the open-source dev server answers plugin not found in the catalog"}
 - {kind: AwsSecretBackendStaticRole, skip: "needs real AWS credentials: creating a static role asks AWS IAM about the user it adopts and rotates its access key (on the dev server with none: 500 unable to get client to validate username)"}
 - {kind: AzureSecretBackendStaticRole, skip: "needs real Azure credentials: a static role manages an existing Azure application's password credentials; also, the azure plugin built into open-source Vault 2.2.2 (v0.25.1) has no static-roles path (404 unsupported path)"}
+- {kind: GcpSecretImpersonatedAccount, skip: "needs real GCP credentials and a service account to impersonate; the sandbox has neither (it passed from a machine with Application Default Credentials on 2026-11-17)"}
 - {kind: GcpkmsSecretBackendKey, skip: "needs real GCP credentials: writing a key creates it in Cloud KMS (on the dev server with none: 500 failed to get default token source: google: could not find default credentials)"}
-- {kind: LdapSecretBackendLibrarySet, skip: "needs a reachable LDAP server: a library set needs the engine's config (else 400 config must exist to create a library), and creating one connects to the directory (with an unreachable URL: 500 error connecting to host); the sandbox has none"}
-- {kind: RaftAutopilot, skip: "api: needs Integrated Storage (Raft); the sandbox is a dev server with in-memory storage, where /sys/storage/raft/autopilot/configuration answers 404 unsupported path"}
 - {kind: ActivationFlag, skip: "Vault Enterprise only (activation flags): needs a Vault Enterprise license (KLIVE3); the open-source dev server has no /sys/activation-flags"}
 - {kind: PkiSecretBackendExportKey, skip: "Vault Enterprise only (PKI key export): needs a Vault Enterprise license (KLIVE3)"}
 - {kind: KmipSecretCaGenerated, skip: *kmip}
 - {kind: KmipSecretCaImported, skip: *kmip}
 - {kind: PkiExternalCaSecretBackendOrder, skip: *pkiext}
 - {kind: SecretsSyncAssociation, skip: *sync}
+- {kind: DatabaseSecretsMount, skip: "runtime bug (HFL-1145): Vault answers 400, not 404, for a mount that is not there, so the kind never creates its mount and its create fails"}
 - {kind: PkiSecretBackendWrappedKeyImport, skip: "not yet tried: needs a key wrapped (RSA-OAEP and AES-KWP) with the mount's wrapping key, which no live.yaml call can compute"}
-- {kind: DatabaseSecretsMount, skip: "not yet tried: needs a database for its connections (or verify_connection false), and Vault reads a connection's connection_url and username back inside connection_details, which the set would not find as sent"}

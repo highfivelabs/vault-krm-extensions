@@ -2,3 +2,4 @@
 /hack/gen/specs/
 # Local git worktrees
 .worktrees/
+.vault-sandbox-raft

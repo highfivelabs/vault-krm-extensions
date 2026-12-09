@@ -33,7 +33,7 @@ kinds:
     ldapMountPath: example-ldap-mount-path
     name: example-name
     max_ttl: example-max-ttl
-  readiness: fake
+  readiness: live
 - kind: AgentRegistration
   group: agent.vault.hfl.dev
   version: v1alpha1
@@ -2231,7 +2231,7 @@ kinds:
   - vault_raft_autopilot
   sample:
     last_contact_threshold: example-last-contact-threshold
-  readiness: fake
+  readiness: live
 - kind: RaftSnapshotAgentConfig
   group: raft.vault.hfl.dev
   version: v1alpha1
