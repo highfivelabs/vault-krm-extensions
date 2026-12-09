@@ -14,7 +14,7 @@
       "body": "{\"command\":\"hfl-live-plugin\",\"sha256\":\"275239824e00e61b0a220e61a41791c7e9b4bd726f8b0c27077a338f8131c9dc\",\"version\":\"v1.0.0\"}",
       "status": 201,
       "contentType": "application/json",
-      "response": "{\"_stub\":\"rehearsal stand-in: the fake API has no such resource\",\"command\":\"hfl-live-plugin\",\"id\":280000014,\"sha256\":\"275239824e00e61b0a220e61a41791c7e9b4bd726f8b0c27077a338f8131c9dc\",\"version\":\"v1.0.0\"}\n"
+      "response": "{\"_stub\":\"rehearsal stand-in: the fake API has no such resource\",\"command\":\"hfl-live-plugin\",\"id\":280000012,\"sha256\":\"275239824e00e61b0a220e61a41791c7e9b4bd726f8b0c27077a338f8131c9dc\",\"version\":\"v1.0.0\"}\n"
     },
     {
       "method": "POST",
@@ -22,7 +22,7 @@
       "body": "{\"command\":\"hfl-live-plugin\",\"sha256\":\"275239824e00e61b0a220e61a41791c7e9b4bd726f8b0c27077a338f8131c9dc\",\"version\":\"v1.0.1\"}",
       "status": 201,
       "contentType": "application/json",
-      "response": "{\"_stub\":\"rehearsal stand-in: the fake API has no such resource\",\"command\":\"hfl-live-plugin\",\"id\":280000015,\"sha256\":\"275239824e00e61b0a220e61a41791c7e9b4bd726f8b0c27077a338f8131c9dc\",\"version\":\"v1.0.1\"}\n"
+      "response": "{\"_stub\":\"rehearsal stand-in: the fake API has no such resource\",\"command\":\"hfl-live-plugin\",\"id\":280000013,\"sha256\":\"275239824e00e61b0a220e61a41791c7e9b4bd726f8b0c27077a338f8131c9dc\",\"version\":\"v1.0.1\"}\n"
     },
     {
       "method": "POST",
@@ -30,7 +30,7 @@
       "body": "{\"command\":\"hfl-live-plugin\",\"sha256\":\"275239824e00e61b0a220e61a41791c7e9b4bd726f8b0c27077a338f8131c9dc\",\"version\":\"v1.0.2\"}",
       "status": 201,
       "contentType": "application/json",
-      "response": "{\"_stub\":\"rehearsal stand-in: the fake API has no such resource\",\"command\":\"hfl-live-plugin\",\"id\":280000016,\"sha256\":\"275239824e00e61b0a220e61a41791c7e9b4bd726f8b0c27077a338f8131c9dc\",\"version\":\"v1.0.2\"}\n"
+      "response": "{\"_stub\":\"rehearsal stand-in: the fake API has no such resource\",\"command\":\"hfl-live-plugin\",\"id\":280000014,\"sha256\":\"275239824e00e61b0a220e61a41791c7e9b4bd726f8b0c27077a338f8131c9dc\",\"version\":\"v1.0.2\"}\n"
     },
     {
       "method": "GET",

@@ -6,7 +6,7 @@ metadata:
   annotations:
     hfl.dev/terraform: vault_raft_autopilot
     hfl.dev/api-path: /sys/storage/raft/autopilot/configuration
-    hfl.dev/readiness: fake
+    hfl.dev/readiness: live
 spec:
   group: raft.vault.hfl.dev
   scope: Namespaced

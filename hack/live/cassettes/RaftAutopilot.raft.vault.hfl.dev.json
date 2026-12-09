@@ -1,0 +1,122 @@
+{
+  "recorded": "2026-12-09T19:54:51Z",
+  "target": "Vault dev server 2.2.2",
+  "vars": {
+    "caCert": "-----BEGIN CERTIFICATE-----\nMIIBujCCAV+gAwIBAgIUZkbfBQ1V4UjW3b6Ag4xedZHLAY4wCgYIKoZIzj0EAwIw\nGzEZMBcGA1UEAxMQaGZsLWxpdmUuZXhhbXBsZTAeFw0yNjEyMDkxOTU0MjFaFw0y\nNzAxMTAxOTU0NTFaMBsxGTAXBgNVBAMTEGhmbC1saXZlLmV4YW1wbGUwWTATBgcq\nhkjOPQIBBggqhkjOPQMBBwNCAASrQGY/LhSDvesMTdhwaBH089GRy/hoAdI31gKH\nyIBk+lGgM7neXKX4fYODX0wIVeW/YkWcURJpCAB+O+tUWYKyo4GAMH4wDgYDVR0P\nAQH/BAQDAgEGMA8GA1UdEwEB/wQFMAMBAf8wHQYDVR0OBBYEFMtUUs/6cHS0jEzW\nsFk8jph0NHljMB8GA1UdIwQYMBaAFMtUUs/6cHS0jEzWsFk8jph0NHljMBsGA1Ud\nEQQUMBKCEGhmbC1saXZlLmV4YW1wbGUwCgYIKoZIzj0EAwIDSQAwRgIhANWQlLM/\nPOJHBJkxd1yF0oUUkAMDNTkwnmbsa8ofC8nsAiEAldrTeF+21zFpBCZwII6NUTIk\nY/c52AvrR7Bie/wLFcY=\n-----END CERTIFICATE-----",
+    "csr": "-----BEGIN CERTIFICATE REQUEST-----\nMIIBDDCBswIBADAfMR0wGwYDVQQDExRoZmwtbGl2ZS1pbnQuZXhhbXBsZTBZMBMG\nByqGSM49AgEGCCqGSM49AwEHA0IABElUffiK9DMqgMrShD5yYQL29SAEoQBDFpWm\nJZyjQ05J+wxpdStTz3G/vL7zv4cA3F2mXnsL9CdWDFhdJRbAg+CgMjAwBgkqhkiG\n9w0BCQ4xIzAhMB8GA1UdEQQYMBaCFGhmbC1saXZlLWludC5leGFtcGxlMAoGCCqG\nSM49BAMCA0gAMEUCIQD49KKwEzQr2cQtDpPXffFbxd6XakTsR/bx65NuPvavjgIg\nEelyczYaca4gwiHFM1wQCH7Rk1Gmqbz4g+eWqujsa/4=\n-----END CERTIFICATE REQUEST-----",
+    "entity": "2d8d168e-173d-4045-0ff7-5394714b1a80",
+    "group": "4d1c5907-a127-af8b-716a-cf4ac591ec4a",
+    "issuer": "0731b26c-7337-0433-e156-f9c2b3d4e071",
+    "key": "d6b376dd-6998-9b45-6694-ffcc2d8f464e",
+    "mfa": "6f4da562-1e50-3806-ed1d-fcabd737080f",
+    "signed": "-----BEGIN CERTIFICATE-----\nMIIBwTCCAWigAwIBAgIUKu7ZAknjLFhSB/9qZlBSCIyH2bgwCgYIKoZIzj0EAwIw\nGzEZMBcGA1UEAxMQaGZsLWxpdmUuZXhhbXBsZTAeFw0yNjEyMDkxOTU0MjFaFw0y\nNzAxMTAxOTU0NTFaMB8xHTAbBgNVBAMTFGhmbC1saXZlLWludC5leGFtcGxlMFkw\nEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAESVR9+Ir0MyqAytKEPnJhAvb1IAShAEMW\nlaYlnKNDTkn7DGl1K1PPcb+8vvO/hwDcXaZeewv0J1YMWF0lFsCD4KOBhTCBgjAO\nBgNVHQ8BAf8EBAMCAQYwDwYDVR0TAQH/BAUwAwEB/zAdBgNVHQ4EFgQUy7XeZ3tt\n0JFh8VGixewyD9gB2yIwHwYDVR0jBBgwFoAUSY9diSrnmwZOjAANDaoHn3jGIRww\nHwYDVR0RBBgwFoIUaGZsLWxpdmUtaW50LmV4YW1wbGUwCgYIKoZIzj0EAwIDRwAw\nRAIgIqLL1L3uQPTn6g1n0lZS4+/BWdDUXoromF//smYRiOkCIFdsvX08MnfaVGT4\nHi97L6l4ws/CF8irIf4Z5Bt/7gch\n-----END CERTIFICATE-----",
+    "tag": "v1:ZSc//lAnrxM=:r={{run}}-19:d=false:m=false:0rYOp6b+xcvDCvo6L8pfNN07BMEIMfWx61djq9+6/zg="
+  },
+  "interactions": [
+    {
+      "method": "GET",
+      "path": "/sys/storage/raft/autopilot/configuration",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"request_id\":\"74a60f86-8ba3-42f3-8872-536f84db064e\",\"lease_id\":\"\",\"renewable\":false,\"lease_duration\":0,\"data\":{\"cleanup_dead_servers\":false,\"dead_server_last_contact_threshold\":\"24h0m0s\",\"disable_upgrade_migration\":false,\"last_contact_threshold\":\"10s\",\"max_trailing_logs\":1000,\"min_quorum\":0,\"server_stabilization_time\":\"10s\"},\"wrap_info\":null,\"warnings\":null,\"auth\":null,\"mount_type\":\"system\"}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/sys/storage/raft/autopilot/configuration",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"request_id\":\"74c37bf7-0fa2-8aef-29b9-e1a5745fa367\",\"lease_id\":\"\",\"renewable\":false,\"lease_duration\":0,\"data\":{\"cleanup_dead_servers\":false,\"dead_server_last_contact_threshold\":\"24h0m0s\",\"disable_upgrade_migration\":false,\"last_contact_threshold\":\"10s\",\"max_trailing_logs\":1000,\"min_quorum\":0,\"server_stabilization_time\":\"10s\"},\"wrap_info\":null,\"warnings\":null,\"auth\":null,\"mount_type\":\"system\"}\n"
+    },
+    {
+      "method": "POST",
+      "path": "/sys/storage/raft/autopilot/configuration",
+      "body": "{\"cleanup_dead_servers\":false,\"max_trailing_logs\":500}",
+      "status": 204,
+      "contentType": "application/json"
+    },
+    {
+      "method": "GET",
+      "path": "/sys/storage/raft/autopilot/configuration",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"request_id\":\"6dab8f19-3668-82c5-6df3-cbc3dd9bd1bd\",\"lease_id\":\"\",\"renewable\":false,\"lease_duration\":0,\"data\":{\"cleanup_dead_servers\":false,\"dead_server_last_contact_threshold\":\"24h0m0s\",\"disable_upgrade_migration\":false,\"last_contact_threshold\":\"10s\",\"max_trailing_logs\":500,\"min_quorum\":0,\"server_stabilization_time\":\"10s\"},\"wrap_info\":null,\"warnings\":null,\"auth\":null,\"mount_type\":\"system\"}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/sys/storage/raft/autopilot/configuration",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"request_id\":\"122585fb-be15-95d2-b21c-f296e66695db\",\"lease_id\":\"\",\"renewable\":false,\"lease_duration\":0,\"data\":{\"cleanup_dead_servers\":false,\"dead_server_last_contact_threshold\":\"24h0m0s\",\"disable_upgrade_migration\":false,\"last_contact_threshold\":\"10s\",\"max_trailing_logs\":500,\"min_quorum\":0,\"server_stabilization_time\":\"10s\"},\"wrap_info\":null,\"warnings\":null,\"auth\":null,\"mount_type\":\"system\"}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/sys/storage/raft/autopilot/configuration",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"request_id\":\"efa9d7a4-ae84-be3b-5e1a-1641bb89c651\",\"lease_id\":\"\",\"renewable\":false,\"lease_duration\":0,\"data\":{\"cleanup_dead_servers\":false,\"dead_server_last_contact_threshold\":\"24h0m0s\",\"disable_upgrade_migration\":false,\"last_contact_threshold\":\"10s\",\"max_trailing_logs\":500,\"min_quorum\":0,\"server_stabilization_time\":\"10s\"},\"wrap_info\":null,\"warnings\":null,\"auth\":null,\"mount_type\":\"system\"}\n"
+    },
+    {
+      "method": "POST",
+      "path": "/sys/storage/raft/autopilot/configuration",
+      "body": "{\"cleanup_dead_servers\":false,\"max_trailing_logs\":600}",
+      "status": 204,
+      "contentType": "application/json"
+    },
+    {
+      "method": "GET",
+      "path": "/sys/storage/raft/autopilot/configuration",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"request_id\":\"8f991b89-9bd0-ea39-73ae-b788c24ec0ec\",\"lease_id\":\"\",\"renewable\":false,\"lease_duration\":0,\"data\":{\"cleanup_dead_servers\":false,\"dead_server_last_contact_threshold\":\"24h0m0s\",\"disable_upgrade_migration\":false,\"last_contact_threshold\":\"10s\",\"max_trailing_logs\":600,\"min_quorum\":0,\"server_stabilization_time\":\"10s\"},\"wrap_info\":null,\"warnings\":null,\"auth\":null,\"mount_type\":\"system\"}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/sys/storage/raft/autopilot/configuration",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"request_id\":\"df565552-d4ab-2413-0011-5f0deb8d0f65\",\"lease_id\":\"\",\"renewable\":false,\"lease_duration\":0,\"data\":{\"cleanup_dead_servers\":false,\"dead_server_last_contact_threshold\":\"24h0m0s\",\"disable_upgrade_migration\":false,\"last_contact_threshold\":\"10s\",\"max_trailing_logs\":600,\"min_quorum\":0,\"server_stabilization_time\":\"10s\"},\"wrap_info\":null,\"warnings\":null,\"auth\":null,\"mount_type\":\"system\"}\n"
+    },
+    {
+      "method": "POST",
+      "path": "/sys/storage/raft/autopilot/configuration",
+      "body": "{\"max_trailing_logs\":700}",
+      "status": 204,
+      "contentType": "application/json"
+    },
+    {
+      "method": "GET",
+      "path": "/sys/storage/raft/autopilot/configuration",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"request_id\":\"8c830bc3-0692-c1d3-f0a8-e5c828378bec\",\"lease_id\":\"\",\"renewable\":false,\"lease_duration\":0,\"data\":{\"cleanup_dead_servers\":false,\"dead_server_last_contact_threshold\":\"24h0m0s\",\"disable_upgrade_migration\":false,\"last_contact_threshold\":\"10s\",\"max_trailing_logs\":700,\"min_quorum\":0,\"server_stabilization_time\":\"10s\"},\"wrap_info\":null,\"warnings\":null,\"auth\":null,\"mount_type\":\"system\"}\n"
+    },
+    {
+      "method": "POST",
+      "path": "/sys/storage/raft/autopilot/configuration",
+      "body": "{\"cleanup_dead_servers\":false,\"max_trailing_logs\":600}",
+      "status": 204,
+      "contentType": "application/json"
+    },
+    {
+      "method": "GET",
+      "path": "/sys/storage/raft/autopilot/configuration",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"request_id\":\"611266e3-a191-f424-c2f5-16b9ad4c2a38\",\"lease_id\":\"\",\"renewable\":false,\"lease_duration\":0,\"data\":{\"cleanup_dead_servers\":false,\"dead_server_last_contact_threshold\":\"24h0m0s\",\"disable_upgrade_migration\":false,\"last_contact_threshold\":\"10s\",\"max_trailing_logs\":600,\"min_quorum\":0,\"server_stabilization_time\":\"10s\"},\"wrap_info\":null,\"warnings\":null,\"auth\":null,\"mount_type\":\"system\"}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/sys/storage/raft/autopilot/configuration",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"request_id\":\"86082e09-96e8-3d12-e7de-271c82fe0bcf\",\"lease_id\":\"\",\"renewable\":false,\"lease_duration\":0,\"data\":{\"cleanup_dead_servers\":false,\"dead_server_last_contact_threshold\":\"24h0m0s\",\"disable_upgrade_migration\":false,\"last_contact_threshold\":\"10s\",\"max_trailing_logs\":600,\"min_quorum\":0,\"server_stabilization_time\":\"10s\"},\"wrap_info\":null,\"warnings\":null,\"auth\":null,\"mount_type\":\"system\"}\n"
+    },
+    {
+      "method": "POST",
+      "path": "/sys/storage/raft/autopilot/configuration",
+      "body": "{\"cleanup_dead_servers\":false,\"max_trailing_logs\":1000}",
+      "status": 204,
+      "contentType": "application/json"
+    }
+  ]
+}

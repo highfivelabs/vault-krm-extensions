@@ -20,6 +20,8 @@ cd "$(dirname "$0")/../.."
 cluster=${VAULT_SANDBOX_CLUSTER:-hfl-live-vault}
 image=${VAULT_IMAGE:-hashicorp/vault:2.2.2}
 port=${VAULT_PORT:-18200}
+raft_port=${VAULT_RAFT_PORT:-18201}
+ldap_image=${LDAP_IMAGE:-osixia/openldap:1.5.0}
 # The dev server's root token: not a secret, the server listens on 127.0.0.1
 # only. Not a plain word: cassettes replace the token wherever it appears, so
 # "root" would also replace the /root/ of a PKI path and namespace_id "root",
@@ -27,6 +29,7 @@ port=${VAULT_PORT:-18200}
 token=hfl-live-dev-root-7c1e
 addr="http://127.0.0.1:${port}"
 ctx="kind-${cluster}"
+raft_state=.vault-sandbox-raft # the Raft server's root token (gitignored)
 
 # The mounts the generated samples name, so `kubectl apply` of a sample works
 # as is. The live tests make their own per-run mounts (hack/live/live.yaml).
@@ -51,6 +54,7 @@ nodes:
 - role: control-plane
   extraPortMappings:
   - {containerPort: 30820, hostPort: ${port}, listenAddress: "127.0.0.1"}
+  - {containerPort: 30821, hostPort: ${raft_port}, listenAddress: "127.0.0.1"}
 EOF
   fi
   kubectl --context "$ctx" apply -f - >/dev/null <<EOF
@@ -91,6 +95,7 @@ spec:
   selector: {app: vault}
   ports: [{port: 8200, targetPort: 8200, nodePort: 30820}]
 EOF
+  backends
   kubectl --context "$ctx" rollout status deploy/vault --timeout=180s >/dev/null
   for _ in $(seq 60); do
     curl -fsS "${addr}/v1/sys/health" >/dev/null 2>&1 && break
@@ -106,17 +111,117 @@ EOF
   echo "vault: ${addr} (root token '${token}', kind context ${ctx})" >&2
 }
 
+# The servers some kinds need beside the dev server: OpenLDAP (LDAP service
+# account libraries) and a second Vault on Integrated Storage (Raft
+# autopilot), which dev mode's memory storage lacks. Both keep nothing on
+# disk; their passwords are for the sandbox only.
+backends() {
+  kubectl --context "$ctx" apply -f - >/dev/null <<EOF
+apiVersion: apps/v1
+kind: Deployment
+metadata: {name: openldap, namespace: default}
+spec:
+  selector: {matchLabels: {app: openldap}}
+  template:
+    metadata: {labels: {app: openldap}}
+    spec:
+      containers:
+      - name: openldap
+        image: ${ldap_image}
+        env: [{name: LDAP_ADMIN_PASSWORD, value: hfl-live-not-a-secret}]
+        readinessProbe:
+          exec: {command: [ldapsearch, -x, -H, "ldap://127.0.0.1", -D, "cn=admin,dc=example,dc=org", -w, hfl-live-not-a-secret, -b, "dc=example,dc=org", -s, base]}
+          periodSeconds: 2
+---
+apiVersion: v1
+kind: Service
+metadata: {name: openldap, namespace: default}
+spec: {selector: {app: openldap}, ports: [{port: 389}]}
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata: {name: vault-raft, namespace: default}
+spec:
+  selector: {matchLabels: {app: vault-raft}}
+  template:
+    metadata: {labels: {app: vault-raft}}
+    spec:
+      containers:
+      - name: vault
+        image: ${image}
+        command: [sh, -c]
+        args: ["mkdir -p /tmp/raft && exec vault server -config=/vault/config-raft/vault.json"]
+        env: [{name: SKIP_SETCAP, value: "true"}]
+        volumeMounts: [{name: config, mountPath: /vault/config-raft}]
+        ports: [{containerPort: 8200}]
+        readinessProbe: {tcpSocket: {port: 8200}, periodSeconds: 2}
+      volumes: [{name: config, configMap: {name: vault-raft}}]
+---
+apiVersion: v1
+kind: ConfigMap
+metadata: {name: vault-raft, namespace: default}
+data:
+  vault.json: |
+    {"storage": {"raft": {"path": "/tmp/raft", "node_id": "n1"}},
+     "listener": {"tcp": {"address": "0.0.0.0:8200", "tls_disable": true}},
+     "api_addr": "http://127.0.0.1:8200", "cluster_addr": "http://127.0.0.1:8201", "disable_mlock": true}
+---
+apiVersion: v1
+kind: Service
+metadata: {name: vault-raft, namespace: default}
+spec:
+  type: NodePort
+  selector: {app: vault-raft}
+  ports: [{port: 8200, targetPort: 8200, nodePort: 30821}]
+EOF
+  local d
+  for d in openldap vault-raft; do
+    kubectl --context "$ctx" rollout status "deploy/$d" --timeout=300s >/dev/null
+  done
+  # The service accounts the LDAP library sets lend.
+  local ldap=(kubectl --context "$ctx" exec -i deploy/openldap --) bind=(-x -H ldap://127.0.0.1 -D cn=admin,dc=example,dc=org -w hfl-live-not-a-secret)
+  # The image restarts slapd once after its first boot, so try again until the
+  # accounts are there.
+  for _ in $(seq 60); do
+    "${ldap[@]}" ldapsearch "${bind[@]}" -b cn=hfl-live-b,ou=people,dc=example,dc=org >/dev/null 2>&1 </dev/null && break
+    {
+      printf 'dn: ou=people,dc=example,dc=org\nobjectClass: organizationalUnit\nou: people\n'
+      local u
+      for u in hfl-live-a hfl-live-b; do
+        printf '\ndn: cn=%s,ou=people,dc=example,dc=org\nobjectClass: person\ncn: %s\nsn: %s\nuserPassword: hfl-live-not-a-secret\n' "$u" "$u" "$u"
+      done
+    } | "${ldap[@]}" ldapadd -c "${bind[@]}" >/dev/null 2>&1 || true
+    sleep 2
+  done
+  "${ldap[@]}" ldapsearch "${bind[@]}" -b cn=hfl-live-b,ou=people,dc=example,dc=org >/dev/null </dev/null
+  # Initialize and unseal the Raft server once; its root token is kept in the
+  # checkout (gitignored) for creds.
+  local raft="http://127.0.0.1:${raft_port}/v1" init
+  for _ in $(seq 60); do curl -s -o /dev/null "${raft}/sys/init" && break; sleep 1; done
+  if curl -fsS "${raft}/sys/init" | grep -q '"initialized":false'; then
+    init=$(curl -fsS -X PUT -d '{"secret_shares":1,"secret_threshold":1}' "${raft}/sys/init")
+    (umask 077 && jq -r .root_token <<<"$init" >"$raft_state")
+    curl -fsS -X PUT -d "{\"key\":\"$(jq -r '.keys[0]' <<<"$init")\"}" "${raft}/sys/unseal" >/dev/null
+  fi
+  for _ in $(seq 60); do curl -fsS -o /dev/null "${raft}/sys/health" 2>/dev/null && break; sleep 1; done
+  curl -fsS -o /dev/null "${raft}/sys/health"
+}
+
 down() {
   kind delete cluster --name "$cluster"
+  rm -f "$raft_state"
 }
 
 creds() {
   local adc="${GOOGLE_APPLICATION_CREDENTIALS:-$HOME/.config/gcloud/application_default_credentials.json}"
-  if [[ -f "$adc" ]]; then
-    python3 -c 'import json, sys; print(json.dumps({"token": sys.argv[1], "baseURL": sys.argv[2] + "/v1", "gcpCredentials": open(sys.argv[3]).read()}))' "$token" "$addr" "$adc"
-  else
-    printf '{"token":"%s","baseURL":"%s/v1"}\n' "$token" "$addr"
-  fi
+  python3 -c 'import json, os, sys
+token, addr, raft_addr, raft_state, adc = sys.argv[1:]
+c = {"token": token, "baseURL": addr + "/v1", "raftURL": raft_addr + "/v1"}
+if os.path.exists(raft_state):
+    c["raftToken"] = open(raft_state).read().strip()
+if os.path.exists(adc):
+    c["gcpCredentials"] = open(adc).read()
+print(json.dumps(c))' "$token" "$addr" "http://127.0.0.1:${raft_port}" "$raft_state" "$adc"
 }
 
 run() {

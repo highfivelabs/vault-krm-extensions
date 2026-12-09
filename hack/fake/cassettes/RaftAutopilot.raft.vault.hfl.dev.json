@@ -30,69 +30,69 @@
     {
       "method": "POST",
       "path": "/sys/storage/raft/autopilot/configuration",
-      "body": "{\"last_contact_threshold\":\"example-last-contact-threshold\"}",
+      "body": "{\"cleanup_dead_servers\":false,\"max_trailing_logs\":500}",
       "status": 200,
       "contentType": "application/json",
-      "response": "{\"data\":{\"last_contact_threshold\":\"example-last-contact-threshold\"}}\n"
+      "response": "{\"data\":{\"cleanup_dead_servers\":false,\"max_trailing_logs\":500}}\n"
     },
     {
       "method": "GET",
       "path": "/sys/storage/raft/autopilot/configuration",
       "status": 200,
       "contentType": "application/json",
-      "response": "{\"data\":{\"last_contact_threshold\":\"example-last-contact-threshold\"}}\n"
+      "response": "{\"data\":{\"cleanup_dead_servers\":false,\"max_trailing_logs\":500}}\n"
     },
     {
       "method": "GET",
       "path": "/sys/storage/raft/autopilot/configuration",
       "status": 200,
       "contentType": "application/json",
-      "response": "{\"data\":{\"last_contact_threshold\":\"example-last-contact-threshold\"}}\n"
+      "response": "{\"data\":{\"cleanup_dead_servers\":false,\"max_trailing_logs\":500}}\n"
     },
     {
       "method": "POST",
       "path": "/sys/storage/raft/autopilot/configuration",
-      "body": "{\"last_contact_threshold\":\"changed-last_contact_threshold\"}",
+      "body": "{\"cleanup_dead_servers\":false,\"max_trailing_logs\":600}",
       "status": 200,
       "contentType": "application/json",
-      "response": "{\"data\":{\"last_contact_threshold\":\"changed-last_contact_threshold\"}}\n"
+      "response": "{\"data\":{\"cleanup_dead_servers\":false,\"max_trailing_logs\":600}}\n"
     },
     {
       "method": "GET",
       "path": "/sys/storage/raft/autopilot/configuration",
       "status": 200,
       "contentType": "application/json",
-      "response": "{\"data\":{\"last_contact_threshold\":\"changed-last_contact_threshold\"}}\n"
+      "response": "{\"data\":{\"cleanup_dead_servers\":false,\"max_trailing_logs\":600}}\n"
     },
     {
       "method": "POST",
       "path": "/sys/storage/raft/autopilot/configuration",
-      "body": "{\"last_contact_threshold\":\"hfl-live-drift\"}",
+      "body": "{\"max_trailing_logs\":700}",
       "status": 200,
       "contentType": "application/json",
-      "response": "{\"data\":{\"last_contact_threshold\":\"hfl-live-drift\"}}\n"
+      "response": "{\"data\":{\"cleanup_dead_servers\":false,\"max_trailing_logs\":700}}\n"
     },
     {
       "method": "GET",
       "path": "/sys/storage/raft/autopilot/configuration",
       "status": 200,
       "contentType": "application/json",
-      "response": "{\"data\":{\"last_contact_threshold\":\"hfl-live-drift\"}}\n"
+      "response": "{\"data\":{\"cleanup_dead_servers\":false,\"max_trailing_logs\":700}}\n"
     },
     {
       "method": "POST",
       "path": "/sys/storage/raft/autopilot/configuration",
-      "body": "{\"last_contact_threshold\":\"changed-last_contact_threshold\"}",
+      "body": "{\"cleanup_dead_servers\":false,\"max_trailing_logs\":600}",
       "status": 200,
       "contentType": "application/json",
-      "response": "{\"data\":{\"last_contact_threshold\":\"changed-last_contact_threshold\"}}\n"
+      "response": "{\"data\":{\"cleanup_dead_servers\":false,\"max_trailing_logs\":600}}\n"
     },
     {
       "method": "GET",
       "path": "/sys/storage/raft/autopilot/configuration",
       "status": 200,
       "contentType": "application/json",
-      "response": "{\"data\":{\"last_contact_threshold\":\"changed-last_contact_threshold\"}}\n"
+      "response": "{\"data\":{\"cleanup_dead_servers\":false,\"max_trailing_logs\":600}}\n"
     },
     {
       "method": "POST",
@@ -100,7 +100,7 @@
       "body": "{}",
       "status": 200,
       "contentType": "application/json",
-      "response": "{\"data\":{\"last_contact_threshold\":\"changed-last_contact_threshold\"}}\n"
+      "response": "{\"data\":{\"cleanup_dead_servers\":false,\"max_trailing_logs\":600}}\n"
     }
   ]
 }

@@ -11,14 +11,17 @@ equivalent; the rest, and why, are under "Not covered".
 
 **Limits.** Actions Terraform models as resources (issuing or signing a certificate, logging in, rotating a key) are not desired state and are left out. A kind writes under a mount; create the mount first (vault-config-operator's SecretEngineMount or AuthEngineMount). Where a Terraform "backend" resource also enables the mount (`vault_kmip_secret_backend`, `vault_saml_auth_backend`, `vault_os_secret_backend`, `vault_alicloud_secret_backend`, `vault_gcpkms_secret_backend`, `vault_kv_secret_backend_v2`), its kind is the engine's or method's configuration only. Many kinds are for Vault Enterprise (Sentinel policies, control groups, managed keys, the legacy sys/mfa methods, Transform, KMIP, Key Management, secrets sync, SAML, SPIFFE, TPM, SCEP, EST/CMPv2, OS, PKI External CA, Agent Registry): they are fake-tested only, since the live tests run the open-source server.
 
-**Readiness: 44 of 117 kinds also proven against the real API** (Vault 2.2.2,
+**Readiness: 46 of 117 kinds also proven against the real API** (Vault 2.2.2,
 open source, dev mode); the others are `fake`. Every kind passes create, update, drift repair and
 delete against a fake built from the same descriptors (`TestEveryKindOnFake`).
 The kinds in `hack/live/live.yaml` run the same steps against a real Vault
 (`TestEveryKindLive`, built only with `-tags live`); `hack/live/records.json`
 holds each one's last result, and `zz_generated.report.md` marks those that
-passed `live`. GcpSecretImpersonatedAccount and GcpkmsSecretBackendKey need
-real Google Cloud credentials. IdentityMfaPingid skips the drift step: a read returns
+passed `live`. The sandbox also runs OpenLDAP
+and a second Vault on Raft storage for the kinds that need them. The other 71 are skipped in
+`live.yaml`, each with its reason: nearly all are Vault Enterprise; the rest need a real
+cloud account (GcpSecretImpersonatedAccount, GcpkmsSecretBackendKey and the AWS and Azure
+static roles), a wrapped key no live step can compute, or a runtime fix (DatabaseSecretsMount). IdentityMfaPingid skips the drift step: a read returns
 nothing its spec sets.
 
 ```sh
