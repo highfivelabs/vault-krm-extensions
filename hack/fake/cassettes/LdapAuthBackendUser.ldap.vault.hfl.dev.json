@@ -16,7 +16,7 @@
       "body": "{\"type\":\"ldap\"}",
       "status": 201,
       "contentType": "application/json",
-      "response": "{\"_stub\":\"rehearsal stand-in: the fake API has no such resource\",\"id\":280000019,\"type\":\"ldap\"}\n"
+      "response": "{\"_stub\":\"rehearsal stand-in: the fake API has no such resource\",\"id\":280000021,\"type\":\"ldap\"}\n"
     },
     {
       "method": "GET",

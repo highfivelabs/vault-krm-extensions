@@ -15,7 +15,7 @@
       "body": "{\"name\":\"{{name}}\"}",
       "status": 201,
       "contentType": "application/json",
-      "response": "{\"_stub\":\"rehearsal stand-in: the fake API has no such resource\",\"id\":280000016,\"name\":\"{{name}}\"}\n"
+      "response": "{\"_stub\":\"rehearsal stand-in: the fake API has no such resource\",\"id\":280000018,\"name\":\"{{name}}\"}\n"
     },
     {
       "method": "GET",

@@ -16,7 +16,7 @@
       "body": "{\"type\":\"okta\"}",
       "status": 201,
       "contentType": "application/json",
-      "response": "{\"_stub\":\"rehearsal stand-in: the fake API has no such resource\",\"id\":280000020,\"type\":\"okta\"}\n"
+      "response": "{\"_stub\":\"rehearsal stand-in: the fake API has no such resource\",\"id\":280000022,\"type\":\"okta\"}\n"
     },
     {
       "method": "GET",

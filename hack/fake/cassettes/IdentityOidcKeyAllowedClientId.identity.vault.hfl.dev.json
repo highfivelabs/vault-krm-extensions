@@ -19,7 +19,7 @@
       "body": "{\"algorithm\":\"ES256\",\"allowed_client_ids\":[\"{{name}}-other\"]}",
       "status": 201,
       "contentType": "application/json",
-      "response": "{\"_stub\":\"rehearsal stand-in: the fake API has no such resource\",\"algorithm\":\"ES256\",\"allowed_client_ids\":[\"{{name}}-other\"],\"id\":280000039}\n"
+      "response": "{\"_stub\":\"rehearsal stand-in: the fake API has no such resource\",\"algorithm\":\"ES256\",\"allowed_client_ids\":[\"{{name}}-other\"],\"id\":280000041}\n"
     },
     {
       "method": "GET",
