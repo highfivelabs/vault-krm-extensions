@@ -7,20 +7,17 @@ paths:
   /auth/{spiffe_mount_path}/config:
     parameters:
     - name: spiffe_mount_path
-      description: Path that the backend was mounted at
       in: path
       schema:
         type: string
         default: spiffe
       required: true
     get:
-      summary: Read the SPIFFE auth method's configuration.
       operationId: read-spiffe-auth-config
       responses:
         '200':
           description: OK
     post:
-      summary: Create or update the SPIFFE auth method's configuration.
       operationId: write-spiffe-auth-config
       requestBody:
         required: true
@@ -32,11 +29,9 @@ paths:
         '200':
           description: OK
         '204':
-          description: empty body
   /auth/{spiffe_mount_path}/role/{name}:
     parameters:
     - name: spiffe_mount_path
-      description: Path that the backend was mounted at
       in: path
       schema:
         type: string
@@ -48,13 +43,11 @@ paths:
         type: string
       required: true
     get:
-      summary: Read a SPIFFE auth role.
       operationId: read-spiffe-auth-role
       responses:
         '200':
           description: OK
     post:
-      summary: Create or update a SPIFFE auth role.
       operationId: write-spiffe-auth-role
       requestBody:
         required: true
@@ -66,13 +59,10 @@ paths:
         '200':
           description: OK
         '204':
-          description: empty body
     delete:
-      summary: Delete a SPIFFE auth role.
       operationId: delete-spiffe-auth-role
       responses:
         '204':
-          description: empty body
 components:
   schemas:
     SpiffeAuthConfigRequest:
@@ -116,11 +106,9 @@ components:
         token_ttl:
           type: string
           format: duration
-          description: The initial ttl of the token to generate.
         token_max_ttl:
           type: string
           format: duration
-          description: The maximum lifetime of the generated token.
         token_policies:
           type: array
           items:

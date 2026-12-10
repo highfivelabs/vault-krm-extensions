@@ -7,14 +7,12 @@ paths:
   /{kmip_mount_path}/scope:
     parameters:
     - name: kmip_mount_path
-      description: Path that the backend was mounted at
       in: path
       schema:
         type: string
         default: kmip
       required: true
     get:
-      summary: List the scopes (LIST, or GET with list=true).
       operationId: list-kmip-scopes
       responses:
         '200':
@@ -31,7 +29,6 @@ paths:
   /{kmip_mount_path}/scope/{scope}:
     parameters:
     - name: kmip_mount_path
-      description: Path that the backend was mounted at
       in: path
       schema:
         type: string
@@ -43,28 +40,22 @@ paths:
         type: string
       required: true
     post:
-      summary: Create a scope.
       operationId: write-kmip-scope
       responses:
         '204':
-          description: empty body
     delete:
-      summary: Delete a scope; with force=true, also when it holds KMIP managed objects.
       operationId: delete-kmip-scope
       responses:
         '204':
-          description: empty body
   /{kmip_mount_path}/config:
     parameters:
     - name: kmip_mount_path
-      description: Path that the backend was mounted at
       in: path
       schema:
         type: string
         default: kmip
       required: true
     get:
-      summary: Read the KMIP secrets engine's configuration.
       operationId: read-kmip-config
       responses:
         '200':
@@ -74,7 +65,6 @@ paths:
               schema:
                 $ref: '#/components/schemas/KmipConfigResponse'
     post:
-      summary: Create or update the KMIP secrets engine's configuration.
       operationId: write-kmip-config
       requestBody:
         required: true
@@ -86,11 +76,9 @@ paths:
         '200':
           description: OK
         '204':
-          description: empty body
   /{kmip_mount_path}/scope/{scope}/role/{role}:
     parameters:
     - name: kmip_mount_path
-      description: Path that the backend was mounted at
       in: path
       schema:
         type: string
@@ -107,7 +95,6 @@ paths:
         type: string
       required: true
     get:
-      summary: Read a KMIP role in a scope.
       operationId: read-kmip-scope-role
       responses:
         '200':
@@ -117,7 +104,6 @@ paths:
               schema:
                 $ref: '#/components/schemas/KmipScopeRoleResponse'
     post:
-      summary: Create or update a KMIP role in a scope.
       operationId: write-kmip-scope-role
       requestBody:
         required: true
@@ -129,17 +115,13 @@ paths:
         '200':
           description: OK
         '204':
-          description: empty body
     delete:
-      summary: Delete a KMIP role in a scope.
       operationId: delete-kmip-scope-role
       responses:
         '204':
-          description: empty body
   /{kmip_mount_path}/listener/{name}:
     parameters:
     - name: kmip_mount_path
-      description: Path that the backend was mounted at
       in: path
       schema:
         type: string
@@ -151,7 +133,6 @@ paths:
         type: string
       required: true
     get:
-      summary: Read a KMIP listener.
       operationId: read-kmip-listener
       responses:
         '200':
@@ -161,7 +142,6 @@ paths:
               schema:
                 $ref: '#/components/schemas/KmipListenerResponse'
     post:
-      summary: Create or update a KMIP listener.
       operationId: write-kmip-listener
       requestBody:
         required: true
@@ -173,30 +153,24 @@ paths:
         '200':
           description: OK
         '204':
-          description: empty body
     delete:
-      summary: Delete a KMIP listener.
       operationId: delete-kmip-listener
       responses:
         '204':
-          description: empty body
   /{kmip_mount_path}/ca/{name}:
     parameters:
     - name: kmip_mount_path
-      description: Path that the backend was mounted at
       in: path
       schema:
         type: string
         default: kmip
       required: true
     - name: name
-      description: Name of the CA.
       in: path
       schema:
         type: string
       required: true
     get:
-      summary: Read a CA.
       operationId: read-kmip-ca
       responses:
         '200':
@@ -206,7 +180,6 @@ paths:
               schema:
                 $ref: '#/components/schemas/KmipCaResponse'
     post:
-      summary: Update an imported CA's scope and role settings (a generated CA cannot be updated).
       operationId: update-kmip-ca
       requestBody:
         required: true
@@ -218,30 +191,24 @@ paths:
         '200':
           description: OK
         '204':
-          description: empty body
     delete:
-      summary: Delete a CA (refused while a listener or role uses it).
       operationId: delete-kmip-ca
       responses:
         '204':
-          description: empty body
   /{kmip_mount_path}/ca/{name}/generate:
     parameters:
     - name: kmip_mount_path
-      description: Path that the backend was mounted at
       in: path
       schema:
         type: string
         default: kmip
       required: true
     - name: name
-      description: Name of the CA.
       in: path
       schema:
         type: string
       required: true
     post:
-      summary: Generate a CA.
       operationId: generate-kmip-ca
       requestBody:
         required: true
@@ -255,20 +222,17 @@ paths:
   /{kmip_mount_path}/ca/{name}/import:
     parameters:
     - name: kmip_mount_path
-      description: Path that the backend was mounted at
       in: path
       schema:
         type: string
         default: kmip
       required: true
     - name: name
-      description: Name of the CA.
       in: path
       schema:
         type: string
       required: true
     post:
-      summary: Import a CA, to verify client certificates with.
       operationId: import-kmip-ca
       requestBody:
         required: true
@@ -298,7 +262,6 @@ components:
       properties:
         ca_pem:
           type: string
-          description: CA certificate in PEM format.
         scope_name:
           type: string
         scope_field:
@@ -560,13 +523,11 @@ components:
           type: boolean
         tls_min_version:
           type: string
-          description: Minimum TLS version.
           enum:
           - tls12
           - tls13
         tls_max_version:
           type: string
-          description: Maximum TLS version.
           enum:
           - tls12
           - tls13
@@ -598,13 +559,11 @@ components:
           type: boolean
         tls_min_version:
           type: string
-          description: Minimum TLS version.
           enum:
           - tls12
           - tls13
         tls_max_version:
           type: string
-          description: Maximum TLS version.
           enum:
           - tls12
           - tls13

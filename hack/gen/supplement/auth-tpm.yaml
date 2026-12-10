@@ -7,20 +7,17 @@ paths:
   /auth/{tpm_mount_path}/config:
     parameters:
     - name: tpm_mount_path
-      description: Path that the backend was mounted at
       in: path
       schema:
         type: string
         default: tpm
       required: true
     get:
-      summary: Read the TPM auth method's configuration.
       operationId: read-tpm-config
       responses:
         '200':
           description: OK
     post:
-      summary: Create or update the TPM auth method's configuration.
       operationId: write-tpm-config
       requestBody:
         required: true
@@ -32,11 +29,9 @@ paths:
         '200':
           description: OK
         '204':
-          description: empty body
   /auth/{tpm_mount_path}/role/{name}:
     parameters:
     - name: tpm_mount_path
-      description: Path that the backend was mounted at
       in: path
       schema:
         type: string
@@ -48,13 +43,11 @@ paths:
         type: string
       required: true
     get:
-      summary: Read a TPM auth role.
       operationId: read-tpm-role
       responses:
         '200':
           description: OK
     post:
-      summary: Create or update a TPM auth role.
       operationId: write-tpm-role
       requestBody:
         required: true
@@ -66,13 +59,10 @@ paths:
         '200':
           description: OK
         '204':
-          description: empty body
     delete:
-      summary: Delete a TPM auth role.
       operationId: delete-tpm-role
       responses:
         '204':
-          description: empty body
 components:
   schemas:
     TpmConfigRequest:
@@ -106,11 +96,9 @@ components:
         token_ttl:
           type: string
           format: duration
-          description: The initial ttl of the token to generate.
         token_max_ttl:
           type: string
           format: duration
-          description: The maximum lifetime of the generated token.
         token_policies:
           type: array
           items:

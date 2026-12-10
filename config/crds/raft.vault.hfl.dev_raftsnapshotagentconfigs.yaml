@@ -75,13 +75,10 @@ spec:
               aws_s3_region:
                 type: string
               aws_access_key_id:
-                description: AWS access key ID.
                 type: string
               aws_secret_access_key:
-                description: AWS secret access key.
                 type: string
               aws_session_token:
-                description: AWS session token.
                 type: string
               aws_s3_endpoint:
                 type: string
@@ -108,7 +105,6 @@ spec:
               azure_account_name:
                 type: string
               azure_auth_mode:
-                description: Azure authentication mode.
                 type: string
                 enum:
                 - shared
@@ -119,7 +115,6 @@ spec:
               azure_client_id:
                 type: string
               azure_blob_environment:
-                description: Azure blob environment.
                 type: string
               azure_endpoint:
                 type: string

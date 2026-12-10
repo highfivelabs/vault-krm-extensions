@@ -65,7 +65,6 @@ spec:
               ttl:
                 type: string
               explicit_max_ttl:
-                description: Hard maximum lifetime
                 type: string
               period:
                 type: string
@@ -76,7 +75,6 @@ spec:
               entity_alias:
                 type: string
               type:
-                description: Token type.
                 type: string
                 enum:
                 - service

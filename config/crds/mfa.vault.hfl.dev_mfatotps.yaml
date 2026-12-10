@@ -52,15 +52,12 @@ spec:
                 type: string
                 description: Fills {name} in /sys/mfa/method/totp/{name}.
               issuer:
-                description: The name of the key's issuing organization.
                 type: string
               period:
                 type: string
               key_size:
-                description: The size in bytes of the generated key (default 20).
                 type: integer
               qr_size:
-                description: The pixel size of the generated square QR code (default 200).
                 type: integer
               algorithm:
                 type: string

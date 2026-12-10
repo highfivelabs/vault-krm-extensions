@@ -56,10 +56,8 @@ spec:
               username_format:
                 type: string
               org_name:
-                description: Name of the organization to be used in the Okta API.
                 type: string
               api_token:
-                description: Okta API key.
                 type: string
               base_url:
                 type: string

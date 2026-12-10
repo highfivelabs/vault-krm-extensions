@@ -55,7 +55,6 @@ spec:
                 type: string
                 description: Fills {name} in /auth/{radius_mount_path}/users/{name}.
               policies:
-                description: Comma-separated list of policies associated to the user.
                 type: array
                 items:
                   type: string

@@ -12,13 +12,11 @@ paths:
         type: string
       required: true
     get:
-      summary: Read an identity TPM record.
       operationId: read-identity-tpm-name
       responses:
         '200':
           description: OK
     post:
-      summary: Create or update an identity TPM record.
       operationId: write-identity-tpm-name
       requestBody:
         required: true
@@ -30,16 +28,12 @@ paths:
         '200':
           description: OK
         '204':
-          description: empty body
     delete:
-      summary: Delete an identity TPM record.
       operationId: delete-identity-tpm-name
       responses:
         '204':
-          description: empty body
   /identity/tpmgroup:
     post:
-      summary: Create an identity TPM group; answers its id.
       operationId: write-identity-tpmgroup
       requestBody:
         required: true
@@ -62,7 +56,6 @@ paths:
         type: string
       required: true
     get:
-      summary: Read an identity TPM group by ID.
       operationId: read-identity-tpmgroup-id
       responses:
         '200':
@@ -72,7 +65,6 @@ paths:
               schema:
                 $ref: '#/components/schemas/IdentityTpmGroupResponse'
     post:
-      summary: Update an identity TPM group by ID.
       operationId: write-identity-tpmgroup-id
       requestBody:
         required: true
@@ -84,13 +76,10 @@ paths:
         '200':
           description: OK
         '204':
-          description: empty body
     delete:
-      summary: Delete an identity TPM group by ID.
       operationId: delete-identity-tpmgroup-id
       responses:
         '204':
-          description: empty body
   /identity/scim/client/{client_name}:
     parameters:
     - name: client_name
@@ -99,13 +88,11 @@ paths:
         type: string
       required: true
     get:
-      summary: Read an identity SCIM client.
       operationId: read-identity-scim-client
       responses:
         '200':
           description: OK
     post:
-      summary: Create or update an identity SCIM client.
       operationId: write-identity-scim-client
       requestBody:
         required: true
@@ -117,13 +104,10 @@ paths:
         '200':
           description: OK
         '204':
-          description: empty body
     delete:
-      summary: Delete an identity SCIM client.
       operationId: delete-identity-scim-client
       responses:
         '204':
-          description: empty body
 components:
   schemas:
     IdentityTpmGroupRequest:

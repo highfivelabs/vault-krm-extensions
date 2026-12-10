@@ -7,7 +7,6 @@ paths:
   /{keymgmt_mount_path}/key/{name}:
     parameters:
     - name: keymgmt_mount_path
-      description: Path that the backend was mounted at
       in: path
       schema:
         type: string
@@ -19,7 +18,6 @@ paths:
         type: string
       required: true
     get:
-      summary: Read a Key Management key.
       operationId: read-keymgmt-key
       responses:
         '200':
@@ -29,7 +27,6 @@ paths:
               schema:
                 $ref: '#/components/schemas/KeymgmtKeyResponse'
     post:
-      summary: Create or update a Key Management key.
       operationId: write-keymgmt-key
       requestBody:
         required: true
@@ -41,17 +38,13 @@ paths:
         '200':
           description: OK
         '204':
-          description: empty body
     delete:
-      summary: Delete a Key Management key.
       operationId: delete-keymgmt-key
       responses:
         '204':
-          description: empty body
   /{keymgmt_mount_path}/kms/{name}:
     parameters:
     - name: keymgmt_mount_path
-      description: Path that the backend was mounted at
       in: path
       schema:
         type: string
@@ -63,7 +56,6 @@ paths:
         type: string
       required: true
     get:
-      summary: Read a Key Management KMS provider.
       operationId: read-keymgmt-kms
       responses:
         '200':
@@ -73,7 +65,6 @@ paths:
               schema:
                 $ref: '#/components/schemas/KeymgmtKmsResponse'
     post:
-      summary: Create or update a Key Management KMS provider.
       operationId: write-keymgmt-kms
       requestBody:
         required: true
@@ -85,17 +76,13 @@ paths:
         '200':
           description: OK
         '204':
-          description: empty body
     delete:
-      summary: Delete a Key Management KMS provider.
       operationId: delete-keymgmt-kms
       responses:
         '204':
-          description: empty body
   /{keymgmt_mount_path}/kms/{name}/key/{key_name}:
     parameters:
     - name: keymgmt_mount_path
-      description: Path that the backend was mounted at
       in: path
       schema:
         type: string
@@ -112,7 +99,6 @@ paths:
         type: string
       required: true
     get:
-      summary: Read the distribution of a Key Management key to a KMS provider.
       operationId: read-keymgmt-kms-key
       responses:
         '200':
@@ -122,7 +108,6 @@ paths:
               schema:
                 $ref: '#/components/schemas/KeymgmtKmsKeyResponse'
     post:
-      summary: Create or update the distribution of a Key Management key to a KMS provider.
       operationId: write-keymgmt-kms-key
       requestBody:
         required: true
@@ -134,13 +119,10 @@ paths:
         '200':
           description: OK
         '204':
-          description: empty body
     delete:
-      summary: Delete the distribution of a Key Management key to a KMS provider.
       operationId: delete-keymgmt-kms-key
       responses:
         '204':
-          description: empty body
 components:
   schemas:
     KeymgmtKeyRequest:

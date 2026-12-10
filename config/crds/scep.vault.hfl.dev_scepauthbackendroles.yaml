@@ -64,10 +64,8 @@ spec:
               challenge:
                 type: string
               token_ttl:
-                description: The initial ttl of the token to generate.
                 type: string
               token_max_ttl:
-                description: The maximum lifetime of the generated token.
                 type: string
               token_policies:
                 type: array
