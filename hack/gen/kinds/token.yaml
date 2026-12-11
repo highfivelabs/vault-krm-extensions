@@ -12,12 +12,12 @@ fields:
   no_default_policy: {type: boolean}
   renewable: {type: boolean}
   ttl: {type: string}
-  explicit_max_ttl: {type: string, description: Hard maximum lifetime, past which it cannot be renewed (24h).}
+  explicit_max_ttl: {type: string}
   period: {type: string}
   display_name: {type: string}
   num_uses: {type: integer}
   entity_alias: {type: string}
-  type: {type: string, enum: [service, batch], description: Token type.}
+  type: {type: string, enum: [service, batch]}
 writeOnly: [policies, no_parent, no_default_policy, ttl, explicit_max_ttl, period, display_name, num_uses, entity_alias]
 compareReturnedOnly: true
 id: accessor

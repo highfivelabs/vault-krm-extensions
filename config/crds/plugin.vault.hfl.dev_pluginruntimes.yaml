@@ -55,16 +55,12 @@ spec:
                 type: string
                 description: Fills {name} in /sys/plugins/runtimes/catalog/{type}/{name}.
               cgroup_parent:
-                description: Optional parent cgroup for the container
                 type: string
               cpu_nanos:
-                description: The limit of runtime CPU in nanos
                 type: integer
               memory_bytes:
-                description: The limit of runtime memory in bytes
                 type: integer
               oci_runtime:
-                description: The OCI-compatible runtime (default "runsc")
                 type: string
               connectionRef:
                 type: object

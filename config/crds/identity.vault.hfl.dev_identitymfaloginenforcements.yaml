@@ -52,27 +52,22 @@ spec:
                 type: string
                 description: Fills {name} in /identity/mfa/login-enforcement/{name}.
               auth_method_accessors:
-                description: Array of auth mount accessor IDs
                 type: array
                 items:
                   type: string
               auth_method_types:
-                description: Array of auth mount types
                 type: array
                 items:
                   type: string
               identity_entity_ids:
-                description: Array of identity entity IDs
                 type: array
                 items:
                   type: string
               identity_group_ids:
-                description: Array of identity group IDs
                 type: array
                 items:
                   type: string
               mfa_method_ids:
-                description: Array of Method IDs that determine what methods will be enforced
                 type: array
                 items:
                   type: string

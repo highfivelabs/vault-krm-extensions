@@ -8,7 +8,7 @@ fields:
   identifiers:
     type: array
     items: {type: string}
-  csr: {type: string, not both.}
+  csr: {type: string}
 writeOnly: [csr]
 id: order_id
 envelope: data

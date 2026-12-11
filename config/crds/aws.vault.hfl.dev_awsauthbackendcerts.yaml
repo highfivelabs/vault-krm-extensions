@@ -55,10 +55,8 @@ spec:
                 type: string
                 description: Fills {cert_name} in /auth/{aws_mount_path}/config/certificate/{cert_name}.
               aws_public_cert:
-                description: Base64 encoded AWS Public cert required to verify PKCS7 signature of the EC2 instance metadata.
                 type: string
               type:
-                description: Takes the value of either "pkcs7" or "identity", indicating the type of document which can be verified using the given certificate. The reason is that the PKCS#7 document will have a DSA digest and the identity signature will have an RSA signature, and accordingly the public certificates to verify those also vary. Defaults to "pkcs7".
                 type: string
               connectionRef:
                 type: object

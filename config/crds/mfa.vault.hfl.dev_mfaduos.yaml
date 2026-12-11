@@ -60,7 +60,6 @@ spec:
               integration_key:
                 type: string
               api_hostname:
-                description: API hostname for Duo.
                 type: string
               push_info:
                 type: string

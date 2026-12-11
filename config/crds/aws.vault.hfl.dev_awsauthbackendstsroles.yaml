@@ -55,7 +55,6 @@ spec:
                 type: string
                 description: Fills {account_id} in /auth/{aws_mount_path}/config/sts/{account_id}.
               sts_role:
-                description: AWS ARN for STS role to be assumed when interacting with the account specified. The Vault server must have permissions to assume this role.
                 type: string
               connectionRef:
                 type: object

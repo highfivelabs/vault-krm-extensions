@@ -55,54 +55,40 @@ spec:
                 type: string
                 description: Fills {username} in /auth/{userpass_mount_path}/users/{username}.
               bound_cidrs:
-                description: Use "token_bound_cidrs" instead. If this and "token_bound_cidrs" are both specified, only "token_bound_cidrs" will be used.
                 type: array
                 items:
                   type: string
               max_ttl:
-                description: Use "token_max_ttl" instead. If this and "token_max_ttl" are both specified, only "token_max_ttl" will be used.
                 type: string
               password:
-                description: Password for this user.
                 type: string
               policies:
-                description: Use "token_policies" instead. If this and "token_policies" are both specified, only "token_policies" will be used.
                 type: array
                 items:
                   type: string
               token_bound_cidrs:
-                description: Comma separated string or JSON list of CIDR blocks. If set, specifies the blocks of IP addresses which are allowed to use the generated token.
                 type: array
                 items:
                   type: string
               token_explicit_max_ttl:
-                description: If set, tokens created via this role carry an explicit maximum TTL. During renewal, the current maximum TTL values of the role and the mount are not checked for changes, and any updates to these values will have no effect on the token being renewed.
                 type: string
               token_max_ttl:
-                description: The maximum lifetime of the generated token
                 type: string
               token_no_default_policy:
-                description: If true, the 'default' policy will not automatically be added to generated tokens
                 type: boolean
               token_num_uses:
-                description: The maximum number of times a token may be used, a value of zero means unlimited
                 type: integer
               token_period:
-                description: If set, tokens created via this role will have no max lifetime; instead, their renewal period will be fixed to this value. This takes an integer number of seconds, or a string duration (e.g. "24h").
                 type: string
               token_policies:
-                description: Comma-separated list of policies
                 type: array
                 items:
                   type: string
               token_ttl:
-                description: The initial ttl of the token to generate
                 type: string
               token_type:
-                description: The type of token to generate, service or batch
                 type: string
               ttl:
-                description: Use "token_ttl" instead. If this and "token_ttl" are both specified, only "token_ttl" will be used.
                 type: string
               connectionRef:
                 type: object

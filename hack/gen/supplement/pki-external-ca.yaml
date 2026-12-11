@@ -7,7 +7,6 @@ paths:
   /{pki_external_ca_mount_path}/role/{name}:
     parameters:
     - name: pki_external_ca_mount_path
-      description: Path that the backend was mounted at
       in: path
       schema:
         type: string
@@ -19,7 +18,6 @@ paths:
         type: string
       required: true
     get:
-      summary: Read a PKI External CA role.
       operationId: read-pki-external-ca-role
       responses:
         '200':
@@ -29,7 +27,6 @@ paths:
               schema:
                 $ref: '#/components/schemas/PkiExternalCaRoleResponse'
     post:
-      summary: Create or update a PKI External CA role.
       operationId: write-pki-external-ca-role
       requestBody:
         required: true
@@ -41,17 +38,13 @@ paths:
         '200':
           description: OK
         '204':
-          description: empty body
     delete:
-      summary: Delete a PKI External CA role.
       operationId: delete-pki-external-ca-role
       responses:
         '204':
-          description: empty body
   /{pki_external_ca_mount_path}/config/dns/aws-route53/{name}:
     parameters:
     - name: pki_external_ca_mount_path
-      description: Path that the backend was mounted at
       in: path
       schema:
         type: string
@@ -63,7 +56,6 @@ paths:
         type: string
       required: true
     get:
-      summary: Read an AWS Route53 DNS provider of the PKI External CA engine.
       operationId: read-pki-external-ca-dns-aws-route53
       responses:
         '200':
@@ -73,7 +65,6 @@ paths:
               schema:
                 $ref: '#/components/schemas/PkiExternalCaDnsAwsRoute53Response'
     post:
-      summary: Create or update an AWS Route53 DNS provider of the PKI External CA engine.
       operationId: write-pki-external-ca-dns-aws-route53
       requestBody:
         required: true
@@ -85,17 +76,13 @@ paths:
         '200':
           description: OK
         '204':
-          description: empty body
     delete:
-      summary: Delete an AWS Route53 DNS provider of the PKI External CA engine.
       operationId: delete-pki-external-ca-dns-aws-route53
       responses:
         '204':
-          description: empty body
   /{pki_external_ca_mount_path}/config/dns/azure-dns/{name}:
     parameters:
     - name: pki_external_ca_mount_path
-      description: Path that the backend was mounted at
       in: path
       schema:
         type: string
@@ -107,7 +94,6 @@ paths:
         type: string
       required: true
     get:
-      summary: Read an Azure DNS provider of the PKI External CA engine.
       operationId: read-pki-external-ca-dns-azure
       responses:
         '200':
@@ -117,7 +103,6 @@ paths:
               schema:
                 $ref: '#/components/schemas/PkiExternalCaDnsAzureResponse'
     post:
-      summary: Create or update an Azure DNS provider of the PKI External CA engine.
       operationId: write-pki-external-ca-dns-azure
       requestBody:
         required: true
@@ -129,17 +114,13 @@ paths:
         '200':
           description: OK
         '204':
-          description: empty body
     delete:
-      summary: Delete an Azure DNS provider of the PKI External CA engine.
       operationId: delete-pki-external-ca-dns-azure
       responses:
         '204':
-          description: empty body
   /{pki_external_ca_mount_path}/config/dns/google-cloud-dns/{name}:
     parameters:
     - name: pki_external_ca_mount_path
-      description: Path that the backend was mounted at
       in: path
       schema:
         type: string
@@ -151,7 +132,6 @@ paths:
         type: string
       required: true
     get:
-      summary: Read a Google Cloud DNS provider of the PKI External CA engine.
       operationId: read-pki-external-ca-dns-gcp
       responses:
         '200':
@@ -161,7 +141,6 @@ paths:
               schema:
                 $ref: '#/components/schemas/PkiExternalCaDnsGcpResponse'
     post:
-      summary: Create or update a Google Cloud DNS provider of the PKI External CA engine.
       operationId: write-pki-external-ca-dns-gcp
       requestBody:
         required: true
@@ -173,17 +152,13 @@ paths:
         '200':
           description: OK
         '204':
-          description: empty body
     delete:
-      summary: Delete a Google Cloud DNS provider of the PKI External CA engine.
       operationId: delete-pki-external-ca-dns-gcp
       responses:
         '204':
-          description: empty body
   /{pki_external_ca_mount_path}/config/dns/rfc2136/{name}:
     parameters:
     - name: pki_external_ca_mount_path
-      description: Path that the backend was mounted at
       in: path
       schema:
         type: string
@@ -195,7 +170,6 @@ paths:
         type: string
       required: true
     get:
-      summary: Read an RFC 2136 (dynamic DNS update) provider of the PKI External CA engine.
       operationId: read-pki-external-ca-dns-rfc2136
       responses:
         '200':
@@ -205,7 +179,6 @@ paths:
               schema:
                 $ref: '#/components/schemas/PkiExternalCaDnsRfc2136Response'
     post:
-      summary: Create or update an RFC 2136 (dynamic DNS update) provider of the PKI External CA engine.
       operationId: write-pki-external-ca-dns-rfc2136
       requestBody:
         required: true
@@ -217,17 +190,13 @@ paths:
         '200':
           description: OK
         '204':
-          description: empty body
     delete:
-      summary: Delete an RFC 2136 (dynamic DNS update) provider of the PKI External CA engine.
       operationId: delete-pki-external-ca-dns-rfc2136
       responses:
         '204':
-          description: empty body
   /{pki_external_ca_mount_path}/config/acme-account/{name}:
     parameters:
     - name: pki_external_ca_mount_path
-      description: Path that the backend was mounted at
       in: path
       schema:
         type: string
@@ -239,7 +208,6 @@ paths:
         type: string
       required: true
     get:
-      summary: Read an ACME account.
       operationId: read-pki-external-ca-acme-account
       responses:
         '200':
@@ -249,7 +217,6 @@ paths:
               schema:
                 $ref: '#/components/schemas/PkiExternalCaAcmeAccountResponse'
     post:
-      summary: Create an ACME account (registers it with the ACME server).
       operationId: create-pki-external-ca-acme-account
       requestBody:
         required: true
@@ -261,9 +228,7 @@ paths:
         '200':
           description: OK
         '204':
-          description: empty body
     put:
-      summary: Update an ACME account's trusted_ca and default_nameserver.
       operationId: update-pki-external-ca-acme-account
       requestBody:
         required: true
@@ -275,13 +240,10 @@ paths:
         '200':
           description: OK
         '204':
-          description: empty body
     delete:
-      summary: Delete an ACME account.
       operationId: delete-pki-external-ca-acme-account
       responses:
         '204':
-          description: empty body
 components:
   schemas:
     PkiExternalCaAcmeAccountRequest:
@@ -418,7 +380,6 @@ components:
           type: string
         hosted_zone_id:
           type: string
-          description: Route53 hosted zone ID.
         external_id:
           type: string
         assume_role_arn:
@@ -443,7 +404,6 @@ components:
           type: string
         hosted_zone_id:
           type: string
-          description: Route53 hosted zone ID.
         external_id:
           type: string
         assume_role_arn:
@@ -459,17 +419,14 @@ components:
             type: string
         zone_name:
           type: string
-          description: Azure DNS zone name.
         client_id:
           type: string
         client_secret:
           type: string
         tenant_id:
           type: string
-          description: Azure tenant ID.
         subscription_id:
           type: string
-          description: Azure subscription ID.
         resource_group_name:
           type: string
         environment:
@@ -494,15 +451,12 @@ components:
             type: string
         zone_name:
           type: string
-          description: Azure DNS zone name.
         client_id:
           type: string
         tenant_id:
           type: string
-          description: Azure tenant ID.
         subscription_id:
           type: string
-          description: Azure subscription ID.
         resource_group_name:
           type: string
         environment:
@@ -524,10 +478,8 @@ components:
           type: string
         project:
           type: string
-          description: GCP project.
         zone_name:
           type: string
-          description: Cloud DNS zone name.
         impersonate_service_account:
           type: string
         ttl:
@@ -546,10 +498,8 @@ components:
             type: string
         project:
           type: string
-          description: GCP project.
         zone_name:
           type: string
-          description: Cloud DNS zone name.
         impersonate_service_account:
           type: string
         nameserver:
@@ -567,7 +517,6 @@ components:
           type: string
         tsig_secret:
           type: string
-          description: TSIG secret, base64.
         tsig_algorithm:
           type: string
           enum:

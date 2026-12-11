@@ -95,7 +95,6 @@ spec:
               endpoint:
                 type: string
               key_type:
-                description: "awskms: RSA or ECDSA; azurekeyvault: RSA-HSM."
                 type: string
               kms_key:
                 type: string

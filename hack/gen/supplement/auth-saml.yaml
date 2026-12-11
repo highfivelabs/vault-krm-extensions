@@ -7,20 +7,17 @@ paths:
   /auth/{saml_mount_path}/config:
     parameters:
     - name: saml_mount_path
-      description: Path that the backend was mounted at
       in: path
       schema:
         type: string
         default: saml
       required: true
     get:
-      summary: Read the SAML auth method's configuration.
       operationId: read-saml-config
       responses:
         '200':
           description: OK
     post:
-      summary: Create or update the SAML auth method's configuration.
       operationId: write-saml-config
       requestBody:
         required: true
@@ -32,11 +29,9 @@ paths:
         '200':
           description: OK
         '204':
-          description: empty body
   /auth/{saml_mount_path}/role/{name}:
     parameters:
     - name: saml_mount_path
-      description: Path that the backend was mounted at
       in: path
       schema:
         type: string
@@ -48,13 +43,11 @@ paths:
         type: string
       required: true
     get:
-      summary: Read a SAML auth role.
       operationId: read-saml-role
       responses:
         '200':
           description: OK
     post:
-      summary: Create or update a SAML auth role.
       operationId: write-saml-role
       requestBody:
         required: true
@@ -66,13 +59,10 @@ paths:
         '200':
           description: OK
         '204':
-          description: empty body
     delete:
-      summary: Delete a SAML auth role.
       operationId: delete-saml-role
       responses:
         '204':
-          description: empty body
 components:
   schemas:
     SamlConfigRequest:
@@ -129,11 +119,9 @@ components:
         token_ttl:
           type: string
           format: duration
-          description: The initial ttl of the token to generate.
         token_max_ttl:
           type: string
           format: duration
-          description: The maximum lifetime of the generated token.
         token_policies:
           type: array
           items:

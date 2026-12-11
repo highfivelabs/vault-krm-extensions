@@ -299,3 +299,19 @@ hardBlocks:
     deprecation page (announced March 2023, removal CY25 Q1); `vault_ldap_secret_backend`
     and its static roles replace it.
   vault_ad_secret_role: *ad
+
+# CRD descriptions in our own words, for behaviour a schema can't say
+# (krm-rest-runtime's describe:). Never a vendor's text (HFL-1167).
+describe:
+  PkiSecretBackendConfigAutoTidy:
+    spec.safety_buffer: How long past expiry a certificate must be before it is removed; unset, 72 hours.
+  PkiSecretBackendCrlConfig:
+    spec.expiry: How long a generated CRL is valid; unset, 72 hours.
+  GcpkmsSecretBackendKey:
+    spec.algorithm: Must suit the key's purpose. Fixed after creation.
+    spec.protection_level: software (default) or hsm. Fixed after creation.
+    spec.purpose: encrypt_decrypt (default), asymmetric_sign or asymmetric_decrypt. Fixed after creation.
+  GcpSecretImpersonatedAccount:
+    spec.service_account_email: The account to manage. Fixed after creation.
+  KvSecretBackendV2:
+    spec.max_versions: Versions kept per key; 10 if unset.

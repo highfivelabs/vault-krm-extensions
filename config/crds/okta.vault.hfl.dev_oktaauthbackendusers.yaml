@@ -55,12 +55,10 @@ spec:
                 type: string
                 description: Fills {name} in /auth/{okta_mount_path}/users/{name}.
               groups:
-                description: List of groups associated with the user.
                 type: array
                 items:
                   type: string
               policies:
-                description: List of policies associated with the user.
                 type: array
                 items:
                   type: string
