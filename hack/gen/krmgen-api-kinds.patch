@@ -1,18 +1,26 @@
 --- a/gen/krmgen.py
 +++ b/gen/krmgen.py
-@@ -1362,12 +1362,21 @@
+@@ -1362,12 +1362,29 @@
      updates_used = set()
      writable_ov = ov.get("writable") or {}
      writable_used = set()
 -    for r in sorted(res, key=lambda r: r["tf"][0]):
 +    api_kinds = ov.get("apiKinds") or {}
-+    for item, name in api_kinds.items():
++    for item, options in api_kinds.items():
++        if isinstance(options, str):
++            options = {"kind": options}
++        name = options["kind"]
 +        candidates = [r for r in found if r["item"] == item]
 +        if len(candidates) != 1 or candidates[0]["tf"] or item in (ov.get("excludePaths") or ()):
 +            sys.exit(f"overrides.apiKinds: {item} needs one unmatched API resource")
 +        if not re.fullmatch(r"[A-Z][A-Za-z0-9]+", name):
 +            sys.exit(f"overrides.apiKinds: {item} needs a Kubernetes Kind name")
-+        res.append(dict(candidates[0], apiKind=name))
++        resource = dict(candidates[0], apiKind=name, apiSample=options.get("sample") or {})
++        if options.get("retainOnDelete"):
++            if resource["shape"] != "upsert" or not resource.get("update"):
++                sys.exit(f"overrides.apiKinds: retainOnDelete needs an upsert with an update at {item}")
++            resource.update(shape="settings", delete=None)
++        res.append(resource)
 +    for r in sorted(res, key=lambda r: (r["tf"] or [r["item"]])[0]):
          sp = r["spec"]
 -        tf0 = max(r["tf"], key=lambda g: (len(toks(g)), -len(g)))
@@ -24,7 +32,7 @@
          if named:
              # One API resource for several Terraform types (Okta's app_oauth, app_saml, ...).
              kind = named
-@@ -1376,6 +1385,8 @@
+@@ -1376,6 +1393,8 @@
          group = f"{area}.{suffix}"
          key = (group, kind)
          if key in used:
@@ -33,7 +41,18 @@
              if r.get("adopt") or r.get("element"):
                  sys.exit(f"overrides.{'adopt' if r.get('adopt') else 'elements'}: {r['tf'][0]}: kind {kind} in {group} is another's")
              continue
-@@ -2780,16 +2791,24 @@
+@@ -2045,6 +2064,10 @@
+         if free_body:
+             ap = body.get("additionalProperties")
+             sample["example"] = sample_value(sp, "example", ap) if isinstance(ap, dict) and ap else "example-value"
++        for field, value in (r.get("apiSample") or {}).items():
++            if field not in bprops:
++                sys.exit(f"overrides.apiKinds: {item}: sample names {field}, no body field")
++            sample[field] = value
+         desc["sample"] = sample
+         # What a read answers that no request sends (a timestamp, a URL, a
+         # status), as sample values: the fake answers them too, so a
+@@ -2780,16 +2803,24 @@
      if covered:
          for r in match(copy.deepcopy(found), covered, prefix, dict(ov, map={}, _handwritten=())):
              official[r["item"]] = r["tf"]
@@ -60,7 +79,7 @@
          COVERAGE.append({"service": api_service(r["item"]), "resource": r["item"], "shape": r["shape"],
                           "terraform": ";".join(sorted(r.get("tf") or ())),
                           "official_terraform": ";".join(sorted(official.get(r["item"], ()))),
-@@ -2803,10 +2822,25 @@
+@@ -2803,10 +2834,25 @@
      d = os.path.join(out, "docs", "coverage")
      os.makedirs(d, exist_ok=True)
      cols = ["service", "resource", "shape", "terraform", "official_terraform", "ours_kinds"]
@@ -87,7 +106,7 @@
      by = {}
      for r in COVERAGE:
          s = by.setdefault(r["service"], [0, 0, 0])
-@@ -2845,6 +2879,8 @@
+@@ -2845,6 +2891,8 @@
               "| `resources.csv` | API resource | `service` (the path's first segment that is not a version), `resource` (its item path), `shape`, "
               "`terraform` (the Terraform gap types matched to it), `official_terraform`, `ours_kinds` |",
               "| `services.csv` | service | `resources_total`, `resources_official`, `resources_ours_beyond`, `pct_covered` |"]
@@ -96,7 +115,7 @@
      open(os.path.join(d, "README.md"), "w").write("\n".join(lines) + "\n")
  OUR_FIELDS = {"connectionRef", "secretRefs", "fieldRefs", "replaceOnChange"}
  # Not "encoded": Terraform's json_data_encoded is a string, the API's jsonData an object.
-@@ -2990,6 +3026,7 @@
+@@ -2990,6 +3038,7 @@
 
  def crd(group, kind, plural_, item, r, spec_schema, desc):
      tfs = ", ".join(r["tf"])
@@ -104,7 +123,7 @@
      return {
          "apiVersion": "apiextensions.k8s.io/v1", "kind": "CustomResourceDefinition",
          "metadata": {"name": f"{plural_}.{group}", "annotations": {"hfl.dev/terraform": tfs, "hfl.dev/api-path": item, "hfl.dev/readiness": desc["readiness"]}},
-@@ -3002,7 +3039,7 @@
+@@ -3002,7 +3051,7 @@
                                     {"name": "Age", "type": "date", "jsonPath": ".metadata.creationTimestamp"}],
                                 "schema": {"openAPIV3Schema": {
                                     "type": "object",
@@ -113,7 +132,7 @@
                                     "properties": {
                                         "apiVersion": {"type": "string"}, "kind": {"type": "string"}, "metadata": {"type": "object"},
                                         "spec": spec_schema,
-@@ -3148,10 +3185,12 @@
+@@ -3148,10 +3197,12 @@
      fo = fake_only(cfg, os.path.dirname(os.path.abspath(sys.argv[1])))
      is_fo = lambda k: f"{k['kind']}.{k['group']}" in fo or f"{k['kind']}." in fo
      nfo = sum(1 for k in kinds if is_fo(k))

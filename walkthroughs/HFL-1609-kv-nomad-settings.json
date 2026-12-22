@@ -1,0 +1,49 @@
+{
+  "summary": "Reconcile metadata on a Vault KV v2 key and manage the credential lease durations on a Nomad mount.",
+  "primer": {
+    "question": "How can Vault operators keep these settings in Kubernetes while preserving secret versions?",
+    "use_cases": [
+      {
+        "name": "Manage a nested KV v2 key and a Nomad mount",
+        "teams": ["Vault operators"],
+        "resources": ["hack/gen/vendor.yaml", "config/rbac/rbac.yaml"],
+        "decided": ["The KV object owns only per-path settings, leaving the secret versions in Vault when the object is removed.", "The Nomad object owns a lease override on an existing mount. Durations are expressed in seconds."],
+        "open_rows": []
+      }
+    ]
+  },
+  "decisions": [
+    {
+      "title": "Keep secret versions when releasing KV metadata",
+      "rationale": "Vault's metadata DELETE permanently removes secret versions as well as metadata. The controller reads and writes metadata and releases the Kubernetes object without sending that DELETE.",
+      "example": "An operator removes the Kubernetes metadata object for app/config. Existing secret versions and the last metadata settings remain in Vault.",
+      "eli5": "Removing the Kubernetes settings card leaves the secret and its records in Vault.",
+      "artifacts": [
+        {
+          "kind": "code",
+          "language": "yaml",
+          "code": "apiVersion: kv.vault.hfl.dev/v1alpha1\nkind: KvSecretV2Metadata\nmetadata:\n  name: app-config\nspec:\n  kvV2MountPath: secret\n  path: app/config\n  custom_metadata:\n    owner: operations"
+        }
+      ]
+    },
+    {
+      "title": "Use integer seconds for Nomad lease limits",
+      "rationale": "Vault returns integer seconds. Keeping both duration fields in the same representation supports comparison during a read and makes the conjunction explicit on each write.",
+      "example": "An operator sets a default lease of 1800 seconds and a maximum of 3600 seconds. Deleting the lease object removes that override.",
+      "eli5": "The two numbers tell Vault how long a Nomad credential can live.",
+      "artifacts": [
+        {
+          "kind": "code",
+          "language": "yaml",
+          "code": "apiVersion: nomad.vault.hfl.dev/v1alpha1\nkind: NomadSecretBackendLeaseConfig\nmetadata:\n  name: nomad-leases\nspec:\n  nomadMountPath: nomad\n  ttl: 1800\n  max_ttl: 3600"
+        }
+      ]
+    }
+  ],
+  "risks": [
+    "Secrets: KV custom metadata appears in Vault's secret read responses. The controller only calls the metadata endpoint.",
+    "Permissions: the manager gains object, status and finalizer verbs for the two new kinds. Existing Connections govern access to Vault.",
+    "Retention: lowering max_versions can remove older versions when the secret is next written."
+  ],
+  "questions": []
+}

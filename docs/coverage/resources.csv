@@ -1,9 +1,10 @@
 service,resource,shape,terraform,official_terraform,ours_kinds
 config,/{transit_mount_path}/config/keys,settings,,,TransitSecretBackendKeyConfig
 config,/{pki_mount_path}/config/keys,settings,,,PkiSecretBackendKeyConfig
+metadata,/{kv_v2_mount_path}/metadata/{path},upsert,,,KvSecretV2Metadata
 auth,/auth/{cert_mount_path}/crls/{name},upsert,,,
 config,/{rabbitmq_mount_path}/config/lease,settings,,,
-config,/{nomad_mount_path}/config/lease,upsert,,,
+config,/{nomad_mount_path}/config/lease,upsert,,,NomadSecretBackendLeaseConfig
 agent-registry,/agent-registry/registration/id/{id},crud,vault_agent_registration,,AgentRegistration
 auth,/auth/token/lookup,settings,,,
 auth,/auth/token/lookup-self,settings,,,
@@ -188,7 +189,6 @@ roles,/{kubernetes_mount_path}/roles/{name},upsert,,,
 /,/{kv_v1_mount_path}/{path},upsert,vault_generic_secret;vault_kv_secret,,KvSecret
 config,/{kv_v2_mount_path}/config,settings,vault_kv_secret_backend_v2,,KvSecretBackendV2
 data,/{kv_v2_mount_path}/data/{path},upsert,,,
-metadata,/{kv_v2_mount_path}/metadata/{path},upsert,,,
 config,/{ldap_mount_path}/config,upsert,,,
 library,/{ldap_mount_path}/library/{name},upsert,vault_ad_secret_backend_library;vault_ldap_secret_backend_library_set,,LdapSecretBackendLibrarySet
 role,/{ldap_mount_path}/role/{name},upsert,,,

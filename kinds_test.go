@@ -6,6 +6,7 @@ package extensions
 import (
 	"testing"
 
+	"github.com/highfivelabs/krm-rest-runtime/descriptor"
 	"github.com/highfivelabs/krm-rest-runtime/kindtest"
 )
 
@@ -14,4 +15,21 @@ import (
 // it does not prove Vault's API behaves as the descriptors say.
 func TestEveryKindOnFake(t *testing.T) {
 	kindtest.EveryKind(t, Types, Vendor, nil)
+}
+
+// Vault's metadata DELETE also permanently deletes all versions of the secret.
+func TestKVMetadataRetainsSecretVersions(t *testing.T) {
+	types, err := descriptor.Parse(Types)
+	if err != nil {
+		t.Fatal(err)
+	}
+	for _, kind := range types.Kinds {
+		if kind.Kind == "KvSecretV2Metadata" {
+			if kind.Shape != descriptor.Settings || kind.Delete != nil {
+				t.Fatal("KV metadata must not delete the Vault path")
+			}
+			return
+		}
+	}
+	t.Fatal("missing KV v2 metadata kind")
 }

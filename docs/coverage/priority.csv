@@ -6,6 +6,7 @@ terraform,vault_transform_transformation_fpe_imported_key,1,terraform-parity,Ver
 terraform,vault_transform_transformation_tokenization_imported_key,1,terraform-parity,Verify version import and protect the existing transformation on adoption.
 api,/{transit_mount_path}/config/keys,2,mount-settings,Allow operators to require explicit key provisioning across a Transit mount.
 api,/{pki_mount_path}/config/keys,2,mount-settings,Keep the default key reference consistent across reconciliations.
+api,/{kv_v2_mount_path}/metadata/{path},2,mount-settings,Support per-key KV v2 metadata without deleting secret versions.
 api,/auth/{cert_mount_path}/crls/{name},2,certificate-auth,Verify how Vault observes the CRL source and protects existing revocation settings.
-api,/{rabbitmq_mount_path}/config/lease,3,mount-settings,Check whether the existing operator reconciles the lease endpoints before adding a kind.
-api,/{nomad_mount_path}/config/lease,3,mount-settings,Check operator overlap and normalize the returned lease durations.
+api,/{rabbitmq_mount_path}/config/lease,3,operator-covered,RabbitMQSecretEngineConfig already exposes and reconciles lease TTLs.
+api,/{nomad_mount_path}/config/lease,3,mount-settings,Manage the TTL and maximum TTL returned as seconds by the Nomad engine.
