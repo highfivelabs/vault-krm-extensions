@@ -1,0 +1,98 @@
+{
+  "recorded": "2000-01-01T00:00:00Z",
+  "target": "krm-rest-runtime fake API (built from types.yaml; not the vendor's API)",
+  "vars": {
+    "mfa": "rehearsal-mfa"
+  },
+  "interactions": [
+    {
+      "method": "GET",
+      "path": "/sys/internal/counters/config",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"data\":{}}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/sys/internal/counters/config",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"data\":{}}\n"
+    },
+    {
+      "method": "POST",
+      "path": "/sys/internal/counters/config",
+      "body": "{\"retention_months\":54}",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"data\":{\"retention_months\":54}}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/sys/internal/counters/config",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"data\":{\"retention_months\":54}}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/sys/internal/counters/config",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"data\":{\"retention_months\":54}}\n"
+    },
+    {
+      "method": "POST",
+      "path": "/sys/internal/counters/config",
+      "body": "{\"retention_months\":57}",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"data\":{\"retention_months\":57}}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/sys/internal/counters/config",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"data\":{\"retention_months\":57}}\n"
+    },
+    {
+      "method": "POST",
+      "path": "/sys/internal/counters/config",
+      "body": "{\"retention_months\":59}",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"data\":{\"retention_months\":59}}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/sys/internal/counters/config",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"data\":{\"retention_months\":59}}\n"
+    },
+    {
+      "method": "POST",
+      "path": "/sys/internal/counters/config",
+      "body": "{\"retention_months\":57}",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"data\":{\"retention_months\":57}}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/sys/internal/counters/config",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"data\":{\"retention_months\":57}}\n"
+    },
+    {
+      "method": "POST",
+      "path": "/sys/internal/counters/config",
+      "body": "{}",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"data\":{\"retention_months\":57}}\n"
+    }
+  ]
+}
