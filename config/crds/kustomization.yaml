@@ -47,6 +47,7 @@ resources:
 - kmip.vault.hfl.dev_kmipsecretscopes.yaml
 - kv.vault.hfl.dev_kvsecretbackendv2s.yaml
 - kv.vault.hfl.dev_kvsecrets.yaml
+- kv.vault.hfl.dev_kvsecretv2metadatas.yaml
 - ldap.vault.hfl.dev_ldapauthbackendusers.yaml
 - ldap.vault.hfl.dev_ldapsecretbackendlibrarysets.yaml
 - managed.vault.hfl.dev_managedkeys.yaml
@@ -54,6 +55,7 @@ resources:
 - mfa.vault.hfl.dev_mfaoktas.yaml
 - mfa.vault.hfl.dev_mfapingids.yaml
 - mfa.vault.hfl.dev_mfatotps.yaml
+- nomad.vault.hfl.dev_nomadsecretbackendleaseconfigs.yaml
 - oauth.vault.hfl.dev_oauthresourceserverconfigprofiles.yaml
 - okta.vault.hfl.dev_oktaauthbackendusers.yaml
 - os.vault.hfl.dev_ossecretbackendaccounts.yaml

@@ -156,6 +156,24 @@ rules:
   - userpassauthbackendusers/finalizers
   verbs:
   - update
+- apiGroups: [kv.vault.hfl.dev]
+  resources: [kvsecretv2metadatas]
+  verbs: [get, list, watch, update, patch]
+- apiGroups: [kv.vault.hfl.dev]
+  resources: [kvsecretv2metadatas/status]
+  verbs: [get, update, patch]
+- apiGroups: [kv.vault.hfl.dev]
+  resources: [kvsecretv2metadatas/finalizers]
+  verbs: [update]
+- apiGroups: [nomad.vault.hfl.dev]
+  resources: [nomadsecretbackendleaseconfigs]
+  verbs: [get, list, watch, update, patch]
+- apiGroups: [nomad.vault.hfl.dev]
+  resources: [nomadsecretbackendleaseconfigs/status]
+  verbs: [get, update, patch]
+- apiGroups: [nomad.vault.hfl.dev]
+  resources: [nomadsecretbackendleaseconfigs/finalizers]
+  verbs: [update]
 - apiGroups:
   - core.vault.hfl.dev
   resources:

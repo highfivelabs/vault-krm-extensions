@@ -5,6 +5,63 @@ connection:
   version: v1alpha1
   kind: Connection
 kinds:
+- kind: KvSecretV2Metadata
+  group: kv.vault.hfl.dev
+  version: v1alpha1
+  plural: kvsecretv2metadatas
+  shape: settings
+  read:
+    method: GET
+    path: /{kv_v2_mount_path}/metadata/{+path}
+  update:
+    method: POST
+    path: /{kv_v2_mount_path}/metadata/{+path}
+  params:
+  - name: kv_v2_mount_path
+    field: kvV2MountPath
+  - name: path
+    field: path
+  envelope: data
+  terraform: []
+  sample:
+    kvV2MountPath: example-kv-v2-mount-path
+    path: example-path
+    delete_version_after: 0s
+    max_versions: 7
+    custom_metadata:
+      purpose: example
+  serverFields:
+    created_time: '2000-01-01T00:00:00Z'
+    current_version: 1
+    oldest_version: 1
+    updated_time: '2000-01-01T00:00:00Z'
+    versions: {}
+  readiness: fake
+- kind: NomadSecretBackendLeaseConfig
+  group: nomad.vault.hfl.dev
+  version: v1alpha1
+  plural: nomadsecretbackendleaseconfigs
+  shape: upsert
+  read:
+    method: GET
+    path: /{nomad_mount_path}/config/lease
+  update:
+    method: POST
+    path: /{nomad_mount_path}/config/lease
+  delete:
+    method: DELETE
+    path: /{nomad_mount_path}/config/lease
+  params:
+  - name: nomad_mount_path
+    field: nomadMountPath
+  compareReturnedOnly: true
+  envelope: data
+  terraform: []
+  sample:
+    nomadMountPath: example-nomad-mount-path
+    ttl: 1800
+    max_ttl: 3600
+  readiness: fake
 - kind: PkiSecretBackendKeyConfig
   group: pki.vault.hfl.dev
   version: v1alpha1

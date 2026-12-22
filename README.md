@@ -6,13 +6,13 @@ Kubernetes kinds for the Vault configuration that Terraform's
 By the numbers: `hashicorp/vault` is the #13 Terraform provider by downloads
 (1,004,945,885); version 5.13.0 has 217 resources. Operators
 cover 82. This repository adds **117 kinds** standing in for
-**122 more** of the 135 left. Two additional kinds manage settings directly
+**122 more** of the 135 left. Four additional kinds manage settings directly
 from the Vault API. Each gap kind is listed below, with its Terraform
 equivalent when one exists.
 
 **Limits.** Actions Terraform models as resources (issuing or signing a certificate, logging in, rotating a key) are not desired state and are left out. A kind writes under a mount; create the mount first (vault-config-operator's SecretEngineMount or AuthEngineMount). Where a Terraform "backend" resource also enables the mount (`vault_kmip_secret_backend`, `vault_saml_auth_backend`, `vault_os_secret_backend`, `vault_alicloud_secret_backend`, `vault_gcpkms_secret_backend`, `vault_kv_secret_backend_v2`), its kind is the engine's or method's configuration only. Many kinds are for Vault Enterprise (Sentinel policies, control groups, managed keys, the legacy sys/mfa methods, Transform, KMIP, Key Management, secrets sync, SAML, SPIFFE, TPM, SCEP, EST/CMPv2, OS, PKI External CA, Agent Registry): they are fake-tested only, since the live tests run the open-source server.
 
-**Readiness: 46 of 119 kinds also proven against the real API** (Vault 2.2.2,
+**Readiness: 46 of 121 kinds also proven against the real API** (Vault 2.2.2,
 open source, dev mode); the others are `fake`. Every kind passes create, update, drift repair and
 delete against a fake built from the same descriptors (`TestEveryKindOnFake`).
 The kinds in `hack/live/live.yaml` run the same steps against a real Vault
@@ -85,6 +85,14 @@ and pass `--groups` to the manager.
 
 ## Kinds
 
+`KvSecretV2Metadata` writes metadata for one KV v2 path and leaves that
+metadata and its secret versions in Vault when the Kubernetes object is
+deleted. Lowering `max_versions` can remove older versions on later writes
+to the secret. Vault includes custom metadata in its secret read responses.
+
+`NomadSecretBackendLeaseConfig` sets both lease durations in seconds on a
+Nomad mount. Deleting the object removes the mount's lease override.
+
 | Kind | Terraform equivalent | Shape | Read |
 | --- | --- | --- | --- |
 | `activation.vault.hfl.dev/v1alpha1` `ActivationFlag` | `vault_activation_flags` | settings | `GET /sys/activation-flags` (finds `feature`) |
@@ -130,6 +138,7 @@ and pass `--groups` to the manager.
 | `kmip.vault.hfl.dev/v1alpha1` `KmipSecretRole` | `vault_kmip_secret_role` | upsert | `GET /{kmip_mount_path}/scope/{scope}/role/{role}` |
 | `kmip.vault.hfl.dev/v1alpha1` `KmipSecretScope` | `vault_kmip_secret_scope` | upsert | `GET /{kmip_mount_path}/scope` |
 | `kv.vault.hfl.dev/v1alpha1` `KvSecret` | `vault_generic_secret`, `vault_kv_secret` | upsert | `GET /{kv_v1_mount_path}/{path}` |
+| `kv.vault.hfl.dev/v1alpha1` `KvSecretV2Metadata` | | settings | `GET /{kv_v2_mount_path}/metadata/{path}` |
 | `kv.vault.hfl.dev/v1alpha1` `KvSecretBackendV2` | `vault_kv_secret_backend_v2` | settings | `GET /{kv_v2_mount_path}/config` |
 | `ldap.vault.hfl.dev/v1alpha1` `LdapAuthBackendUser` | `vault_ldap_auth_backend_user` | upsert | `GET /auth/{ldap_mount_path}/users/{name}` |
 | `ldap.vault.hfl.dev/v1alpha1` `LdapSecretBackendLibrarySet` | `vault_ad_secret_backend_library`, `vault_ldap_secret_backend_library_set` | upsert | `GET /{ldap_mount_path}/library/{name}` |
@@ -138,6 +147,7 @@ and pass `--groups` to the manager.
 | `mfa.vault.hfl.dev/v1alpha1` `MfaOkta` | `vault_mfa_okta` | upsert | `GET /sys/mfa/method/okta/{name}` |
 | `mfa.vault.hfl.dev/v1alpha1` `MfaPingid` | `vault_mfa_pingid` | upsert | `GET /sys/mfa/method/pingid/{name}` |
 | `mfa.vault.hfl.dev/v1alpha1` `MfaTotp` | `vault_mfa_totp` | upsert | `GET /sys/mfa/method/totp/{name}` |
+| `nomad.vault.hfl.dev/v1alpha1` `NomadSecretBackendLeaseConfig` | | upsert | `GET /{nomad_mount_path}/config/lease` |
 | `oauth.vault.hfl.dev/v1alpha1` `OauthResourceServerConfigProfile` | `vault_oauth_resource_server_config_profile` | upsert | `GET /sys/config/oauth-resource-server/{name}` |
 | `okta.vault.hfl.dev/v1alpha1` `OktaAuthBackendUser` | `vault_okta_auth_backend_user` | upsert | `GET /auth/{okta_mount_path}/users/{name}` |
 | `os.vault.hfl.dev/v1alpha1` `OsSecretBackend` | `vault_os_secret_backend` | settings | `GET /{os_mount_path}/config` |

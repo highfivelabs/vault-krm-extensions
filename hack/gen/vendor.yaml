@@ -46,6 +46,14 @@ postUpdates: true
 versionedMediaTypes: true
 overrides:
   apiKinds:
+    /{kv_v2_mount_path}/metadata/{path}:
+      kind: KvSecretV2Metadata
+      retainOnDelete: true
+      sample:
+        max_versions: 7
+        delete_version_after: 0s
+        custom_metadata: {purpose: example}
+    /{nomad_mount_path}/config/lease: NomadSecretBackendLeaseConfig
     /{pki_mount_path}/config/keys: PkiSecretBackendKeyConfig
     /{transit_mount_path}/config/keys: TransitSecretBackendKeyConfig
   placeholderWords: \{([a-z0-9]+(?:_[a-z0-9]+)*?)_mount_path\}
@@ -230,7 +238,34 @@ overrides:
   # Vault Enterprise 1.19+ assumes a role in another account for a static
   # role (API docs: secret/aws "Create static role"; Terraform sends them on
   # Enterprise only). The spec predates them.
+  keepSlashes:
+    /{kv_v2_mount_path}/metadata/{path}: [path]
   extraFields:
+    /{kv_v2_mount_path}/metadata/{path}:
+      custom_metadata:
+        type: object
+        maxProperties: 64
+        additionalProperties:
+          type: string
+          minLength: 1
+          maxLength: 512
+      max_versions:
+        type: integer
+        minimum: 0
+        maximum: 4294967295
+    # Vault accepts a duration string or integer seconds and reads back
+    # integer seconds. Use a single representation for both operations.
+    /{nomad_mount_path}/config/lease:
+      ttl:
+        type: integer
+        minimum: 0
+        required: true
+        example: 1800
+      max_ttl:
+        type: integer
+        minimum: 0
+        required: true
+        example: 3600
     # A read canonicalizes key names to UUIDs. Take UUIDs so drift compares
     # the configured key with the key Vault returns.
     /{pki_mount_path}/config/keys:
@@ -319,6 +354,14 @@ hardBlocks:
 # CRD descriptions in our own words, for behaviour a schema can't say
 # (krm-rest-runtime's describe:). Never a vendor's text (HFL-1167).
 describe:
+  KvSecretV2Metadata:
+    spec.path: Path relative to the KV v2 mount, including any nested segments.
+    spec.max_versions: Number of secret versions kept at this path. Zero inherits the mount setting. Older versions may be permanently removed on subsequent secret writes.
+    spec.delete_version_after: Duration applied to new versions at this path. Use 0s to inherit the mount setting.
+    spec.custom_metadata: String labels for this key. Vault includes them in responses that read a secret version.
+  NomadSecretBackendLeaseConfig:
+    spec.ttl: Default lifetime in seconds for credentials issued by this mount.
+    spec.max_ttl: Maximum lease lifetime in seconds for credentials issued by this mount.
   PkiSecretBackendKeyConfig:
     spec.default: UUID of an existing key on the same PKI mount. Vault reads the setting back as a UUID.
   TransitSecretBackendKeyConfig:
