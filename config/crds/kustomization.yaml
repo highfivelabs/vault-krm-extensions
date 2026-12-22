@@ -80,6 +80,7 @@ resources:
 - pki.vault.hfl.dev_pkisecretbackendintermediatecertrequests.yaml
 - pki.vault.hfl.dev_pkisecretbackendintermediatesetsigneds.yaml
 - pki.vault.hfl.dev_pkisecretbackendissuers.yaml
+- pki.vault.hfl.dev_pkisecretbackendkeyconfigs.yaml
 - pki.vault.hfl.dev_pkisecretbackendkeys.yaml
 - pki.vault.hfl.dev_pkisecretbackendrootcerts.yaml
 - pki.vault.hfl.dev_pkisecretbackendwrappedkeyimports.yaml
@@ -119,4 +120,5 @@ resources:
 - transform.vault.hfl.dev_transformtransformationtokenizations.yaml
 - transform.vault.hfl.dev_transformtransformationtokenizationstores.yaml
 - transit.vault.hfl.dev_transitsecretbackendcacheconfigs.yaml
+- transit.vault.hfl.dev_transitsecretbackendkeyconfigs.yaml
 - userpass.vault.hfl.dev_userpassauthbackendusers.yaml

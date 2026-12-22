@@ -5,6 +5,47 @@ connection:
   version: v1alpha1
   kind: Connection
 kinds:
+- kind: PkiSecretBackendKeyConfig
+  group: pki.vault.hfl.dev
+  version: v1alpha1
+  plural: pkisecretbackendkeyconfigs
+  shape: settings
+  read:
+    method: GET
+    path: /{pki_mount_path}/config/keys
+  update:
+    method: POST
+    path: /{pki_mount_path}/config/keys
+  params:
+  - name: pki_mount_path
+    field: pkiMountPath
+  envelope: data
+  terraform: []
+  sample:
+    pkiMountPath: example-pki-mount-path
+    default: 4bcf2466-17e7-4cd9-9d48-6a068fa1f380
+  readiness: fake
+- kind: TransitSecretBackendKeyConfig
+  group: transit.vault.hfl.dev
+  version: v1alpha1
+  plural: transitsecretbackendkeyconfigs
+  shape: settings
+  read:
+    method: GET
+    path: /{transit_mount_path}/config/keys
+  update:
+    method: POST
+    path: /{transit_mount_path}/config/keys
+  params:
+  - name: transit_mount_path
+    field: transitMountPath
+  compareReturnedOnly: true
+  envelope: data
+  terraform: []
+  sample:
+    transitMountPath: example-transit-mount-path
+    disable_upsert: true
+  readiness: fake
 - kind: LdapSecretBackendLibrarySet
   group: ldap.vault.hfl.dev
   version: v1alpha1
