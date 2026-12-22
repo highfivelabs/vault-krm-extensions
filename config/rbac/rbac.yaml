@@ -174,6 +174,15 @@ rules:
 - apiGroups: [nomad.vault.hfl.dev]
   resources: [nomadsecretbackendleaseconfigs/finalizers]
   verbs: [update]
+- apiGroups: [cert.vault.hfl.dev]
+  resources: [certauthbackendcrls]
+  verbs: [get, list, watch, update, patch]
+- apiGroups: [cert.vault.hfl.dev]
+  resources: [certauthbackendcrls/status]
+  verbs: [get, update, patch]
+- apiGroups: [cert.vault.hfl.dev]
+  resources: [certauthbackendcrls/finalizers]
+  verbs: [update]
 - apiGroups:
   - core.vault.hfl.dev
   resources:

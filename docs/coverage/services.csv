@@ -2,7 +2,7 @@ service,resources_total,resources_official,resources_ours_beyond,pct_covered
 /,1,0,1,100.0
 agent-registry,1,0,1,100.0
 alphabet,1,0,1,100.0
-auth,68,0,16,23.5
+auth,68,0,17,25.0
 ca,3,0,3,100.0
 cache-config,1,0,1,100.0
 config,37,0,22,59.5

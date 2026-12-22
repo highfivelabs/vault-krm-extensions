@@ -124,6 +124,16 @@ kinds:
   drift: 7200
   driftFull: true
 
+- kind: CertAuthBackendCrl
+  before:
+  - {method: POST, path: "/sys/auth/{{run}}-cert", body: {type: cert}}
+  after:
+  - {method: DELETE, path: "/sys/auth/{{run}}-cert", ok: [404]}
+  spec: {certMountPath: "{{run}}-cert", name: "{{name}}"}
+  # Vault returns revoked serials. The submitted PEM is write-only.
+  noUpdate: The static test CRL supplies a single enrollment fixture.
+  noDrift: Vault does not return the submitted PEM for comparison.
+
 - kind: TransitSecretBackendCacheConfig
   replaceSample: true
   spec: {transitMountPath: "{{run}}-transit", size: 500}

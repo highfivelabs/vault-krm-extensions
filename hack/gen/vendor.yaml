@@ -46,6 +46,9 @@ postUpdates: true
 versionedMediaTypes: true
 overrides:
   apiKinds:
+    /auth/{cert_mount_path}/crls/{name}:
+      kind: CertAuthBackendCrl
+      retainOnDelete: true
     /{kv_v2_mount_path}/metadata/{path}:
       kind: KvSecretV2Metadata
       retainOnDelete: true
@@ -227,6 +230,7 @@ overrides:
   # Fields a read does not give back as written (not compared; written once
   # each time the spec changes). Checked against each plugin's read handler.
   writeOnly:
+    /auth/{cert_mount_path}/crls/{name}: [crl]
     # Never returned (Terraform's secret_key_wo / credentials_wo).
     /{alicloud_mount_path}/config: [secret_key]
     /{gcpkms_mount_path}/config: [credentials]
@@ -241,6 +245,22 @@ overrides:
   keepSlashes:
     /{kv_v2_mount_path}/metadata/{path}: [path]
   extraFields:
+    # Inline PEM lets the controller manage revocations without scheduling
+    # network fetches from the Vault server.
+    /auth/{cert_mount_path}/crls/{name}:
+      url: {type: string, readOnly: true}
+      crl:
+        type: string
+        required: true
+        pattern: '^-----BEGIN X509 CRL-----'
+        example: |
+          -----BEGIN X509 CRL-----
+          MIHqMIGQAgEBMAoGCCqGSM49BAMCMBoxGDAWBgNVBAMTD2V4YW1wbGUgdGVzdCBD
+          QRcNMjYwMTAxMDAwMDAwWhcNMzYwMTAxMDAwMDAwWjAUMBICASoXDTI2MDEwMTAw
+          MDAwMFqgLzAtMB8GA1UdIwQYMBaAFNA7R91bbBTogxSM4Wl2Nhe4jzhDMAoGA1Ud
+          FAQDAgEBMAoGCCqGSM49BAMCA0kAMEYCIQD6lLFSEkDn3r9sRoPfqpN+vXUUPQ/u
+          SUvOogSJUqYTsQIhAOdGpG4RUoY3WuIpRBjDFDiZDkGuAMyNAeb6NfJAQoiM
+          -----END X509 CRL-----
     /{kv_v2_mount_path}/metadata/{path}:
       custom_metadata:
         type: object
@@ -356,6 +376,9 @@ hardBlocks:
 # CRD descriptions in our own words, for behaviour a schema can't say
 # (krm-rest-runtime's describe:). Never a vendor's text (HFL-1167).
 describe:
+  CertAuthBackendCrl:
+    spec.name: Name of the list on this cert mount. Vault stores it in lowercase.
+    spec.crl: PEM-encoded revocation list. Vault returns revoked serials when read. Remove the list separately when its revocations should cease to apply.
   KvSecretV2Metadata:
     spec.path: Path relative to the KV v2 mount, including any nested segments.
     spec.max_versions: Number of secret versions kept at this path. Zero inherits the mount setting. Older versions may be permanently removed on subsequent secret writes.

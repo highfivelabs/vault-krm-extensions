@@ -33,3 +33,19 @@ func TestKVMetadataRetainsSecretVersions(t *testing.T) {
 	}
 	t.Fatal("missing KV v2 metadata kind")
 }
+
+func TestCertRevocationsRemainInEffectAfterDeletion(t *testing.T) {
+	types, err := descriptor.Parse(Types)
+	if err != nil {
+		t.Fatal(err)
+	}
+	for _, kind := range types.Kinds {
+		if kind.Kind == "CertAuthBackendCrl" {
+			if kind.Shape != descriptor.Settings || kind.Delete != nil {
+				t.Fatal("deleting the Kubernetes object must leave the Vault CRL in effect")
+			}
+			return
+		}
+	}
+	t.Fatal("missing certificate revocation list kind")
+}

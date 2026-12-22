@@ -2,7 +2,7 @@ service,resource,shape,terraform,official_terraform,ours_kinds
 config,/{transit_mount_path}/config/keys,settings,,,TransitSecretBackendKeyConfig
 config,/{pki_mount_path}/config/keys,settings,,,PkiSecretBackendKeyConfig
 metadata,/{kv_v2_mount_path}/metadata/{path},upsert,,,KvSecretV2Metadata
-auth,/auth/{cert_mount_path}/crls/{name},upsert,,,
+auth,/auth/{cert_mount_path}/crls/{name},upsert,,,CertAuthBackendCrl
 config,/{rabbitmq_mount_path}/config/lease,settings,,,
 config,/{nomad_mount_path}/config/lease,upsert,,,NomadSecretBackendLeaseConfig
 agent-registry,/agent-registry/registration/id/{id},crud,vault_agent_registration,,AgentRegistration
