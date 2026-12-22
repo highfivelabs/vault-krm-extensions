@@ -10,6 +10,7 @@ work=$(mktemp -d)
 trap 'rm -rf "$work"' EXIT
 cp -R "$runtime/gen" "$work/gen"
 patch -s -F 0 -d "$work" -p1 < "$here/krmgen-api-kinds.patch"
+patch -s -F 0 -d "$work" -p1 < "$here/krmgen-api-constraints.patch"
 "$here/fetch-specs.sh"
 python3 "$work/gen/krmgen.py" "$here/vendor.yaml" "$root"
 python3 "$runtime/gen/examples.py" "$root"

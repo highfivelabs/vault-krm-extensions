@@ -46,7 +46,7 @@ at the `sibling-ref` in `.github/workflows/hfl-ci.yml` to regenerate:
 - `zz_generated.report.md`: the full list
 - `docs/coverage/`: API coverage and the ranked work list
 
-The generation script applies a local adapter patch to the pinned generator
+The generation script applies local patches to the pinned generator
 in a temporary copy. It selects API-only resources and preserves engine
 names when matching Vault paths in the coverage report.
 

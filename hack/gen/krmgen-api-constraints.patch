@@ -1,0 +1,29 @@
+--- a/gen/krmgen.py
++++ b/gen/krmgen.py
+@@ -718,6 +718,15 @@
+ DROP = {"readOnly", "xml", "externalDocs", "example", "examples", "discriminator", "deprecated", "x-stainless-terraform-configurability", "nullable", "title", "writeOnly", "const"}
+
+
++def apply_api_constraints(source, schema):
++    """Keep validation written in an API-only kind's extraFields override."""
++    for key in ("pattern", "minLength", "maxLength", "minimum", "maximum", "maxProperties"):
++        if key in source:
++            schema[key] = source[key]
++    if isinstance(schema.get("additionalProperties"), dict):
++        apply_api_constraints(source.get("additionalProperties") or {}, schema["additionalProperties"])
++
++
+ def structural(sp, s, depth=0, seen=()):
+     s = sp.flatten(s, seen)
+     if not isinstance(s, dict) or s.get("x-cycle") or depth > 6:
+@@ -2118,8 +2127,10 @@
+
+         schema_props = dict(fields)
+         st = structural(sp, body)
++        api_fields = (extra_fields.get(item) or {}) if r.get("apiKind") else {}
+         for k, v in (st.get("properties") or {}).items():
+             if k not in schema_props:
++                apply_api_constraints(api_fields.get(k) or {}, v)
+                 schema_props[k] = v
+         schema_props["connectionRef"] = {"type": "object", "description": f"The {cfg['connectionKind']} to use; default \"default\" in the same namespace.",
+                                          "properties": {"name": {"type": "string"}}}
