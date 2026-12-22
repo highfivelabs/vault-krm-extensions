@@ -1,0 +1,42 @@
+{
+  "summary": "Manage a PKI mount's default key and control implicit key creation on a Transit mount from Kubernetes.",
+  "primer": {
+    "question": "How can operators keep these two per-mount settings in Kubernetes?",
+    "use_cases": [
+      {
+        "name": "Apply Vault key settings to existing mounts",
+        "teams": ["Vault operators"],
+        "resources": ["hack/gen/vendor.yaml", "config/rbac/rbac.yaml"],
+        "decided": ["Each object owns one settings endpoint on an existing mount.", "Vault returns the PKI default as a key UUID, which Kubernetes uses as its desired value."],
+        "open_rows": []
+      }
+    ]
+  },
+  "decisions": [
+    {
+      "title": "Reconcile the settings on existing Vault mounts",
+      "rationale": "Vault provides a read and a write for each settings endpoint. A configuration object can read the current value, repair drift and release ownership on deletion.",
+      "example": "An operator applies a TransitSecretBackendKeyConfig with disable_upsert enabled. If the setting later changes in Vault, the manager restores it.",
+      "eli5": "One object tells Vault which setting should be in effect on a mount that already exists.",
+      "artifacts": [
+        {
+          "kind": "code",
+          "language": "yaml",
+          "code": "apiVersion: transit.vault.hfl.dev/v1alpha1\nkind: TransitSecretBackendKeyConfig\nmetadata:\n  name: transit-keys\nspec:\n  transitMountPath: transit\n  disable_upsert: true"
+        }
+      ]
+    },
+    {
+      "title": "Give the manager permissions for the two new resources",
+      "rationale": "The manager needs to watch the objects and publish reconciliation status. The existing Vault Connection still controls access to the two Vault API paths.",
+      "example": "The manager patches the Ready condition on a PKI key configuration after Vault confirms the default key UUID.",
+      "eli5": "Kubernetes lets the manager watch the settings objects and report whether the settings reached Vault."
+    }
+  ],
+  "risks": [
+    "Secrets: each object uses the existing Connection. The PKI key UUID is a reference to a key already in Vault.",
+    "Permissions: the install bundle adds the controller's usual object, status and finalizer verbs for the new kinds.",
+    "Lifecycle: deleting a settings object leaves its last setting in Vault. Configure one object for each settings endpoint on a mount."
+  ],
+  "questions": []
+}

@@ -12,6 +12,7 @@ terraform:
   provider: hashicorp/vault
   prefix: vault
   gaps: terraform-gaps.json
+coveragePriority: ../../docs/coverage/priority.csv
 specs:
 - file: specs/vault.json
   url: https://raw.githubusercontent.com/hashicorp/vault-client-go/a0f17ccb92501f7b7ad1bf5188b404383f08a45f/openapi.json
@@ -44,6 +45,9 @@ postUpdates: true
 # sync's configuration takes only a JSON merge patch (supplement/sync.yaml).
 versionedMediaTypes: true
 overrides:
+  apiKinds:
+    /{pki_mount_path}/config/keys: PkiSecretBackendKeyConfig
+    /{transit_mount_path}/config/keys: TransitSecretBackendKeyConfig
   placeholderWords: \{([a-z0-9]+(?:_[a-z0-9]+)*?)_mount_path\}
   wordSynonyms:
     backend: ''
@@ -227,6 +231,18 @@ overrides:
   # role (API docs: secret/aws "Create static role"; Terraform sends them on
   # Enterprise only). The spec predates them.
   extraFields:
+    # A read canonicalizes key names to UUIDs. Take UUIDs so drift compares
+    # the configured key with the key Vault returns.
+    /{pki_mount_path}/config/keys:
+      default:
+        type: string
+        required: true
+        pattern: '^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$'
+        example: 4bcf2466-17e7-4cd9-9d48-6a068fa1f380
+    /{transit_mount_path}/config/keys:
+      disable_upsert:
+        type: boolean
+        required: true
     /{aws_mount_path}/static-roles/{name}:
       assume_role_arn:
         type: string
@@ -303,6 +319,10 @@ hardBlocks:
 # CRD descriptions in our own words, for behaviour a schema can't say
 # (krm-rest-runtime's describe:). Never a vendor's text (HFL-1167).
 describe:
+  PkiSecretBackendKeyConfig:
+    spec.default: UUID of an existing key on the same PKI mount. Vault reads the setting back as a UUID.
+  TransitSecretBackendKeyConfig:
+    spec.disable_upsert: Set true to require explicit creation of Transit keys before their first use.
   PkiSecretBackendConfigAutoTidy:
     spec.safety_buffer: How long past expiry a certificate must be before it is removed; unset, 72 hours.
   PkiSecretBackendCrlConfig:

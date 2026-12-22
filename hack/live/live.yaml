@@ -104,6 +104,12 @@ kinds:
   change: {size: 600}
   drift: 700
 
+- kind: TransitSecretBackendKeyConfig
+  replaceSample: true
+  spec: {transitMountPath: "{{run}}-transit", disable_upsert: true}
+  change: {disable_upsert: false}
+  drift: true
+
 - kind: PkiSecretBackendConfigCluster
   replaceSample: true
   spec: {pkiMountPath: "{{run}}-pki", path: "https://vault.example/v1/{{run}}-pki", aia_path: "https://vault.example/v1/{{run}}-pki"}
