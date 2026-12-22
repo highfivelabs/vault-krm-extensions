@@ -14,6 +14,7 @@ resources:
 - aws.vault.hfl.dev_awsauthbackendstsroles.yaml
 - aws.vault.hfl.dev_awssecretbackendstaticroles.yaml
 - azure.vault.hfl.dev_azuresecretbackendstaticroles.yaml
+- cert.vault.hfl.dev_certauthbackendcrls.yaml
 - config.vault.hfl.dev_configcontrolgroups.yaml
 - config.vault.hfl.dev_configgrouppolicyapplications.yaml
 - config.vault.hfl.dev_configuicustommessages.yaml

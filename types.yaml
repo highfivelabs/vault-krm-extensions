@@ -5,6 +5,46 @@ connection:
   version: v1alpha1
   kind: Connection
 kinds:
+- kind: CertAuthBackendCrl
+  group: cert.vault.hfl.dev
+  version: v1alpha1
+  plural: certauthbackendcrls
+  shape: settings
+  read:
+    method: GET
+    path: /auth/{cert_mount_path}/crls/{name}
+  update:
+    method: POST
+    path: /auth/{cert_mount_path}/crls/{name}
+  params:
+  - name: cert_mount_path
+    field: certMountPath
+  - name: name
+    field: name
+  writeOnly:
+  - crl
+  compareReturnedOnly: true
+  envelope: data
+  terraform: []
+  sample:
+    certMountPath: example-cert-mount-path
+    name: example-name
+    crl: '-----BEGIN X509 CRL-----
+
+      MIHqMIGQAgEBMAoGCCqGSM49BAMCMBoxGDAWBgNVBAMTD2V4YW1wbGUgdGVzdCBD
+
+      QRcNMjYwMTAxMDAwMDAwWhcNMzYwMTAxMDAwMDAwWjAUMBICASoXDTI2MDEwMTAw
+
+      MDAwMFqgLzAtMB8GA1UdIwQYMBaAFNA7R91bbBTogxSM4Wl2Nhe4jzhDMAoGA1Ud
+
+      FAQDAgEBMAoGCCqGSM49BAMCA0kAMEYCIQD6lLFSEkDn3r9sRoPfqpN+vXUUPQ/u
+
+      SUvOogSJUqYTsQIhAOdGpG4RUoY3WuIpRBjDFDiZDkGuAMyNAeb6NfJAQoiM
+
+      -----END X509 CRL-----
+
+      '
+  readiness: fake
 - kind: KvSecretV2Metadata
   group: kv.vault.hfl.dev
   version: v1alpha1

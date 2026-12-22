@@ -6,13 +6,13 @@ Kubernetes kinds for the Vault configuration that Terraform's
 By the numbers: `hashicorp/vault` is the #13 Terraform provider by downloads
 (1,004,945,885); version 5.13.0 has 217 resources. Operators
 cover 82. This repository adds **117 kinds** standing in for
-**122 more** of the 135 left. Four additional kinds manage settings directly
+**122 more** of the 135 left. Five additional kinds manage settings directly
 from the Vault API. Each gap kind is listed below, with its Terraform
 equivalent when one exists.
 
 **Limits.** Actions Terraform models as resources (issuing or signing a certificate, logging in, rotating a key) are not desired state and are left out. A kind writes under a mount; create the mount first (vault-config-operator's SecretEngineMount or AuthEngineMount). Where a Terraform "backend" resource also enables the mount (`vault_kmip_secret_backend`, `vault_saml_auth_backend`, `vault_os_secret_backend`, `vault_alicloud_secret_backend`, `vault_gcpkms_secret_backend`, `vault_kv_secret_backend_v2`), its kind is the engine's or method's configuration only. Many kinds are for Vault Enterprise (Sentinel policies, control groups, managed keys, the legacy sys/mfa methods, Transform, KMIP, Key Management, secrets sync, SAML, SPIFFE, TPM, SCEP, EST/CMPv2, OS, PKI External CA, Agent Registry): they are fake-tested only, since the live tests run the open-source server.
 
-**Readiness: 46 of 121 kinds also proven against the real API** (Vault 2.2.2,
+**Readiness: 46 of 122 kinds also proven against the real API** (Vault 2.2.2,
 open source, dev mode); the others are `fake`. Every kind passes create, update, drift repair and
 delete against a fake built from the same descriptors (`TestEveryKindOnFake`).
 The kinds in `hack/live/live.yaml` run the same steps against a real Vault
@@ -85,6 +85,11 @@ and pass `--groups` to the manager.
 
 ## Kinds
 
+`CertAuthBackendCrl` uploads an inline PEM revocation list to an existing
+TLS certificate auth mount. Vault returns the revoked serials, so the
+controller writes the PEM when the spec changes or the list is missing.
+Deleting the Kubernetes object leaves the list in effect in Vault.
+
 `KvSecretV2Metadata` writes metadata for one KV v2 path and leaves that
 metadata and its secret versions in Vault when the Kubernetes object is
 deleted. Lowering `max_versions` can remove older versions on later writes
@@ -107,6 +112,7 @@ Nomad mount. Deleting the object removes the mount's lease override.
 | `aws.vault.hfl.dev/v1alpha1` `AwsAuthBackendStsRole` | `vault_aws_auth_backend_sts_role` | upsert | `GET /auth/{aws_mount_path}/config/sts/{account_id}` |
 | `aws.vault.hfl.dev/v1alpha1` `AwsSecretBackendStaticRole` | `vault_aws_secret_backend_static_role` | upsert | `GET /{aws_mount_path}/static-roles/{name}` |
 | `azure.vault.hfl.dev/v1alpha1` `AzureSecretBackendStaticRole` | `vault_azure_secret_backend_static_role` | upsert | `GET /{azure_mount_path}/static-roles/{name}` |
+| `cert.vault.hfl.dev/v1alpha1` `CertAuthBackendCrl` | | settings | `GET /auth/{cert_mount_path}/crls/{name}` |
 | `config.vault.hfl.dev/v1alpha1` `ConfigControlGroup` | `vault_config_control_group` | upsert | `GET /sys/config/control-group` |
 | `config.vault.hfl.dev/v1alpha1` `ConfigGroupPolicyApplication` | `vault_config_group_policy_application` | settings | `GET /sys/config/group-policy-application` |
 | `config.vault.hfl.dev/v1alpha1` `ConfigUiCustomMessage` | `vault_config_ui_custom_messages` | crud | `GET /sys/config/ui/custom-messages/{id}` |
