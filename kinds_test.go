@@ -4,6 +4,7 @@
 package extensions
 
 import (
+	"slices"
 	"testing"
 
 	"github.com/highfivelabs/krm-rest-runtime/descriptor"
@@ -48,4 +49,20 @@ func TestCertRevocationsRemainInEffectAfterDeletion(t *testing.T) {
 		}
 	}
 	t.Fatal("missing certificate revocation list kind")
+}
+
+func TestAppRoleIdentifierIsASecretOutput(t *testing.T) {
+	types, err := descriptor.Parse(Types)
+	if err != nil {
+		t.Fatal(err)
+	}
+	for _, kind := range types.Kinds {
+		if kind.Kind == "ApproleAuthBackendRoleId" {
+			if !slices.Contains(kind.SecretOutputs, "role_id") {
+				t.Fatal("the AppRole identifier must stay out of status")
+			}
+			return
+		}
+	}
+	t.Fatal("missing AppRole identifier kind")
 }

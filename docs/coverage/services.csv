@@ -2,7 +2,7 @@ service,resources_total,resources_official,resources_ours_beyond,pct_covered
 /,1,0,1,100.0
 agent-registry,1,0,1,100.0
 alphabet,1,0,1,100.0
-auth,68,0,17,25.0
+auth,68,0,18,26.5
 ca,3,0,3,100.0
 cache-config,1,0,1,100.0
 config,37,0,22,59.5
@@ -27,7 +27,7 @@ static-account,3,0,0,0.0
 static-role,1,0,0,0.0
 static-roles,3,0,2,66.7
 stores,1,0,1,100.0
-sys,48,0,26,54.2
+sys,48,0,27,56.2
 template,1,0,1,100.0
 tokenization,1,0,1,100.0
 transformation,1,0,1,100.0

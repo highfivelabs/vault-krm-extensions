@@ -1,0 +1,49 @@
+{
+  "summary": "Reconcile an existing AppRole's identifier and the cluster's client activity retention window.",
+  "primer": {
+    "question": "How can operators bring these two existing Vault settings under Kubernetes management?",
+    "use_cases": [
+      {
+        "name": "Preserve an AppRole's identifier during migration and apply a cluster retention policy",
+        "teams": ["Vault operators"],
+        "resources": ["hack/gen/vendor.yaml", "config/rbac/rbac.yaml"],
+        "decided": ["The RoleID lives under an existing AppRole. The controller treats its observed value as a secret output.", "The retention object manages one field through a root namespace Connection."],
+        "open_rows": []
+      }
+    ]
+  },
+  "decisions": [
+    {
+      "title": "Reconcile the identifier on an existing AppRole",
+      "rationale": "An operator can supply the existing identifier without moving ownership of the AppRole. Status omits the observed identifier.",
+      "example": "An operator references the desired AppRole identifier from a Secret. The manager reconciles it at the existing AppRole's role-id endpoint.",
+      "eli5": "The AppRole keeps its login identifier when the setting moves into Kubernetes.",
+      "artifacts": [
+        {
+          "kind": "code",
+          "language": "yaml",
+          "code": "apiVersion: approle.vault.hfl.dev/v1alpha1\nkind: ApproleAuthBackendRoleId\nmetadata:\n  name: deployment-role-id\nspec:\n  approleMountPath: approle\n  roleName: deployment\n  secretRefs:\n    role_id:\n      name: deployment-role-id\n      key: roleId"
+        }
+      ]
+    },
+    {
+      "title": "Manage client activity retention independently",
+      "rationale": "Vault accepts the retention field independently of its client counting controls. A single field with the supported range gives the operator a stable desired value.",
+      "example": "An operator applies 54 months in the root namespace. The manager restores that duration if it drifts.",
+      "eli5": "The retention object tells Vault how many months of client activity to keep.",
+      "artifacts": [
+        {
+          "kind": "code",
+          "language": "yaml",
+          "code": "apiVersion: sys.vault.hfl.dev/v1alpha1\nkind: SysClientCountRetention\nmetadata:\n  name: vault-client-retention\nspec:\n  connectionRef:\n    name: root-vault\n  retention_months: 54"
+        }
+      ]
+    }
+  ],
+  "risks": [
+    "Secrets: supply the AppRole identifier through a Secret reference. The observed identifier is kept out of Kubernetes status.",
+    "Permissions: the manager gains object, status and finalizer verbs for the two new kinds. The client retention resource uses a Vault Connection in the root namespace.",
+    "Changing an AppRole identifier requires affected clients to use its new value. Deleting either object keeps the last applied Vault setting."
+  ],
+  "questions": []
+}

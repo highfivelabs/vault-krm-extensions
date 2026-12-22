@@ -46,6 +46,8 @@ postUpdates: true
 versionedMediaTypes: true
 overrides:
   apiKinds:
+    /auth/{approle_mount_path}/role/{role_name}/role-id: ApproleAuthBackendRoleId
+    /sys/internal/counters/config: SysClientCountRetention
     /auth/{cert_mount_path}/crls/{name}:
       kind: CertAuthBackendCrl
       retainOnDelete: true
@@ -245,6 +247,18 @@ overrides:
   keepSlashes:
     /{kv_v2_mount_path}/metadata/{path}: [path]
   extraFields:
+    /auth/{approle_mount_path}/role/{role_name}/role-id:
+      role_id: {type: string, minLength: 1, required: true, example: example-role-id}
+    # Target retention only. The client counting policy is set separately.
+    /sys/internal/counters/config:
+      default_report_months: {type: integer, readOnly: true}
+      enabled: {type: string, readOnly: true}
+      retention_months:
+        type: integer
+        required: true
+        minimum: 48
+        maximum: 60
+        example: 54
     # Inline PEM lets the controller manage revocations without scheduling
     # network fetches from the Vault server.
     /auth/{cert_mount_path}/crls/{name}:
@@ -337,6 +351,7 @@ overrides:
     /{pki_mount_path}/issuer/{issuer_ref}: issuer_id
   # Answered once, by the create: an EAB's key.
   secretOutputs:
+    /auth/{approle_mount_path}/role/{role_name}/role-id: [role_id]
     /{pki_mount_path}/eab/{key_id}: [key]
 # Terraform gap types no kind will cover, and why: no draft kind is made for them
 # (krm-rest-runtime's README, "Draft kinds"). The README's "Not covered" table is
@@ -376,6 +391,10 @@ hardBlocks:
 # CRD descriptions in our own words, for behaviour a schema can't say
 # (krm-rest-runtime's describe:). Never a vendor's text (HFL-1167).
 describe:
+  ApproleAuthBackendRoleId:
+    spec.role_id: Identifier of the existing AppRole. Supply it through spec.secretRefs.role_id. Clients need the new identifier to authenticate after a change.
+  SysClientCountRetention:
+    spec.retention_months: Number of months of Vault client activity to retain. This endpoint uses a Connection in Vault's root namespace.
   CertAuthBackendCrl:
     spec.name: Name of the list on this cert mount. Vault stores it in lowercase.
     spec.crl: PEM-encoded revocation list. Vault returns revoked serials when read. Remove the list separately when its revocations should cease to apply.
