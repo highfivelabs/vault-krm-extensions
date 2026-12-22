@@ -124,6 +124,23 @@ kinds:
   drift: 7200
   driftFull: true
 
+- kind: ApproleAuthBackendRoleId
+  before:
+  - {method: POST, path: "/sys/auth/{{run}}-approle", body: {type: approle}}
+  - {method: POST, path: "/auth/{{run}}-approle/role/{{name}}", body: {bind_secret_id: true, token_policies: [default]}}
+  after:
+  - {method: DELETE, path: "/sys/auth/{{run}}-approle", ok: [404]}
+  replaceSample: true
+  spec: {approleMountPath: "{{run}}-approle", roleName: "{{name}}", role_id: "{{name}}-initial"}
+  change: {role_id: "{{name}}-updated"}
+  drift: "{{name}}-drift"
+
+- kind: SysClientCountRetention
+  replaceSample: true
+  spec: {retention_months: 54}
+  change: {retention_months: 57}
+  drift: 59
+
 - kind: CertAuthBackendCrl
   before:
   - {method: POST, path: "/sys/auth/{{run}}-cert", body: {type: cert}}

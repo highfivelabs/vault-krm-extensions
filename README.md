@@ -6,13 +6,13 @@ Kubernetes kinds for the Vault configuration that Terraform's
 By the numbers: `hashicorp/vault` is the #13 Terraform provider by downloads
 (1,004,945,885); version 5.13.0 has 217 resources. Operators
 cover 82. This repository adds **117 kinds** standing in for
-**122 more** of the 135 left. Five additional kinds manage settings directly
+**122 more** of the 135 left. Seven additional kinds manage settings directly
 from the Vault API. Each gap kind is listed below, with its Terraform
 equivalent when one exists.
 
 **Limits.** Actions Terraform models as resources (issuing or signing a certificate, logging in, rotating a key) are not desired state and are left out. A kind writes under a mount; create the mount first (vault-config-operator's SecretEngineMount or AuthEngineMount). Where a Terraform "backend" resource also enables the mount (`vault_kmip_secret_backend`, `vault_saml_auth_backend`, `vault_os_secret_backend`, `vault_alicloud_secret_backend`, `vault_gcpkms_secret_backend`, `vault_kv_secret_backend_v2`), its kind is the engine's or method's configuration only. Many kinds are for Vault Enterprise (Sentinel policies, control groups, managed keys, the legacy sys/mfa methods, Transform, KMIP, Key Management, secrets sync, SAML, SPIFFE, TPM, SCEP, EST/CMPv2, OS, PKI External CA, Agent Registry): they are fake-tested only, since the live tests run the open-source server.
 
-**Readiness: 46 of 122 kinds also proven against the real API** (Vault 2.2.2,
+**Readiness: 46 of 124 kinds also proven against the real API** (Vault 2.2.2,
 open source, dev mode); the others are `fake`. Every kind passes create, update, drift repair and
 delete against a fake built from the same descriptors (`TestEveryKindOnFake`).
 The kinds in `hack/live/live.yaml` run the same steps against a real Vault
@@ -85,6 +85,15 @@ and pass `--groups` to the manager.
 
 ## Kinds
 
+`ApproleAuthBackendRoleId` configures the identifier of an existing AppRole.
+Supply the desired value through `spec.secretRefs.role_id`. Changing an ID
+requires clients to use the new value. The runtime keeps the observed ID
+out of Kubernetes status.
+
+`SysClientCountRetention` sets the client activity retention period in
+months using a Vault Connection in the root namespace. Deleting either
+Kubernetes settings object leaves the last setting in Vault.
+
 `CertAuthBackendCrl` uploads an inline PEM revocation list to an existing
 TLS certificate auth mount. Vault returns the revoked serials, so the
 controller writes the PEM when the spec changes or the list is missing.
@@ -105,6 +114,7 @@ Nomad mount. Deleting the object removes the mount's lease override.
 | `alicloud.vault.hfl.dev/v1alpha1` `AlicloudSecretBackend` | `vault_alicloud_secret_backend` | upsert | `GET /{alicloud_mount_path}/config` |
 | `alicloud.vault.hfl.dev/v1alpha1` `AlicloudSecretBackendRole` | `vault_alicloud_secret_backend_role` | upsert | `GET /{alicloud_mount_path}/role/{name}` |
 | `approle.vault.hfl.dev/v1alpha1` `ApproleAuthBackendRoleCustomSecretId` | `vault_approle_auth_backend_role_secret_id` | crud | `POST /auth/{approle_mount_path}/role/{role_name}/secret-id-accessor/lookup` |
+| `approle.vault.hfl.dev/v1alpha1` `ApproleAuthBackendRoleId` | | settings | `GET /auth/{approle_mount_path}/role/{role_name}/role-id` |
 | `approle.vault.hfl.dev/v1alpha1` `ApproleAuthBackendRoleSecretId` | `vault_approle_auth_backend_role_secret_id` | crud | `POST /auth/{approle_mount_path}/role/{role_name}/secret-id-accessor/lookup` |
 | `aws.vault.hfl.dev/v1alpha1` `AwsAuthBackendCert` | `vault_aws_auth_backend_cert` | upsert | `GET /auth/{aws_mount_path}/config/certificate/{cert_name}` |
 | `aws.vault.hfl.dev/v1alpha1` `AwsAuthBackendIdentityWhitelist` | `vault_aws_auth_backend_identity_whitelist` | upsert | `GET /auth/{aws_mount_path}/config/tidy/identity-whitelist` |
@@ -207,6 +217,7 @@ Nomad mount. Deleting the object removes the mount's lease override.
 | `spiffe.vault.hfl.dev/v1alpha1` `SpiffeAuthBackendRole` | `vault_spiffe_auth_backend_role` | upsert | `GET /auth/{spiffe_mount_path}/role/{name}` |
 | `spiffe.vault.hfl.dev/v1alpha1` `SpiffeSecretBackendConfig` | `vault_spiffe_secret_backend_config` | settings | `GET /{spiffe_mount_path}/config` |
 | `spiffe.vault.hfl.dev/v1alpha1` `SpiffeSecretBackendRole` | `vault_spiffe_secret_backend_role` | upsert | `GET /{spiffe_mount_path}/role/{name}` |
+| `sys.vault.hfl.dev/v1alpha1` `SysClientCountRetention` | | settings | `GET /sys/internal/counters/config` |
 | `sys.vault.hfl.dev/v1alpha1` `SysConfigCors` | `vault_sys_config_cors` | upsert | `GET /sys/config/cors` |
 | `token.vault.hfl.dev/v1alpha1` `Token` | `vault_token` | crud | `POST /auth/token/lookup-accessor` |
 | `token.vault.hfl.dev/v1alpha1` `TokenAuthBackendRole` | `vault_token_auth_backend_role` | upsert | `GET /auth/token/roles/{role_name}` |

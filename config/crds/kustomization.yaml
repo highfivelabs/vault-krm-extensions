@@ -7,6 +7,7 @@ resources:
 - alicloud.vault.hfl.dev_alicloudsecretbackendroles.yaml
 - alicloud.vault.hfl.dev_alicloudsecretbackends.yaml
 - approle.vault.hfl.dev_approleauthbackendrolecustomsecretids.yaml
+- approle.vault.hfl.dev_approleauthbackendroleids.yaml
 - approle.vault.hfl.dev_approleauthbackendrolesecretids.yaml
 - aws.vault.hfl.dev_awsauthbackendcerts.yaml
 - aws.vault.hfl.dev_awsauthbackendidentitywhitelists.yaml
@@ -110,6 +111,7 @@ resources:
 - spiffe.vault.hfl.dev_spiffeauthbackendroles.yaml
 - spiffe.vault.hfl.dev_spiffesecretbackendconfigs.yaml
 - spiffe.vault.hfl.dev_spiffesecretbackendroles.yaml
+- sys.vault.hfl.dev_sysclientcountretentions.yaml
 - sys.vault.hfl.dev_sysconfigcorses.yaml
 - token.vault.hfl.dev_tokenauthbackendroles.yaml
 - token.vault.hfl.dev_tokens.yaml

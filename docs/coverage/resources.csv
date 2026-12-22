@@ -3,8 +3,10 @@ config,/{transit_mount_path}/config/keys,settings,,,TransitSecretBackendKeyConfi
 config,/{pki_mount_path}/config/keys,settings,,,PkiSecretBackendKeyConfig
 metadata,/{kv_v2_mount_path}/metadata/{path},upsert,,,KvSecretV2Metadata
 auth,/auth/{cert_mount_path}/crls/{name},upsert,,,CertAuthBackendCrl
+auth,/auth/{approle_mount_path}/role/{role_name}/role-id,settings,,,ApproleAuthBackendRoleId
 config,/{rabbitmq_mount_path}/config/lease,settings,,,
 config,/{nomad_mount_path}/config/lease,upsert,,,NomadSecretBackendLeaseConfig
+sys,/sys/internal/counters/config,settings,,,SysClientCountRetention
 agent-registry,/agent-registry/registration/id/{id},crud,vault_agent_registration,,AgentRegistration
 auth,/auth/token/lookup,settings,,,
 auth,/auth/token/lookup-self,settings,,,
@@ -15,7 +17,6 @@ auth,/auth/{approle_mount_path}/role/{role_name}/bind-secret-id,upsert,,,
 auth,/auth/{approle_mount_path}/role/{role_name}/bound-cidr-list,upsert,,,
 auth,/auth/{approle_mount_path}/role/{role_name}/period,upsert,,,
 auth,/auth/{approle_mount_path}/role/{role_name}/policies,upsert,,,
-auth,/auth/{approle_mount_path}/role/{role_name}/role-id,settings,,,
 auth,/auth/{approle_mount_path}/role/{role_name}/secret-id-bound-cidrs,upsert,,,
 auth,/auth/{approle_mount_path}/role/{role_name}/secret-id-num-uses,upsert,,,
 auth,/auth/{approle_mount_path}/role/{role_name}/secret-id-ttl,upsert,,,
@@ -114,7 +115,6 @@ sys,/sys/config/ui/login/default-auth/{name},upsert,vault_config_ui_default_auth
 sys,/sys/generate-root,upsert,,,
 sys,/sys/generate-root/attempt,upsert,,,
 sys,/sys/init,settings,,,
-sys,/sys/internal/counters/config,settings,,,
 sys,/sys/internal/specs/openapi,settings,,,
 sys,/sys/loggers/{name},crud,,,
 sys,/sys/managed-keys/{type}/{name},upsert,vault_managed_keys,,ManagedKey

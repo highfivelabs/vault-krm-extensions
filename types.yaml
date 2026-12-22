@@ -5,6 +5,31 @@ connection:
   version: v1alpha1
   kind: Connection
 kinds:
+- kind: ApproleAuthBackendRoleId
+  group: approle.vault.hfl.dev
+  version: v1alpha1
+  plural: approleauthbackendroleids
+  shape: settings
+  read:
+    method: GET
+    path: /auth/{approle_mount_path}/role/{role_name}/role-id
+  update:
+    method: POST
+    path: /auth/{approle_mount_path}/role/{role_name}/role-id
+  params:
+  - name: approle_mount_path
+    field: approleMountPath
+  - name: role_name
+    field: roleName
+  envelope: data
+  terraform: []
+  sample:
+    approleMountPath: example-approle-mount-path
+    roleName: example-role-name
+    role_id: example-role-id
+  secretOutputs:
+  - role_id
+  readiness: fake
 - kind: CertAuthBackendCrl
   group: cert.vault.hfl.dev
   version: v1alpha1
@@ -44,6 +69,23 @@ kinds:
       -----END X509 CRL-----
 
       '
+  readiness: fake
+- kind: SysClientCountRetention
+  group: sys.vault.hfl.dev
+  version: v1alpha1
+  plural: sysclientcountretentions
+  shape: settings
+  read:
+    method: GET
+    path: /sys/internal/counters/config
+  update:
+    method: POST
+    path: /sys/internal/counters/config
+  compareReturnedOnly: true
+  envelope: data
+  terraform: []
+  sample:
+    retention_months: 54
   readiness: fake
 - kind: KvSecretV2Metadata
   group: kv.vault.hfl.dev
