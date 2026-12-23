@@ -454,6 +454,21 @@ manager's included.
 | `vault_terraform_cloud_secret_creds` | not built | `GET .../creds/:role` issues an HCP Terraform token under a lease; Terraform looks the lease up and revokes it. Not a resource to manage. |
 <!-- END generated: not covered -->
 
+Five paths of Vault's API have no kind and count as gaps in
+[`docs/coverage`](docs/coverage/README.md):
+
+| Path | Why there is no kind |
+| --- | --- |
+| `/{kv_v2_mount_path}/data/{path}` | Not built yet. |
+| `/auth/{centrify_mount_path}/config` | The Centrify login is not in Vault 2.2.2's plugin catalog, so nothing answers it. |
+| `/cubbyhole/{path}` | Private to the token that writes it: only this controller could read it. |
+| `/sys/loggers/{name}` | A log level lasts until the Vault server restarts, on that server alone. |
+| `/sys/raw/{path}` | Vault's own storage, off unless the server's configuration turns it on. |
+
+Paths that are not resources of their own, such as a login or a second name
+for one that has a kind, are not counted. `excludePathPrefixes` in
+`hack/gen/vendor.yaml` lists each with its reason.
+
 A root CA (`PkiSecretBackendRootCert`) is the issuer Vault makes: deleting
 the object deletes that issuer (`DELETE .../issuer/:id`), not the mount's
 whole CA as Terraform's `DELETE .../root` did before multiple issuers.
