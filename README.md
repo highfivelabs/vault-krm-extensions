@@ -183,6 +183,10 @@ remove the key and its `secretRefs` entry from the object: every write sends
 them, a drift repair included, and would put the old key back. Deleting the
 AWS client or an Azure configuration waits for the deletion annotation.
 
+`GcpAuthBackendRole` and `KubernetesAuthBackendRole` see a limit on who may log
+in that somebody lifted in Vault, and put it back. The one exception is
+`bound_labels`, which Vault reads back in another form.
+
 `QuotaRateLimit` with no `path` limits every request to Vault, this
 manager's included.
 

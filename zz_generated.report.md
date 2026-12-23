@@ -48,7 +48,6 @@ Terraform gap types: 179 of 192 covered by these kinds; 13 not built (vendor.yam
 | DatabaseSecretBackendStaticRole | `database.vault.hfl.dev` | upsert | `/{database_mount_path}/static-roles/{name}` | `vault_database_secret_backend_static_role` | fake |
 | EgpPolicy | `egp.vault.hfl.dev` | upsert | `/sys/policies/egp/{name}` | `vault_egp_policy` | fake |
 | GcpAuthBackend | `gcp.vault.hfl.dev` | settings | `/auth/{gcp_mount_path}/config` | `vault_gcp_auth_backend` | live |
-| GcpAuthBackendRole | `gcp.vault.hfl.dev` | upsert | `/auth/{gcp_mount_path}/role/{name}` | `vault_gcp_auth_backend_role` | live |
 | GcpSecretBackend | `gcp.vault.hfl.dev` | settings | `/{gcp_mount_path}/config` | `vault_gcp_secret_backend` | live |
 | GcpSecretImpersonatedAccount | `gcp.vault.hfl.dev` | upsert | `/{gcp_mount_path}/impersonated-account/{name}` | `vault_gcp_secret_impersonated_account` | fake |
 | GcpSecretRoleset | `gcp.vault.hfl.dev` | upsert | `/{gcp_mount_path}/roleset/{name}` | `vault_gcp_secret_roleset` | fake |
@@ -88,7 +87,6 @@ Terraform gap types: 179 of 192 covered by these kinds; 13 not built (vendor.yam
 | KmipSecretRole | `kmip.vault.hfl.dev` | upsert | `/{kmip_mount_path}/scope/{scope}/role/{role}` | `vault_kmip_secret_role` | fake |
 | KmipSecretScope | `kmip.vault.hfl.dev` | upsert | `/{kmip_mount_path}/scope` | `vault_kmip_secret_scope` | fake |
 | KubernetesAuthBackendConfig | `kubernetes.vault.hfl.dev` | settings | `/auth/{kubernetes_mount_path}/config` | `vault_kubernetes_auth_backend_config` | live |
-| KubernetesAuthBackendRole | `kubernetes.vault.hfl.dev` | upsert | `/auth/{kubernetes_mount_path}/role/{name}` | `vault_kubernetes_auth_backend_role` | live |
 | KvSecretBackendV2 | `kv.vault.hfl.dev` | settings | `/{kv_v2_mount_path}/config` | `vault_kv_secret_backend_v2` | live |
 | LdapAuthBackendUser | `ldap.vault.hfl.dev` | upsert | `/auth/{ldap_mount_path}/users/{name}` | `vault_ldap_auth_backend_user` | live |
 | ManagedKey | `managed.vault.hfl.dev` | upsert | `/sys/managed-keys/{type}/{name}` | `vault_managed_keys` | fake |
@@ -176,11 +174,13 @@ Terraform gap types: 179 of 192 covered by these kinds; 13 not built (vendor.yam
 | AzureSecretBackend | `azure.vault.hfl.dev` | upsert | `/{azure_mount_path}/config` | `vault_azure_secret_backend` | live |
 | DatabaseSecretBackendConnection | `database.vault.hfl.dev` | upsert | `/{database_mount_path}/config/{name}` | `vault_database_secret_backend_connection` | live |
 | DatabaseSecretsMount | `database.vault.hfl.dev` | set | `/{path}/config` | `vault_database_secrets_mount` | live |
+| GcpAuthBackendRole | `gcp.vault.hfl.dev` | upsert | `/auth/{gcp_mount_path}/role/{name}` | `vault_gcp_auth_backend_role` | live |
 | GenericEndpoint | `generic.vault.hfl.dev` | upsert | `/{+path}` | `vault_generic_endpoint` | live |
 | IdentityEntityAlias | `identity.vault.hfl.dev` | crud | `/identity/entity-alias/id/{id}` | `vault_identity_entity_alias` | live |
 | IdentityEntity | `identity.vault.hfl.dev` | upsert | `/identity/entity/name/{name}` | `vault_identity_entity` | live |
 | IdentityGroupAlias | `identity.vault.hfl.dev` | crud | `/identity/group-alias/id/{id}` | `vault_identity_group_alias` | live |
 | IdentityGroup | `identity.vault.hfl.dev` | upsert | `/identity/group/name/{name}` | `vault_identity_group` | live |
+| KubernetesAuthBackendRole | `kubernetes.vault.hfl.dev` | upsert | `/auth/{kubernetes_mount_path}/role/{name}` | `vault_kubernetes_auth_backend_role` | live |
 | Mount | `mount.vault.hfl.dev` | crud | `/sys/mounts/{id}` | `vault_mount` | live |
 | PkiSecretBackendExportKey | `pki.vault.hfl.dev` | crud | `/{pki_mount_path}/export/{id}` | `vault_pki_secret_backend_export_key` | fake |
 | PkiExternalCaSecretBackendOrder | `pki.vault.hfl.dev` | crud | `/{pki_external_ca_mount_path}/role/{name}/order/{id}/status` | `vault_pki_external_ca_secret_backend_order` | fake |

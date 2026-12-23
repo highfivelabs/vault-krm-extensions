@@ -5,7 +5,7 @@ metadata:
   name: kubernetesauthbackendroles.kubernetes.vault.hfl.dev
   annotations:
     hfl.dev/terraform: vault_kubernetes_auth_backend_role
-    hfl.dev/api-path: /auth/{kubernetes_mount_path}/role/{name}
+    hfl.dev/api-path: GET /auth/{kubernetes_mount_path}/role/{name}; POST /auth/{kubernetes_mount_path}/role/{name}; DELETE /auth/{kubernetes_mount_path}/role/{name}
     hfl.dev/readiness: live
 spec:
   group: kubernetes.vault.hfl.dev
@@ -37,7 +37,7 @@ spec:
     schema:
       openAPIV3Schema:
         type: object
-        description: "KubernetesAuthBackendRole: upsert resource at /auth/{kubernetes_mount_path}/role/{name}. Terraform equivalent: vault_kubernetes_auth_backend_role. Fields keep the API's own names."
+        description: "KubernetesAuthBackendRole: upsert resource at GET /auth/{kubernetes_mount_path}/role/{name}; POST /auth/{kubernetes_mount_path}/role/{name}; DELETE /auth/{kubernetes_mount_path}/role/{name}. Terraform equivalent: vault_kubernetes_auth_backend_role. Fields keep the API's own names."
         properties:
           apiVersion:
             type: string
@@ -50,18 +50,8 @@ spec:
             properties:
               kubernetesMountPath:
                 type: string
-                description: Fills {kubernetes_mount_path} in /auth/{kubernetes_mount_path}/role/{name}.
               name:
                 type: string
-                description: Fills {name} in /auth/{kubernetes_mount_path}/role/{name}.
-              alias_name_source:
-                type: string
-              audience:
-                type: string
-              bound_cidrs:
-                type: array
-                items:
-                  type: string
               bound_service_account_names:
                 type: array
                 items:
@@ -70,29 +60,13 @@ spec:
                 type: array
                 items:
                   type: string
-              max_ttl:
+              bound_service_account_namespace_selector:
                 type: string
-              num_uses:
-                type: integer
-              period:
+              audience:
                 type: string
-              policies:
-                type: array
-                items:
-                  type: string
-              token_bound_cidrs:
-                type: array
-                items:
-                  type: string
-              token_explicit_max_ttl:
-                type: string
-              token_max_ttl:
-                type: string
-              token_no_default_policy:
-                type: boolean
-              token_num_uses:
-                type: integer
-              token_period:
+                minLength: 1
+                description: The audience a service account's token must name. Without it Vault accepts any.
+              alias_name_source:
                 type: string
               token_policies:
                 type: array
@@ -100,10 +74,22 @@ spec:
                   type: string
               token_ttl:
                 type: string
+              token_max_ttl:
+                type: string
+              token_explicit_max_ttl:
+                type: string
+              token_period:
+                type: string
+              token_num_uses:
+                type: integer
               token_type:
                 type: string
-              ttl:
-                type: string
+              token_bound_cidrs:
+                type: array
+                items:
+                  type: string
+              token_no_default_policy:
+                type: boolean
               connectionRef:
                 type: object
                 description: The Connection to use; default "default" in the same namespace.
@@ -144,6 +130,8 @@ spec:
                       type: string
                       description: Default status.id.
             x-kubernetes-validations:
+            - rule: has(self.bound_service_account_names) || (has(self.fieldRefs) && 'bound_service_account_names' in self.fieldRefs) || (has(self.secretRefs) && 'bound_service_account_names' in self.secretRefs)
+              message: spec.bound_service_account_names is required (or set it from spec.fieldRefs.bound_service_account_names or spec.secretRefs.bound_service_account_names)
             - rule: has(self.kubernetesMountPath) || (has(self.fieldRefs) && 'kubernetesMountPath' in self.fieldRefs)
               message: spec.kubernetesMountPath is required (or set it from spec.fieldRefs.kubernetesMountPath)
             - rule: has(self.name) || (has(self.fieldRefs) && 'name' in self.fieldRefs)

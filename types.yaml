@@ -1085,44 +1085,6 @@ kinds:
     gcpMountPath: example-gcp-mount-path
     credentials: example-credentials
   readiness: live
-- kind: GcpAuthBackendRole
-  group: gcp.vault.hfl.dev
-  version: v1alpha1
-  plural: gcpauthbackendroles
-  shape: upsert
-  read:
-    method: GET
-    path: /auth/{gcp_mount_path}/role/{name}
-  update:
-    method: POST
-    path: /auth/{gcp_mount_path}/role/{name}
-  delete:
-    method: DELETE
-    path: /auth/{gcp_mount_path}/role/{name}
-  params:
-  - name: gcp_mount_path
-    field: gcpMountPath
-  - name: name
-    field: name
-  writeOnly:
-  - bound_labels
-  compare:
-    token_policies: unordered
-    policies: unordered
-    bound_service_accounts: unordered
-    bound_projects: unordered
-    bound_zones: unordered
-    bound_regions: unordered
-    bound_instance_groups: unordered
-  compareReturnedOnly: true
-  envelope: data
-  terraform:
-  - vault_gcp_auth_backend_role
-  sample:
-    gcpMountPath: example-gcp-mount-path
-    name: example-name
-    bound_instance_group: example-bound-instance-group
-  readiness: live
 - kind: GcpSecretBackend
   group: gcp.vault.hfl.dev
   version: v1alpha1
@@ -2202,37 +2164,6 @@ kinds:
   sample:
     kubernetesMountPath: example-kubernetes-mount-path
     issuer: example-issuer
-  readiness: live
-- kind: KubernetesAuthBackendRole
-  group: kubernetes.vault.hfl.dev
-  version: v1alpha1
-  plural: kubernetesauthbackendroles
-  shape: upsert
-  read:
-    method: GET
-    path: /auth/{kubernetes_mount_path}/role/{name}
-  update:
-    method: POST
-    path: /auth/{kubernetes_mount_path}/role/{name}
-  delete:
-    method: DELETE
-    path: /auth/{kubernetes_mount_path}/role/{name}
-  params:
-  - name: kubernetes_mount_path
-    field: kubernetesMountPath
-  - name: name
-    field: name
-  compare:
-    token_policies: unordered
-    policies: unordered
-  compareReturnedOnly: true
-  envelope: data
-  terraform:
-  - vault_kubernetes_auth_backend_role
-  sample:
-    kubernetesMountPath: example-kubernetes-mount-path
-    name: example-name
-    alias_name_source: example-alias-name-source
   readiness: live
 - kind: KvSecretBackendV2
   group: kv.vault.hfl.dev
@@ -4970,6 +4901,46 @@ kinds:
       allowed_roles:
       - app
   readiness: live
+- kind: GcpAuthBackendRole
+  group: gcp.vault.hfl.dev
+  version: v1alpha1
+  plural: gcpauthbackendroles
+  shape: upsert
+  read:
+    method: GET
+    path: /auth/{gcp_mount_path}/role/{name}
+  update:
+    method: POST
+    path: /auth/{gcp_mount_path}/role/{name}
+  delete:
+    method: DELETE
+    path: /auth/{gcp_mount_path}/role/{name}
+  params:
+  - name: gcp_mount_path
+    field: gcpMountPath
+  - name: name
+    field: name
+  envelope: data
+  writeOnly:
+  - bound_labels
+  compare:
+    token_policies: unordered
+    bound_service_accounts: unordered
+    bound_projects: unordered
+    bound_zones: unordered
+    bound_regions: unordered
+    bound_instance_groups: unordered
+  terraform:
+  - vault_gcp_auth_backend_role
+  sample:
+    gcpMountPath: gcp
+    name: example
+    type: iam
+    bound_service_accounts:
+    - app@example.iam.gserviceaccount.com
+    token_policies:
+    - default
+  readiness: live
 - kind: GenericEndpoint
   group: generic.vault.hfl.dev
   version: v1alpha1
@@ -5124,6 +5095,41 @@ kinds:
     - example-policy
   serverFields:
     id: d57fc852-448b-058c-5138-d0fcc5cc6548
+  readiness: live
+- kind: KubernetesAuthBackendRole
+  group: kubernetes.vault.hfl.dev
+  version: v1alpha1
+  plural: kubernetesauthbackendroles
+  shape: upsert
+  read:
+    method: GET
+    path: /auth/{kubernetes_mount_path}/role/{name}
+  update:
+    method: POST
+    path: /auth/{kubernetes_mount_path}/role/{name}
+  delete:
+    method: DELETE
+    path: /auth/{kubernetes_mount_path}/role/{name}
+  params:
+  - name: kubernetes_mount_path
+    field: kubernetesMountPath
+  - name: name
+    field: name
+  envelope: data
+  compare:
+    token_policies: unordered
+  terraform:
+  - vault_kubernetes_auth_backend_role
+  sample:
+    kubernetesMountPath: kubernetes
+    name: example
+    bound_service_account_names:
+    - app
+    bound_service_account_namespaces:
+    - default
+    audience: vault
+    token_policies:
+    - default
   readiness: live
 - kind: Mount
   group: mount.vault.hfl.dev

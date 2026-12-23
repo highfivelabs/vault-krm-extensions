@@ -253,7 +253,6 @@ overrides:
     /auth/token/roles/{role_name}: {allowed_policies: unordered, disallowed_policies: unordered, allowed_policies_glob: unordered, disallowed_policies_glob: unordered}
     /auth/{approle_mount_path}/role/{role_name}: &policies {token_policies: unordered, policies: unordered}
     /auth/{jwt_mount_path}/role/{name}: *policies
-    /auth/{kubernetes_mount_path}/role/{name}: *policies
     /auth/{userpass_mount_path}/users/{username}: *policies
     /auth/{ldap_mount_path}/users/{name}: &user {policies: unordered}
     /auth/{okta_mount_path}/users/{name}: *user
@@ -274,7 +273,6 @@ overrides:
     /auth/{azure_mount_path}/role/{name}: *policies
     /auth/{cf_mount_path}/roles/{role}: *policies
     /auth/{oci_mount_path}/role/{role}: *role
-    /auth/{gcp_mount_path}/role/{name}: {token_policies: unordered, policies: unordered, bound_service_accounts: unordered, bound_projects: unordered, bound_zones: unordered, bound_regions: unordered, bound_instance_groups: unordered}
     /auth/{gcp_mount_path}/config: &aliases {iam_metadata: unordered, gce_metadata: unordered}
     /auth/{aws_mount_path}/config/identity: {iam_metadata: unordered, ec2_metadata: unordered}
   # Fields a read does not give back as written (not compared; written once
@@ -283,8 +281,6 @@ overrides:
     # Rotating the root credentials changes access_key in Vault. Compared, it
     # would be put back to the key the rotation deleted.
     /{aws_mount_path}/config/root: [access_key, secret_key]
-    # Written as a list of key:value, read back as an object.
-    /auth/{gcp_mount_path}/role/{name}: [bound_labels]
     # Written as HCL or JSON text, read back as an object.
     /{gcp_mount_path}/roleset/{name}: [bindings]
     /{gcp_mount_path}/static-account/{name}: [bindings]
@@ -616,7 +612,11 @@ describe:
   GcpSecretBackend: *gcpCredentials
   GcpAuthBackendRole:
     spec.type: iam or gce. Fixed once the role exists.
+    spec.max_jwt_exp: For an iam role only.
+    spec.allow_gce_inference: For an iam role only.
     spec.bound_labels: Labels as key:value. Vault reads them back in another form, so a change made elsewhere is not seen.
+  KubernetesAuthBackendRole:
+    spec.audience: The audience a service account's token must name. Without it Vault accepts any.
   GcpSecretRoleset:
     spec.bindings: IAM bindings in HCL or JSON. Vault reads them back in another form, so a change made elsewhere is not seen. A changed list makes a new service account.
   GcpSecretStaticAccount:

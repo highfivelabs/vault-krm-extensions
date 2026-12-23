@@ -43,7 +43,7 @@ auth,/auth/{cert_mount_path}/config,settings,,,
 auth,/auth/{cf_mount_path}/config,upsert,vault_cf_auth_backend_config,,CfAuthBackendConfig
 auth,/auth/{cf_mount_path}/roles/{role},upsert,vault_cf_auth_backend_role,,CfAuthBackendRole
 auth,/auth/{gcp_mount_path}/config,settings,vault_gcp_auth_backend,,GcpAuthBackend
-auth,/auth/{gcp_mount_path}/role/{name},upsert,vault_gcp_auth_backend_role,,GcpAuthBackendRole
+auth,/auth/{gcp_mount_path}/role/{name},upsert,,,GcpAuthBackendRole
 auth,/auth/{github_mount_path}/config,settings,vault_github_auth_backend,,GithubAuthBackend
 auth,/auth/{github_mount_path}/map/teams/{key},upsert,vault_github_team,,GithubTeam
 auth,/auth/{github_mount_path}/map/users/{key},upsert,vault_github_user,,GithubUser
@@ -55,7 +55,7 @@ auth,/auth/{kerberos_mount_path}/config/ldap,settings,,,
 auth,/auth/{kerberos_mount_path}/groups/{name},upsert,,,
 auth,/auth/{kerberos_mount_path}/login,settings,,,
 auth,/auth/{kubernetes_mount_path}/config,settings,vault_kubernetes_auth_backend_config,,KubernetesAuthBackendConfig
-auth,/auth/{kubernetes_mount_path}/role/{name},upsert,vault_kubernetes_auth_backend_role,,KubernetesAuthBackendRole
+auth,/auth/{kubernetes_mount_path}/role/{name},upsert,,,KubernetesAuthBackendRole
 auth,/auth/{ldap_mount_path}/config,settings,,,
 auth,/auth/{ldap_mount_path}/groups/{name},upsert,,,
 auth,/auth/{ldap_mount_path}/users/{name},upsert,vault_ldap_auth_backend_user,,LdapAuthBackendUser

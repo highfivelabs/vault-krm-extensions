@@ -1,0 +1,42 @@
+# Sources: Vault API docs (auth/kubernetes, "Create/update role") and Vault
+# 2.2.2's answers; hashicorp/vault 5.14.0 for the Terraform type.
+#
+# Hand-written so that every field is compared. Vault leaves an empty audience
+# out of a role's read; a generated kind compares only what a read returns, and
+# would not see that somebody lifted it. For the same reason audience is not
+# empty here. The deprecated names (policies, ttl, bound_cidrs and others) are
+# left out.
+terraform: [vault_kubernetes_auth_backend_role]
+kind: KubernetesAuthBackendRole
+shape: upsert
+params:
+  kubernetesMountPath: {type: string, placeholder: kubernetes_mount_path}
+  name: {type: string, placeholder: name}
+required: [bound_service_account_names]
+fields:
+  bound_service_account_names: {type: array, items: {type: string}}
+  bound_service_account_namespaces: {type: array, items: {type: string}}
+  bound_service_account_namespace_selector: {type: string}
+  audience: {type: string, minLength: 1}
+  alias_name_source: {type: string}
+  token_policies: {type: array, items: {type: string}}
+  token_ttl: {type: string}
+  token_max_ttl: {type: string}
+  token_explicit_max_ttl: {type: string}
+  token_period: {type: string}
+  token_num_uses: {type: integer}
+  token_type: {type: string}
+  token_bound_cidrs: {type: array, items: {type: string}}
+  token_no_default_policy: {type: boolean}
+compare: {token_policies: unordered}
+envelope: data
+sample:
+  kubernetesMountPath: kubernetes
+  name: example
+  bound_service_account_names: [app]
+  bound_service_account_namespaces: [default]
+  audience: vault
+  token_policies: [default]
+read: {method: GET, path: "/auth/{kubernetes_mount_path}/role/{name}"}
+update: {method: POST, path: "/auth/{kubernetes_mount_path}/role/{name}"}
+delete: {method: DELETE, path: "/auth/{kubernetes_mount_path}/role/{name}"}

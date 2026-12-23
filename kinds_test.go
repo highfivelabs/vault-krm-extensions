@@ -115,3 +115,24 @@ func TestDatabaseSecretsMountKeepsItsGuards(t *testing.T) {
 	}
 	t.Fatal("missing DatabaseSecretsMount")
 }
+
+// Vault leaves an empty limit out of these roles' reads. Compared only by
+// what a read returns, a limit somebody lifted would look in sync.
+func TestLiftedLoginLimitsAreDrift(t *testing.T) {
+	types, err := descriptor.Parse(Types)
+	if err != nil {
+		t.Fatal(err)
+	}
+	seen := 0
+	for _, kind := range types.Kinds {
+		if kind.Kind == "GcpAuthBackendRole" || kind.Kind == "KubernetesAuthBackendRole" {
+			seen++
+			if kind.CompareReturnedOnly {
+				t.Errorf("%s must compare every field", kind.Kind)
+			}
+		}
+	}
+	if seen != 2 {
+		t.Errorf("found %d of the 2 kinds", seen)
+	}
+}

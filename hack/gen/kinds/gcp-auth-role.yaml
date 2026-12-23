@@ -1,0 +1,48 @@
+# Sources: Vault API docs (auth/gcp, "Create/Update role") and Vault 2.2.2's
+# answers; hashicorp/vault 5.14.0 for the Terraform type.
+#
+# Hand-written so that every field is compared. Vault leaves an empty bound_*
+# list out of a role's read; a generated kind compares only what a read
+# returns, and would not see that somebody lifted a limit on who may log in.
+# For the same reason a list here has at least one entry. The deprecated names
+# (bound_zone, policies, ttl and others) are left out.
+terraform: [vault_gcp_auth_backend_role]
+kind: GcpAuthBackendRole
+shape: upsert
+params:
+  gcpMountPath: {type: string, placeholder: gcp_mount_path}
+  name: {type: string, placeholder: name}
+required: [type]
+fields:
+  type: {type: string, enum: [iam, gce]}
+  bound_service_accounts: {type: array, minItems: 1, items: {type: string}}
+  bound_projects: {type: array, minItems: 1, items: {type: string}}
+  bound_zones: {type: array, minItems: 1, items: {type: string}}
+  bound_regions: {type: array, minItems: 1, items: {type: string}}
+  bound_instance_groups: {type: array, minItems: 1, items: {type: string}}
+  bound_labels: {type: array, items: {type: string}}
+  add_group_aliases: {type: boolean}
+  max_jwt_exp: {type: string}
+  allow_gce_inference: {type: boolean}
+  token_policies: {type: array, items: {type: string}}
+  token_ttl: {type: string}
+  token_max_ttl: {type: string}
+  token_explicit_max_ttl: {type: string}
+  token_period: {type: string}
+  token_num_uses: {type: integer}
+  token_type: {type: string}
+  token_bound_cidrs: {type: array, items: {type: string}}
+  token_no_default_policy: {type: boolean}
+# Written as a list of key:value, read back as an object.
+writeOnly: [bound_labels]
+compare: {token_policies: unordered, bound_service_accounts: unordered, bound_projects: unordered, bound_zones: unordered, bound_regions: unordered, bound_instance_groups: unordered}
+envelope: data
+sample:
+  gcpMountPath: gcp
+  name: example
+  type: iam
+  bound_service_accounts: [app@example.iam.gserviceaccount.com]
+  token_policies: [default]
+read: {method: GET, path: "/auth/{gcp_mount_path}/role/{name}"}
+update: {method: POST, path: "/auth/{gcp_mount_path}/role/{name}"}
+delete: {method: DELETE, path: "/auth/{gcp_mount_path}/role/{name}"}

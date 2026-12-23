@@ -5,7 +5,7 @@ metadata:
   name: gcpauthbackendroles.gcp.vault.hfl.dev
   annotations:
     hfl.dev/terraform: vault_gcp_auth_backend_role
-    hfl.dev/api-path: /auth/{gcp_mount_path}/role/{name}
+    hfl.dev/api-path: GET /auth/{gcp_mount_path}/role/{name}; POST /auth/{gcp_mount_path}/role/{name}; DELETE /auth/{gcp_mount_path}/role/{name}
     hfl.dev/readiness: live
 spec:
   group: gcp.vault.hfl.dev
@@ -37,7 +37,7 @@ spec:
     schema:
       openAPIV3Schema:
         type: object
-        description: "GcpAuthBackendRole: upsert resource at /auth/{gcp_mount_path}/role/{name}. Terraform equivalent: vault_gcp_auth_backend_role. Fields keep the API's own names."
+        description: "GcpAuthBackendRole: upsert resource at GET /auth/{gcp_mount_path}/role/{name}; POST /auth/{gcp_mount_path}/role/{name}; DELETE /auth/{gcp_mount_path}/role/{name}. Terraform equivalent: vault_gcp_auth_backend_role. Fields keep the API's own names."
         properties:
           apiVersion:
             type: string
@@ -50,88 +50,74 @@ spec:
             properties:
               gcpMountPath:
                 type: string
-                description: Fills {gcp_mount_path} in /auth/{gcp_mount_path}/role/{name}.
               name:
                 type: string
-                description: Fills {name} in /auth/{gcp_mount_path}/role/{name}.
-              add_group_aliases:
-                type: boolean
-              allow_gce_inference:
-                type: boolean
-              bound_instance_group:
+              type:
                 type: string
+                enum:
+                - iam
+                - gce
+                description: iam or gce. Fixed once the role exists.
+              bound_service_accounts:
+                type: array
+                items:
+                  type: string
+                minItems: 1
+              bound_projects:
+                type: array
+                items:
+                  type: string
+                minItems: 1
+              bound_zones:
+                type: array
+                items:
+                  type: string
+                minItems: 1
+              bound_regions:
+                type: array
+                items:
+                  type: string
+                minItems: 1
               bound_instance_groups:
                 type: array
                 items:
                   type: string
+                minItems: 1
               bound_labels:
                 type: array
                 items:
                   type: string
                 description: Labels as key:value. Vault reads them back in another form, so a change made elsewhere is not seen.
-              bound_projects:
-                type: array
-                items:
-                  type: string
-              bound_region:
-                type: string
-              bound_regions:
-                type: array
-                items:
-                  type: string
-              bound_service_accounts:
-                type: array
-                items:
-                  type: string
-              bound_zone:
-                type: string
-              bound_zones:
-                type: array
-                items:
-                  type: string
+              add_group_aliases:
+                type: boolean
               max_jwt_exp:
                 type: string
-              max_ttl:
-                type: string
-              period:
-                type: string
-              policies:
-                type: array
-                items:
-                  type: string
-              project_id:
-                type: string
-              service_accounts:
-                type: array
-                items:
-                  type: string
-              token_bound_cidrs:
-                type: array
-                items:
-                  type: string
-              token_explicit_max_ttl:
-                type: string
-              token_max_ttl:
-                type: string
-              token_no_default_policy:
+                description: For an iam role only.
+              allow_gce_inference:
                 type: boolean
-              token_num_uses:
-                type: integer
-              token_period:
-                type: string
+                description: For an iam role only.
               token_policies:
                 type: array
                 items:
                   type: string
               token_ttl:
                 type: string
+              token_max_ttl:
+                type: string
+              token_explicit_max_ttl:
+                type: string
+              token_period:
+                type: string
+              token_num_uses:
+                type: integer
               token_type:
                 type: string
-              ttl:
-                type: string
-              type:
-                type: string
-                description: iam or gce. Fixed once the role exists.
+              token_bound_cidrs:
+                type: array
+                items:
+                  type: string
+              token_no_default_policy:
+                type: boolean
               connectionRef:
                 type: object
                 description: The Connection to use; default "default" in the same namespace.
@@ -176,6 +162,8 @@ spec:
               message: spec.gcpMountPath is required (or set it from spec.fieldRefs.gcpMountPath)
             - rule: has(self.name) || (has(self.fieldRefs) && 'name' in self.fieldRefs)
               message: spec.name is required (or set it from spec.fieldRefs.name)
+            - rule: has(self.type) || (has(self.fieldRefs) && 'type' in self.fieldRefs) || (has(self.secretRefs) && 'type' in self.secretRefs)
+              message: spec.type is required (or set it from spec.fieldRefs.type or spec.secretRefs.type)
           status:
             type: object
             x-kubernetes-preserve-unknown-fields: true
