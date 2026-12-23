@@ -503,6 +503,46 @@ overrides:
   # the spec's response leaves them out.
   readable:
     /{aws_mount_path}/static-roles/{name}: [assume_role_arn, assume_role_session_name, external_id]
+  # Paths that are not resources of their own, so no kind can be made for them.
+  # Each was tried on Vault 2.2.2 or is described so in Vault's API docs.
+  excludePathPrefixes:
+  # One field of an AppRole role (ApproleAuthBackendRole), written alone.
+  - /auth/{approle_mount_path}/role/{role_name}/bind-secret-id
+  - /auth/{approle_mount_path}/role/{role_name}/bound-cidr-list
+  - /auth/{approle_mount_path}/role/{role_name}/period
+  - /auth/{approle_mount_path}/role/{role_name}/policies
+  - /auth/{approle_mount_path}/role/{role_name}/secret-id-bound-cidrs
+  - /auth/{approle_mount_path}/role/{role_name}/secret-id-num-uses
+  - /auth/{approle_mount_path}/role/{role_name}/secret-id-ttl
+  - /auth/{approle_mount_path}/role/{role_name}/token-
+  # A second name for a resource that has a kind. A write to one is read at
+  # the other, so two kinds would undo each other.
+  - /auth/{aws_mount_path}/config/tidy/identity-accesslist   # AwsAuthBackendIdentityWhitelist
+  - /auth/{aws_mount_path}/config/tidy/roletag-blacklist     # AwsAuthBackendRoletagDenylistTidy
+  - /auth/{aws_mount_path}/roletag-denylist/                 # AwsAuthBackendRoletagBlacklist
+  - /identity/alias/                                         # IdentityEntityAlias
+  - /identity/persona/                                       # IdentityEntityAlias
+  - /sys/plugins/catalog/{name}                              # Plugin
+  - /sys/policy/                                             # Policy
+  # A login, or a step of one.
+  - /auth/{jwt_mount_path}/oidc/callback
+  - /auth/{kerberos_mount_path}/login
+  - /identity/oidc/provider/{name}/authorize
+  # A lookup or a report: nothing is stored.
+  - /auth/token/lookup
+  - /identity/oidc/provider/{name}/userinfo
+  - /sys/internal/specs/openapi
+  - /sys/wrapping/lookup
+  # Issues a credential on every call, a read included.
+  - /{gcp_mount_path}/impersonated-account/{name}/token
+  - /{gcp_mount_path}/roleset/{roleset}/key
+  - /{gcp_mount_path}/roleset/{roleset}/token
+  - /{gcp_mount_path}/static-account/{name}/key
+  - /{gcp_mount_path}/static-account/{name}/token
+  # A one-time ceremony that people holding key shares carry out.
+  - /sys/generate-root
+  - /sys/init
+  - /sys/rekey/
   excludeOperationIdPrefixes:
   - enterprise-stub-
   # A UI header read answers only its first value ({"value": ...}) unless
