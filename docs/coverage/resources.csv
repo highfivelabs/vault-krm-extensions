@@ -159,7 +159,7 @@ role,/{ldap_mount_path}/role/{name},upsert,vault_ldap_secret_backend_dynamic_rol
 static-role,/{ldap_mount_path}/static-role/{name},upsert,,,LdapSecretBackendStaticRole
 config,/{mongodbatlas_mount_path}/config,settings,vault_mongodbatlas_secret_backend,,MongodbatlasSecretBackend
 roles,/{mongodbatlas_mount_path}/roles/{name},upsert,vault_mongodbatlas_secret_role,,MongodbatlasSecretRole
-config,/{nomad_mount_path}/config/access,upsert,vault_nomad_secret_backend,,NomadSecretBackend
+config,/{nomad_mount_path}/config/access,upsert,,,NomadSecretBackend
 role,/{nomad_mount_path}/role/{name},upsert,vault_nomad_secret_role,,NomadSecretRole
 config,/{os_mount_path}/config,settings,vault_os_secret_backend,,OsSecretBackend
 hosts,/{os_mount_path}/hosts/{host_ref}/accounts/{name},upsert,vault_os_secret_backend_account,,OsSecretBackendAccount

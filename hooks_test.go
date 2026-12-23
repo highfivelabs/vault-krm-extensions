@@ -114,6 +114,19 @@ func TestEveryOldTokenFieldIsRenamed(t *testing.T) {
 	}
 }
 
+// A read of a Consul role has its policies as consul_policies only.
+func TestConsulPoliciesAreSentUnderTheirNewName(t *testing.T) {
+	body := map[string]any{"policies": []any{"a"}}
+	for _, h := range Hooks["ConsulSecretBackendRole"] {
+		if err := h(t.Context(), nil, nil, nil, body); err != nil {
+			t.Fatal(err)
+		}
+	}
+	if want := map[string]any{"consul_policies": []any{"a"}}; !reflect.DeepEqual(body, want) {
+		t.Errorf("sent %v, want %v", body, want)
+	}
+}
+
 func TestKeyLengthsAreSentAsLists(t *testing.T) {
 	body := map[string]any{"allowed_user_key_lengths": map[string]any{"rsa": 2048, "ec": []any{256, 384}}}
 	for _, h := range Hooks["SshSecretBackendRole"] {

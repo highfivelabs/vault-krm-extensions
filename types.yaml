@@ -1128,6 +1128,7 @@ kinds:
     field: name
   compare:
     policies: unordered
+    consul_policies: unordered
   compareReturnedOnly: true
   envelope: data
   terraform:
@@ -2779,34 +2780,6 @@ kinds:
     name: example-name
     roles: []
     max_ttl: example-max-ttl
-  readiness: live
-- kind: NomadSecretBackend
-  group: nomad.vault.hfl.dev
-  version: v1alpha1
-  plural: nomadsecretbackends
-  shape: upsert
-  read:
-    method: GET
-    path: /{nomad_mount_path}/config/access
-  update:
-    method: POST
-    path: /{nomad_mount_path}/config/access
-  delete:
-    method: DELETE
-    path: /{nomad_mount_path}/config/access
-  params:
-  - name: nomad_mount_path
-    field: nomadMountPath
-  writeOnly:
-  - client_key
-  - token
-  compareReturnedOnly: true
-  envelope: data
-  terraform:
-  - vault_nomad_secret_backend
-  sample:
-    nomadMountPath: example-nomad-mount-path
-    address: example-address
   readiness: live
 - kind: NomadSecretRole
   group: nomad.vault.hfl.dev
@@ -5983,6 +5956,35 @@ kinds:
   serverFields:
     id: gsudj
   readiness: fake
+- kind: NomadSecretBackend
+  group: nomad.vault.hfl.dev
+  version: v1alpha1
+  plural: nomadsecretbackends
+  shape: upsert
+  read:
+    method: GET
+    path: /{nomad_mount_path}/config/access
+  update:
+    method: POST
+    path: /{nomad_mount_path}/config/access
+  delete:
+    method: DELETE
+    path: /{nomad_mount_path}/config/access
+  params:
+  - name: nomad_mount_path
+    field: nomadMountPath
+  envelope: data
+  compareReturnedOnly: true
+  protect: Deleting this configuration deletes the Nomad token the engine works with; one that Vault got by bootstrapping Nomad is known nowhere else.
+  writeOnly:
+  - client_key
+  - token
+  terraform:
+  - vault_nomad_secret_backend
+  sample:
+    nomadMountPath: nomad
+    address: https://nomad.example.com:4646
+  readiness: live
 - kind: PkiSecretBackendExportKey
   group: pki.vault.hfl.dev
   version: v1alpha1
