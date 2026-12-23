@@ -106,7 +106,6 @@ overrides:
     vault_aws_secret_backend: /{aws_mount_path}/config/root
     vault_ldap_secret_backend_dynamic_role: /{ldap_mount_path}/role/{name}
     vault_consul_secret_backend: /{consul_mount_path}/config/access
-    vault_nomad_secret_backend: /{nomad_mount_path}/config/access
     vault_terraform_cloud_secret_role: /{terraform_mount_path}/role/{name}
     vault_cert_auth_backend_role: /auth/{cert_mount_path}/certs/{name}
     # supplement/sys.yaml
@@ -258,7 +257,7 @@ overrides:
   # Vault keeps policies as a sorted set, so a list in any other order would
   # differ on every read.
   compare:
-    /{consul_mount_path}/roles/{name}: {policies: unordered}
+    /{consul_mount_path}/roles/{name}: {policies: unordered, consul_policies: unordered}
     /{nomad_mount_path}/role/{name}: {policies: unordered}
     /{kubernetes_mount_path}/roles/{name}: {allowed_kubernetes_namespaces: unordered, token_default_audiences: unordered}
     /auth/token/roles/{role_name}: {allowed_policies: unordered, disallowed_policies: unordered, allowed_policies_glob: unordered, disallowed_policies_glob: unordered}
@@ -301,7 +300,6 @@ overrides:
     /{totp_mount_path}/keys/{name}: [key, url]
     /auth/{cf_mount_path}/config: [cf_password, cf_client_secret, cf_api_mutual_tls_key, pcf_password]
     /{consul_mount_path}/config/access: [token, client_key]
-    /{nomad_mount_path}/config/access: [token, client_key]
     /auth/{gcp_mount_path}/config: [credentials]
     /{gcp_mount_path}/config: [credentials]
     /auth/{jwt_mount_path}/config: [oidc_client_secret]

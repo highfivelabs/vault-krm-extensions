@@ -109,7 +109,6 @@ Terraform gap types: 208 of 221 covered by these kinds; 13 not built (vendor.yam
 | MfaTotp | `mfa.vault.hfl.dev` | upsert | `/sys/mfa/method/totp/{name}` | `vault_mfa_totp` | fake |
 | MongodbatlasSecretBackend | `mongodbatlas.vault.hfl.dev` | settings | `/{mongodbatlas_mount_path}/config` | `vault_mongodbatlas_secret_backend` | live |
 | MongodbatlasSecretRole | `mongodbatlas.vault.hfl.dev` | upsert | `/{mongodbatlas_mount_path}/roles/{name}` | `vault_mongodbatlas_secret_role` | live |
-| NomadSecretBackend | `nomad.vault.hfl.dev` | upsert | `/{nomad_mount_path}/config/access` | `vault_nomad_secret_backend` | live |
 | NomadSecretRole | `nomad.vault.hfl.dev` | upsert | `/{nomad_mount_path}/role/{name}` | `vault_nomad_secret_role` | live |
 | OauthResourceServerConfigProfile | `oauth.vault.hfl.dev` | upsert | `/sys/config/oauth-resource-server/{name}` | `vault_oauth_resource_server_config_profile` | fake |
 | OciAuthBackend | `oci.vault.hfl.dev` | upsert | `/auth/{oci_mount_path}/config` | `vault_oci_auth_backend` | live |
@@ -209,6 +208,7 @@ Terraform gap types: 208 of 221 covered by these kinds; 13 not built (vendor.yam
 | LdapSecretBackendStaticRole | `ldap.vault.hfl.dev` | upsert | `/{ldap_mount_path}/static-role/{name}` | `vault_ldap_secret_backend_static_role` | live |
 | Mount | `mount.vault.hfl.dev` | crud | `/sys/mounts/{id}` | `vault_mount` | live |
 | Namespace | `namespace.vault.hfl.dev` | upsert | `/sys/namespaces/{path}` | `vault_namespace` | fake |
+| NomadSecretBackend | `nomad.vault.hfl.dev` | upsert | `/{nomad_mount_path}/config/access` | `vault_nomad_secret_backend` | live |
 | PkiSecretBackendExportKey | `pki.vault.hfl.dev` | crud | `/{pki_mount_path}/export/{id}` | `vault_pki_secret_backend_export_key` | fake |
 | PkiExternalCaSecretBackendOrder | `pki.vault.hfl.dev` | crud | `/{pki_external_ca_mount_path}/role/{name}/order/{id}/status` | `vault_pki_external_ca_secret_backend_order` | fake |
 | PkiSecretBackendWrappedKeyImport | `pki.vault.hfl.dev` | crud | `/{pki_mount_path}/key/{id}` | `vault_pki_secret_backend_wrapped_key_import` | fake |

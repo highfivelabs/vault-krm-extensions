@@ -201,7 +201,8 @@ keeps the private half and takes no change to it. Deleting the object waits for
 the deletion annotation; if somebody deletes the key in Vault, the object makes
 another, whose public key is in its status, and hosts must be told of it.
 `Namespace` waits for the annotation too: everything in a namespace goes with
-it. `RabbitmqSecretBackend` cannot be read back, so it is written when its spec
+it. So does `NomadSecretBackend`: given no token, Vault bootstraps Nomad's
+ACLs and holds the only copy of the management token. `RabbitmqSecretBackend` cannot be read back, so it is written when its spec
 changes and a change made elsewhere is not seen.
 
 An object that only observes (`krm.hfl.dev/reconcile-policy: observe`) compares

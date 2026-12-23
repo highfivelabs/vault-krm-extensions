@@ -23,6 +23,7 @@ var Hooks = map[string][]reconciler.Hook{
 	"AzureAuthBackendRole":            {renamed(tokenNames)},
 	"CertAuthBackendRole":             {renamed(tokenNames), renamed(map[string]string{"lease": "token_ttl"})},
 	"CfAuthBackendRole":               {renamed(tokenNames)},
+	"ConsulSecretBackendRole":         {renamed(map[string]string{"policies": "consul_policies"})},
 	"DatabaseSecretBackendStaticRole": {onlyWhenMade("skip_import_rotation")},
 	"GithubAuthBackend":               {renamed(tokenNames)},
 	"JwtAuthBackendRole":              {renamed(tokenNames)},
