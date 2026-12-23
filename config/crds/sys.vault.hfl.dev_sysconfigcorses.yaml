@@ -49,17 +49,14 @@ spec:
             type: object
             properties:
               allowed_headers:
-                description: A comma-separated string or array of strings indicating headers that are allowed on cross-origin requests.
                 type: array
                 items:
                   type: string
               allowed_origins:
-                description: A comma-separated string or array of strings indicating origins that may make cross-origin requests.
                 type: array
                 items:
                   type: string
               enable:
-                description: Enables or disables CORS headers on requests.
                 type: boolean
               connectionRef:
                 type: object
