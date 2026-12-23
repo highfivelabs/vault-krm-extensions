@@ -22,7 +22,7 @@ each would undo the other's changes.
 
 **Limits.** Actions Terraform models as resources (issuing or signing a certificate, logging in, rotating a key) are not desired state and are left out. A kind writes under a mount; create the mount first with a `Mount` or an `AuthBackend`. Where a Terraform "backend" resource also enables the mount (`vault_kmip_secret_backend`, `vault_saml_auth_backend`, `vault_os_secret_backend`, `vault_alicloud_secret_backend`, `vault_gcpkms_secret_backend`, `vault_kv_secret_backend_v2`), its kind is the engine's or method's configuration only. Many kinds are for Vault Enterprise (Sentinel policies, control groups, managed keys, the legacy sys/mfa methods, Transform, KMIP, Key Management, secrets sync, SAML, SPIFFE, TPM, SCEP, EST/CMPv2, OS, PKI External CA, Agent Registry): they are fake-tested only, since the live tests run the open-source server.
 
-**Readiness: 126 of 217 kinds also proven against the real API** (Vault 2.2.2,
+**Readiness: 127 of 217 kinds also proven against the real API** (Vault 2.2.2,
 open source, dev mode); the others are `fake`. Every kind passes create, update, drift repair and
 delete against a fake built from the same descriptors (`TestEveryKindOnFake`).
 The kinds in `hack/live/live.yaml` run the same steps against a real Vault
@@ -231,7 +231,7 @@ manager's included.
 | `aws.vault.hfl.dev/v1alpha1` `AwsAuthBackendIdentityWhitelist` | `vault_aws_auth_backend_identity_whitelist` | upsert | `GET /auth/{aws_mount_path}/config/tidy/identity-whitelist` |
 | `aws.vault.hfl.dev/v1alpha1` `AwsAuthBackendRole` | `vault_aws_auth_backend_role` | upsert | `GET /auth/{aws_mount_path}/role/{role}` |
 | `aws.vault.hfl.dev/v1alpha1` `AwsAuthBackendRoletagBlacklist` | `vault_aws_auth_backend_roletag_blacklist` | upsert | `GET /auth/{aws_mount_path}/roletag-blacklist/{role_tag}` |
-| `aws.vault.hfl.dev/v1alpha1` `AwsAuthBackendRoletagDenylistEntry` | | upsert | `GET /auth/{aws_mount_path}/roletag-denylist/{role_tag}` |
+| `aws.vault.hfl.dev/v1alpha1` `AwsAuthBackendRoletagDenylistTidy` | | upsert | `GET /auth/{aws_mount_path}/config/tidy/roletag-denylist` |
 | `aws.vault.hfl.dev/v1alpha1` `AwsAuthBackendStsRole` | `vault_aws_auth_backend_sts_role` | upsert | `GET /auth/{aws_mount_path}/config/sts/{account_id}` |
 | `aws.vault.hfl.dev/v1alpha1` `AwsSecretBackend` | `vault_aws_secret_backend` | settings | `GET /{aws_mount_path}/config/root` |
 | `aws.vault.hfl.dev/v1alpha1` `AwsSecretBackendLeaseConfig` | | settings | `GET /{aws_mount_path}/config/lease` |

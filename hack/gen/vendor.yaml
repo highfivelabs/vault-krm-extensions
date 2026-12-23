@@ -47,7 +47,7 @@ versionedMediaTypes: true
 overrides:
   apiKinds:
     /{rabbitmq_mount_path}/config/lease: RabbitmqSecretBackendLease
-    /auth/{aws_mount_path}/roletag-denylist/{role_tag}: AwsAuthBackendRoletagDenylistEntry
+    /auth/{aws_mount_path}/config/tidy/roletag-denylist: AwsAuthBackendRoletagDenylistTidy
     /auth/{cert_mount_path}/config: CertAuthBackendConfig
     /auth/{approle_mount_path}/role/{role_name}/role-id: ApproleAuthBackendRoleId
     /sys/internal/counters/config: SysClientCountRetention

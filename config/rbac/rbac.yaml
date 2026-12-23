@@ -114,7 +114,7 @@ rules:
   - awsauthbackendidentitywhitelists
   - awsauthbackendroles
   - awsauthbackendroletagblacklists
-  - awsauthbackendroletagdenylistentries
+  - awsauthbackendroletagdenylisttidies
   - awsauthbackendstsroles
   - awssecretbackendleaseconfigs
   - awssecretbackendroles
@@ -129,7 +129,7 @@ rules:
   - awsauthbackendidentitywhitelists/status
   - awsauthbackendroles/status
   - awsauthbackendroletagblacklists/status
-  - awsauthbackendroletagdenylistentries/status
+  - awsauthbackendroletagdenylisttidies/status
   - awsauthbackendstsroles/status
   - awssecretbackendleaseconfigs/status
   - awssecretbackendroles/status
@@ -144,7 +144,7 @@ rules:
   - awsauthbackendidentitywhitelists/finalizers
   - awsauthbackendroles/finalizers
   - awsauthbackendroletagblacklists/finalizers
-  - awsauthbackendroletagdenylistentries/finalizers
+  - awsauthbackendroletagdenylisttidies/finalizers
   - awsauthbackendstsroles/finalizers
   - awssecretbackendleaseconfigs/finalizers
   - awssecretbackendroles/finalizers

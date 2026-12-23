@@ -20,7 +20,7 @@ resources:
 - aws.vault.hfl.dev_awsauthbackendidentitywhitelists.yaml
 - aws.vault.hfl.dev_awsauthbackendroles.yaml
 - aws.vault.hfl.dev_awsauthbackendroletagblacklists.yaml
-- aws.vault.hfl.dev_awsauthbackendroletagdenylistentries.yaml
+- aws.vault.hfl.dev_awsauthbackendroletagdenylisttidies.yaml
 - aws.vault.hfl.dev_awsauthbackendstsroles.yaml
 - aws.vault.hfl.dev_awssecretbackendleaseconfigs.yaml
 - aws.vault.hfl.dev_awssecretbackendroles.yaml

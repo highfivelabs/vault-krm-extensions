@@ -291,6 +291,12 @@ kinds:
   drift: pkcs7
   driftFull: true                  # a write without default (or aws_public_cert) is refused
 
+- kind: AwsAuthBackendRoletagDenylistTidy
+  replaceSample: true
+  spec: {awsMountPath: "{{run}}-aws", disable_periodic_tidy: true, safety_buffer: "48h"}
+  change: {disable_periodic_tidy: false}
+  drift: true
+
 - kind: AwsAuthBackendRoletagBlacklist
   before:
   - {method: POST, path: "/auth/{{run}}-aws/role/{{name}}", body: {auth_type: ec2, bound_ami_id: ami-0123456789abcdef0, role_tag: VaultRole, policies: default}}
@@ -1515,7 +1521,6 @@ kinds:
   driftOmit: [name, kubernetes_role_ref_type]
 
 - {kind: TerraformCloudSecretRole, skip: "needs a real HCP Terraform token: Vault checks the role with it (on the dev server: 500, missing API token)"}
-- {kind: AwsAuthBackendRoletagDenylistEntry, skip: "needs a role tag that Vault signed for a role with a real EC2 instance's tag"}
 - {kind: Namespace, skip: "Vault Enterprise only: needs a Vault Enterprise license (KLIVE3); the open-source dev server answers 404 enterprise-only feature"}
 - {kind: QuotaLeaseCount, skip: "Vault Enterprise only: needs a Vault Enterprise license (KLIVE3); the open-source dev server answers 404 enterprise-only feature"}
 - {kind: RotationPolicy, skip: "Vault Enterprise only: needs a Vault Enterprise license (KLIVE3); the open-source dev server answers 404 unsupported path"}

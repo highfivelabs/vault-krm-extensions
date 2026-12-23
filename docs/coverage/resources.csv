@@ -31,10 +31,10 @@ auth,/auth/{aws_mount_path}/config/sts/{account_id},upsert,vault_aws_auth_backen
 auth,/auth/{aws_mount_path}/config/tidy/identity-accesslist,upsert,,,
 auth,/auth/{aws_mount_path}/config/tidy/identity-whitelist,upsert,vault_aws_auth_backend_identity_whitelist,,AwsAuthBackendIdentityWhitelist
 auth,/auth/{aws_mount_path}/config/tidy/roletag-blacklist,upsert,,,
-auth,/auth/{aws_mount_path}/config/tidy/roletag-denylist,upsert,,,
+auth,/auth/{aws_mount_path}/config/tidy/roletag-denylist,upsert,,,AwsAuthBackendRoletagDenylistTidy
 auth,/auth/{aws_mount_path}/role/{role},upsert,vault_aws_auth_backend_role,,AwsAuthBackendRole
 auth,/auth/{aws_mount_path}/roletag-blacklist/{role_tag},upsert,vault_aws_auth_backend_roletag_blacklist,,AwsAuthBackendRoletagBlacklist
-auth,/auth/{aws_mount_path}/roletag-denylist/{role_tag},upsert,,,AwsAuthBackendRoletagDenylistEntry
+auth,/auth/{aws_mount_path}/roletag-denylist/{role_tag},upsert,,,
 auth,/auth/{azure_mount_path}/config,upsert,,,AzureAuthBackendConfig
 auth,/auth/{azure_mount_path}/role/{name},upsert,vault_azure_auth_backend_role,,AzureAuthBackendRole
 auth,/auth/{centrify_mount_path}/config,settings,,,

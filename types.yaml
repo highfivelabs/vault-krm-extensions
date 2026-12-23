@@ -30,31 +30,30 @@ kinds:
   secretOutputs:
   - role_id
   readiness: fake
-- kind: AwsAuthBackendRoletagDenylistEntry
+- kind: AwsAuthBackendRoletagDenylistTidy
   group: aws.vault.hfl.dev
   version: v1alpha1
-  plural: awsauthbackendroletagdenylistentries
+  plural: awsauthbackendroletagdenylisttidies
   shape: upsert
   read:
     method: GET
-    path: /auth/{aws_mount_path}/roletag-denylist/{role_tag}
+    path: /auth/{aws_mount_path}/config/tidy/roletag-denylist
   update:
     method: POST
-    path: /auth/{aws_mount_path}/roletag-denylist/{role_tag}
+    path: /auth/{aws_mount_path}/config/tidy/roletag-denylist
   delete:
     method: DELETE
-    path: /auth/{aws_mount_path}/roletag-denylist/{role_tag}
+    path: /auth/{aws_mount_path}/config/tidy/roletag-denylist
   params:
   - name: aws_mount_path
     field: awsMountPath
-  - name: role_tag
-    field: roleTag
+  compareReturnedOnly: true
   envelope: data
   terraform: []
   sample:
     awsMountPath: example-aws-mount-path
-    roleTag: example-role-tag
-  readiness: fake
+    safety_buffer: example-safety-buffer
+  readiness: live
 - kind: CertAuthBackendConfig
   group: cert.vault.hfl.dev
   version: v1alpha1

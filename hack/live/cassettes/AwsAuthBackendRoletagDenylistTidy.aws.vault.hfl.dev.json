@@ -1,0 +1,110 @@
+{
+  "recorded": "2026-12-23T15:18:53Z",
+  "target": "Vault dev server 2.2.2",
+  "interactions": [
+    {
+      "method": "GET",
+      "path": "/auth/{{run}}-aws/config/tidy/roletag-denylist",
+      "status": 404,
+      "contentType": "application/json",
+      "response": "{\"errors\":[]}\n"
+    },
+    {
+      "method": "POST",
+      "path": "/auth/{{run}}-aws/config/tidy/roletag-denylist",
+      "body": "{\"disable_periodic_tidy\":true,\"safety_buffer\":\"48h\"}",
+      "status": 204,
+      "contentType": "application/json"
+    },
+    {
+      "method": "GET",
+      "path": "/auth/{{run}}-aws/config/tidy/roletag-denylist",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"request_id\":\"a1742bdd-2321-7ee0-76cd-131b2895f249\",\"lease_id\":\"\",\"renewable\":false,\"lease_duration\":0,\"data\":{\"disable_periodic_tidy\":true,\"safety_buffer\":172800},\"wrap_info\":null,\"warnings\":null,\"auth\":null,\"mount_type\":\"aws\"}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/auth/{{run}}-aws/config/tidy/roletag-denylist",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"request_id\":\"241c1d8d-b445-af26-95e0-12424879bd07\",\"lease_id\":\"\",\"renewable\":false,\"lease_duration\":0,\"data\":{\"disable_periodic_tidy\":true,\"safety_buffer\":172800},\"wrap_info\":null,\"warnings\":null,\"auth\":null,\"mount_type\":\"aws\"}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/auth/{{run}}-aws/config/tidy/roletag-denylist",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"request_id\":\"be5627bd-f56c-d4f9-7944-46f16e2758b7\",\"lease_id\":\"\",\"renewable\":false,\"lease_duration\":0,\"data\":{\"disable_periodic_tidy\":true,\"safety_buffer\":172800},\"wrap_info\":null,\"warnings\":null,\"auth\":null,\"mount_type\":\"aws\"}\n"
+    },
+    {
+      "method": "POST",
+      "path": "/auth/{{run}}-aws/config/tidy/roletag-denylist",
+      "body": "{\"disable_periodic_tidy\":false,\"safety_buffer\":\"48h\"}",
+      "status": 204,
+      "contentType": "application/json"
+    },
+    {
+      "method": "GET",
+      "path": "/auth/{{run}}-aws/config/tidy/roletag-denylist",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"request_id\":\"5eaa84ee-472a-6717-a4e8-926a29ec14f0\",\"lease_id\":\"\",\"renewable\":false,\"lease_duration\":0,\"data\":{\"disable_periodic_tidy\":false,\"safety_buffer\":172800},\"wrap_info\":null,\"warnings\":null,\"auth\":null,\"mount_type\":\"aws\"}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/auth/{{run}}-aws/config/tidy/roletag-denylist",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"request_id\":\"c62a0d4b-7d4e-7e5a-ea33-42dda2375c61\",\"lease_id\":\"\",\"renewable\":false,\"lease_duration\":0,\"data\":{\"disable_periodic_tidy\":false,\"safety_buffer\":172800},\"wrap_info\":null,\"warnings\":null,\"auth\":null,\"mount_type\":\"aws\"}\n"
+    },
+    {
+      "method": "POST",
+      "path": "/auth/{{run}}-aws/config/tidy/roletag-denylist",
+      "body": "{\"disable_periodic_tidy\":true}",
+      "status": 204,
+      "contentType": "application/json"
+    },
+    {
+      "method": "GET",
+      "path": "/auth/{{run}}-aws/config/tidy/roletag-denylist",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"request_id\":\"cbd56d04-bf87-f1ee-7e66-c39b360a2413\",\"lease_id\":\"\",\"renewable\":false,\"lease_duration\":0,\"data\":{\"disable_periodic_tidy\":true,\"safety_buffer\":172800},\"wrap_info\":null,\"warnings\":null,\"auth\":null,\"mount_type\":\"aws\"}\n"
+    },
+    {
+      "method": "POST",
+      "path": "/auth/{{run}}-aws/config/tidy/roletag-denylist",
+      "body": "{\"disable_periodic_tidy\":false,\"safety_buffer\":\"48h\"}",
+      "status": 204,
+      "contentType": "application/json"
+    },
+    {
+      "method": "GET",
+      "path": "/auth/{{run}}-aws/config/tidy/roletag-denylist",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"request_id\":\"1edda89c-264d-76d2-d935-f72e799ecb50\",\"lease_id\":\"\",\"renewable\":false,\"lease_duration\":0,\"data\":{\"disable_periodic_tidy\":false,\"safety_buffer\":172800},\"wrap_info\":null,\"warnings\":null,\"auth\":null,\"mount_type\":\"aws\"}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/auth/{{run}}-aws/config/tidy/roletag-denylist",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"request_id\":\"80999e6d-e4e0-efa6-0c96-e30afce60bb3\",\"lease_id\":\"\",\"renewable\":false,\"lease_duration\":0,\"data\":{\"disable_periodic_tidy\":false,\"safety_buffer\":172800},\"wrap_info\":null,\"warnings\":null,\"auth\":null,\"mount_type\":\"aws\"}\n"
+    },
+    {
+      "method": "DELETE",
+      "path": "/auth/{{run}}-aws/config/tidy/roletag-denylist",
+      "status": 204,
+      "contentType": "application/json"
+    },
+    {
+      "method": "GET",
+      "path": "/auth/{{run}}-aws/config/tidy/roletag-denylist",
+      "status": 404,
+      "contentType": "application/json",
+      "response": "{\"errors\":[]}\n"
+    }
+  ]
+}

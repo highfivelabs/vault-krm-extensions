@@ -182,10 +182,10 @@
       "delete",
       "gone"
     ],
-    "run": "hfl-live-2612091954-3bd2",
-    "date": "2026-12-09T19:54:50Z",
+    "run": "hfl-live-2612231518-8808",
+    "date": "2026-12-23T15:18:53Z",
     "target": "Vault dev server 2.2.2",
-    "lastPass": "2026-12-09T19:54:50Z"
+    "lastPass": "2026-12-23T15:18:53Z"
   },
   "AwsAuthBackendRole.aws.vault.hfl.dev": {
     "result": "pass",
@@ -210,10 +210,25 @@
       "delete",
       "gone"
     ],
-    "run": "hfl-live-2612092002-9846",
-    "date": "2026-12-09T20:02:30Z",
+    "run": "hfl-live-2612231518-8808",
+    "date": "2026-12-23T15:18:53Z",
     "target": "Vault dev server 2.2.2",
-    "lastPass": "2026-12-09T20:02:30Z"
+    "lastPass": "2026-12-23T15:18:53Z"
+  },
+  "AwsAuthBackendRoletagDenylistTidy.aws.vault.hfl.dev": {
+    "result": "pass",
+    "steps": [
+      "create",
+      "read",
+      "update",
+      "drift",
+      "delete",
+      "gone"
+    ],
+    "run": "hfl-live-2612231518-8808",
+    "date": "2026-12-23T15:18:53Z",
+    "target": "Vault dev server 2.2.2",
+    "lastPass": "2026-12-23T15:18:53Z"
   },
   "AwsAuthBackendStsRole.aws.vault.hfl.dev": {
     "result": "pass",
