@@ -1,0 +1,28 @@
+# Sources: Vault API docs (secret/ssh, "Submit CA information", "Read public
+# key (authenticated)", "Delete CA information") and Vault 2.2.2's answers;
+# hashicorp/vault 5.14.0 for the Terraform type.
+#
+# No update: Vault refuses a second POST ("keys are already configured; delete
+# them before reconfiguring"), and deleting the key to change it would cut off
+# every host that trusts it. A mount with no key answers 400 (vendor.go).
+terraform: [vault_ssh_secret_backend_ca]
+kind: SshSecretBackendCa
+shape: upsert
+params:
+  sshMountPath: {type: string, placeholder: ssh_mount_path}
+fields:
+  generate_signing_key: {type: boolean}
+  key_type: {type: string}
+  key_bits: {type: integer}
+  private_key: {type: string}
+  public_key: {type: string}
+writeOnly: [generate_signing_key, key_type, key_bits, private_key]
+envelope: data
+protect: Deleting this key ends the certificate authority. Vault keeps no copy, and hosts that trust it accept no new certificate.
+sample:
+  sshMountPath: ssh
+  generate_signing_key: true
+  key_type: ed25519
+read: {method: GET, path: "/{ssh_mount_path}/config/ca"}
+create: {method: POST, path: "/{ssh_mount_path}/config/ca"}
+delete: {method: DELETE, path: "/{ssh_mount_path}/config/ca"}

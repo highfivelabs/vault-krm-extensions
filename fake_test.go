@@ -18,12 +18,16 @@ import (
 // The others keep a login method's settings at /auth/{mount}/config, where
 // most methods' settings cannot be deleted. Theirs can, but the fake does not
 // know a mount's type, and another method's settings answer once they are gone.
+// Nomad's settings share a path with Consul's in the same way, and an SSH
+// engine's CA key shares one with the PKI engine's import.
 var ownFake = map[string]bool{
 	"Mount":                           true,
 	"DatabaseSecretBackendConnection": true,
 	"AzureAuthBackendConfig":          true,
 	"CfAuthBackendConfig":             true,
+	"NomadSecretBackend":              true,
 	"OciAuthBackend":                  true,
+	"SshSecretBackendCa":              true,
 }
 
 // fakeAPIs splits a list of kinds (types.yaml, live.yaml) in two, every kind

@@ -1,0 +1,20 @@
+# Sources: Vault API docs (system/policies-rotation); hashicorp/vault 5.14.0
+# for the Terraform type. Vault Enterprise only, and not in Vault's OpenAPI
+# document.
+terraform: [vault_rotation_policy]
+kind: RotationPolicy
+shape: upsert
+params:
+  name: {type: string, placeholder: name}
+required: [max_retries_per_cycle, max_retry_cycles]
+fields:
+  max_retries_per_cycle: {type: integer}
+  max_retry_cycles: {type: integer}
+envelope: data
+sample:
+  name: example
+  max_retries_per_cycle: 3
+  max_retry_cycles: 3
+read: {method: GET, path: "/sys/policies/rotation/{name}"}
+update: {method: POST, path: "/sys/policies/rotation/{name}"}
+delete: {method: DELETE, path: "/sys/policies/rotation/{name}"}

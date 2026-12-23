@@ -26,7 +26,7 @@ var Vendor = &rest.Vendor{
 		}
 	},
 	NotFoundReq: func(method, path string, status int, body []byte) bool {
-		return isMissingCertCRL(method, path, status, body) || isMissingSysEntry(method, path, status, body)
+		return isMissingCertCRL(method, path, status, body) || isMissingSysEntry(method, path, status, body) || isUnconfiguredEngine(method, path, status, body)
 	},
 	// A read of a PKI issuer or key that does not exist (deleted, or never
 	// made) is an HTTP 500 naming the reference, not a 404. A Google Cloud
@@ -89,6 +89,31 @@ func isMissingSysEntry(method, path string, status int, body []byte) bool {
 	}
 	return json.Unmarshal(body, &failure) == nil &&
 		len(failure.Errors) == 1 && failure.Errors[0] == want
+}
+
+// Some engines answer a read of settings nobody has written with an error of
+// their own rather than a 404. The path and the exact message are matched, as
+// for isMissingSysEntry.
+func isUnconfiguredEngine(method, path string, status int, body []byte) bool {
+	if method != http.MethodGet {
+		return false
+	}
+	var failure struct {
+		Errors []string `json:"errors"`
+	}
+	if json.Unmarshal(body, &failure) != nil || len(failure.Errors) != 1 {
+		return false
+	}
+	message := failure.Errors[0]
+	switch {
+	case strings.HasSuffix(path, "/config/ca"): // SSH
+		return status == http.StatusBadRequest && message == "keys haven't been configured yet"
+	case strings.HasSuffix(path, "/config/access"): // Consul
+		return status == http.StatusBadRequest && strings.HasPrefix(message, "access credentials for the backend itself haven't been configured")
+	case strings.HasSuffix(path, "/config"): // MongoDB Atlas
+		return status == http.StatusInternalServerError && strings.TrimSpace(message) == "1 error occurred:\n\t* empty config entry"
+	}
+	return false
 }
 
 // unescaped is a request path's segments as Vault names them in a message.

@@ -6,6 +6,7 @@ package extensions
 import (
 	"os"
 	"slices"
+	"strings"
 	"testing"
 
 	"github.com/highfivelabs/krm-rest-runtime/crdcheck"
@@ -116,23 +117,59 @@ func TestDatabaseSecretsMountKeepsItsGuards(t *testing.T) {
 	t.Fatal("missing DatabaseSecretsMount")
 }
 
-// Vault leaves an empty limit out of these roles' reads. Compared only by
-// what a read returns, a limit somebody lifted would look in sync.
-func TestLiftedLoginLimitsAreDrift(t *testing.T) {
+// Vault leaves an empty field out of these roles' reads. Compared only by
+// what a read returns, a field somebody emptied would look in sync.
+func TestEmptiedFieldsAreDrift(t *testing.T) {
 	types, err := descriptor.Parse(Types)
 	if err != nil {
 		t.Fatal(err)
 	}
 	seen := 0
 	for _, kind := range types.Kinds {
-		if kind.Kind == "GcpAuthBackendRole" || kind.Kind == "KubernetesAuthBackendRole" {
+		if slices.Contains([]string{"ConsulSecretBackendRole", "GcpAuthBackendRole", "KubernetesAuthBackendRole"}, kind.Kind) {
 			seen++
 			if kind.CompareReturnedOnly {
 				t.Errorf("%s must compare every field", kind.Kind)
 			}
 		}
 	}
-	if seen != 2 {
-		t.Errorf("found %d of the 2 kinds", seen)
+	if seen != 3 {
+		t.Errorf("found %d of the 3 kinds", seen)
+	}
+}
+
+// Fields that hold a secret wherever they appear.
+var secretNames = []string{
+	"api_token", "bindpass", "client_key", "client_secret", "client_tls_key", "credentials", "keytab",
+	"password", "private_key", "secret", "secret_key", "service_account_jwt", "token",
+}
+
+// A field that holds a secret, by its name or because its description says to
+// take it from one, never reaches an object's status, whether or not a read
+// answers the value.
+func TestSecretInputsStayOutOfStatus(t *testing.T) {
+	types, err := descriptor.Parse(Types)
+	if err != nil {
+		t.Fatal(err)
+	}
+	crds, err := crdcheck.Load(os.DirFS("config/crds"))
+	if err != nil {
+		t.Fatal(err)
+	}
+	seen := 0
+	for _, kind := range types.Kinds {
+		spec := crdcheck.Schema(crds[kind.Kind+"."+kind.Group], kind.Version).Properties["spec"]
+		for field, schema := range spec.Properties {
+			if !strings.Contains(schema.Description, "through spec.secretRefs.") && !slices.Contains(secretNames, field) {
+				continue
+			}
+			seen++
+			if !kind.IsWriteOnly(field) && !slices.Contains(kind.SecretOutputs, field) {
+				t.Errorf("%s: %s must be write-only (overrides.writeOnly)", kind.Kind, field)
+			}
+		}
+	}
+	if seen == 0 {
+		t.Error("found no field that holds a secret")
 	}
 }

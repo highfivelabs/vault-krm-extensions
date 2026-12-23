@@ -1,0 +1,23 @@
+# Sources: Vault API docs (secret/rabbitmq, "Configure connection") and Vault
+# 2.2.2's answers (a GET and a DELETE of the path answer 405);
+# hashicorp/vault 5.14.0 for the Terraform type.
+terraform: [vault_rabbitmq_secret_backend]
+kind: RabbitmqSecretBackend
+shape: settings
+unread: Vault has no call that reads a RabbitMQ connection.
+params:
+  rabbitmqMountPath: {type: string, placeholder: rabbitmq_mount_path}
+required: [connection_uri]
+fields:
+  connection_uri: {type: string, minLength: 1}
+  username: {type: string}
+  password: {type: string}
+  password_policy: {type: string}
+  username_template: {type: string}
+  verify_connection: {type: boolean}
+writeOnly: [password]
+sample:
+  rabbitmqMountPath: rabbitmq
+  connection_uri: https://rabbitmq.example.com:15671
+  username: vault
+update: {method: POST, path: "/{rabbitmq_mount_path}/config/connection"}

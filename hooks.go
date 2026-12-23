@@ -23,12 +23,14 @@ var Hooks = map[string][]reconciler.Hook{
 	"AzureAuthBackendRole":            {renamed(tokenNames)},
 	"CertAuthBackendRole":             {renamed(tokenNames), renamed(map[string]string{"lease": "token_ttl"})},
 	"CfAuthBackendRole":               {renamed(tokenNames)},
+	"ConsulSecretBackendRole":         {renamed(map[string]string{"policies": "consul_policies"})},
 	"DatabaseSecretBackendStaticRole": {onlyWhenMade("skip_import_rotation")},
 	"GithubAuthBackend":               {renamed(tokenNames)},
 	"JwtAuthBackendRole":              {renamed(tokenNames)},
 	"KubernetesAuthBackendRole":       {renamed(tokenNames)},
 	"LdapSecretBackendStaticRole":     {onlyWhenMade("skip_import_rotation")},
 	"OktaAuthBackend":                 {renamed(tokenNames)},
+	"SshSecretBackendRole":            {listValues("allowed_user_key_lengths")},
 	"UserpassAuthBackendUser":         {renamed(tokenNames)},
 }
 
@@ -101,6 +103,26 @@ func compactJSON(field string) reconciler.Hook {
 		if json.Compact(&out, []byte(doc)) == nil {
 			body[field] = out.String()
 		}
+		return nil
+	}
+}
+
+// listValues makes each value of an object a list. Vault takes a number for
+// one length and reads every one back in a list.
+func listValues(field string) reconciler.Hook {
+	return func(_ context.Context, _ *rest.Client, _ *descriptor.Kind, _ map[string]string, body map[string]any) error {
+		given, ok := body[field].(map[string]any)
+		if !ok {
+			return nil
+		}
+		lists := make(map[string]any, len(given))
+		for k, v := range given {
+			if _, ok := v.([]any); !ok {
+				v = []any{v}
+			}
+			lists[k] = v
+		}
+		body[field] = lists
 		return nil
 	}
 }

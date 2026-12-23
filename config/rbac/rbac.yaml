@@ -114,6 +114,7 @@ rules:
   - awsauthbackendidentitywhitelists
   - awsauthbackendroles
   - awsauthbackendroletagblacklists
+  - awsauthbackendroletagdenylisttidies
   - awsauthbackendstsroles
   - awssecretbackendleaseconfigs
   - awssecretbackendroles
@@ -128,6 +129,7 @@ rules:
   - awsauthbackendidentitywhitelists/status
   - awsauthbackendroles/status
   - awsauthbackendroletagblacklists/status
+  - awsauthbackendroletagdenylisttidies/status
   - awsauthbackendstsroles/status
   - awssecretbackendleaseconfigs/status
   - awssecretbackendroles/status
@@ -142,6 +144,7 @@ rules:
   - awsauthbackendidentitywhitelists/finalizers
   - awsauthbackendroles/finalizers
   - awsauthbackendroletagblacklists/finalizers
+  - awsauthbackendroletagdenylisttidies/finalizers
   - awsauthbackendstsroles/finalizers
   - awssecretbackendleaseconfigs/finalizers
   - awssecretbackendroles/finalizers
@@ -228,6 +231,21 @@ rules:
   - configuicustommessages/finalizers
   - configuidefaultauths/finalizers
   - configuiheaders/finalizers
+  verbs: [update]
+- apiGroups: [consul.vault.hfl.dev]
+  resources:
+  - consulsecretbackendroles
+  - consulsecretbackends
+  verbs: [get, list, watch, update, patch]
+- apiGroups: [consul.vault.hfl.dev]
+  resources:
+  - consulsecretbackendroles/status
+  - consulsecretbackends/status
+  verbs: [get, update, patch]
+- apiGroups: [consul.vault.hfl.dev]
+  resources:
+  - consulsecretbackendroles/finalizers
+  - consulsecretbackends/finalizers
   verbs: [update]
 - apiGroups: [database.vault.hfl.dev]
   resources:
@@ -488,16 +506,22 @@ rules:
   resources:
   - kubernetesauthbackendconfigs
   - kubernetesauthbackendroles
+  - kubernetessecretbackendroles
+  - kubernetessecretbackends
   verbs: [get, list, watch, update, patch]
 - apiGroups: [kubernetes.vault.hfl.dev]
   resources:
   - kubernetesauthbackendconfigs/status
   - kubernetesauthbackendroles/status
+  - kubernetessecretbackendroles/status
+  - kubernetessecretbackends/status
   verbs: [get, update, patch]
 - apiGroups: [kubernetes.vault.hfl.dev]
   resources:
   - kubernetesauthbackendconfigs/finalizers
   - kubernetesauthbackendroles/finalizers
+  - kubernetessecretbackendroles/finalizers
+  - kubernetessecretbackends/finalizers
   verbs: [update]
 - apiGroups: [kv.vault.hfl.dev]
   resources:
@@ -580,6 +604,21 @@ rules:
   - mfapingids/finalizers
   - mfatotps/finalizers
   verbs: [update]
+- apiGroups: [mongodbatlas.vault.hfl.dev]
+  resources:
+  - mongodbatlassecretbackends
+  - mongodbatlassecretroles
+  verbs: [get, list, watch, update, patch]
+- apiGroups: [mongodbatlas.vault.hfl.dev]
+  resources:
+  - mongodbatlassecretbackends/status
+  - mongodbatlassecretroles/status
+  verbs: [get, update, patch]
+- apiGroups: [mongodbatlas.vault.hfl.dev]
+  resources:
+  - mongodbatlassecretbackends/finalizers
+  - mongodbatlassecretroles/finalizers
+  verbs: [update]
 - apiGroups: [mount.vault.hfl.dev]
   resources:
   - mounts
@@ -592,17 +631,35 @@ rules:
   resources:
   - mounts/finalizers
   verbs: [update]
+- apiGroups: [namespace.vault.hfl.dev]
+  resources:
+  - namespaces
+  verbs: [get, list, watch, update, patch]
+- apiGroups: [namespace.vault.hfl.dev]
+  resources:
+  - namespaces/status
+  verbs: [get, update, patch]
+- apiGroups: [namespace.vault.hfl.dev]
+  resources:
+  - namespaces/finalizers
+  verbs: [update]
 - apiGroups: [nomad.vault.hfl.dev]
   resources:
   - nomadsecretbackendleaseconfigs
+  - nomadsecretbackends
+  - nomadsecretroles
   verbs: [get, list, watch, update, patch]
 - apiGroups: [nomad.vault.hfl.dev]
   resources:
   - nomadsecretbackendleaseconfigs/status
+  - nomadsecretbackends/status
+  - nomadsecretroles/status
   verbs: [get, update, patch]
 - apiGroups: [nomad.vault.hfl.dev]
   resources:
   - nomadsecretbackendleaseconfigs/finalizers
+  - nomadsecretbackends/finalizers
+  - nomadsecretroles/finalizers
   verbs: [update]
 - apiGroups: [oauth.vault.hfl.dev]
   resources:
@@ -802,17 +859,38 @@ rules:
 - apiGroups: [quota.vault.hfl.dev]
   resources:
   - quotaconfigs
+  - quotaleasecounts
   - quotaratelimits
   verbs: [get, list, watch, update, patch]
 - apiGroups: [quota.vault.hfl.dev]
   resources:
   - quotaconfigs/status
+  - quotaleasecounts/status
   - quotaratelimits/status
   verbs: [get, update, patch]
 - apiGroups: [quota.vault.hfl.dev]
   resources:
   - quotaconfigs/finalizers
+  - quotaleasecounts/finalizers
   - quotaratelimits/finalizers
+  verbs: [update]
+- apiGroups: [rabbitmq.vault.hfl.dev]
+  resources:
+  - rabbitmqsecretbackendleases
+  - rabbitmqsecretbackendroles
+  - rabbitmqsecretbackends
+  verbs: [get, list, watch, update, patch]
+- apiGroups: [rabbitmq.vault.hfl.dev]
+  resources:
+  - rabbitmqsecretbackendleases/status
+  - rabbitmqsecretbackendroles/status
+  - rabbitmqsecretbackends/status
+  verbs: [get, update, patch]
+- apiGroups: [rabbitmq.vault.hfl.dev]
+  resources:
+  - rabbitmqsecretbackendleases/finalizers
+  - rabbitmqsecretbackendroles/finalizers
+  - rabbitmqsecretbackends/finalizers
   verbs: [update]
 - apiGroups: [radius.vault.hfl.dev]
   resources:
@@ -855,6 +933,18 @@ rules:
 - apiGroups: [rgp.vault.hfl.dev]
   resources:
   - rgppolicies/finalizers
+  verbs: [update]
+- apiGroups: [rotation.vault.hfl.dev]
+  resources:
+  - rotationpolicies
+  verbs: [get, list, watch, update, patch]
+- apiGroups: [rotation.vault.hfl.dev]
+  resources:
+  - rotationpolicies/status
+  verbs: [get, update, patch]
+- apiGroups: [rotation.vault.hfl.dev]
+  resources:
+  - rotationpolicies/finalizers
   verbs: [update]
 - apiGroups: [saml.vault.hfl.dev]
   resources:
@@ -951,14 +1041,20 @@ rules:
   verbs: [update]
 - apiGroups: [ssh.vault.hfl.dev]
   resources:
+  - sshsecretbackendcas
+  - sshsecretbackendroles
   - sshsecretbackendzeroaddressconfigs
   verbs: [get, list, watch, update, patch]
 - apiGroups: [ssh.vault.hfl.dev]
   resources:
+  - sshsecretbackendcas/status
+  - sshsecretbackendroles/status
   - sshsecretbackendzeroaddressconfigs/status
   verbs: [get, update, patch]
 - apiGroups: [ssh.vault.hfl.dev]
   resources:
+  - sshsecretbackendcas/finalizers
+  - sshsecretbackendroles/finalizers
   - sshsecretbackendzeroaddressconfigs/finalizers
   verbs: [update]
 - apiGroups: [sys.vault.hfl.dev]
@@ -978,6 +1074,21 @@ rules:
   - sysclientcountretentions/finalizers
   - sysconfigcorses/finalizers
   - syskeyrotationconfigs/finalizers
+  verbs: [update]
+- apiGroups: [terraform.vault.hfl.dev]
+  resources:
+  - terraformcloudsecretbackends
+  - terraformcloudsecretroles
+  verbs: [get, list, watch, update, patch]
+- apiGroups: [terraform.vault.hfl.dev]
+  resources:
+  - terraformcloudsecretbackends/status
+  - terraformcloudsecretroles/status
+  verbs: [get, update, patch]
+- apiGroups: [terraform.vault.hfl.dev]
+  resources:
+  - terraformcloudsecretbackends/finalizers
+  - terraformcloudsecretroles/finalizers
   verbs: [update]
 - apiGroups: [token.vault.hfl.dev]
   resources:

@@ -1,0 +1,27 @@
+# Sources: Vault API docs (secret/nomad, "Configure access") and Vault 2.2.2's
+# answers; hashicorp/vault 5.14.0 for the Terraform type.
+#
+# Protected: given no token, Vault bootstraps Nomad's ACLs itself, and then
+# holds the only copy of the management token.
+terraform: [vault_nomad_secret_backend]
+kind: NomadSecretBackend
+shape: upsert
+params:
+  nomadMountPath: {type: string, placeholder: nomad_mount_path}
+fields:
+  address: {type: string}
+  token: {type: string}
+  max_token_name_length: {type: integer}
+  ca_cert: {type: string}
+  client_cert: {type: string}
+  client_key: {type: string}
+compareReturnedOnly: true
+writeOnly: [token, client_key]
+envelope: data
+protect: Deleting this configuration deletes the Nomad token the engine works with; one that Vault got by bootstrapping Nomad is known nowhere else.
+sample:
+  nomadMountPath: nomad
+  address: https://nomad.example.com:4646
+read: {method: GET, path: "/{nomad_mount_path}/config/access"}
+update: {method: POST, path: "/{nomad_mount_path}/config/access"}
+delete: {method: DELETE, path: "/{nomad_mount_path}/config/access"}

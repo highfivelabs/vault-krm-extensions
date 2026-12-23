@@ -37,6 +37,9 @@ func TestMissingSysEntry(t *testing.T) {
 		mount  = `{"errors":["No secret engine mount at team/kv/"]}`
 		auth   = `{"errors":["No auth engine at team/approle/"]}`
 		header = `{"errors":["Could not find header in config"]}`
+		atlas  = `{"errors":["1 error occurred:\n\t* empty config entry\n\n"]}`
+		consul = `{"errors":["access credentials for the backend itself haven't been configured; please configure them at the '/config/access' endpoint"]}`
+		ca     = `{"errors":["keys haven't been configured yet"]}`
 		other  = `{"errors":["invalid request"]}`
 	)
 	for _, check := range []struct {
@@ -48,6 +51,16 @@ func TestMissingSysEntry(t *testing.T) {
 		{http.MethodGet, "/sys/mounts/team/kv", http.StatusBadRequest, mount, true},
 		{http.MethodGet, "/sys/auth/team/approle", http.StatusBadRequest, auth, true},
 		{http.MethodGet, "/sys/config/auditing/request-headers/X-Example", http.StatusBadRequest, header, true},
+		{http.MethodGet, "/team/ssh/config/ca", http.StatusBadRequest, ca, true},
+		{http.MethodPost, "/team/ssh/config/ca", http.StatusBadRequest, ca, false},
+		{http.MethodGet, "/team/ssh/config/ca", http.StatusBadRequest, other, false},
+		{http.MethodGet, "/team/consul/config/access", http.StatusBadRequest, consul, true},
+		{http.MethodGet, "/team/consul/roles/access", http.StatusBadRequest, consul, false},
+		{http.MethodPost, "/team/consul/config/access", http.StatusBadRequest, consul, false},
+		{http.MethodGet, "/team/atlas/config", http.StatusInternalServerError, atlas, true},
+		{http.MethodGet, "/team/atlas/config", http.StatusInternalServerError, other, false},
+		{http.MethodPost, "/team/atlas/config", http.StatusInternalServerError, atlas, false},
+		{http.MethodGet, "/team/ssh/roles/ca", http.StatusBadRequest, ca, false},
 		{http.MethodPost, "/sys/mounts/team/kv", http.StatusBadRequest, mount, false},
 		{http.MethodGet, "/sys/mounts/team", http.StatusBadRequest, mount, false},
 		{http.MethodGet, "/sys/mounts/team/kv", http.StatusForbidden, mount, false},
