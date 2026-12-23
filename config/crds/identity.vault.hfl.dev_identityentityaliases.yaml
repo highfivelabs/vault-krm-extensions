@@ -51,7 +51,7 @@ spec:
               name:
                 type: string
                 minLength: 1
-                description: The login's name in the auth method (a username, a role ID). A create for a name and accessor in use takes that alias over.
+                description: The login's name in the auth method (a username, a role ID). To manage an alias Vault already has (one is made at a first login), put its ID in the annotation krm.hfl.dev/adopt-id.
               canonical_id:
                 type: string
                 description: ID of the entity the alias belongs to (an IdentityEntity's status.atProvider.id).

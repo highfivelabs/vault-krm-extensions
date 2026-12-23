@@ -2,7 +2,8 @@
 # answers; hashicorp/vault 5.14.0 for the Terraform type.
 #
 # Vault names an alias by an ID it makes. A create for a name and accessor
-# already in use answers that alias's ID and changes it.
+# already in use changes that alias and answers its ID; one that changes
+# nothing answers no ID, so the object then needs krm.hfl.dev/adopt-id.
 terraform: [vault_identity_entity_alias]
 kind: IdentityEntityAlias
 shape: crud
