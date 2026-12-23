@@ -1,0 +1,128 @@
+{
+  "recorded": "2026-12-23T14:33:30Z",
+  "target": "Vault dev server 2.2.2",
+  "vars": {
+    "entityA": "4b5bb181-9e0e-e11a-0e11-df43fe604766",
+    "entityB": "1a4d2470-fc5e-a01a-1508-1d4b68b4dbf8"
+  },
+  "interactions": [
+    {
+      "method": "POST",
+      "path": "/sys/auth/{{name}}-github",
+      "body": "{\"type\":\"github\"}",
+      "status": 204,
+      "contentType": "application/json"
+    },
+    {
+      "method": "GET",
+      "path": "/auth/{{name}}-github/config",
+      "status": 404,
+      "contentType": "application/json",
+      "response": "{\"errors\":[]}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/auth/{{name}}-github/config",
+      "status": 404,
+      "contentType": "application/json",
+      "response": "{\"errors\":[]}\n"
+    },
+    {
+      "method": "POST",
+      "path": "/auth/{{name}}-github/config",
+      "body": "{\"base_url\":\"https://ghe.example/api/v3/\",\"organization\":\"hfl-live-example\",\"organization_id\":1,\"token_policies\":[\"hfl-live-b\",\"hfl-live-a\"],\"token_ttl\":\"1h\"}",
+      "status": 204,
+      "contentType": "application/json"
+    },
+    {
+      "method": "GET",
+      "path": "/auth/{{name}}-github/config",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"request_id\":\"0f6aaf8f-6281-899f-fa8e-cccc6ba3bd9c\",\"lease_id\":\"\",\"renewable\":false,\"lease_duration\":0,\"data\":{\"alias_metadata\":{},\"base_url\":\"https://ghe.example/api/v3/\",\"organization\":\"hfl-live-example\",\"organization_id\":1,\"token_bound_cidrs\":[],\"token_explicit_max_ttl\":0,\"token_max_ttl\":0,\"token_no_default_policy\":false,\"token_num_uses\":0,\"token_period\":0,\"token_policies\":[\"hfl-live-a\",\"hfl-live-b\"],\"token_ttl\":3600,\"token_type\":\"default\"},\"wrap_info\":null,\"warnings\":null,\"auth\":null,\"mount_type\":\"github\"}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/auth/{{name}}-github/config",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"request_id\":\"f238b673-c2d6-7ef4-cd88-47fe23e059af\",\"lease_id\":\"\",\"renewable\":false,\"lease_duration\":0,\"data\":{\"alias_metadata\":{},\"base_url\":\"https://ghe.example/api/v3/\",\"organization\":\"hfl-live-example\",\"organization_id\":1,\"token_bound_cidrs\":[],\"token_explicit_max_ttl\":0,\"token_max_ttl\":0,\"token_no_default_policy\":false,\"token_num_uses\":0,\"token_period\":0,\"token_policies\":[\"hfl-live-a\",\"hfl-live-b\"],\"token_ttl\":3600,\"token_type\":\"default\"},\"wrap_info\":null,\"warnings\":null,\"auth\":null,\"mount_type\":\"github\"}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/auth/{{name}}-github/config",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"request_id\":\"027e0bd8-7a82-0e3d-7e50-568f182c788d\",\"lease_id\":\"\",\"renewable\":false,\"lease_duration\":0,\"data\":{\"alias_metadata\":{},\"base_url\":\"https://ghe.example/api/v3/\",\"organization\":\"hfl-live-example\",\"organization_id\":1,\"token_bound_cidrs\":[],\"token_explicit_max_ttl\":0,\"token_max_ttl\":0,\"token_no_default_policy\":false,\"token_num_uses\":0,\"token_period\":0,\"token_policies\":[\"hfl-live-a\",\"hfl-live-b\"],\"token_ttl\":3600,\"token_type\":\"default\"},\"wrap_info\":null,\"warnings\":null,\"auth\":null,\"mount_type\":\"github\"}\n"
+    },
+    {
+      "method": "POST",
+      "path": "/auth/{{name}}-github/config",
+      "body": "{\"base_url\":\"https://ghe.example/api/v3/\",\"organization\":\"hfl-live-example\",\"organization_id\":1,\"token_policies\":[\"hfl-live-b\",\"hfl-live-a\"],\"token_ttl\":\"2h\"}",
+      "status": 204,
+      "contentType": "application/json"
+    },
+    {
+      "method": "GET",
+      "path": "/auth/{{name}}-github/config",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"request_id\":\"da66408b-46a3-ffae-966a-3a8b77d90d07\",\"lease_id\":\"\",\"renewable\":false,\"lease_duration\":0,\"data\":{\"alias_metadata\":{},\"base_url\":\"https://ghe.example/api/v3/\",\"organization\":\"hfl-live-example\",\"organization_id\":1,\"token_bound_cidrs\":[],\"token_explicit_max_ttl\":0,\"token_max_ttl\":0,\"token_no_default_policy\":false,\"token_num_uses\":0,\"token_period\":0,\"token_policies\":[\"hfl-live-a\",\"hfl-live-b\"],\"token_ttl\":7200,\"token_type\":\"default\"},\"wrap_info\":null,\"warnings\":null,\"auth\":null,\"mount_type\":\"github\"}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/auth/{{name}}-github/config",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"request_id\":\"47d43d5a-cd57-9cd6-3b5b-82b79cad2d6f\",\"lease_id\":\"\",\"renewable\":false,\"lease_duration\":0,\"data\":{\"alias_metadata\":{},\"base_url\":\"https://ghe.example/api/v3/\",\"organization\":\"hfl-live-example\",\"organization_id\":1,\"token_bound_cidrs\":[],\"token_explicit_max_ttl\":0,\"token_max_ttl\":0,\"token_no_default_policy\":false,\"token_num_uses\":0,\"token_period\":0,\"token_policies\":[\"hfl-live-a\",\"hfl-live-b\"],\"token_ttl\":7200,\"token_type\":\"default\"},\"wrap_info\":null,\"warnings\":null,\"auth\":null,\"mount_type\":\"github\"}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/auth/{{name}}-github/config",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"request_id\":\"9fae87a1-9fd8-3ca4-9905-d512cc7511b2\",\"lease_id\":\"\",\"renewable\":false,\"lease_duration\":0,\"data\":{\"alias_metadata\":{},\"base_url\":\"https://ghe.example/api/v3/\",\"organization\":\"hfl-live-example\",\"organization_id\":1,\"token_bound_cidrs\":[],\"token_explicit_max_ttl\":0,\"token_max_ttl\":0,\"token_no_default_policy\":false,\"token_num_uses\":0,\"token_period\":0,\"token_policies\":[\"hfl-live-a\",\"hfl-live-b\"],\"token_ttl\":7200,\"token_type\":\"default\"},\"wrap_info\":null,\"warnings\":null,\"auth\":null,\"mount_type\":\"github\"}\n"
+    },
+    {
+      "method": "POST",
+      "path": "/auth/{{name}}-github/config",
+      "body": "{\"alias_metadata\":{},\"base_url\":\"https://ghe.example/api/v3/\",\"organization\":\"hfl-live-example\",\"organization_id\":1,\"token_bound_cidrs\":[],\"token_explicit_max_ttl\":0,\"token_max_ttl\":0,\"token_no_default_policy\":false,\"token_num_uses\":0,\"token_period\":0,\"token_policies\":[\"hfl-live-a\",\"hfl-live-b\"],\"token_ttl\":\"3h\",\"token_type\":\"default\"}",
+      "status": 204,
+      "contentType": "application/json"
+    },
+    {
+      "method": "GET",
+      "path": "/auth/{{name}}-github/config",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"request_id\":\"5ad249e6-21a0-81ed-86cf-4d68eb49ef8f\",\"lease_id\":\"\",\"renewable\":false,\"lease_duration\":0,\"data\":{\"alias_metadata\":{},\"base_url\":\"https://ghe.example/api/v3/\",\"organization\":\"hfl-live-example\",\"organization_id\":1,\"token_bound_cidrs\":[],\"token_explicit_max_ttl\":0,\"token_max_ttl\":0,\"token_no_default_policy\":false,\"token_num_uses\":0,\"token_period\":0,\"token_policies\":[\"hfl-live-a\",\"hfl-live-b\"],\"token_ttl\":10800,\"token_type\":\"default\"},\"wrap_info\":null,\"warnings\":null,\"auth\":null,\"mount_type\":\"github\"}\n"
+    },
+    {
+      "method": "POST",
+      "path": "/auth/{{name}}-github/config",
+      "body": "{\"base_url\":\"https://ghe.example/api/v3/\",\"organization\":\"hfl-live-example\",\"organization_id\":1,\"token_policies\":[\"hfl-live-b\",\"hfl-live-a\"],\"token_ttl\":\"2h\"}",
+      "status": 204,
+      "contentType": "application/json"
+    },
+    {
+      "method": "GET",
+      "path": "/auth/{{name}}-github/config",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"request_id\":\"e304bb93-b0a8-c1c3-be8f-45ec98480149\",\"lease_id\":\"\",\"renewable\":false,\"lease_duration\":0,\"data\":{\"alias_metadata\":{},\"base_url\":\"https://ghe.example/api/v3/\",\"organization\":\"hfl-live-example\",\"organization_id\":1,\"token_bound_cidrs\":[],\"token_explicit_max_ttl\":0,\"token_max_ttl\":0,\"token_no_default_policy\":false,\"token_num_uses\":0,\"token_period\":0,\"token_policies\":[\"hfl-live-a\",\"hfl-live-b\"],\"token_ttl\":7200,\"token_type\":\"default\"},\"wrap_info\":null,\"warnings\":null,\"auth\":null,\"mount_type\":\"github\"}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/auth/{{name}}-github/config",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"request_id\":\"69cdf293-357b-3e88-1a7f-5d40d18cbeba\",\"lease_id\":\"\",\"renewable\":false,\"lease_duration\":0,\"data\":{\"alias_metadata\":{},\"base_url\":\"https://ghe.example/api/v3/\",\"organization\":\"hfl-live-example\",\"organization_id\":1,\"token_bound_cidrs\":[],\"token_explicit_max_ttl\":0,\"token_max_ttl\":0,\"token_no_default_policy\":false,\"token_num_uses\":0,\"token_period\":0,\"token_policies\":[\"hfl-live-a\",\"hfl-live-b\"],\"token_ttl\":7200,\"token_type\":\"default\"},\"wrap_info\":null,\"warnings\":null,\"auth\":null,\"mount_type\":\"github\"}\n"
+    },
+    {
+      "method": "DELETE",
+      "path": "/sys/auth/{{name}}-github",
+      "status": 204,
+      "contentType": "application/json"
+    }
+  ]
+}

@@ -842,3 +842,174 @@ kinds:
   change: {rate: 2000}
   drift: 3000
   driftFull: true                  # a write without the path moves the quota to every path
+
+# Identity: entities, groups, their aliases and Vault's OIDC provider. Lists
+# out of order: Vault answers them sorted.
+- kind: IdentityEntity
+  replaceSample: true
+  spec: {name: "{{name}}", policies: [hfl-live-b, hfl-live-a], metadata: {team: hfl-live}}
+  change: {metadata: {team: hfl-live-2}}
+  drift: {team: drift}
+
+- kind: IdentityEntityAlias
+  before:
+  - {method: POST, path: /identity/entity, body: {name: "{{name}}"}, save: {entity: data/id}}
+  - {method: GET, path: "/sys/auth/{{run}}-userpass", save: {accessor: data/accessor}}
+  after:
+  - {method: DELETE, path: "/identity/entity/id/{{var:entity}}", ok: [404]}
+  replaceSample: true
+  spec: {name: "{{name}}", canonical_id: "{{var:entity}}", mount_accessor: "{{var:accessor}}", custom_metadata: {team: hfl-live}}
+  change: {name: "{{name}}-2"}
+  drift: "{{name}}-drift"
+  driftFull: true                  # a write without the entity makes one
+
+- kind: IdentityGroup
+  before:
+  - {method: POST, path: /identity/entity, body: {name: "{{name}}-a"}, save: {entityA: data/id}}
+  - {method: POST, path: /identity/entity, body: {name: "{{name}}-b"}, save: {entityB: data/id}}
+  after:
+  - {method: DELETE, path: "/identity/entity/id/{{var:entityA}}", ok: [404]}
+  - {method: DELETE, path: "/identity/entity/id/{{var:entityB}}", ok: [404]}
+  replaceSample: true
+  spec: {name: "{{name}}", type: internal, policies: [hfl-live-b, hfl-live-a], member_entity_ids: ["{{var:entityB}}", "{{var:entityA}}"]}
+  change: {policies: [hfl-live-c]}
+  drift: [hfl-live-drift]
+
+- kind: IdentityGroupAlias
+  before:
+  - {method: POST, path: /identity/group, body: {name: "{{name}}", type: external}, save: {group: data/id}}
+  - {method: GET, path: "/sys/auth/{{run}}-userpass", save: {accessor: data/accessor}}
+  after:
+  - {method: DELETE, path: "/identity/group/id/{{var:group}}", ok: [404]}
+  replaceSample: true
+  spec: {name: "{{name}}", canonical_id: "{{var:group}}", mount_accessor: "{{var:accessor}}"}
+  change: {name: "{{name}}-2"}
+  drift: "{{name}}-drift"
+  driftFull: true                  # a write without the group is refused
+
+- kind: IdentityOidc
+  after:
+  - {method: POST, path: /identity/oidc/config, body: {issuer: ""}}
+  replaceSample: true
+  spec: {issuer: "https://hfl-live.example"}
+  change: {issuer: "https://hfl-live-2.example"}
+  drift: "https://drift.example"
+
+- kind: IdentityOidcAssignment
+  replaceSample: true
+  # Vault stores the IDs as written, whether or not they exist.
+  spec: {name: "{{name}}", entity_ids: [hfl-live-b, hfl-live-a], group_ids: [hfl-live-c]}
+  change: {group_ids: [hfl-live-d]}
+  drift: [hfl-live-drift]
+
+- kind: IdentityOidcKey
+  replaceSample: true
+  spec: {name: "{{name}}", algorithm: ES256, allowed_client_ids: [hfl-live-b, hfl-live-a], rotation_period: 12h, verification_ttl: 24h}
+  change: {rotation_period: 6h}
+  drift: 8h
+
+- kind: IdentityOidcScope
+  replaceSample: true
+  spec: {name: "{{name}}", description: hfl-live, template: "{\"team\": \"hfl-live\"}"}
+  change: {description: hfl-live-2}
+  drift: hfl-live-drift
+
+- kind: IdentityOidcClient
+  before:
+  - {method: POST, path: "/identity/oidc/key/{{name}}", body: {algorithm: ES256, allowed_client_ids: ["*"]}}
+  after:
+  - {method: DELETE, path: "/identity/oidc/key/{{name}}", ok: [404]}
+  replaceSample: true
+  spec: {name: "{{name}}", key: "{{name}}", redirect_uris: ["https://b.example/cb", "https://a.example/cb"], id_token_ttl: 30m, access_token_ttl: 1h}
+  change: {id_token_ttl: 45m}
+  drift: 20m
+
+- kind: IdentityOidcProvider
+  before:
+  - {method: POST, path: "/identity/oidc/scope/{{name}}", body: {template: "{}"}}
+  after:
+  - {method: DELETE, path: "/identity/oidc/scope/{{name}}", ok: [404]}
+  replaceSample: true
+  spec: {name: "{{name}}", issuer: "https://hfl-live.example:8200", allowed_client_ids: [hfl-live-b, hfl-live-a], scopes_supported: ["{{name}}"]}
+  change: {allowed_client_ids: [hfl-live-c]}
+  drift: [hfl-live-drift]
+
+- kind: IdentityOidcRole
+  before:
+  - {method: POST, path: "/identity/oidc/key/{{name}}", body: {algorithm: ES256, allowed_client_ids: ["*"]}}
+  after:
+  - {method: DELETE, path: "/identity/oidc/key/{{name}}", ok: [404]}
+  replaceSample: true
+  spec: {name: "{{name}}", key: "{{name}}", template: "{}", ttl: 1h}
+  change: {ttl: 2h}
+  drift: 3h
+
+- kind: DatabaseSecretBackendConnection
+  before:
+  - {method: POST, path: "/sys/mounts/{{name}}-db", body: {type: database}}
+  after:
+  - {method: DELETE, path: "/sys/mounts/{{name}}-db", ok: [404]}
+  replaceSample: true
+  # verify_connection: false stores a connection without opening it.
+  spec:
+    databaseMountPath: "{{name}}-db"
+    name: "{{name}}"
+    plugin_name: postgresql-database-plugin
+    verify_connection: false
+    allowed_roles: [hfl-live-b, hfl-live-a]
+    connection_details: {connection_url: "postgresql://db.example:5432/app", username: hfl-live, password: hfl-live-not-a-secret, max_open_connections: 5}
+  change:
+    connection_details: {connection_url: "postgresql://db-2.example:5432/app", username: hfl-live, password: hfl-live-not-a-secret, max_open_connections: 5}
+  drift: {connection_url: "postgresql://drift.example:5432/app", username: hfl-live}
+  driftFull: true                  # a write names the plugin
+
+- kind: DatabaseSecretBackendRole
+  before:
+  - {method: POST, path: "/sys/mounts/{{name}}-db", body: {type: database}}
+  after:
+  - {method: DELETE, path: "/sys/mounts/{{name}}-db", ok: [404]}
+  replaceSample: true
+  # Vault opens the connection only when it issues credentials.
+  spec:
+    databaseMountPath: "{{name}}-db"
+    name: "{{name}}"
+    db_name: hfl-live
+    creation_statements: ["CREATE ROLE \"hfl-live\"", "GRANT SELECT ON app TO \"hfl-live\""]
+    default_ttl: 1h
+    max_ttl: 24h
+  change: {default_ttl: 2h}
+  drift: 3h
+
+- {kind: DatabaseSecretBackendStaticRole, skip: "needs a real database: creating a static role sets the password of the database user it adopts (on the dev server: 500, cannot connect)"}
+
+- kind: GithubAuthBackend
+  before:
+  - {method: POST, path: "/sys/auth/{{name}}-github", body: {type: github}}
+  after:
+  - {method: DELETE, path: "/sys/auth/{{name}}-github", ok: [404]}
+  replaceSample: true
+  # With organization_id set, Vault does not ask GitHub for it.
+  spec: {githubMountPath: "{{name}}-github", organization: hfl-live-example, organization_id: 1, base_url: "https://ghe.example/api/v3/", token_policies: [hfl-live-b, hfl-live-a], token_ttl: 1h}
+  change: {token_ttl: 2h}
+  drift: 3h
+  driftFull: true                  # a write without the organization is refused
+
+- kind: GithubTeam
+  before:
+  - {method: POST, path: "/sys/auth/{{name}}-github", body: {type: github}}
+  after:
+  - {method: DELETE, path: "/sys/auth/{{name}}-github", ok: [404]}
+  replaceSample: true
+  spec: {githubMountPath: "{{name}}-github", key: hfl-live, value: "hfl-live-b,hfl-live-a"}
+  change: {value: hfl-live-c}
+  drift: hfl-live-drift
+
+- kind: GithubUser
+  before:
+  - {method: POST, path: "/sys/auth/{{name}}-github", body: {type: github}}
+  after:
+  - {method: DELETE, path: "/sys/auth/{{name}}-github", ok: [404]}
+  replaceSample: true
+  spec: {githubMountPath: "{{name}}-github", key: hfl-live, value: "hfl-live-b,hfl-live-a"}
+  change: {value: hfl-live-c}
+  drift: hfl-live-drift

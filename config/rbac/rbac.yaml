@@ -180,14 +180,23 @@ rules:
   verbs: [update]
 - apiGroups: [database.vault.hfl.dev]
   resources:
+  - databasesecretbackendconnections
+  - databasesecretbackendroles
+  - databasesecretbackendstaticroles
   - databasesecretsmounts
   verbs: [get, list, watch, update, patch]
 - apiGroups: [database.vault.hfl.dev]
   resources:
+  - databasesecretbackendconnections/status
+  - databasesecretbackendroles/status
+  - databasesecretbackendstaticroles/status
   - databasesecretsmounts/status
   verbs: [get, update, patch]
 - apiGroups: [database.vault.hfl.dev]
   resources:
+  - databasesecretbackendconnections/finalizers
+  - databasesecretbackendroles/finalizers
+  - databasesecretbackendstaticroles/finalizers
   - databasesecretsmounts/finalizers
   verbs: [update]
 - apiGroups: [egp.vault.hfl.dev]
@@ -241,42 +250,93 @@ rules:
   resources:
   - genericendpoints/finalizers
   verbs: [update]
+- apiGroups: [github.vault.hfl.dev]
+  resources:
+  - githubauthbackends
+  - githubteams
+  - githubusers
+  verbs: [get, list, watch, update, patch]
+- apiGroups: [github.vault.hfl.dev]
+  resources:
+  - githubauthbackends/status
+  - githubteams/status
+  - githubusers/status
+  verbs: [get, update, patch]
+- apiGroups: [github.vault.hfl.dev]
+  resources:
+  - githubauthbackends/finalizers
+  - githubteams/finalizers
+  - githubusers/finalizers
+  verbs: [update]
 - apiGroups: [identity.vault.hfl.dev]
   resources:
+  - identityentities
+  - identityentityaliases
   - identityentityassignments
+  - identitygroupaliases
   - identitygroupassignments
+  - identitygroups
   - identitymfaduos
   - identitymfaloginenforcements
   - identitymfaoktas
   - identitymfapingids
   - identitymfatotps
+  - identityoidcassignments
+  - identityoidcclients
   - identityoidckeyallowedclientids
+  - identityoidckeys
+  - identityoidcproviders
+  - identityoidcroles
+  - identityoidcs
+  - identityoidcscopes
   - identitytpmgroups
   - identitytpms
   verbs: [get, list, watch, update, patch]
 - apiGroups: [identity.vault.hfl.dev]
   resources:
+  - identityentities/status
+  - identityentityaliases/status
   - identityentityassignments/status
+  - identitygroupaliases/status
   - identitygroupassignments/status
+  - identitygroups/status
   - identitymfaduos/status
   - identitymfaloginenforcements/status
   - identitymfaoktas/status
   - identitymfapingids/status
   - identitymfatotps/status
+  - identityoidcassignments/status
+  - identityoidcclients/status
   - identityoidckeyallowedclientids/status
+  - identityoidckeys/status
+  - identityoidcproviders/status
+  - identityoidcroles/status
+  - identityoidcs/status
+  - identityoidcscopes/status
   - identitytpmgroups/status
   - identitytpms/status
   verbs: [get, update, patch]
 - apiGroups: [identity.vault.hfl.dev]
   resources:
+  - identityentities/finalizers
+  - identityentityaliases/finalizers
   - identityentityassignments/finalizers
+  - identitygroupaliases/finalizers
   - identitygroupassignments/finalizers
+  - identitygroups/finalizers
   - identitymfaduos/finalizers
   - identitymfaloginenforcements/finalizers
   - identitymfaoktas/finalizers
   - identitymfapingids/finalizers
   - identitymfatotps/finalizers
+  - identityoidcassignments/finalizers
+  - identityoidcclients/finalizers
   - identityoidckeyallowedclientids/finalizers
+  - identityoidckeys/finalizers
+  - identityoidcproviders/finalizers
+  - identityoidcroles/finalizers
+  - identityoidcs/finalizers
+  - identityoidcscopes/finalizers
   - identitytpmgroups/finalizers
   - identitytpms/finalizers
   verbs: [update]

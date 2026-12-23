@@ -8,30 +8,40 @@ import (
 	"testing"
 )
 
-// mountKind is tested on a fake API of its own. DatabaseSecretsMount makes
-// and reads its engine at the same path, /sys/mounts/{path}, and the
-// runtime's fake answers a path from the first kind that has it. Vault has
-// one mount there, whichever kind made it, so only the fake needs this: the
-// live run and its replay test both kinds together.
-const mountKind = "Mount"
+// Kinds tested on a fake API of their own. DatabaseSecretsMount makes a mount
+// at Mount's path and connections at DatabaseSecretBackendConnection's, and
+// the runtime's fake answers a path from the first kind that has it. Vault has
+// one object there, whichever kind made it, so only the fake needs this: the
+// live run and its replay test the kinds together.
+var ownFake = map[string]bool{"Mount": true, "DatabaseSecretBackendConnection": true}
 
 // fakeAPIs splits a list of kinds (types.yaml, live.yaml) in two, every kind
-// in exactly one: all but Mount, then Mount alone.
-func fakeAPIs(t *testing.T, list []byte) (rest, mount []byte) {
+// in exactly one: all but ownFake's, then those.
+func fakeAPIs(t *testing.T, list []byte) (rest, own []byte) {
 	t.Helper()
-	start := bytes.Index(list, []byte("\nkinds:\n"))
-	at := bytes.Index(list, []byte("\n- kind: "+mountKind+"\n"))
-	if start < 0 || at < start {
-		t.Fatalf("no %s in the list of kinds", mountKind)
+	head, kinds, ok := bytes.Cut(list, []byte("\nkinds:\n"))
+	if !ok {
+		t.Fatal("no list of kinds")
 	}
-	end := len(list)
-	if n := bytes.Index(list[at+1:], []byte("\n- ")); n >= 0 {
-		end = at + 1 + n
+	found := 0
+	rest, own = append(bytes.Clone(head), "\nkinds:\n"...), append(bytes.Clone(head), "\nkinds:\n"...)
+	for i, item := range bytes.Split(append([]byte("\n"), kinds...), []byte("\n- ")) {
+		if i == 0 {
+			continue // what is above the first kind: nothing, or comments
+		}
+		item = append([]byte("- "), append(item, '\n')...)
+		name, _, _ := bytes.Cut(bytes.TrimPrefix(item, []byte("- kind: ")), []byte("\n"))
+		if ownFake[string(name)] {
+			own = append(own, item...)
+			found++
+		} else {
+			rest = append(rest, item...)
+		}
 	}
-	head := list[:start+len("\nkinds:\n")]
-	rest = append(bytes.Clone(list[:at]), list[end:]...)
-	mount = append(bytes.Clone(head), list[at+1:end]...)
-	return rest, append(mount, '\n')
+	if found != len(ownFake) {
+		t.Fatalf("%d of the %d kinds with a fake of their own are in the list", found, len(ownFake))
+	}
+	return rest, own
 }
 
 // withoutProtection drops a set kind's deletion protection, for EveryKind

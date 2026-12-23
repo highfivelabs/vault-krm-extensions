@@ -1,0 +1,131 @@
+{
+  "recorded": "2026-12-23T14:33:30Z",
+  "target": "Vault dev server 2.2.2",
+  "vars": {
+    "entityA": "4b5bb181-9e0e-e11a-0e11-df43fe604766",
+    "entityB": "1a4d2470-fc5e-a01a-1508-1d4b68b4dbf8"
+  },
+  "interactions": [
+    {
+      "method": "POST",
+      "path": "/identity/oidc/scope/{{name}}",
+      "body": "{\"template\":\"{}\"}",
+      "status": 204,
+      "contentType": "application/json"
+    },
+    {
+      "method": "GET",
+      "path": "/identity/oidc/provider/{{name}}",
+      "status": 404,
+      "contentType": "application/json",
+      "response": "{\"errors\":[]}\n"
+    },
+    {
+      "method": "POST",
+      "path": "/identity/oidc/provider/{{name}}",
+      "body": "{\"allowed_client_ids\":[\"hfl-live-b\",\"hfl-live-a\"],\"issuer\":\"https://hfl-live.example:8200\",\"scopes_supported\":[\"{{name}}\"]}",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"request_id\":\"68919921-6ffb-f7a8-de0a-75eea20247ee\",\"lease_id\":\"\",\"renewable\":false,\"lease_duration\":0,\"data\":null,\"wrap_info\":null,\"warnings\":[\"If \\\"issuer\\\" is set explicitly, all tokens must be validated against that address, including those issued by secondary clusters. Setting issuer to \\\"\\\" will restore the default behavior of using the cluster's api_addr as the issuer.\"],\"auth\":null,\"mount_type\":\"identity\"}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/identity/oidc/provider/{{name}}",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"request_id\":\"4c6bc862-14a3-8fdd-3820-4ac92351a6b8\",\"lease_id\":\"\",\"renewable\":false,\"lease_duration\":0,\"data\":{\"allowed_client_ids\":[\"hfl-live-a\",\"hfl-live-b\"],\"issuer\":\"https://hfl-live.example:8200/v1/identity/oidc/provider/{{name}}\",\"scopes_supported\":[\"{{name}}\"]},\"wrap_info\":null,\"warnings\":null,\"auth\":null,\"mount_type\":\"identity\"}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/identity/oidc/provider/{{name}}",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"request_id\":\"87dd45dd-142c-74e3-b8ba-e40a1b40f078\",\"lease_id\":\"\",\"renewable\":false,\"lease_duration\":0,\"data\":{\"allowed_client_ids\":[\"hfl-live-a\",\"hfl-live-b\"],\"issuer\":\"https://hfl-live.example:8200/v1/identity/oidc/provider/{{name}}\",\"scopes_supported\":[\"{{name}}\"]},\"wrap_info\":null,\"warnings\":null,\"auth\":null,\"mount_type\":\"identity\"}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/identity/oidc/provider/{{name}}",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"request_id\":\"34a990a7-a45d-04f3-4d6e-e18adcef05d5\",\"lease_id\":\"\",\"renewable\":false,\"lease_duration\":0,\"data\":{\"allowed_client_ids\":[\"hfl-live-a\",\"hfl-live-b\"],\"issuer\":\"https://hfl-live.example:8200/v1/identity/oidc/provider/{{name}}\",\"scopes_supported\":[\"{{name}}\"]},\"wrap_info\":null,\"warnings\":null,\"auth\":null,\"mount_type\":\"identity\"}\n"
+    },
+    {
+      "method": "POST",
+      "path": "/identity/oidc/provider/{{name}}",
+      "body": "{\"allowed_client_ids\":[\"hfl-live-c\"],\"issuer\":\"https://hfl-live.example:8200\",\"scopes_supported\":[\"{{name}}\"]}",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"request_id\":\"eff13b86-f263-ee6e-ba1a-739a623a0bbf\",\"lease_id\":\"\",\"renewable\":false,\"lease_duration\":0,\"data\":null,\"wrap_info\":null,\"warnings\":[\"If \\\"issuer\\\" is set explicitly, all tokens must be validated against that address, including those issued by secondary clusters. Setting issuer to \\\"\\\" will restore the default behavior of using the cluster's api_addr as the issuer.\"],\"auth\":null,\"mount_type\":\"identity\"}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/identity/oidc/provider/{{name}}",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"request_id\":\"5c8f0bc8-5b23-8e6d-83cd-b068cd18ae8f\",\"lease_id\":\"\",\"renewable\":false,\"lease_duration\":0,\"data\":{\"allowed_client_ids\":[\"hfl-live-c\"],\"issuer\":\"https://hfl-live.example:8200/v1/identity/oidc/provider/{{name}}\",\"scopes_supported\":[\"{{name}}\"]},\"wrap_info\":null,\"warnings\":null,\"auth\":null,\"mount_type\":\"identity\"}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/identity/oidc/provider/{{name}}",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"request_id\":\"5de9dbc6-6344-f059-874e-92719be237f0\",\"lease_id\":\"\",\"renewable\":false,\"lease_duration\":0,\"data\":{\"allowed_client_ids\":[\"hfl-live-c\"],\"issuer\":\"https://hfl-live.example:8200/v1/identity/oidc/provider/{{name}}\",\"scopes_supported\":[\"{{name}}\"]},\"wrap_info\":null,\"warnings\":null,\"auth\":null,\"mount_type\":\"identity\"}\n"
+    },
+    {
+      "method": "POST",
+      "path": "/identity/oidc/provider/{{name}}",
+      "body": "{\"allowed_client_ids\":[\"hfl-live-drift\"]}",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"request_id\":\"700fc684-4078-0876-d620-2c759e08869b\",\"lease_id\":\"\",\"renewable\":false,\"lease_duration\":0,\"data\":null,\"wrap_info\":null,\"warnings\":[\"If \\\"issuer\\\" is set explicitly, all tokens must be validated against that address, including those issued by secondary clusters. Setting issuer to \\\"\\\" will restore the default behavior of using the cluster's api_addr as the issuer.\"],\"auth\":null,\"mount_type\":\"identity\"}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/identity/oidc/provider/{{name}}",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"request_id\":\"4e77501d-0f81-ab4d-c9c2-f15621db29e8\",\"lease_id\":\"\",\"renewable\":false,\"lease_duration\":0,\"data\":{\"allowed_client_ids\":[\"hfl-live-drift\"],\"issuer\":\"https://hfl-live.example:8200/v1/identity/oidc/provider/{{name}}\",\"scopes_supported\":[\"{{name}}\"]},\"wrap_info\":null,\"warnings\":null,\"auth\":null,\"mount_type\":\"identity\"}\n"
+    },
+    {
+      "method": "POST",
+      "path": "/identity/oidc/provider/{{name}}",
+      "body": "{\"allowed_client_ids\":[\"hfl-live-c\"],\"issuer\":\"https://hfl-live.example:8200\",\"scopes_supported\":[\"{{name}}\"]}",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"request_id\":\"a9828371-5cfd-0f78-f458-b2eebd42276a\",\"lease_id\":\"\",\"renewable\":false,\"lease_duration\":0,\"data\":null,\"wrap_info\":null,\"warnings\":[\"If \\\"issuer\\\" is set explicitly, all tokens must be validated against that address, including those issued by secondary clusters. Setting issuer to \\\"\\\" will restore the default behavior of using the cluster's api_addr as the issuer.\"],\"auth\":null,\"mount_type\":\"identity\"}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/identity/oidc/provider/{{name}}",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"request_id\":\"ec369413-9a9e-a9ba-1e45-df8cbac7bb2f\",\"lease_id\":\"\",\"renewable\":false,\"lease_duration\":0,\"data\":{\"allowed_client_ids\":[\"hfl-live-c\"],\"issuer\":\"https://hfl-live.example:8200/v1/identity/oidc/provider/{{name}}\",\"scopes_supported\":[\"{{name}}\"]},\"wrap_info\":null,\"warnings\":null,\"auth\":null,\"mount_type\":\"identity\"}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/identity/oidc/provider/{{name}}",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"request_id\":\"538ee9bc-c319-e54a-5206-241babe88a54\",\"lease_id\":\"\",\"renewable\":false,\"lease_duration\":0,\"data\":{\"allowed_client_ids\":[\"hfl-live-c\"],\"issuer\":\"https://hfl-live.example:8200/v1/identity/oidc/provider/{{name}}\",\"scopes_supported\":[\"{{name}}\"]},\"wrap_info\":null,\"warnings\":null,\"auth\":null,\"mount_type\":\"identity\"}\n"
+    },
+    {
+      "method": "DELETE",
+      "path": "/identity/oidc/provider/{{name}}",
+      "status": 204,
+      "contentType": "application/json"
+    },
+    {
+      "method": "GET",
+      "path": "/identity/oidc/provider/{{name}}",
+      "status": 404,
+      "contentType": "application/json",
+      "response": "{\"errors\":[]}\n"
+    },
+    {
+      "method": "DELETE",
+      "path": "/identity/oidc/scope/{{name}}",
+      "status": 204,
+      "contentType": "application/json"
+    }
+  ]
+}

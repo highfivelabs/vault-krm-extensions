@@ -7,13 +7,14 @@ vault-config-operator configures auth methods, secret engines, policies and
 identity, and Bank-Vaults' operator runs Vault and applies a config file.
 
 By the numbers: `hashicorp/vault` is the #13 Terraform provider by downloads
-(1,004,945,885); version 5.14.0 has 222 resources. The **149 kinds** here
-stand in for **143** of them. Eleven of the kinds manage settings directly
+(1,004,945,885); version 5.14.0 has 222 resources. The **166 kinds** here
+stand in for **160** of them. Eleven of the kinds manage settings directly
 from the Vault API.
 
-**Next to vault-config-operator.** 16 of the 143 are types that operator
-covers too: mounts, auth methods, audit devices, policies, AppRole,
-Kubernetes and JWT roles, PKI roles and URLs, Transit keys and quotas. These
+**Next to vault-config-operator.** 33 of the 160 are types that operator
+covers too: mounts, auth methods, audit devices, policies, identity, AppRole,
+Kubernetes, JWT and GitHub logins, PKI roles and URLs, databases, Transit keys
+and quotas. These
 kinds reach Vault through a Connection in the object's own namespace, so one
 manager can serve several Vaults; that operator takes its Vault address from
 its deployment. Manage each Vault object with one of the two, never both:
@@ -21,7 +22,7 @@ each would undo the other's changes.
 
 **Limits.** Actions Terraform models as resources (issuing or signing a certificate, logging in, rotating a key) are not desired state and are left out. A kind writes under a mount; create the mount first with a `Mount` or an `AuthBackend`. Where a Terraform "backend" resource also enables the mount (`vault_kmip_secret_backend`, `vault_saml_auth_backend`, `vault_os_secret_backend`, `vault_alicloud_secret_backend`, `vault_gcpkms_secret_backend`, `vault_kv_secret_backend_v2`), its kind is the engine's or method's configuration only. Many kinds are for Vault Enterprise (Sentinel policies, control groups, managed keys, the legacy sys/mfa methods, Transform, KMIP, Key Management, secrets sync, SAML, SPIFFE, TPM, SCEP, EST/CMPv2, OS, PKI External CA, Agent Registry): they are fake-tested only, since the live tests run the open-source server.
 
-**Readiness: 68 of 149 kinds also proven against the real API** (Vault 2.2.2,
+**Readiness: 84 of 166 kinds also proven against the real API** (Vault 2.2.2,
 open source, dev mode); the others are `fake`. Every kind passes create, update, drift repair and
 delete against a fake built from the same descriptors (`TestEveryKindOnFake`).
 The kinds in `hack/live/live.yaml` run the same steps against a real Vault
@@ -30,6 +31,7 @@ holds each one's last result, and `zz_generated.report.md` marks those that
 passed `live`. The sandbox also runs OpenLDAP
 and a second Vault on Raft storage for the kinds that need them. The skips in
 `live.yaml` give the reason for each unavailable case. Nearly all are Vault Enterprise; the rest need a real
+database (DatabaseSecretBackendStaticRole), a real
 cloud account (GcpSecretImpersonatedAccount, GcpkmsSecretBackendKey and the AWS and Azure
 static roles) or a wrapped key no live step can compute. IdentityMfaPingid skips the drift step: a read returns
 nothing its spec sets.
@@ -159,6 +161,21 @@ or name. User lockout settings
 are not fields of `AuthBackend`: Vault takes them in one form and answers
 them in another.
 
+`IdentityEntity` and `IdentityGroup` are named by their Vault name, and take
+over one that has it already. Deleting the object waits for the same
+annotation: a deleted entity or group loses its aliases and its ID. So does
+`DatabaseSecretBackendConnection`: Vault may hold the only copy of its
+password. Where an
+`IdentityEntityAssignment` or `IdentityGroupAssignment` manages its policies
+or members, leave those fields unset. `IdentityOidcClient` never shows its client
+secret: name a Secret in `spec.writeSecretRef` to receive it.
+`DatabaseSecretBackendConnection` manages one connection on a mount that
+exists and applies every change to it. Before Vault rotates its root
+password, remove the password's `secretRefs` entry: every write sends it, a
+drift repair included. `DatabaseSecretsMount` makes the mount
+and removes any connection it does not list, so use one or the other on a
+mount.
+
 `QuotaRateLimit` with no `path` limits every request to Vault, this
 manager's included.
 
@@ -188,20 +205,37 @@ manager's included.
 | `config.vault.hfl.dev/v1alpha1` `ConfigUiCustomMessage` | `vault_config_ui_custom_message` | crud | `GET /sys/config/ui/custom-messages/{id}` |
 | `config.vault.hfl.dev/v1alpha1` `ConfigUiDefaultAuth` | `vault_config_ui_default_auth` | upsert | `GET /sys/config/ui/login/default-auth/{name}` |
 | `config.vault.hfl.dev/v1alpha1` `ConfigUiHeader` | `vault_config_ui_header` | upsert | `GET /sys/config/ui/headers/{header}` |
+| `database.vault.hfl.dev/v1alpha1` `DatabaseSecretBackendConnection` | `vault_database_secret_backend_connection` | upsert | `GET /{database_mount_path}/config/{name}` |
+| `database.vault.hfl.dev/v1alpha1` `DatabaseSecretBackendRole` | `vault_database_secret_backend_role` | upsert | `GET /{database_mount_path}/roles/{name}` |
+| `database.vault.hfl.dev/v1alpha1` `DatabaseSecretBackendStaticRole` | `vault_database_secret_backend_static_role` | upsert | `GET /{database_mount_path}/static-roles/{name}` |
 | `database.vault.hfl.dev/v1alpha1` `DatabaseSecretsMount` | `vault_database_secrets_mount` | set | `GET /{path}/config` |
 | `egp.vault.hfl.dev/v1alpha1` `EgpPolicy` | `vault_egp_policy` | upsert | `GET /sys/policies/egp/{name}` |
 | `gcp.vault.hfl.dev/v1alpha1` `GcpSecretImpersonatedAccount` | `vault_gcp_secret_impersonated_account` | upsert | `GET /{gcp_mount_path}/impersonated-account/{name}` |
 | `gcpkms.vault.hfl.dev/v1alpha1` `GcpkmsSecretBackend` | `vault_gcpkms_secret_backend` | upsert | `GET /{gcpkms_mount_path}/config` |
 | `gcpkms.vault.hfl.dev/v1alpha1` `GcpkmsSecretBackendKey` | `vault_gcpkms_secret_backend_key` | upsert | `GET /{gcpkms_mount_path}/keys/{key}` |
 | `generic.vault.hfl.dev/v1alpha1` `GenericEndpoint` | `vault_generic_endpoint` | upsert | `GET /{+path}` |
+| `github.vault.hfl.dev/v1alpha1` `GithubAuthBackend` | `vault_github_auth_backend` | settings | `GET /auth/{github_mount_path}/config` |
+| `github.vault.hfl.dev/v1alpha1` `GithubTeam` | `vault_github_team` | upsert | `GET /auth/{github_mount_path}/map/teams/{key}` |
+| `github.vault.hfl.dev/v1alpha1` `GithubUser` | `vault_github_user` | upsert | `GET /auth/{github_mount_path}/map/users/{key}` |
+| `identity.vault.hfl.dev/v1alpha1` `IdentityEntity` | `vault_identity_entity` | upsert | `GET /identity/entity/name/{name}` |
+| `identity.vault.hfl.dev/v1alpha1` `IdentityEntityAlias` | `vault_identity_entity_alias` | crud | `GET /identity/entity-alias/id/{id}` |
 | `identity.vault.hfl.dev/v1alpha1` `IdentityEntityAssignment` | `vault_identity_entity_policies` | settings | `GET /identity/entity/id/{entity_id}` |
+| `identity.vault.hfl.dev/v1alpha1` `IdentityGroup` | `vault_identity_group` | upsert | `GET /identity/group/name/{name}` |
+| `identity.vault.hfl.dev/v1alpha1` `IdentityGroupAlias` | `vault_identity_group_alias` | crud | `GET /identity/group-alias/id/{id}` |
 | `identity.vault.hfl.dev/v1alpha1` `IdentityGroupAssignment` | `vault_identity_group_member_entity_ids`, `vault_identity_group_member_group_ids`, `vault_identity_group_policies` | settings | `GET /identity/group/id/{group_id}` |
 | `identity.vault.hfl.dev/v1alpha1` `IdentityMfaDuo` | `vault_identity_mfa_duo` | crud | `GET /identity/mfa/method/duo/{method_id}` |
 | `identity.vault.hfl.dev/v1alpha1` `IdentityMfaLoginEnforcement` | `vault_identity_mfa_login_enforcement` | upsert | `GET /identity/mfa/login-enforcement/{name}` |
 | `identity.vault.hfl.dev/v1alpha1` `IdentityMfaOkta` | `vault_identity_mfa_okta` | crud | `GET /identity/mfa/method/okta/{method_id}` |
 | `identity.vault.hfl.dev/v1alpha1` `IdentityMfaPingid` | `vault_identity_mfa_pingid` | crud | `GET /identity/mfa/method/pingid/{method_id}` |
 | `identity.vault.hfl.dev/v1alpha1` `IdentityMfaTotp` | `vault_identity_mfa_totp` | crud | `GET /identity/mfa/method/totp/{method_id}` |
+| `identity.vault.hfl.dev/v1alpha1` `IdentityOidc` | `vault_identity_oidc` | settings | `GET /identity/oidc/config` |
+| `identity.vault.hfl.dev/v1alpha1` `IdentityOidcAssignment` | `vault_identity_oidc_assignment` | upsert | `GET /identity/oidc/assignment/{name}` |
+| `identity.vault.hfl.dev/v1alpha1` `IdentityOidcClient` | `vault_identity_oidc_client` | upsert | `GET /identity/oidc/client/{name}` |
+| `identity.vault.hfl.dev/v1alpha1` `IdentityOidcKey` | `vault_identity_oidc_key` | upsert | `GET /identity/oidc/key/{name}` |
 | `identity.vault.hfl.dev/v1alpha1` `IdentityOidcKeyAllowedClientId` | `vault_identity_oidc_key_allowed_client_id` | upsert | `GET /identity/oidc/key/{name}` |
+| `identity.vault.hfl.dev/v1alpha1` `IdentityOidcProvider` | `vault_identity_oidc_provider` | upsert | `GET /identity/oidc/provider/{name}` |
+| `identity.vault.hfl.dev/v1alpha1` `IdentityOidcRole` | `vault_identity_oidc_role` | upsert | `GET /identity/oidc/role/{name}` |
+| `identity.vault.hfl.dev/v1alpha1` `IdentityOidcScope` | `vault_identity_oidc_scope` | upsert | `GET /identity/oidc/scope/{name}` |
 | `identity.vault.hfl.dev/v1alpha1` `IdentityTpm` | `vault_identity_tpm` | upsert | `GET /identity/tpm/name/{name}` |
 | `identity.vault.hfl.dev/v1alpha1` `IdentityTpmGroup` | `vault_identity_tpm_group` | crud | `GET /identity/tpmgroup/id/{id}` |
 | `jwt.vault.hfl.dev/v1alpha1` `JwtAuthBackend` | `vault_jwt_auth_backend` | settings | `GET /auth/{jwt_mount_path}/config` |
@@ -317,7 +351,7 @@ manager's included.
 ## Not covered
 
 <!-- BEGIN generated: not covered (krmgen.py, from vendor.yaml hardBlocks and draftNotes) -->
-13 of the 156 Terraform gap types have no kind: 13 are not built (`hardBlocks` in `hack/gen/vendor.yaml`).
+13 of the 173 Terraform gap types have no kind: 13 are not built (`hardBlocks` in `hack/gen/vendor.yaml`).
 
 | Terraform | Status | Why |
 | --- | --- | --- |

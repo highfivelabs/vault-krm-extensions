@@ -1,0 +1,130 @@
+{
+  "recorded": "2026-12-23T14:26:40Z",
+  "target": "Vault dev server 2.2.2",
+  "vars": {
+    "accessor": "auth_userpass_3ba6f9bd",
+    "entity": "d0a13945-6ada-aee8-fb45-3c596e544c4c",
+    "entityA": "6fd19b41-5efd-95e6-f630-df8dfa326885",
+    "entityB": "4ee6cacf-f084-9972-5049-4ebcb74d8642",
+    "group": "52dbe208-6951-8177-434e-6ef98d482e88"
+  },
+  "interactions": [
+    {
+      "method": "POST",
+      "path": "/identity/oidc/key/{{name}}",
+      "body": "{\"algorithm\":\"ES256\",\"allowed_client_ids\":[\"*\"]}",
+      "status": 204,
+      "contentType": "application/json"
+    },
+    {
+      "method": "GET",
+      "path": "/identity/oidc/client/{{name}}",
+      "status": 404,
+      "contentType": "application/json",
+      "response": "{\"errors\":[]}\n"
+    },
+    {
+      "method": "POST",
+      "path": "/identity/oidc/client/{{name}}",
+      "body": "{\"access_token_ttl\":\"1h\",\"id_token_ttl\":\"30m\",\"key\":\"{{name}}\",\"redirect_uris\":[\"https://b.example/cb\",\"https://a.example/cb\"]}",
+      "status": 204,
+      "contentType": "application/json"
+    },
+    {
+      "method": "GET",
+      "path": "/identity/oidc/client/{{name}}",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"auth\":null,\"data\":{\"access_token_ttl\":3600,\"assignments\":[],\"client_id\":\"0HwZXd8WLeP5cWqMcWgVnq2aoQrs7nvV\",\"client_secret\":\"{{redacted}}\",\"client_type\":\"confidential\",\"id_token_ttl\":1800,\"key\":\"{{name}}\",\"redirect_uris\":[\"https://a.example/cb\",\"https://b.example/cb\"]},\"lease_duration\":0,\"lease_id\":\"\",\"mount_type\":\"identity\",\"renewable\":false,\"request_id\":\"75c4c6c4-71c5-7513-dc96-88615b912ad7\",\"warnings\":null,\"wrap_info\":null}"
+    },
+    {
+      "method": "GET",
+      "path": "/identity/oidc/client/{{name}}",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"auth\":null,\"data\":{\"access_token_ttl\":3600,\"assignments\":[],\"client_id\":\"0HwZXd8WLeP5cWqMcWgVnq2aoQrs7nvV\",\"client_secret\":\"{{redacted}}\",\"client_type\":\"confidential\",\"id_token_ttl\":1800,\"key\":\"{{name}}\",\"redirect_uris\":[\"https://a.example/cb\",\"https://b.example/cb\"]},\"lease_duration\":0,\"lease_id\":\"\",\"mount_type\":\"identity\",\"renewable\":false,\"request_id\":\"c418527e-6d22-2836-0b11-c7856931de37\",\"warnings\":null,\"wrap_info\":null}"
+    },
+    {
+      "method": "GET",
+      "path": "/identity/oidc/client/{{name}}",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"auth\":null,\"data\":{\"access_token_ttl\":3600,\"assignments\":[],\"client_id\":\"0HwZXd8WLeP5cWqMcWgVnq2aoQrs7nvV\",\"client_secret\":\"{{redacted}}\",\"client_type\":\"confidential\",\"id_token_ttl\":1800,\"key\":\"{{name}}\",\"redirect_uris\":[\"https://a.example/cb\",\"https://b.example/cb\"]},\"lease_duration\":0,\"lease_id\":\"\",\"mount_type\":\"identity\",\"renewable\":false,\"request_id\":\"782f1a0b-e282-d81d-9932-2358ca8413ab\",\"warnings\":null,\"wrap_info\":null}"
+    },
+    {
+      "method": "POST",
+      "path": "/identity/oidc/client/{{name}}",
+      "body": "{\"access_token_ttl\":\"1h\",\"id_token_ttl\":\"45m\",\"key\":\"{{name}}\",\"redirect_uris\":[\"https://b.example/cb\",\"https://a.example/cb\"]}",
+      "status": 204,
+      "contentType": "application/json"
+    },
+    {
+      "method": "GET",
+      "path": "/identity/oidc/client/{{name}}",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"auth\":null,\"data\":{\"access_token_ttl\":3600,\"assignments\":[],\"client_id\":\"0HwZXd8WLeP5cWqMcWgVnq2aoQrs7nvV\",\"client_secret\":\"{{redacted}}\",\"client_type\":\"confidential\",\"id_token_ttl\":2700,\"key\":\"{{name}}\",\"redirect_uris\":[\"https://a.example/cb\",\"https://b.example/cb\"]},\"lease_duration\":0,\"lease_id\":\"\",\"mount_type\":\"identity\",\"renewable\":false,\"request_id\":\"9e4b0551-ca74-e91a-e488-bd3ee466cd47\",\"warnings\":null,\"wrap_info\":null}"
+    },
+    {
+      "method": "GET",
+      "path": "/identity/oidc/client/{{name}}",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"auth\":null,\"data\":{\"access_token_ttl\":3600,\"assignments\":[],\"client_id\":\"0HwZXd8WLeP5cWqMcWgVnq2aoQrs7nvV\",\"client_secret\":\"{{redacted}}\",\"client_type\":\"confidential\",\"id_token_ttl\":2700,\"key\":\"{{name}}\",\"redirect_uris\":[\"https://a.example/cb\",\"https://b.example/cb\"]},\"lease_duration\":0,\"lease_id\":\"\",\"mount_type\":\"identity\",\"renewable\":false,\"request_id\":\"31bb2fcb-1c33-818a-210f-d8c0b1260f7f\",\"warnings\":null,\"wrap_info\":null}"
+    },
+    {
+      "method": "POST",
+      "path": "/identity/oidc/client/{{name}}",
+      "body": "{\"id_token_ttl\":\"20m\"}",
+      "status": 204,
+      "contentType": "application/json"
+    },
+    {
+      "method": "GET",
+      "path": "/identity/oidc/client/{{name}}",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"auth\":null,\"data\":{\"access_token_ttl\":3600,\"assignments\":[],\"client_id\":\"0HwZXd8WLeP5cWqMcWgVnq2aoQrs7nvV\",\"client_secret\":\"{{redacted}}\",\"client_type\":\"confidential\",\"id_token_ttl\":1200,\"key\":\"{{name}}\",\"redirect_uris\":[\"https://a.example/cb\",\"https://b.example/cb\"]},\"lease_duration\":0,\"lease_id\":\"\",\"mount_type\":\"identity\",\"renewable\":false,\"request_id\":\"45126cd7-92ed-b4c5-e9d6-f689058e5852\",\"warnings\":null,\"wrap_info\":null}"
+    },
+    {
+      "method": "POST",
+      "path": "/identity/oidc/client/{{name}}",
+      "body": "{\"access_token_ttl\":\"1h\",\"id_token_ttl\":\"45m\",\"key\":\"{{name}}\",\"redirect_uris\":[\"https://b.example/cb\",\"https://a.example/cb\"]}",
+      "status": 204,
+      "contentType": "application/json"
+    },
+    {
+      "method": "GET",
+      "path": "/identity/oidc/client/{{name}}",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"auth\":null,\"data\":{\"access_token_ttl\":3600,\"assignments\":[],\"client_id\":\"0HwZXd8WLeP5cWqMcWgVnq2aoQrs7nvV\",\"client_secret\":\"{{redacted}}\",\"client_type\":\"confidential\",\"id_token_ttl\":2700,\"key\":\"{{name}}\",\"redirect_uris\":[\"https://a.example/cb\",\"https://b.example/cb\"]},\"lease_duration\":0,\"lease_id\":\"\",\"mount_type\":\"identity\",\"renewable\":false,\"request_id\":\"f288af2d-edbf-60f9-69ad-ee82e1839f9c\",\"warnings\":null,\"wrap_info\":null}"
+    },
+    {
+      "method": "GET",
+      "path": "/identity/oidc/client/{{name}}",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"auth\":null,\"data\":{\"access_token_ttl\":3600,\"assignments\":[],\"client_id\":\"0HwZXd8WLeP5cWqMcWgVnq2aoQrs7nvV\",\"client_secret\":\"{{redacted}}\",\"client_type\":\"confidential\",\"id_token_ttl\":2700,\"key\":\"{{name}}\",\"redirect_uris\":[\"https://a.example/cb\",\"https://b.example/cb\"]},\"lease_duration\":0,\"lease_id\":\"\",\"mount_type\":\"identity\",\"renewable\":false,\"request_id\":\"d59a4570-68c4-0e75-8fd8-90dee72e5359\",\"warnings\":null,\"wrap_info\":null}"
+    },
+    {
+      "method": "DELETE",
+      "path": "/identity/oidc/client/{{name}}",
+      "status": 204,
+      "contentType": "application/json"
+    },
+    {
+      "method": "GET",
+      "path": "/identity/oidc/client/{{name}}",
+      "status": 404,
+      "contentType": "application/json",
+      "response": "{\"errors\":[]}\n"
+    },
+    {
+      "method": "DELETE",
+      "path": "/identity/oidc/key/{{name}}",
+      "status": 204,
+      "contentType": "application/json"
+    }
+  ]
+}

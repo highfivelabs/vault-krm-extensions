@@ -200,6 +200,36 @@
     "target": "Vault dev server 2.2.2",
     "lastPass": "2026-12-09T19:54:50Z"
   },
+  "DatabaseSecretBackendConnection.database.vault.hfl.dev": {
+    "result": "pass",
+    "steps": [
+      "create",
+      "read",
+      "update",
+      "drift",
+      "delete",
+      "gone"
+    ],
+    "run": "hfl-live-2612231435-aa5f",
+    "date": "2026-12-23T14:35:59Z",
+    "target": "Vault dev server 2.2.2",
+    "lastPass": "2026-12-23T14:35:59Z"
+  },
+  "DatabaseSecretBackendRole.database.vault.hfl.dev": {
+    "result": "pass",
+    "steps": [
+      "create",
+      "read",
+      "update",
+      "drift",
+      "delete",
+      "gone"
+    ],
+    "run": "hfl-live-2612231426-bab0",
+    "date": "2026-12-23T14:26:41Z",
+    "target": "Vault dev server 2.2.2",
+    "lastPass": "2026-12-23T14:26:41Z"
+  },
   "DatabaseSecretsMount.database.vault.hfl.dev": {
     "result": "pass",
     "steps": [
@@ -242,6 +272,80 @@
     "target": "Vault dev server 2.2.2",
     "lastPass": "2026-12-09T19:54:51Z"
   },
+  "GithubAuthBackend.github.vault.hfl.dev": {
+    "result": "pass",
+    "steps": [
+      "create",
+      "read",
+      "update",
+      "drift",
+      "delete"
+    ],
+    "run": "hfl-live-2612231433-1dbc",
+    "date": "2026-12-23T14:33:30Z",
+    "target": "Vault dev server 2.2.2",
+    "lastPass": "2026-12-23T14:33:30Z"
+  },
+  "GithubTeam.github.vault.hfl.dev": {
+    "result": "pass",
+    "steps": [
+      "create",
+      "read",
+      "update",
+      "drift",
+      "delete",
+      "gone"
+    ],
+    "run": "hfl-live-2612231426-bab0",
+    "date": "2026-12-23T14:26:41Z",
+    "target": "Vault dev server 2.2.2",
+    "lastPass": "2026-12-23T14:26:41Z"
+  },
+  "GithubUser.github.vault.hfl.dev": {
+    "result": "pass",
+    "steps": [
+      "create",
+      "read",
+      "update",
+      "drift",
+      "delete",
+      "gone"
+    ],
+    "run": "hfl-live-2612231426-bab0",
+    "date": "2026-12-23T14:26:41Z",
+    "target": "Vault dev server 2.2.2",
+    "lastPass": "2026-12-23T14:26:41Z"
+  },
+  "IdentityEntity.identity.vault.hfl.dev": {
+    "result": "pass",
+    "steps": [
+      "create",
+      "read",
+      "update",
+      "drift",
+      "delete",
+      "gone"
+    ],
+    "run": "hfl-live-2612231433-1dbc",
+    "date": "2026-12-23T14:33:30Z",
+    "target": "Vault dev server 2.2.2",
+    "lastPass": "2026-12-23T14:33:30Z"
+  },
+  "IdentityEntityAlias.identity.vault.hfl.dev": {
+    "result": "pass",
+    "steps": [
+      "create",
+      "read",
+      "update",
+      "drift",
+      "delete",
+      "gone"
+    ],
+    "run": "hfl-live-2612231435-aa5f",
+    "date": "2026-12-23T14:35:59Z",
+    "target": "Vault dev server 2.2.2",
+    "lastPass": "2026-12-23T14:35:59Z"
+  },
   "IdentityEntityAssignment.identity.vault.hfl.dev": {
     "result": "pass",
     "steps": [
@@ -255,6 +359,36 @@
     "date": "2026-12-09T19:54:51Z",
     "target": "Vault dev server 2.2.2",
     "lastPass": "2026-12-09T19:54:51Z"
+  },
+  "IdentityGroup.identity.vault.hfl.dev": {
+    "result": "pass",
+    "steps": [
+      "create",
+      "read",
+      "update",
+      "drift",
+      "delete",
+      "gone"
+    ],
+    "run": "hfl-live-2612231433-1dbc",
+    "date": "2026-12-23T14:33:30Z",
+    "target": "Vault dev server 2.2.2",
+    "lastPass": "2026-12-23T14:33:30Z"
+  },
+  "IdentityGroupAlias.identity.vault.hfl.dev": {
+    "result": "pass",
+    "steps": [
+      "create",
+      "read",
+      "update",
+      "drift",
+      "delete",
+      "gone"
+    ],
+    "run": "hfl-live-2612231426-bab0",
+    "date": "2026-12-23T14:26:40Z",
+    "target": "Vault dev server 2.2.2",
+    "lastPass": "2026-12-23T14:26:40Z"
   },
   "IdentityGroupAssignment.identity.vault.hfl.dev": {
     "result": "pass",
@@ -344,6 +478,65 @@
     "target": "Vault dev server 2.2.2",
     "lastPass": "2026-12-09T19:54:50Z"
   },
+  "IdentityOidc.identity.vault.hfl.dev": {
+    "result": "pass",
+    "steps": [
+      "create",
+      "read",
+      "update",
+      "drift",
+      "delete"
+    ],
+    "run": "hfl-live-2612231426-bab0",
+    "date": "2026-12-23T14:26:40Z",
+    "target": "Vault dev server 2.2.2",
+    "lastPass": "2026-12-23T14:26:40Z"
+  },
+  "IdentityOidcAssignment.identity.vault.hfl.dev": {
+    "result": "pass",
+    "steps": [
+      "create",
+      "read",
+      "update",
+      "drift",
+      "delete",
+      "gone"
+    ],
+    "run": "hfl-live-2612231426-bab0",
+    "date": "2026-12-23T14:26:40Z",
+    "target": "Vault dev server 2.2.2",
+    "lastPass": "2026-12-23T14:26:40Z"
+  },
+  "IdentityOidcClient.identity.vault.hfl.dev": {
+    "result": "pass",
+    "steps": [
+      "create",
+      "read",
+      "update",
+      "drift",
+      "delete",
+      "gone"
+    ],
+    "run": "hfl-live-2612231426-bab0",
+    "date": "2026-12-23T14:26:40Z",
+    "target": "Vault dev server 2.2.2",
+    "lastPass": "2026-12-23T14:26:40Z"
+  },
+  "IdentityOidcKey.identity.vault.hfl.dev": {
+    "result": "pass",
+    "steps": [
+      "create",
+      "read",
+      "update",
+      "drift",
+      "delete",
+      "gone"
+    ],
+    "run": "hfl-live-2612231426-bab0",
+    "date": "2026-12-23T14:26:40Z",
+    "target": "Vault dev server 2.2.2",
+    "lastPass": "2026-12-23T14:26:40Z"
+  },
   "IdentityOidcKeyAllowedClientId.identity.vault.hfl.dev": {
     "result": "pass",
     "steps": [
@@ -356,6 +549,51 @@
     "date": "2026-12-09T19:54:51Z",
     "target": "Vault dev server 2.2.2",
     "lastPass": "2026-12-09T19:54:51Z"
+  },
+  "IdentityOidcProvider.identity.vault.hfl.dev": {
+    "result": "pass",
+    "steps": [
+      "create",
+      "read",
+      "update",
+      "drift",
+      "delete",
+      "gone"
+    ],
+    "run": "hfl-live-2612231433-1dbc",
+    "date": "2026-12-23T14:33:30Z",
+    "target": "Vault dev server 2.2.2",
+    "lastPass": "2026-12-23T14:33:30Z"
+  },
+  "IdentityOidcRole.identity.vault.hfl.dev": {
+    "result": "pass",
+    "steps": [
+      "create",
+      "read",
+      "update",
+      "drift",
+      "delete",
+      "gone"
+    ],
+    "run": "hfl-live-2612231426-bab0",
+    "date": "2026-12-23T14:26:40Z",
+    "target": "Vault dev server 2.2.2",
+    "lastPass": "2026-12-23T14:26:40Z"
+  },
+  "IdentityOidcScope.identity.vault.hfl.dev": {
+    "result": "pass",
+    "steps": [
+      "create",
+      "read",
+      "update",
+      "drift",
+      "delete",
+      "gone"
+    ],
+    "run": "hfl-live-2612231426-bab0",
+    "date": "2026-12-23T14:26:40Z",
+    "target": "Vault dev server 2.2.2",
+    "lastPass": "2026-12-23T14:26:40Z"
   },
   "JwtAuthBackend.jwt.vault.hfl.dev": {
     "result": "pass",

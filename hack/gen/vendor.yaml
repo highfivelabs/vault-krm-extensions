@@ -98,6 +98,8 @@ overrides:
     vault_kv_secret: /{kv_v1_mount_path}/{path}
     # /sys/policy/{name} is the older path to the same policies.
     vault_policy: /sys/policies/acl/{name}
+    vault_identity_oidc: /identity/oidc/config
+    vault_identity_oidc_client: /identity/oidc/client/{name}
     # supplement/sys.yaml
     vault_config_control_group: /sys/config/control-group
     vault_config_group_policy_application: /sys/config/group-policy-application
@@ -261,9 +263,17 @@ overrides:
     /auth/{tpm_mount_path}/role/{name}: *role
     /identity/entity/id/{entity_id}: *user
     /identity/group/id/{group_id}: *user
+    /identity/oidc/assignment/{name}: {entity_ids: unordered, group_ids: unordered}
+    /identity/oidc/client/{name}: {redirect_uris: unordered, assignments: unordered}
+    /identity/oidc/key/{name}: {allowed_client_ids: unordered}
+    /identity/oidc/provider/{name}: {allowed_client_ids: unordered, scopes_supported: unordered}
+    /auth/{github_mount_path}/config: *role
   # Fields a read does not give back as written (not compared; written once
   # each time the spec changes). Checked against each plugin's read handler.
   writeOnly:
+    # Read back with the provider's path added.
+    /identity/oidc/provider/{name}: [issuer]
+    /{database_mount_path}/static-roles/{name}: [skip_import_rotation]
     /auth/{cert_mount_path}/crls/{name}: [crl]
     # Never returned (Terraform's secret_key_wo / credentials_wo).
     /{alicloud_mount_path}/config: [secret_key]
@@ -279,6 +289,9 @@ overrides:
   keepSlashes:
     /{kv_v2_mount_path}/metadata/{path}: [path]
   extraFields:
+    # In Vault's API docs, not its OpenAPI document.
+    /{database_mount_path}/static-roles/{name}:
+      skip_import_rotation: {type: boolean}
     /auth/{approle_mount_path}/role/{role_name}/role-id:
       role_id: {type: string, minLength: 1, required: true, example: example-role-id}
     # Target retention only. The client counting policy is set separately.
@@ -425,8 +438,14 @@ overrides:
   # A generated root CA's ID is its issuer's.
   idFrom:
     /{pki_mount_path}/issuer/{issuer_ref}: issuer_id
-  # Answered once, by the create: an EAB's key.
+  # A GitHub team or user with no policies mapped: 200 and no key, not 404.
+  absent:
+    /auth/{github_mount_path}/map/teams/{key}: &unmapped {key: null}
+    /auth/{github_mount_path}/map/users/{key}: *unmapped
+  # Answered once, by the create: an EAB's key. An OIDC client's secret is in
+  # every read of it.
   secretOutputs:
+    /identity/oidc/client/{name}: [client_secret]
     /auth/{approle_mount_path}/role/{role_name}/role-id: [role_id]
     /{pki_mount_path}/eab/{key_id}: [key]
 # Terraform gap types no kind will cover, and why: no draft kind is made for them
@@ -500,6 +519,54 @@ describe:
     spec.disable_local_ca_jwt: Set true where Vault runs outside the cluster it checks tokens with; otherwise Vault reads its own pod's certificate and token.
   ApproleAuthBackendRole:
     spec.role_id: Vault does not return it with the role, so a change made elsewhere is not seen here. ApproleAuthBackendRoleId manages it with drift repair.
+  IdentityEntity:
+    spec.name: The entity's name. An object for a name Vault already has takes that entity over and brings it in line with the spec. Vault makes the ID (status.atProvider.id).
+    spec.policies: Leave unset where an IdentityEntityAssignment manages the entity's policies; two objects with different lists would undo each other.
+  IdentityEntityAlias:
+    spec.name: The login's name in the auth method (a username, a role ID). To manage an alias Vault already has (one is made at a first login), put its ID in the annotation krm.hfl.dev/adopt-id.
+    spec.canonical_id: ID of the entity the alias belongs to (an IdentityEntity's status.atProvider.id).
+    spec.mount_accessor: Accessor of the auth method (an AuthBackend's status.atProvider.accessor).
+  IdentityGroup:
+    spec.name: The group's name. An object for a name Vault already has takes that group over and brings it in line with the spec. Vault makes the ID (status.atProvider.id).
+    spec.policies: Leave unset where an IdentityGroupAssignment manages them; two objects with different lists would undo each other.
+    spec.member_entity_ids: Leave unset where an IdentityGroupAssignment manages them.
+    spec.member_group_ids: Leave unset where an IdentityGroupAssignment manages them.
+    spec.type: internal (members listed here) or external (members from a group alias). Fixed once the group exists.
+  IdentityGroupAlias:
+    spec.name: The group's name in the auth method or identity provider.
+    spec.canonical_id: ID of the external group the alias belongs to (an IdentityGroup's status.atProvider.id).
+    spec.mount_accessor: Accessor of the auth method (an AuthBackend's status.atProvider.accessor).
+  IdentityOidcClient:
+    spec.name: The client's name. Vault makes its client_id (in the status) and, for a confidential client, its client_secret, which goes only to the Secret spec.writeSecretRef names.
+    spec.client_type: confidential (the default) or public. Fixed once the client exists.
+    spec.key: Fixed once the client exists.
+  IdentityOidcKey:
+    spec.allowed_client_ids: Every client the key may sign for; "*" allows all. To let other objects add theirs, leave this unset and use IdentityOidcKeyAllowedClientId.
+  DatabaseSecretBackendConnection:
+    spec.verify_connection: Vault opens the connection when it is written, unless this is false.
+    spec.connection_details: The database plugin's settings; each plugin takes some of them. None of this is copied to the status, because a plugin may answer a key it was given.
+    spec.connection_details.connection_url: Write the user and password as {{username}} and {{password}}. Vault masks a password written here when it reads the address back, which would be reported as drift for ever.
+    spec.connection_details.password: Supply it through spec.secretRefs, as connection_details.password. Vault never returns it. Remove this reference before Vault rotates the root password; any later write, a drift repair included, would send the old password again and Vault would store it.
+    spec.connection_details.private_key: Supply it through spec.secretRefs, as connection_details.private_key.
+    spec.connection_details.service_account_json: Supply it through spec.secretRefs, as connection_details.service_account_json.
+    spec.connection_details.tls_certificate_key: Supply it through spec.secretRefs, as connection_details.tls_certificate_key.
+    spec.connection_details.pem_bundle: Supply it through spec.secretRefs, as connection_details.pem_bundle.
+    spec.connection_details.pem_json: Supply it through spec.secretRefs, as connection_details.pem_json.
+    spec.connection_details.secret_access_key: Supply it through spec.secretRefs, as connection_details.secret_access_key.
+  DatabaseSecretBackendStaticRole:
+    spec.username: The database user whose password Vault takes over. Creating the role changes that password at once.
+    spec.skip_import_rotation: Leaves the user's password as it is until the first scheduled rotation. Vault Enterprise only; an open-source Vault ignores it and changes the password. Never read back.
+  IdentityOidcProvider:
+    spec.issuer: Scheme, host and port only (https://vault.example.com:8200). Vault reads it back with the provider's path added, so a change made elsewhere is not seen.
+  GithubAuthBackend:
+    spec.base_url: A GitHub Enterprise API address, ending in a slash as Vault reads it back (https://ghe.example.com/api/v3/); written without one it is reported as drift.
+    spec.organization_id: Vault asks GitHub for it when it is unset.
+  GithubTeam:
+    spec.key: The team's slug.
+    spec.value: Policies for the team's members, separated by commas.
+  GithubUser:
+    spec.key: The GitHub username.
+    spec.value: Policies for the user, separated by commas.
   TransitSecretBackendKey:
     spec.type: aes256-gcm96 if unset. Fixed once the key exists.
     spec.exportable: Vault never turns this off again once it is true.

@@ -718,6 +718,64 @@ kinds:
   serverFields:
     value: example-value
   readiness: live
+- kind: DatabaseSecretBackendRole
+  group: database.vault.hfl.dev
+  version: v1alpha1
+  plural: databasesecretbackendroles
+  shape: upsert
+  read:
+    method: GET
+    path: /{database_mount_path}/roles/{name}
+  update:
+    method: POST
+    path: /{database_mount_path}/roles/{name}
+  delete:
+    method: DELETE
+    path: /{database_mount_path}/roles/{name}
+  params:
+  - name: database_mount_path
+    field: databaseMountPath
+  - name: name
+    field: name
+  compareReturnedOnly: true
+  envelope: data
+  terraform:
+  - vault_database_secret_backend_role
+  sample:
+    databaseMountPath: example-database-mount-path
+    name: example-name
+    credential_type: example-credential-type
+  readiness: live
+- kind: DatabaseSecretBackendStaticRole
+  group: database.vault.hfl.dev
+  version: v1alpha1
+  plural: databasesecretbackendstaticroles
+  shape: upsert
+  read:
+    method: GET
+    path: /{database_mount_path}/static-roles/{name}
+  update:
+    method: POST
+    path: /{database_mount_path}/static-roles/{name}
+  delete:
+    method: DELETE
+    path: /{database_mount_path}/static-roles/{name}
+  params:
+  - name: database_mount_path
+    field: databaseMountPath
+  - name: name
+    field: name
+  writeOnly:
+  - skip_import_rotation
+  compareReturnedOnly: true
+  envelope: data
+  terraform:
+  - vault_database_secret_backend_static_role
+  sample:
+    databaseMountPath: example-database-mount-path
+    name: example-name
+    credential_type: example-credential-type
+  readiness: fake
 - kind: EgpPolicy
   group: egp.vault.hfl.dev
   version: v1alpha1
@@ -858,6 +916,94 @@ kinds:
     kvV1MountPath: example-kv-v1-mount-path
     path: example-path
     example: example-value
+  readiness: live
+- kind: GithubAuthBackend
+  group: github.vault.hfl.dev
+  version: v1alpha1
+  plural: githubauthbackends
+  shape: settings
+  read:
+    method: GET
+    path: /auth/{github_mount_path}/config
+  update:
+    method: POST
+    path: /auth/{github_mount_path}/config
+  params:
+  - name: github_mount_path
+    field: githubMountPath
+  compare:
+    token_policies: unordered
+  compareReturnedOnly: true
+  envelope: data
+  terraform:
+  - vault_github_auth_backend
+  sample:
+    githubMountPath: example-github-mount-path
+    organization: example-organization
+  readiness: live
+- kind: GithubTeam
+  group: github.vault.hfl.dev
+  version: v1alpha1
+  plural: githubteams
+  shape: upsert
+  read:
+    method: GET
+    path: /auth/{github_mount_path}/map/teams/{key}
+    absent:
+      key: null
+  update:
+    method: POST
+    path: /auth/{github_mount_path}/map/teams/{key}
+  delete:
+    method: DELETE
+    path: /auth/{github_mount_path}/map/teams/{key}
+  params:
+  - name: github_mount_path
+    field: githubMountPath
+  - name: key
+    field: key
+  compareReturnedOnly: true
+  envelope: data
+  terraform:
+  - vault_github_team
+  sample:
+    githubMountPath: example-github-mount-path
+    key: example-key
+    value: example-value
+  serverFields:
+    key: example-key
+  readiness: live
+- kind: GithubUser
+  group: github.vault.hfl.dev
+  version: v1alpha1
+  plural: githubusers
+  shape: upsert
+  read:
+    method: GET
+    path: /auth/{github_mount_path}/map/users/{key}
+    absent:
+      key: null
+  update:
+    method: POST
+    path: /auth/{github_mount_path}/map/users/{key}
+  delete:
+    method: DELETE
+    path: /auth/{github_mount_path}/map/users/{key}
+  params:
+  - name: github_mount_path
+    field: githubMountPath
+  - name: key
+    field: key
+  compareReturnedOnly: true
+  envelope: data
+  terraform:
+  - vault_github_user
+  sample:
+    githubMountPath: example-github-mount-path
+    key: example-key
+    value: example-value
+  serverFields:
+    key: example-key
   readiness: live
 - kind: IdentityEntityAssignment
   group: identity.vault.hfl.dev
@@ -1039,6 +1185,108 @@ kinds:
   sample:
     algorithm: example-algorithm
   readiness: live
+- kind: IdentityOidc
+  group: identity.vault.hfl.dev
+  version: v1alpha1
+  plural: identityoidcs
+  shape: settings
+  read:
+    method: GET
+    path: /identity/oidc/config
+  update:
+    method: POST
+    path: /identity/oidc/config
+  compareReturnedOnly: true
+  envelope: data
+  terraform:
+  - vault_identity_oidc
+  sample:
+    issuer: example-issuer
+  readiness: live
+- kind: IdentityOidcAssignment
+  group: identity.vault.hfl.dev
+  version: v1alpha1
+  plural: identityoidcassignments
+  shape: upsert
+  read:
+    method: GET
+    path: /identity/oidc/assignment/{name}
+  update:
+    method: POST
+    path: /identity/oidc/assignment/{name}
+  delete:
+    method: DELETE
+    path: /identity/oidc/assignment/{name}
+  params:
+  - name: name
+    field: name
+  compare:
+    entity_ids: unordered
+    group_ids: unordered
+  compareReturnedOnly: true
+  envelope: data
+  terraform:
+  - vault_identity_oidc_assignment
+  sample:
+    name: example-name
+  readiness: live
+- kind: IdentityOidcClient
+  group: identity.vault.hfl.dev
+  version: v1alpha1
+  plural: identityoidcclients
+  shape: upsert
+  read:
+    method: GET
+    path: /identity/oidc/client/{name}
+  update:
+    method: POST
+    path: /identity/oidc/client/{name}
+  delete:
+    method: DELETE
+    path: /identity/oidc/client/{name}
+  params:
+  - name: name
+    field: name
+  compare:
+    redirect_uris: unordered
+    assignments: unordered
+  compareReturnedOnly: true
+  envelope: data
+  terraform:
+  - vault_identity_oidc_client
+  sample:
+    name: example-name
+    access_token_ttl: example-access-token-ttl
+  secretOutputs:
+  - client_secret
+  readiness: live
+- kind: IdentityOidcKey
+  group: identity.vault.hfl.dev
+  version: v1alpha1
+  plural: identityoidckeys
+  shape: upsert
+  read:
+    method: GET
+    path: /identity/oidc/key/{name}
+  update:
+    method: POST
+    path: /identity/oidc/key/{name}
+  delete:
+    method: DELETE
+    path: /identity/oidc/key/{name}
+  params:
+  - name: name
+    field: name
+  compare:
+    allowed_client_ids: unordered
+  compareReturnedOnly: true
+  envelope: data
+  terraform:
+  - vault_identity_oidc_key
+  sample:
+    name: example-name
+    algorithm: example-algorithm
+  readiness: live
 - kind: IdentityOidcKeyAllowedClientId
   group: identity.vault.hfl.dev
   version: v1alpha1
@@ -1065,6 +1313,85 @@ kinds:
   sample:
     name: example-name-holder
     allowed_client_id: example-allowed-client-id
+  readiness: live
+- kind: IdentityOidcProvider
+  group: identity.vault.hfl.dev
+  version: v1alpha1
+  plural: identityoidcproviders
+  shape: upsert
+  read:
+    method: GET
+    path: /identity/oidc/provider/{name}
+  update:
+    method: POST
+    path: /identity/oidc/provider/{name}
+  delete:
+    method: DELETE
+    path: /identity/oidc/provider/{name}
+  params:
+  - name: name
+    field: name
+  writeOnly:
+  - issuer
+  compare:
+    allowed_client_ids: unordered
+    scopes_supported: unordered
+  compareReturnedOnly: true
+  envelope: data
+  terraform:
+  - vault_identity_oidc_provider
+  sample:
+    name: example-name
+  readiness: live
+- kind: IdentityOidcRole
+  group: identity.vault.hfl.dev
+  version: v1alpha1
+  plural: identityoidcroles
+  shape: upsert
+  read:
+    method: GET
+    path: /identity/oidc/role/{name}
+  update:
+    method: POST
+    path: /identity/oidc/role/{name}
+  delete:
+    method: DELETE
+    path: /identity/oidc/role/{name}
+  params:
+  - name: name
+    field: name
+  compareReturnedOnly: true
+  envelope: data
+  terraform:
+  - vault_identity_oidc_role
+  sample:
+    name: example-name
+    key: example-key
+  readiness: live
+- kind: IdentityOidcScope
+  group: identity.vault.hfl.dev
+  version: v1alpha1
+  plural: identityoidcscopes
+  shape: upsert
+  read:
+    method: GET
+    path: /identity/oidc/scope/{name}
+  update:
+    method: POST
+    path: /identity/oidc/scope/{name}
+  delete:
+    method: DELETE
+    path: /identity/oidc/scope/{name}
+  params:
+  - name: name
+    field: name
+  compareReturnedOnly: true
+  envelope: data
+  terraform:
+  - vault_identity_oidc_scope
+  sample:
+    name: example-name
+    description: example-description
   readiness: live
 - kind: IdentityTpm
   group: identity.vault.hfl.dev
@@ -3927,6 +4254,101 @@ kinds:
     accessor: auth_approle_0a1b2c3d
     uuid: bf1adc46-9fb4-2b79-e4a5-17a0c902a35d
   readiness: live
+- kind: DatabaseSecretBackendConnection
+  group: database.vault.hfl.dev
+  version: v1alpha1
+  plural: databasesecretbackendconnections
+  shape: upsert
+  read:
+    method: GET
+    path: /{database_mount_path}/config/{name}
+  update:
+    method: POST
+    path: /{database_mount_path}/config/{name}
+    request:
+      plugin_name: "{plugin_name}"
+      plugin_version: "{plugin_version}"
+      allowed_roles: "{allowed_roles}"
+      verify_connection: "{verify_connection}"
+      password_policy: "{password_policy}"
+      root_rotation_statements: "{root_rotation_statements}"
+      connection_url: "{connection_details.connection_url}"
+      username: "{connection_details.username}"
+      username_template: "{connection_details.username_template}"
+      auth_type: "{connection_details.auth_type}"
+      max_connection_lifetime: "{connection_details.max_connection_lifetime}"
+      tls_ca: "{connection_details.tls_ca}"
+      tls_certificate: "{connection_details.tls_certificate}"
+      tls_server_name: "{connection_details.tls_server_name}"
+      password_authentication: "{connection_details.password_authentication}"
+      hosts: "{connection_details.hosts}"
+      host: "{connection_details.host}"
+      url: "{connection_details.url}"
+      ca_cert: "{connection_details.ca_cert}"
+      ca_path: "{connection_details.ca_path}"
+      client_cert: "{connection_details.client_cert}"
+      write_concern: "{connection_details.write_concern}"
+      consistency: "{connection_details.consistency}"
+      local_datacenter: "{connection_details.local_datacenter}"
+      socket_keep_alive: "{connection_details.socket_keep_alive}"
+      bucket_name: "{connection_details.bucket_name}"
+      base64_pem: "{connection_details.base64_pem}"
+      project_id: "{connection_details.project_id}"
+      public_key: "{connection_details.public_key}"
+      access_key_id: "{connection_details.access_key_id}"
+      region: "{connection_details.region}"
+      password: "{connection_details.password}"
+      private_key: "{connection_details.private_key}"
+      service_account_json: "{connection_details.service_account_json}"
+      tls_certificate_key: "{connection_details.tls_certificate_key}"
+      pem_bundle: "{connection_details.pem_bundle}"
+      pem_json: "{connection_details.pem_json}"
+      client_key: "{connection_details.client_key}"
+      secret_access_key: "{connection_details.secret_access_key}"
+      max_open_connections: "{connection_details.max_open_connections}"
+      max_idle_connections: "{connection_details.max_idle_connections}"
+      port: "{connection_details.port}"
+      protocol_version: "{connection_details.protocol_version}"
+      connect_timeout: "{connection_details.connect_timeout}"
+      disable_escaping: "{connection_details.disable_escaping}"
+      tls: "{connection_details.tls}"
+      insecure_tls: "{connection_details.insecure_tls}"
+      insecure: "{connection_details.insecure}"
+      skip_verification: "{connection_details.skip_verification}"
+      contained_db: "{connection_details.contained_db}"
+      split_statements: "{connection_details.split_statements}"
+      disconnect_sessions: "{connection_details.disconnect_sessions}"
+      self_managed: "{connection_details.self_managed}"
+  delete:
+    method: DELETE
+    path: /{database_mount_path}/config/{name}
+  params:
+  - name: database_mount_path
+    field: databaseMountPath
+  - name: name
+    field: name
+  envelope: data
+  compareReturnedOnly: true
+  protect: Deleting this connection stops credentials for its roles and the revocation of those it issued, and Vault forgets the root password; one that Vault rotated is known nowhere else.
+  writeOnly:
+  - connection_details.password
+  - connection_details.private_key
+  - connection_details.service_account_json
+  - root_rotation_statements
+  terraform:
+  - vault_database_secret_backend_connection
+  sample:
+    databaseMountPath: database
+    name: example-postgres
+    plugin_name: postgresql-database-plugin
+    allowed_roles:
+    - app
+    connection_details:
+      connection_url: postgresql://{{username}}:{{password}}@db.example.com:5432/app
+      username: vault
+  secretOutputs:
+  - connection_details
+  readiness: live
 - kind: DatabaseSecretsMount
   group: database.vault.hfl.dev
   version: v1alpha1
@@ -4025,6 +4447,134 @@ kinds:
     token_ttl: 1h
     token_policies:
     - default
+  readiness: live
+- kind: IdentityEntityAlias
+  group: identity.vault.hfl.dev
+  version: v1alpha1
+  plural: identityentityaliases
+  shape: crud
+  create:
+    method: POST
+    path: /identity/entity-alias
+  read:
+    method: GET
+    path: /identity/entity-alias/id/{id}
+  update:
+    method: POST
+    path: /identity/entity-alias/id/{id}
+  delete:
+    method: DELETE
+    path: /identity/entity-alias/id/{id}
+  id:
+    param: id
+    from: id
+  envelope: data
+  terraform:
+  - vault_identity_entity_alias
+  sample:
+    name: example-user
+    canonical_id: 9873080f-197e-bbf5-a1e5-28d1f8f65e74
+    mount_accessor: auth_userpass_0a1b2c3d
+  serverFields:
+    mount_path: auth/userpass/
+    mount_type: userpass
+    local: false
+  readiness: live
+- kind: IdentityEntity
+  group: identity.vault.hfl.dev
+  version: v1alpha1
+  plural: identityentities
+  shape: upsert
+  read:
+    method: GET
+    path: /identity/entity/name/{name}
+  update:
+    method: POST
+    path: /identity/entity/name/{name}
+  delete:
+    method: DELETE
+    path: /identity/entity/name/{name}
+  params:
+  - name: name
+    field: name
+  envelope: data
+  protect: Deleting this entity deletes its aliases too, and its ID, which groups and OIDC assignments name; one made again has a new ID.
+  compare:
+    policies: unordered
+  terraform:
+  - vault_identity_entity
+  sample:
+    name: example-entity
+    policies:
+    - example-policy
+    metadata:
+      team: example
+  serverFields:
+    id: 9873080f-197e-bbf5-a1e5-28d1f8f65e74
+  readiness: live
+- kind: IdentityGroupAlias
+  group: identity.vault.hfl.dev
+  version: v1alpha1
+  plural: identitygroupaliases
+  shape: crud
+  create:
+    method: POST
+    path: /identity/group-alias
+  read:
+    method: GET
+    path: /identity/group-alias/id/{id}
+  update:
+    method: POST
+    path: /identity/group-alias/id/{id}
+  delete:
+    method: DELETE
+    path: /identity/group-alias/id/{id}
+  id:
+    param: id
+    from: id
+  envelope: data
+  terraform:
+  - vault_identity_group_alias
+  sample:
+    name: example-team
+    canonical_id: d57fc852-448b-058c-5138-d0fcc5cc6548
+    mount_accessor: auth_oidc_0a1b2c3d
+  serverFields:
+    mount_path: auth/oidc/
+    mount_type: oidc
+  readiness: live
+- kind: IdentityGroup
+  group: identity.vault.hfl.dev
+  version: v1alpha1
+  plural: identitygroups
+  shape: upsert
+  read:
+    method: GET
+    path: /identity/group/name/{name}
+  update:
+    method: POST
+    path: /identity/group/name/{name}
+  delete:
+    method: DELETE
+    path: /identity/group/name/{name}
+  params:
+  - name: name
+    field: name
+  envelope: data
+  protect: Deleting this group deletes its alias too, and its ID, which other groups and OIDC assignments name; one made again has a new ID.
+  compare:
+    policies: unordered
+    member_entity_ids: unordered
+    member_group_ids: unordered
+  terraform:
+  - vault_identity_group
+  sample:
+    name: example-group
+    type: internal
+    policies:
+    - example-policy
+  serverFields:
+    id: d57fc852-448b-058c-5138-d0fcc5cc6548
   readiness: live
 - kind: Mount
   group: mount.vault.hfl.dev

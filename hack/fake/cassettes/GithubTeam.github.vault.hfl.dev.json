@@ -1,0 +1,119 @@
+{
+  "recorded": "2000-01-01T00:02:04Z",
+  "target": "krm-rest-runtime fake API (built from types.yaml; not the vendor's API)",
+  "vars": {
+    "accessor": "rehearsal-accessor",
+    "caCert": "rehearsal-caCert",
+    "csr": "rehearsal-csr",
+    "entity": "rehearsal-entity",
+    "entityA": "rehearsal-entityA",
+    "entityB": "rehearsal-entityB",
+    "group": "rehearsal-group",
+    "issuer": "rehearsal-issuer",
+    "key": "rehearsal-key",
+    "mfa": "rehearsal-mfa",
+    "signed": "rehearsal-signed",
+    "tag": "rehearsal-tag"
+  },
+  "interactions": [
+    {
+      "method": "POST",
+      "path": "/sys/auth/{{name}}-github",
+      "body": "{\"type\":\"github\"}",
+      "status": 201,
+      "contentType": "application/json",
+      "response": "{\"_stub\":\"rehearsal stand-in: the fake API has no such resource\",\"id\":280000070,\"type\":\"github\"}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/auth/{{name}}-github/map/teams/hfl-live",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"data\":{}}\n"
+    },
+    {
+      "method": "POST",
+      "path": "/auth/{{name}}-github/map/teams/hfl-live",
+      "body": "{\"value\":\"hfl-live-b,hfl-live-a\"}",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"data\":{\"key\":\"example-key\",\"value\":\"hfl-live-b,hfl-live-a\"}}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/auth/{{name}}-github/map/teams/hfl-live",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"data\":{\"key\":\"example-key\",\"value\":\"hfl-live-b,hfl-live-a\"}}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/auth/{{name}}-github/map/teams/hfl-live",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"data\":{\"key\":\"example-key\",\"value\":\"hfl-live-b,hfl-live-a\"}}\n"
+    },
+    {
+      "method": "POST",
+      "path": "/auth/{{name}}-github/map/teams/hfl-live",
+      "body": "{\"value\":\"hfl-live-c\"}",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"data\":{\"key\":\"example-key\",\"value\":\"hfl-live-c\"}}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/auth/{{name}}-github/map/teams/hfl-live",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"data\":{\"key\":\"example-key\",\"value\":\"hfl-live-c\"}}\n"
+    },
+    {
+      "method": "POST",
+      "path": "/auth/{{name}}-github/map/teams/hfl-live",
+      "body": "{\"value\":\"hfl-live-drift\"}",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"data\":{\"key\":\"example-key\",\"value\":\"hfl-live-drift\"}}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/auth/{{name}}-github/map/teams/hfl-live",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"data\":{\"key\":\"example-key\",\"value\":\"hfl-live-drift\"}}\n"
+    },
+    {
+      "method": "POST",
+      "path": "/auth/{{name}}-github/map/teams/hfl-live",
+      "body": "{\"value\":\"hfl-live-c\"}",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"data\":{\"key\":\"example-key\",\"value\":\"hfl-live-c\"}}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/auth/{{name}}-github/map/teams/hfl-live",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"data\":{\"key\":\"example-key\",\"value\":\"hfl-live-c\"}}\n"
+    },
+    {
+      "method": "DELETE",
+      "path": "/auth/{{name}}-github/map/teams/hfl-live",
+      "status": 204
+    },
+    {
+      "method": "GET",
+      "path": "/auth/{{name}}-github/map/teams/hfl-live",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"data\":{}}\n"
+    },
+    {
+      "method": "DELETE",
+      "path": "/sys/auth/{{name}}-github",
+      "status": 204
+    }
+  ]
+}

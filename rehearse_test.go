@@ -22,19 +22,24 @@ func TestEveryKindRehearsal(t *testing.T) {
 		return
 	}
 	// Recorded in two passes (fakeAPIs), replayed in one. Each pass empties
-	// the directory it writes, so Mount's is kept beside and moved in.
-	types, mountTypes := fakeAPIs(t, Types)
-	live, mountLive := fakeAPIs(t, liveYAML)
+	// the directory it writes, so the second's is kept beside and moved in.
+	types, ownTypes := fakeAPIs(t, Types)
+	live, ownLive := fakeAPIs(t, liveYAML)
 	kindtest.Rehearse(t, types, Vendor, nil, live)
 	dir := t.TempDir()
 	t.Setenv(kindtest.EnvLiveCassettes, dir)
-	kindtest.Rehearse(t, mountTypes, Vendor, nil, mountLive)
-	const name = "Mount.mount.vault.hfl.dev.json"
-	data, err := os.ReadFile(filepath.Join(dir, name))
-	if err != nil {
-		t.Fatal(err)
+	kindtest.Rehearse(t, ownTypes, Vendor, nil, ownLive)
+	recorded, err := filepath.Glob(filepath.Join(dir, "*.json"))
+	if err != nil || len(recorded) != len(ownFake) {
+		t.Fatalf("recorded %d kinds on their own fake, want %d (%v)", len(recorded), len(ownFake), err)
 	}
-	if err := os.WriteFile(filepath.Join(filepath.FromSlash(kindtest.FakeCassetteDir), name), data, 0o644); err != nil {
-		t.Fatal(err)
+	for _, from := range recorded {
+		data, err := os.ReadFile(from)
+		if err != nil {
+			t.Fatal(err)
+		}
+		if err := os.WriteFile(filepath.Join(filepath.FromSlash(kindtest.FakeCassetteDir), filepath.Base(from)), data, 0o644); err != nil {
+			t.Fatal(err)
+		}
 	}
 }

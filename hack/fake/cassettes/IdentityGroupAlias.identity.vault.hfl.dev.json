@@ -1,0 +1,126 @@
+{
+  "recorded": "2000-01-01T00:02:04Z",
+  "target": "krm-rest-runtime fake API (built from types.yaml; not the vendor's API)",
+  "vars": {
+    "accessor": "rehearsal-accessor",
+    "caCert": "rehearsal-caCert",
+    "csr": "rehearsal-csr",
+    "entity": "rehearsal-entity",
+    "entityA": "rehearsal-entityA",
+    "entityB": "rehearsal-entityB",
+    "group": "rehearsal-group",
+    "issuer": "rehearsal-issuer",
+    "key": "rehearsal-key",
+    "mfa": "rehearsal-mfa",
+    "signed": "rehearsal-signed",
+    "tag": "rehearsal-tag"
+  },
+  "interactions": [
+    {
+      "method": "POST",
+      "path": "/identity/group",
+      "body": "{\"name\":\"{{name}}\",\"type\":\"external\"}",
+      "status": 201,
+      "contentType": "application/json",
+      "response": "{\"_stub\":\"rehearsal stand-in: the fake API has no such resource\",\"id\":280000061,\"name\":\"{{name}}\",\"type\":\"external\"}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/sys/auth/{{run}}-userpass",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"_stub\":\"rehearsal stand-in: the fake API has no such resource\",\"id\":280000062}\n"
+    },
+    {
+      "method": "POST",
+      "path": "/identity/group-alias",
+      "body": "{\"canonical_id\":\"rehearsal-group\",\"mount_accessor\":\"rehearsal-accessor\",\"name\":\"{{name}}\"}",
+      "status": 201,
+      "contentType": "application/json",
+      "response": "{\"data\":{\"canonical_id\":\"rehearsal-group\",\"id\":270000020,\"mount_accessor\":\"rehearsal-accessor\",\"mount_path\":\"auth/oidc/\",\"mount_type\":\"oidc\",\"name\":\"{{name}}\"}}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/identity/group-alias/id/270000020",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"data\":{\"canonical_id\":\"rehearsal-group\",\"id\":270000020,\"mount_accessor\":\"rehearsal-accessor\",\"mount_path\":\"auth/oidc/\",\"mount_type\":\"oidc\",\"name\":\"{{name}}\"}}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/identity/group-alias/id/270000020",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"data\":{\"canonical_id\":\"rehearsal-group\",\"id\":270000020,\"mount_accessor\":\"rehearsal-accessor\",\"mount_path\":\"auth/oidc/\",\"mount_type\":\"oidc\",\"name\":\"{{name}}\"}}\n"
+    },
+    {
+      "method": "POST",
+      "path": "/identity/group-alias/id/270000020",
+      "body": "{\"canonical_id\":\"rehearsal-group\",\"mount_accessor\":\"rehearsal-accessor\",\"name\":\"{{name}}-2\"}",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"data\":{\"canonical_id\":\"rehearsal-group\",\"id\":270000020,\"mount_accessor\":\"rehearsal-accessor\",\"mount_path\":\"auth/oidc/\",\"mount_type\":\"oidc\",\"name\":\"{{name}}-2\"}}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/identity/group-alias/id/270000020",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"data\":{\"canonical_id\":\"rehearsal-group\",\"id\":270000020,\"mount_accessor\":\"rehearsal-accessor\",\"mount_path\":\"auth/oidc/\",\"mount_type\":\"oidc\",\"name\":\"{{name}}-2\"}}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/identity/group-alias/id/270000020",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"data\":{\"canonical_id\":\"rehearsal-group\",\"id\":270000020,\"mount_accessor\":\"rehearsal-accessor\",\"mount_path\":\"auth/oidc/\",\"mount_type\":\"oidc\",\"name\":\"{{name}}-2\"}}\n"
+    },
+    {
+      "method": "POST",
+      "path": "/identity/group-alias/id/270000020",
+      "body": "{\"canonical_id\":\"rehearsal-group\",\"id\":270000020,\"mount_accessor\":\"rehearsal-accessor\",\"mount_path\":\"auth/oidc/\",\"mount_type\":\"oidc\",\"name\":\"{{name}}-drift\"}",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"data\":{\"canonical_id\":\"rehearsal-group\",\"id\":270000020,\"mount_accessor\":\"rehearsal-accessor\",\"mount_path\":\"auth/oidc/\",\"mount_type\":\"oidc\",\"name\":\"{{name}}-drift\"}}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/identity/group-alias/id/270000020",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"data\":{\"canonical_id\":\"rehearsal-group\",\"id\":270000020,\"mount_accessor\":\"rehearsal-accessor\",\"mount_path\":\"auth/oidc/\",\"mount_type\":\"oidc\",\"name\":\"{{name}}-drift\"}}\n"
+    },
+    {
+      "method": "POST",
+      "path": "/identity/group-alias/id/270000020",
+      "body": "{\"canonical_id\":\"rehearsal-group\",\"mount_accessor\":\"rehearsal-accessor\",\"name\":\"{{name}}-2\"}",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"data\":{\"canonical_id\":\"rehearsal-group\",\"id\":270000020,\"mount_accessor\":\"rehearsal-accessor\",\"mount_path\":\"auth/oidc/\",\"mount_type\":\"oidc\",\"name\":\"{{name}}-2\"}}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/identity/group-alias/id/270000020",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"data\":{\"canonical_id\":\"rehearsal-group\",\"id\":270000020,\"mount_accessor\":\"rehearsal-accessor\",\"mount_path\":\"auth/oidc/\",\"mount_type\":\"oidc\",\"name\":\"{{name}}-2\"}}\n"
+    },
+    {
+      "method": "DELETE",
+      "path": "/identity/group-alias/id/270000020",
+      "status": 204
+    },
+    {
+      "method": "GET",
+      "path": "/identity/group-alias/id/270000020",
+      "status": 404,
+      "contentType": "text/plain; charset=utf-8",
+      "response": "{\"message\":\"Not Found\"}\n"
+    },
+    {
+      "method": "DELETE",
+      "path": "/identity/group/id/rehearsal-group",
+      "status": 204
+    }
+  ]
+}

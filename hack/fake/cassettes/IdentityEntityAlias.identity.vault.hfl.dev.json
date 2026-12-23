@@ -1,0 +1,124 @@
+{
+  "recorded": "2000-01-01T00:02:04Z",
+  "target": "krm-rest-runtime fake API (built from types.yaml; not the vendor's API)",
+  "vars": {
+    "accessor": "rehearsal-accessor",
+    "caCert": "rehearsal-caCert",
+    "csr": "rehearsal-csr",
+    "entity": "rehearsal-entity",
+    "group": "rehearsal-group",
+    "issuer": "rehearsal-issuer",
+    "key": "rehearsal-key",
+    "mfa": "rehearsal-mfa",
+    "signed": "rehearsal-signed",
+    "tag": "rehearsal-tag"
+  },
+  "interactions": [
+    {
+      "method": "POST",
+      "path": "/identity/entity",
+      "body": "{\"name\":\"{{name}}\"}",
+      "status": 201,
+      "contentType": "application/json",
+      "response": "{\"_stub\":\"rehearsal stand-in: the fake API has no such resource\",\"id\":280000057,\"name\":\"{{name}}\"}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/sys/auth/{{run}}-userpass",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"_stub\":\"rehearsal stand-in: the fake API has no such resource\",\"id\":280000058}\n"
+    },
+    {
+      "method": "POST",
+      "path": "/identity/entity-alias",
+      "body": "{\"canonical_id\":\"rehearsal-entity\",\"custom_metadata\":{\"team\":\"hfl-live\"},\"mount_accessor\":\"rehearsal-accessor\",\"name\":\"{{name}}\"}",
+      "status": 201,
+      "contentType": "application/json",
+      "response": "{\"data\":{\"canonical_id\":\"rehearsal-entity\",\"custom_metadata\":{\"team\":\"hfl-live\"},\"id\":270000019,\"local\":false,\"mount_accessor\":\"rehearsal-accessor\",\"mount_path\":\"auth/userpass/\",\"mount_type\":\"userpass\",\"name\":\"{{name}}\"}}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/identity/entity-alias/id/270000019",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"data\":{\"canonical_id\":\"rehearsal-entity\",\"custom_metadata\":{\"team\":\"hfl-live\"},\"id\":270000019,\"local\":false,\"mount_accessor\":\"rehearsal-accessor\",\"mount_path\":\"auth/userpass/\",\"mount_type\":\"userpass\",\"name\":\"{{name}}\"}}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/identity/entity-alias/id/270000019",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"data\":{\"canonical_id\":\"rehearsal-entity\",\"custom_metadata\":{\"team\":\"hfl-live\"},\"id\":270000019,\"local\":false,\"mount_accessor\":\"rehearsal-accessor\",\"mount_path\":\"auth/userpass/\",\"mount_type\":\"userpass\",\"name\":\"{{name}}\"}}\n"
+    },
+    {
+      "method": "POST",
+      "path": "/identity/entity-alias/id/270000019",
+      "body": "{\"canonical_id\":\"rehearsal-entity\",\"custom_metadata\":{\"team\":\"hfl-live\"},\"mount_accessor\":\"rehearsal-accessor\",\"name\":\"{{name}}-2\"}",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"data\":{\"canonical_id\":\"rehearsal-entity\",\"custom_metadata\":{\"team\":\"hfl-live\"},\"id\":270000019,\"local\":false,\"mount_accessor\":\"rehearsal-accessor\",\"mount_path\":\"auth/userpass/\",\"mount_type\":\"userpass\",\"name\":\"{{name}}-2\"}}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/identity/entity-alias/id/270000019",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"data\":{\"canonical_id\":\"rehearsal-entity\",\"custom_metadata\":{\"team\":\"hfl-live\"},\"id\":270000019,\"local\":false,\"mount_accessor\":\"rehearsal-accessor\",\"mount_path\":\"auth/userpass/\",\"mount_type\":\"userpass\",\"name\":\"{{name}}-2\"}}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/identity/entity-alias/id/270000019",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"data\":{\"canonical_id\":\"rehearsal-entity\",\"custom_metadata\":{\"team\":\"hfl-live\"},\"id\":270000019,\"local\":false,\"mount_accessor\":\"rehearsal-accessor\",\"mount_path\":\"auth/userpass/\",\"mount_type\":\"userpass\",\"name\":\"{{name}}-2\"}}\n"
+    },
+    {
+      "method": "POST",
+      "path": "/identity/entity-alias/id/270000019",
+      "body": "{\"canonical_id\":\"rehearsal-entity\",\"custom_metadata\":{\"team\":\"hfl-live\"},\"id\":270000019,\"local\":false,\"mount_accessor\":\"rehearsal-accessor\",\"mount_path\":\"auth/userpass/\",\"mount_type\":\"userpass\",\"name\":\"{{name}}-drift\"}",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"data\":{\"canonical_id\":\"rehearsal-entity\",\"custom_metadata\":{\"team\":\"hfl-live\"},\"id\":270000019,\"local\":false,\"mount_accessor\":\"rehearsal-accessor\",\"mount_path\":\"auth/userpass/\",\"mount_type\":\"userpass\",\"name\":\"{{name}}-drift\"}}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/identity/entity-alias/id/270000019",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"data\":{\"canonical_id\":\"rehearsal-entity\",\"custom_metadata\":{\"team\":\"hfl-live\"},\"id\":270000019,\"local\":false,\"mount_accessor\":\"rehearsal-accessor\",\"mount_path\":\"auth/userpass/\",\"mount_type\":\"userpass\",\"name\":\"{{name}}-drift\"}}\n"
+    },
+    {
+      "method": "POST",
+      "path": "/identity/entity-alias/id/270000019",
+      "body": "{\"canonical_id\":\"rehearsal-entity\",\"custom_metadata\":{\"team\":\"hfl-live\"},\"mount_accessor\":\"rehearsal-accessor\",\"name\":\"{{name}}-2\"}",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"data\":{\"canonical_id\":\"rehearsal-entity\",\"custom_metadata\":{\"team\":\"hfl-live\"},\"id\":270000019,\"local\":false,\"mount_accessor\":\"rehearsal-accessor\",\"mount_path\":\"auth/userpass/\",\"mount_type\":\"userpass\",\"name\":\"{{name}}-2\"}}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/identity/entity-alias/id/270000019",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"data\":{\"canonical_id\":\"rehearsal-entity\",\"custom_metadata\":{\"team\":\"hfl-live\"},\"id\":270000019,\"local\":false,\"mount_accessor\":\"rehearsal-accessor\",\"mount_path\":\"auth/userpass/\",\"mount_type\":\"userpass\",\"name\":\"{{name}}-2\"}}\n"
+    },
+    {
+      "method": "DELETE",
+      "path": "/identity/entity-alias/id/270000019",
+      "status": 204
+    },
+    {
+      "method": "GET",
+      "path": "/identity/entity-alias/id/270000019",
+      "status": 404,
+      "contentType": "text/plain; charset=utf-8",
+      "response": "{\"message\":\"Not Found\"}\n"
+    },
+    {
+      "method": "DELETE",
+      "path": "/identity/entity/id/rehearsal-entity",
+      "status": 204
+    }
+  ]
+}

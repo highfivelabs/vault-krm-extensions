@@ -17,9 +17,9 @@ import (
 // drift repair, delete. It proves the descriptors and the controller agree;
 // it does not prove Vault's API behaves as the descriptors say.
 func TestEveryKindOnFake(t *testing.T) {
-	rest, mount := fakeAPIs(t, Types)
+	rest, own := fakeAPIs(t, Types)
 	kindtest.EveryKind(t, withoutProtection(t, rest, "DatabaseSecretsMount"), Vendor, nil)
-	kindtest.EveryKind(t, mount, Vendor, nil)
+	kindtest.EveryKind(t, own, Vendor, nil)
 }
 
 // Vault's metadata DELETE also permanently deletes all versions of the secret.

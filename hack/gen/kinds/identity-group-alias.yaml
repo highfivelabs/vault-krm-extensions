@@ -1,0 +1,26 @@
+# Sources: Vault API docs (secret/identity/group-alias) and Vault 2.2.2's
+# answers; hashicorp/vault 5.14.0 for the Terraform type.
+#
+# Vault names an alias by an ID it makes, and refuses a create for a name and
+# accessor already in use. Only an external group takes an alias.
+terraform: [vault_identity_group_alias]
+kind: IdentityGroupAlias
+shape: crud
+params: {}
+fields:
+  name: {type: string, minLength: 1}
+  canonical_id: {type: string}
+  mount_accessor: {type: string, minLength: 1}
+required: [name, canonical_id, mount_accessor]
+envelope: data
+serverFields:
+  mount_path: auth/oidc/
+  mount_type: oidc
+sample:
+  name: example-team
+  canonical_id: d57fc852-448b-058c-5138-d0fcc5cc6548
+  mount_accessor: auth_oidc_0a1b2c3d
+read: {method: GET, path: "/identity/group-alias/id/{id}"}
+create: {method: POST, path: /identity/group-alias}
+update: {method: POST, path: "/identity/group-alias/id/{id}"}
+delete: {method: DELETE, path: "/identity/group-alias/id/{id}"}

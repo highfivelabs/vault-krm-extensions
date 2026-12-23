@@ -1,0 +1,31 @@
+# Sources: Vault API docs (secret/identity/entity-alias) and Vault 2.2.2's
+# answers; hashicorp/vault 5.14.0 for the Terraform type.
+#
+# Vault names an alias by an ID it makes. A create for a name and accessor
+# already in use changes that alias and answers its ID; one that changes
+# nothing answers no ID, so the object then needs krm.hfl.dev/adopt-id.
+terraform: [vault_identity_entity_alias]
+kind: IdentityEntityAlias
+shape: crud
+params: {}
+fields:
+  name: {type: string, minLength: 1}
+  canonical_id: {type: string}
+  mount_accessor: {type: string, minLength: 1}
+  custom_metadata:
+    type: object
+    additionalProperties: {type: string}
+required: [name, canonical_id, mount_accessor]
+envelope: data
+serverFields:
+  mount_path: auth/userpass/
+  mount_type: userpass
+  local: false
+sample:
+  name: example-user
+  canonical_id: 9873080f-197e-bbf5-a1e5-28d1f8f65e74
+  mount_accessor: auth_userpass_0a1b2c3d
+read: {method: GET, path: "/identity/entity-alias/id/{id}"}
+create: {method: POST, path: /identity/entity-alias}
+update: {method: POST, path: "/identity/entity-alias/id/{id}"}
+delete: {method: DELETE, path: "/identity/entity-alias/id/{id}"}

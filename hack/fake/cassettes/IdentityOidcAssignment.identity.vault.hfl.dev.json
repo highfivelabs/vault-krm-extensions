@@ -1,0 +1,106 @@
+{
+  "recorded": "2000-01-01T00:02:04Z",
+  "target": "krm-rest-runtime fake API (built from types.yaml; not the vendor's API)",
+  "vars": {
+    "accessor": "rehearsal-accessor",
+    "caCert": "rehearsal-caCert",
+    "csr": "rehearsal-csr",
+    "entity": "rehearsal-entity",
+    "entityA": "rehearsal-entityA",
+    "entityB": "rehearsal-entityB",
+    "group": "rehearsal-group",
+    "issuer": "rehearsal-issuer",
+    "key": "rehearsal-key",
+    "mfa": "rehearsal-mfa",
+    "signed": "rehearsal-signed",
+    "tag": "rehearsal-tag"
+  },
+  "interactions": [
+    {
+      "method": "GET",
+      "path": "/identity/oidc/assignment/{{name}}",
+      "status": 404,
+      "contentType": "text/plain; charset=utf-8",
+      "response": "{\"message\":\"Not Found\"}\n"
+    },
+    {
+      "method": "POST",
+      "path": "/identity/oidc/assignment/{{name}}",
+      "body": "{\"entity_ids\":[\"hfl-live-b\",\"hfl-live-a\"],\"group_ids\":[\"hfl-live-c\"]}",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"data\":{\"entity_ids\":[\"hfl-live-a\",\"hfl-live-b\"],\"group_ids\":[\"hfl-live-c\"]}}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/identity/oidc/assignment/{{name}}",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"data\":{\"entity_ids\":[\"hfl-live-a\",\"hfl-live-b\"],\"group_ids\":[\"hfl-live-c\"]}}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/identity/oidc/assignment/{{name}}",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"data\":{\"entity_ids\":[\"hfl-live-a\",\"hfl-live-b\"],\"group_ids\":[\"hfl-live-c\"]}}\n"
+    },
+    {
+      "method": "POST",
+      "path": "/identity/oidc/assignment/{{name}}",
+      "body": "{\"entity_ids\":[\"hfl-live-b\",\"hfl-live-a\"],\"group_ids\":[\"hfl-live-d\"]}",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"data\":{\"entity_ids\":[\"hfl-live-a\",\"hfl-live-b\"],\"group_ids\":[\"hfl-live-d\"]}}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/identity/oidc/assignment/{{name}}",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"data\":{\"entity_ids\":[\"hfl-live-a\",\"hfl-live-b\"],\"group_ids\":[\"hfl-live-d\"]}}\n"
+    },
+    {
+      "method": "POST",
+      "path": "/identity/oidc/assignment/{{name}}",
+      "body": "{\"group_ids\":[\"hfl-live-drift\"]}",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"data\":{\"entity_ids\":[\"hfl-live-a\",\"hfl-live-b\"],\"group_ids\":[\"hfl-live-drift\"]}}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/identity/oidc/assignment/{{name}}",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"data\":{\"entity_ids\":[\"hfl-live-a\",\"hfl-live-b\"],\"group_ids\":[\"hfl-live-drift\"]}}\n"
+    },
+    {
+      "method": "POST",
+      "path": "/identity/oidc/assignment/{{name}}",
+      "body": "{\"entity_ids\":[\"hfl-live-b\",\"hfl-live-a\"],\"group_ids\":[\"hfl-live-d\"]}",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"data\":{\"entity_ids\":[\"hfl-live-a\",\"hfl-live-b\"],\"group_ids\":[\"hfl-live-d\"]}}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/identity/oidc/assignment/{{name}}",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"data\":{\"entity_ids\":[\"hfl-live-a\",\"hfl-live-b\"],\"group_ids\":[\"hfl-live-d\"]}}\n"
+    },
+    {
+      "method": "DELETE",
+      "path": "/identity/oidc/assignment/{{name}}",
+      "status": 204
+    },
+    {
+      "method": "GET",
+      "path": "/identity/oidc/assignment/{{name}}",
+      "status": 404,
+      "contentType": "text/plain; charset=utf-8",
+      "response": "{\"message\":\"Not Found\"}\n"
+    }
+  ]
+}
