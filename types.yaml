@@ -5116,8 +5116,14 @@ kinds:
   - name: name
     field: name
   envelope: data
+  writeOnly:
+  - max_ttl
+  - num_uses
+  - period
+  - ttl
   compare:
     token_policies: unordered
+    policies: unordered
   terraform:
   - vault_kubernetes_auth_backend_role
   sample:

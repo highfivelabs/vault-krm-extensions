@@ -617,6 +617,12 @@ describe:
     spec.bound_labels: Labels as key:value. Vault reads them back in another form, so a change made elsewhere is not seen.
   KubernetesAuthBackendRole:
     spec.audience: The audience a service account's token must name. Without it Vault accepts any.
+    spec.policies: The old name of token_policies. Set only one of the two.
+    spec.bound_cidrs: The old name of token_bound_cidrs. Set only one of the two.
+    spec.ttl: The old name of token_ttl, under which a change made elsewhere is seen.
+    spec.max_ttl: The old name of token_max_ttl, under which a change made elsewhere is seen.
+    spec.period: The old name of token_period, under which a change made elsewhere is seen.
+    spec.num_uses: The old name of token_num_uses, under which a change made elsewhere is seen.
   GcpSecretRoleset:
     spec.bindings: IAM bindings in HCL or JSON. Vault reads them back in another form, so a change made elsewhere is not seen. A changed list makes a new service account.
   GcpSecretStaticAccount:

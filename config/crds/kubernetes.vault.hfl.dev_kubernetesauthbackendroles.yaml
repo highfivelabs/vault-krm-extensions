@@ -90,6 +90,30 @@ spec:
                   type: string
               token_no_default_policy:
                 type: boolean
+              policies:
+                type: array
+                items:
+                  type: string
+                minItems: 1
+                description: The old name of token_policies. Set only one of the two.
+              bound_cidrs:
+                type: array
+                items:
+                  type: string
+                minItems: 1
+                description: The old name of token_bound_cidrs. Set only one of the two.
+              ttl:
+                type: string
+                description: The old name of token_ttl, under which a change made elsewhere is seen.
+              max_ttl:
+                type: string
+                description: The old name of token_max_ttl, under which a change made elsewhere is seen.
+              period:
+                type: string
+                description: The old name of token_period, under which a change made elsewhere is seen.
+              num_uses:
+                type: integer
+                description: The old name of token_num_uses, under which a change made elsewhere is seen.
               connectionRef:
                 type: object
                 description: The Connection to use; default "default" in the same namespace.
