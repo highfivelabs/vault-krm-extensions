@@ -18,7 +18,7 @@ import (
 // it does not prove Vault's API behaves as the descriptors say.
 func TestEveryKindOnFake(t *testing.T) {
 	rest, mount := fakeAPIs(t, Types)
-	kindtest.EveryKind(t, rest, Vendor, nil)
+	kindtest.EveryKind(t, withoutProtection(t, rest, "DatabaseSecretsMount"), Vendor, nil)
 	kindtest.EveryKind(t, mount, Vendor, nil)
 }
 
@@ -96,8 +96,8 @@ func TestPolicyListsCompareUnordered(t *testing.T) {
 }
 
 // A set's status is its elements as the spec has them: a connection's
-// password would be copied into it.
-func TestDatabaseConnectionsStayOutOfStatus(t *testing.T) {
+// password would be copied into it. And deleting the object deletes a mount.
+func TestDatabaseSecretsMountKeepsItsGuards(t *testing.T) {
 	types, err := descriptor.Parse(Types)
 	if err != nil {
 		t.Fatal(err)
@@ -106,6 +106,9 @@ func TestDatabaseConnectionsStayOutOfStatus(t *testing.T) {
 		if kind.Kind == "DatabaseSecretsMount" {
 			if !kind.IsWriteOnly("connections") {
 				t.Fatal("DatabaseSecretsMount would copy its connections, passwords included, into status.atProvider")
+			}
+			if kind.Protect == "" {
+				t.Fatal("deleting a DatabaseSecretsMount must wait for the deletion policy annotation")
 			}
 			return
 		}

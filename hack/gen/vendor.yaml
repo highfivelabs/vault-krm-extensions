@@ -190,6 +190,8 @@ overrides:
     /sys/managed-keys/{type}/{name}: ManagedKey
     /{transit_mount_path}/cache-config: TransitSecretBackendCacheConfig
   createOnly:
+    # Vault refuses it on an existing role, even unchanged.
+    /auth/{approle_mount_path}/role/{role_name}: [local_secret_ids]
     /{gcpkms_mount_path}/keys/{key}: [algorithm, crypto_key, protection_level, purpose]
     # An account's password is taken on create only (os_secret_backend_account_resource.go).
     /{os_mount_path}/hosts/{host_ref}/accounts/{name}: [password]
@@ -490,7 +492,7 @@ describe:
     spec.name: Vault keeps the name in lowercase. The policies root and default are Vault's own.
     spec.policy: The policy document, in HCL or JSON. Vault reads it back exactly as written.
   QuotaRateLimit:
-    spec.path: The mount or path the quota limits. Empty limits every request to Vault, this controller's included.
+    spec.path: The mount or path the quota limits, as Vault reads it back; a mount ends in a slash (kv/), a path inside one does not (kv/app). Written otherwise it is reported as drift. Empty limits every request to Vault, this controller's included.
   JwtAuthBackend:
     spec.oidc_client_secret: Supply it through spec.secretRefs.oidc_client_secret. Vault never returns it.
   KubernetesAuthBackendConfig:

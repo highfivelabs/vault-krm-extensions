@@ -425,6 +425,8 @@ kinds:
   writeOnly:
   - bound_cidr_list
   - role_id
+  createOnly:
+  - local_secret_ids
   compare:
     token_policies: unordered
     policies: unordered
@@ -3975,6 +3977,7 @@ kinds:
   - name: path
     field: path
   compareReturnedOnly: true
+  protect: Deleting this mount deletes every connection and role on it, those made elsewhere included, and revokes the credentials it issued.
   writeOnly:
   - connections
   terraform:

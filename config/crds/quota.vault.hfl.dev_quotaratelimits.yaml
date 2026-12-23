@@ -59,7 +59,7 @@ spec:
                 type: string
               path:
                 type: string
-                description: The mount or path the quota limits. Empty limits every request to Vault, this controller's included.
+                description: The mount or path the quota limits, as Vault reads it back; a mount ends in a slash (kv/), a path inside one does not (kv/app). Written otherwise it is reported as drift. Empty limits every request to Vault, this controller's included.
               rate:
                 type: number
               role:
