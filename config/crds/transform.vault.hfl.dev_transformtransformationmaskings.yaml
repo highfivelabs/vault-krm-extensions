@@ -56,6 +56,9 @@ spec:
                 type: string
               masking_character:
                 type: string
+                minLength: 1
+                maxLength: 1
+                description: The one character that replaces each masked one.
               allowed_roles:
                 type: array
                 items:

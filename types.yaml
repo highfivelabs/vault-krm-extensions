@@ -226,7 +226,8 @@ kinds:
   terraform: []
   sample:
     sshMountPath: example-ssh-mount-path
-    roles: []
+    roles:
+    - example-role
   readiness: live
 - kind: TotpSecretBackendKey
   group: totp.vault.hfl.dev

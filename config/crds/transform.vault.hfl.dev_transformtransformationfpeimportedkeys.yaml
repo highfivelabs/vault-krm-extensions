@@ -52,6 +52,7 @@ spec:
                 type: string
               name:
                 type: string
+                minLength: 1
                 description: Name in the mount. The import must be the first use of it. A later change to this field does nothing; make a new object for another name.
               ciphertext:
                 type: string
@@ -74,6 +75,8 @@ spec:
                 - internal
               max_tweak_len:
                 type: integer
+                minimum: 0
+                maximum: 32
               allowed_roles:
                 type: array
                 items:

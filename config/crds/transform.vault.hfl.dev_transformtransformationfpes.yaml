@@ -69,6 +69,8 @@ spec:
                 description: Vault refuses to delete the transformation until this is true.
               max_tweak_len:
                 type: integer
+                minimum: 0
+                maximum: 32
                 description: Longest tweak in bytes; 0 sets no limit. Fixed once the transformation exists.
               connectionRef:
                 type: object

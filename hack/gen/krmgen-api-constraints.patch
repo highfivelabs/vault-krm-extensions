@@ -1,23 +1,40 @@
---- a/gen/krmgen.py
-+++ b/gen/krmgen.py
-@@ -718,6 +718,15 @@
+--- a/gen/graphqlgen.py	2026-12-23 01:41:55
++++ b/gen/graphqlgen.py	2026-12-23 01:42:08
+@@ -727,6 +727,7 @@
+             ps.update({k: v for k, v in (s or {}).items() if k in ("type", "description", "enum", "format", "pattern")})
+             schema_props[p] = ps
+         st = ctx["structural"](sp, {"type": "object", "properties": fields, "required": required})
++        ctx["constraints"]({"properties": fields}, st)
+         schema_props.update(st.get("properties") or {})
+         conn = cfg["connectionKind"]
+         schema_props["connectionRef"] = {"type": "object", "description": f"The {conn} to use; default \"default\" in the same namespace.",
+--- a/gen/krmgen.py	2026-12-23 01:41:55
++++ b/gen/krmgen.py	2026-12-23 01:42:08
+@@ -716,6 +716,22 @@
+ # ---------------------------------------------------------------- schema → CRD
+ 
  DROP = {"readOnly", "xml", "externalDocs", "example", "examples", "discriminator", "deprecated", "x-stainless-terraform-configurability", "nullable", "title", "writeOnly", "const"}
-
-
++
++
 +def apply_api_constraints(source, schema):
-+    """Keep validation written in an API-only kind's extraFields override."""
-+    for key in ("pattern", "minLength", "maxLength", "minimum", "maximum", "maxProperties"):
++    """Keep validation written by hand: an API-only kind's extraFields
++    override, or a field of a handwritten kind (hack/gen/kinds)."""
++    for key in ("pattern", "minLength", "maxLength", "minimum", "maximum", "minItems", "maxItems", "maxProperties"):
 +        if key in source:
 +            schema[key] = source[key]
++    if schema.get("type") == "integer" and source.get("enum"):
++        schema["enum"] = list(source["enum"])  # structural keeps only enums of strings
++    if isinstance(schema.get("items"), dict):
++        apply_api_constraints(source.get("items") or {}, schema["items"])
 +    if isinstance(schema.get("additionalProperties"), dict):
 +        apply_api_constraints(source.get("additionalProperties") or {}, schema["additionalProperties"])
-+
-+
++    for name, prop in (schema.get("properties") or {}).items():
++        apply_api_constraints((source.get("properties") or {}).get(name) or {}, prop)
+ 
+ 
  def structural(sp, s, depth=0, seen=()):
-     s = sp.flatten(s, seen)
-     if not isinstance(s, dict) or s.get("x-cycle") or depth > 6:
-@@ -2130,8 +2139,10 @@
-
+@@ -2130,8 +2146,10 @@
+ 
          schema_props = dict(fields)
          st = structural(sp, body)
 +        api_fields = (extra_fields.get(item) or {}) if r.get("apiKind") else {}
@@ -27,7 +44,7 @@
                  schema_props[k] = v
          schema_props["connectionRef"] = {"type": "object", "description": f"The {cfg['connectionKind']} to use; default \"default\" in the same namespace.",
                                           "properties": {"name": {"type": "string"}}}
-@@ -2152,7 +2163,7 @@
+@@ -2152,7 +2170,7 @@
                  "description": f"Apply a change by re-creating this {kind} in place ({' '.join(f'{q}={v}' for q, v in desc['replace']['query'].items())}): "
                                 "the API cannot update it. Off by default: a change is then reported as drift and nothing is sent. "
                                 f"A change to {', '.join(desc['replace'].get('identity') or ['its name'])} is never applied this way."}
@@ -36,3 +53,12 @@
          spec_schema = {"type": "object", "properties": schema_props}
          # A required field may instead come from another object (fieldRefs)
          # or, if the body takes it, a Secret (secretRefs): a CEL rule each,
+@@ -2294,7 +2312,7 @@
+         order_kinds(cfg, specs, gaps, prefix, kinds, crds, live, ov["orders"])
+     # Resources whose only API is GraphQL, written by hand (graphqlgen.py).
+     gq_kinds, gq_crds = graphqlgen.build_kinds(cfg, base, gaps, {
+-        "Spec": Spec, "camel": camel, "plural": plural, "structural": structural, "sample_value": sample_value,
++        "Spec": Spec, "camel": camel, "plural": plural, "structural": structural, "constraints": apply_api_constraints, "sample_value": sample_value,
+         "required_rules": required_rules, "crd": crd,
+         "FIELD_REFS": FIELD_REFS, "used": used, "live": live,
+         "load": load_source})

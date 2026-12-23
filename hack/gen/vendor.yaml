@@ -62,7 +62,9 @@ overrides:
     /{pki_mount_path}/config/keys: PkiSecretBackendKeyConfig
     /{transit_mount_path}/config/keys: TransitSecretBackendKeyConfig
     /{aws_mount_path}/config/lease: AwsSecretBackendLeaseConfig
-    /{ssh_mount_path}/config/zeroaddress: SshSecretBackendZeroAddressConfig
+    /{ssh_mount_path}/config/zeroaddress:
+      kind: SshSecretBackendZeroAddressConfig
+      sample: {roles: [example-role]}
     /sys/rotate/config:
       kind: SysKeyRotationConfig
       sample: {enabled: true, max_operations: 2000000000, interval: 2160h0m0s}
@@ -346,8 +348,6 @@ overrides:
         minItems: 1
         required: true
         example: [example-role]
-    # Vault takes at least a million operations and, unless it is 0, an
-    # interval of at least a day (vault/logical_system.go).
     # Vault reads the period back as integer seconds. Only a supplied key: one
     # Vault generates is answered once, and each later write would make another.
     /{totp_mount_path}/keys/{name}:
@@ -356,6 +356,8 @@ overrides:
       algorithm: {type: string, enum: [SHA1, SHA256, SHA512]}
       digits: {type: integer, enum: [6, 8]}
       skew: {type: integer, enum: [0, 1]}
+    # Vault takes at least a million operations and, unless it is 0, an
+    # interval of at least a day (vault/logical_system.go).
     /sys/rotate/config:
       enabled:
         type: boolean
@@ -489,6 +491,10 @@ describe:
     spec.name: Name in the mount. The import must be the first use of it. A later change to this field does nothing; make a new object for another name.
     spec.ciphertext: Base64 of the wrapped ephemeral AES key followed by the key wrapped with it. Supply it through spec.secretRefs.ciphertext. A later change is not sent.
     spec.deletion_allowed: Vault refuses to delete the transformation until this is true. Set by the update that follows the import.
+  TransformTransformation:
+    spec.name: Name in the mount. Use one kind per name; TransformTransformationFpe and TransformTransformationMasking are the ones to prefer.
+  TransformTransformationMasking:
+    spec.masking_character: The one character that replaces each masked one.
   TransformTransformationFpe:
     spec.deletion_allowed: Vault refuses to delete the transformation until this is true.
     spec.max_tweak_len: Longest tweak in bytes; 0 sets no limit. Fixed once the transformation exists.

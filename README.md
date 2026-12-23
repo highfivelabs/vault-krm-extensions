@@ -45,6 +45,7 @@ at the `sibling-ref` in `.github/workflows/hfl-ci.yml` to regenerate:
 - `config/crds/`: one CRD per kind, its spec the API's request body
 - `zz_generated.report.md`: the full list
 - `docs/coverage/`: API coverage and the ranked work list
+- `config/rbac/rbac.yaml`: the manager's access to each kind (`hack/gen/rbac.py`)
 
 The generation script applies local patches to the pinned generator
 in a temporary copy. It selects API-only resources and preserves engine
@@ -125,6 +126,11 @@ ciphertext is not sent, and new key versions are imported with Vault's own
 `import_version` call. An import fails if the name is in use, so the object
 deletes only the key it imported. For the two Transform kinds a changed
 `name` is not noticed; make a new object instead.
+
+Manage a transformation with one kind only. `TransformTransformation` reaches
+the same objects as the FPE and masking kinds, and
+`TransformTransformationTokenization` the same as its import kind, and those
+two have no deletion guard.
 
 These three kinds and `TransformTransformationFpe` destroy a key when they are
 deleted. Deleting the object waits for the annotation
