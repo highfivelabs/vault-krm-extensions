@@ -16,18 +16,32 @@ import (
 
 // Hooks change a kind's request body before it is compared and sent.
 var Hooks = map[string][]reconciler.Hook{
+	"AlicloudAuthBackendRole":         {renamed(tokenNames)},
+	"ApproleAuthBackendRole":          {renamed(tokenNames)},
+	"AwsAuthBackendRole":              {renamed(tokenNames)},
 	"AwsSecretBackendRole":            {compactJSON("policy_document")},
+	"AzureAuthBackendRole":            {renamed(tokenNames)},
+	"CertAuthBackendRole":             {renamed(tokenNames), renamed(map[string]string{"lease": "token_ttl"})},
+	"CfAuthBackendRole":               {renamed(tokenNames)},
 	"DatabaseSecretBackendStaticRole": {onlyWhenMade("skip_import_rotation")},
+	"GithubAuthBackend":               {renamed(tokenNames)},
+	"JwtAuthBackendRole":              {renamed(tokenNames)},
+	"KubernetesAuthBackendRole":       {renamed(tokenNames)},
 	"LdapSecretBackendStaticRole":     {onlyWhenMade("skip_import_rotation")},
+	"OktaAuthBackend":                 {renamed(tokenNames)},
 	"SshSecretBackendRole":            {listValues("allowed_user_key_lengths")},
-	"KubernetesAuthBackendRole": {renamed(map[string]string{
-		"policies":    "token_policies",
-		"bound_cidrs": "token_bound_cidrs",
-		"ttl":         "token_ttl",
-		"max_ttl":     "token_max_ttl",
-		"period":      "token_period",
-		"num_uses":    "token_num_uses",
-	})},
+	"UserpassAuthBackendUser":         {renamed(tokenNames)},
+}
+
+// tokenNames are the login methods' old names for the fields that say what a
+// login's token may do, and what Vault calls them now.
+var tokenNames = map[string]string{
+	"policies":    "token_policies",
+	"bound_cidrs": "token_bound_cidrs",
+	"ttl":         "token_ttl",
+	"max_ttl":     "token_max_ttl",
+	"period":      "token_period",
+	"num_uses":    "token_num_uses",
 }
 
 // onlyWhenMade leaves a field out when what the object names is there already:
@@ -56,7 +70,8 @@ func onlyWhenMade(field string) reconciler.Hook {
 
 // renamed sends each field under the name Vault gave it since (old to new).
 // Vault takes both, but a read has the old one only when it is set to
-// something. Where an object sets both, the new one is kept.
+// something, so a limit somebody lifted would not be seen under it. Where an
+// object sets both, the new one is kept.
 func renamed(names map[string]string) reconciler.Hook {
 	return func(_ context.Context, _ *rest.Client, _ *descriptor.Kind, _ map[string]string, body map[string]any) error {
 		for old, name := range names {

@@ -1,5 +1,5 @@
 {
-  "recorded": "2026-12-23T15:05:08Z",
+  "recorded": "2026-12-23T15:10:43Z",
   "target": "Vault dev server 2.2.2",
   "interactions": [
     {
@@ -35,21 +35,21 @@
       "path": "/auth/{{name}}-okta/config",
       "status": 200,
       "contentType": "application/json",
-      "response": "{\"request_id\":\"43b50e48-97f7-e4e8-34a6-adecbee392fb\",\"lease_id\":\"\",\"renewable\":false,\"lease_duration\":0,\"data\":{\"alias_metadata\":{},\"base_url\":\"okta.example\",\"bypass_okta_mfa\":false,\"org_name\":\"hfl-live\",\"organization\":\"hfl-live\",\"token_bound_cidrs\":[],\"token_explicit_max_ttl\":0,\"token_max_ttl\":0,\"token_no_default_policy\":false,\"token_num_uses\":0,\"token_period\":0,\"token_policies\":[\"hfl-live-a\",\"hfl-live-b\"],\"token_ttl\":3600,\"token_type\":\"default\"},\"wrap_info\":null,\"warnings\":null,\"auth\":null,\"mount_type\":\"okta\"}\n"
+      "response": "{\"request_id\":\"7ea09f5e-7c5c-32b4-41bc-af10454ed926\",\"lease_id\":\"\",\"renewable\":false,\"lease_duration\":0,\"data\":{\"alias_metadata\":{},\"base_url\":\"okta.example\",\"bypass_okta_mfa\":false,\"org_name\":\"hfl-live\",\"organization\":\"hfl-live\",\"token_bound_cidrs\":[],\"token_explicit_max_ttl\":0,\"token_max_ttl\":0,\"token_no_default_policy\":false,\"token_num_uses\":0,\"token_period\":0,\"token_policies\":[\"hfl-live-a\",\"hfl-live-b\"],\"token_ttl\":3600,\"token_type\":\"default\"},\"wrap_info\":null,\"warnings\":null,\"auth\":null,\"mount_type\":\"okta\"}\n"
     },
     {
       "method": "GET",
       "path": "/auth/{{name}}-okta/config",
       "status": 200,
       "contentType": "application/json",
-      "response": "{\"request_id\":\"906c0000-9131-a5ef-4c85-3f192162be9e\",\"lease_id\":\"\",\"renewable\":false,\"lease_duration\":0,\"data\":{\"alias_metadata\":{},\"base_url\":\"okta.example\",\"bypass_okta_mfa\":false,\"org_name\":\"hfl-live\",\"organization\":\"hfl-live\",\"token_bound_cidrs\":[],\"token_explicit_max_ttl\":0,\"token_max_ttl\":0,\"token_no_default_policy\":false,\"token_num_uses\":0,\"token_period\":0,\"token_policies\":[\"hfl-live-a\",\"hfl-live-b\"],\"token_ttl\":3600,\"token_type\":\"default\"},\"wrap_info\":null,\"warnings\":null,\"auth\":null,\"mount_type\":\"okta\"}\n"
+      "response": "{\"request_id\":\"60e2dfc7-ae91-fd33-2379-4437953a3e0c\",\"lease_id\":\"\",\"renewable\":false,\"lease_duration\":0,\"data\":{\"alias_metadata\":{},\"base_url\":\"okta.example\",\"bypass_okta_mfa\":false,\"org_name\":\"hfl-live\",\"organization\":\"hfl-live\",\"token_bound_cidrs\":[],\"token_explicit_max_ttl\":0,\"token_max_ttl\":0,\"token_no_default_policy\":false,\"token_num_uses\":0,\"token_period\":0,\"token_policies\":[\"hfl-live-a\",\"hfl-live-b\"],\"token_ttl\":3600,\"token_type\":\"default\"},\"wrap_info\":null,\"warnings\":null,\"auth\":null,\"mount_type\":\"okta\"}\n"
     },
     {
       "method": "GET",
       "path": "/auth/{{name}}-okta/config",
       "status": 200,
       "contentType": "application/json",
-      "response": "{\"request_id\":\"06e02534-8454-a985-7ff0-09f41eeab4b5\",\"lease_id\":\"\",\"renewable\":false,\"lease_duration\":0,\"data\":{\"alias_metadata\":{},\"base_url\":\"okta.example\",\"bypass_okta_mfa\":false,\"org_name\":\"hfl-live\",\"organization\":\"hfl-live\",\"token_bound_cidrs\":[],\"token_explicit_max_ttl\":0,\"token_max_ttl\":0,\"token_no_default_policy\":false,\"token_num_uses\":0,\"token_period\":0,\"token_policies\":[\"hfl-live-a\",\"hfl-live-b\"],\"token_ttl\":3600,\"token_type\":\"default\"},\"wrap_info\":null,\"warnings\":null,\"auth\":null,\"mount_type\":\"okta\"}\n"
+      "response": "{\"request_id\":\"14fef67b-7761-a218-d74b-2d1b7f437cfd\",\"lease_id\":\"\",\"renewable\":false,\"lease_duration\":0,\"data\":{\"alias_metadata\":{},\"base_url\":\"okta.example\",\"bypass_okta_mfa\":false,\"org_name\":\"hfl-live\",\"organization\":\"hfl-live\",\"token_bound_cidrs\":[],\"token_explicit_max_ttl\":0,\"token_max_ttl\":0,\"token_no_default_policy\":false,\"token_num_uses\":0,\"token_period\":0,\"token_policies\":[\"hfl-live-a\",\"hfl-live-b\"],\"token_ttl\":3600,\"token_type\":\"default\"},\"wrap_info\":null,\"warnings\":null,\"auth\":null,\"mount_type\":\"okta\"}\n"
     },
     {
       "method": "POST",
@@ -63,14 +63,14 @@
       "path": "/auth/{{name}}-okta/config",
       "status": 200,
       "contentType": "application/json",
-      "response": "{\"request_id\":\"9f0aea55-8f5a-516d-3da5-79d3e9e83b12\",\"lease_id\":\"\",\"renewable\":false,\"lease_duration\":0,\"data\":{\"alias_metadata\":{},\"base_url\":\"okta-2.example\",\"bypass_okta_mfa\":false,\"org_name\":\"hfl-live\",\"organization\":\"hfl-live\",\"token_bound_cidrs\":[],\"token_explicit_max_ttl\":0,\"token_max_ttl\":0,\"token_no_default_policy\":false,\"token_num_uses\":0,\"token_period\":0,\"token_policies\":[\"hfl-live-a\",\"hfl-live-b\"],\"token_ttl\":3600,\"token_type\":\"default\"},\"wrap_info\":null,\"warnings\":null,\"auth\":null,\"mount_type\":\"okta\"}\n"
+      "response": "{\"request_id\":\"61551c44-ba1d-235d-a966-7a248502f00e\",\"lease_id\":\"\",\"renewable\":false,\"lease_duration\":0,\"data\":{\"alias_metadata\":{},\"base_url\":\"okta-2.example\",\"bypass_okta_mfa\":false,\"org_name\":\"hfl-live\",\"organization\":\"hfl-live\",\"token_bound_cidrs\":[],\"token_explicit_max_ttl\":0,\"token_max_ttl\":0,\"token_no_default_policy\":false,\"token_num_uses\":0,\"token_period\":0,\"token_policies\":[\"hfl-live-a\",\"hfl-live-b\"],\"token_ttl\":3600,\"token_type\":\"default\"},\"wrap_info\":null,\"warnings\":null,\"auth\":null,\"mount_type\":\"okta\"}\n"
     },
     {
       "method": "GET",
       "path": "/auth/{{name}}-okta/config",
       "status": 200,
       "contentType": "application/json",
-      "response": "{\"request_id\":\"9a109118-fde4-6835-2f7f-640ff9eca178\",\"lease_id\":\"\",\"renewable\":false,\"lease_duration\":0,\"data\":{\"alias_metadata\":{},\"base_url\":\"okta-2.example\",\"bypass_okta_mfa\":false,\"org_name\":\"hfl-live\",\"organization\":\"hfl-live\",\"token_bound_cidrs\":[],\"token_explicit_max_ttl\":0,\"token_max_ttl\":0,\"token_no_default_policy\":false,\"token_num_uses\":0,\"token_period\":0,\"token_policies\":[\"hfl-live-a\",\"hfl-live-b\"],\"token_ttl\":3600,\"token_type\":\"default\"},\"wrap_info\":null,\"warnings\":null,\"auth\":null,\"mount_type\":\"okta\"}\n"
+      "response": "{\"request_id\":\"00dfc0bd-0c88-e556-5672-162375d8afbc\",\"lease_id\":\"\",\"renewable\":false,\"lease_duration\":0,\"data\":{\"alias_metadata\":{},\"base_url\":\"okta-2.example\",\"bypass_okta_mfa\":false,\"org_name\":\"hfl-live\",\"organization\":\"hfl-live\",\"token_bound_cidrs\":[],\"token_explicit_max_ttl\":0,\"token_max_ttl\":0,\"token_no_default_policy\":false,\"token_num_uses\":0,\"token_period\":0,\"token_policies\":[\"hfl-live-a\",\"hfl-live-b\"],\"token_ttl\":3600,\"token_type\":\"default\"},\"wrap_info\":null,\"warnings\":null,\"auth\":null,\"mount_type\":\"okta\"}\n"
     },
     {
       "method": "POST",
@@ -84,7 +84,7 @@
       "path": "/auth/{{name}}-okta/config",
       "status": 200,
       "contentType": "application/json",
-      "response": "{\"request_id\":\"f6eb1e11-1b1c-4efd-9464-bb88e68cf40d\",\"lease_id\":\"\",\"renewable\":false,\"lease_duration\":0,\"data\":{\"alias_metadata\":{},\"base_url\":\"okta-drift.example\",\"bypass_okta_mfa\":false,\"org_name\":\"hfl-live\",\"organization\":\"hfl-live\",\"token_bound_cidrs\":[],\"token_explicit_max_ttl\":0,\"token_max_ttl\":0,\"token_no_default_policy\":false,\"token_num_uses\":0,\"token_period\":0,\"token_policies\":[\"hfl-live-a\",\"hfl-live-b\"],\"token_ttl\":3600,\"token_type\":\"default\"},\"wrap_info\":null,\"warnings\":null,\"auth\":null,\"mount_type\":\"okta\"}\n"
+      "response": "{\"request_id\":\"17accff6-51f8-f74a-f5fe-62864e056ad5\",\"lease_id\":\"\",\"renewable\":false,\"lease_duration\":0,\"data\":{\"alias_metadata\":{},\"base_url\":\"okta-drift.example\",\"bypass_okta_mfa\":false,\"org_name\":\"hfl-live\",\"organization\":\"hfl-live\",\"token_bound_cidrs\":[],\"token_explicit_max_ttl\":0,\"token_max_ttl\":0,\"token_no_default_policy\":false,\"token_num_uses\":0,\"token_period\":0,\"token_policies\":[\"hfl-live-a\",\"hfl-live-b\"],\"token_ttl\":3600,\"token_type\":\"default\"},\"wrap_info\":null,\"warnings\":null,\"auth\":null,\"mount_type\":\"okta\"}\n"
     },
     {
       "method": "POST",
@@ -98,14 +98,14 @@
       "path": "/auth/{{name}}-okta/config",
       "status": 200,
       "contentType": "application/json",
-      "response": "{\"request_id\":\"cd3fb113-af56-f37b-72c7-8d3fbe7d657b\",\"lease_id\":\"\",\"renewable\":false,\"lease_duration\":0,\"data\":{\"alias_metadata\":{},\"base_url\":\"okta-2.example\",\"bypass_okta_mfa\":false,\"org_name\":\"hfl-live\",\"organization\":\"hfl-live\",\"token_bound_cidrs\":[],\"token_explicit_max_ttl\":0,\"token_max_ttl\":0,\"token_no_default_policy\":false,\"token_num_uses\":0,\"token_period\":0,\"token_policies\":[\"hfl-live-a\",\"hfl-live-b\"],\"token_ttl\":3600,\"token_type\":\"default\"},\"wrap_info\":null,\"warnings\":null,\"auth\":null,\"mount_type\":\"okta\"}\n"
+      "response": "{\"request_id\":\"22a15d4c-3a1d-41a9-027e-0474d42e28b3\",\"lease_id\":\"\",\"renewable\":false,\"lease_duration\":0,\"data\":{\"alias_metadata\":{},\"base_url\":\"okta-2.example\",\"bypass_okta_mfa\":false,\"org_name\":\"hfl-live\",\"organization\":\"hfl-live\",\"token_bound_cidrs\":[],\"token_explicit_max_ttl\":0,\"token_max_ttl\":0,\"token_no_default_policy\":false,\"token_num_uses\":0,\"token_period\":0,\"token_policies\":[\"hfl-live-a\",\"hfl-live-b\"],\"token_ttl\":3600,\"token_type\":\"default\"},\"wrap_info\":null,\"warnings\":null,\"auth\":null,\"mount_type\":\"okta\"}\n"
     },
     {
       "method": "GET",
       "path": "/auth/{{name}}-okta/config",
       "status": 200,
       "contentType": "application/json",
-      "response": "{\"request_id\":\"71cb5165-bb7e-8613-1e80-d3bbb89ad897\",\"lease_id\":\"\",\"renewable\":false,\"lease_duration\":0,\"data\":{\"alias_metadata\":{},\"base_url\":\"okta-2.example\",\"bypass_okta_mfa\":false,\"org_name\":\"hfl-live\",\"organization\":\"hfl-live\",\"token_bound_cidrs\":[],\"token_explicit_max_ttl\":0,\"token_max_ttl\":0,\"token_no_default_policy\":false,\"token_num_uses\":0,\"token_period\":0,\"token_policies\":[\"hfl-live-a\",\"hfl-live-b\"],\"token_ttl\":3600,\"token_type\":\"default\"},\"wrap_info\":null,\"warnings\":null,\"auth\":null,\"mount_type\":\"okta\"}\n"
+      "response": "{\"request_id\":\"22915b90-c73b-9276-ee15-ddc0a1f18a76\",\"lease_id\":\"\",\"renewable\":false,\"lease_duration\":0,\"data\":{\"alias_metadata\":{},\"base_url\":\"okta-2.example\",\"bypass_okta_mfa\":false,\"org_name\":\"hfl-live\",\"organization\":\"hfl-live\",\"token_bound_cidrs\":[],\"token_explicit_max_ttl\":0,\"token_max_ttl\":0,\"token_no_default_policy\":false,\"token_num_uses\":0,\"token_period\":0,\"token_policies\":[\"hfl-live-a\",\"hfl-live-b\"],\"token_ttl\":3600,\"token_type\":\"default\"},\"wrap_info\":null,\"warnings\":null,\"auth\":null,\"mount_type\":\"okta\"}\n"
     },
     {
       "method": "DELETE",

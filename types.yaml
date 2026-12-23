@@ -269,7 +269,7 @@ kinds:
   sample:
     rabbitmqMountPath: example-rabbitmq-mount-path
     max_ttl: example-max-ttl
-  readiness: fake
+  readiness: live
 - kind: SshSecretBackendZeroAddressConfig
   group: ssh.vault.hfl.dev
   version: v1alpha1
@@ -1094,7 +1094,7 @@ kinds:
   sample:
     consulMountPath: example-consul-mount-path
     address: example-address
-  readiness: fake
+  readiness: live
 - kind: ConsulSecretBackendRole
   group: consul.vault.hfl.dev
   version: v1alpha1
@@ -1114,6 +1114,8 @@ kinds:
     field: consulMountPath
   - name: name
     field: name
+  compare:
+    policies: unordered
   compareReturnedOnly: true
   envelope: data
   terraform:
@@ -1122,7 +1124,7 @@ kinds:
     consulMountPath: example-consul-mount-path
     name: example-name
     consul_namespace: example-consul-namespace
-  readiness: fake
+  readiness: live
 - kind: DatabaseSecretBackendRole
   group: database.vault.hfl.dev
   version: v1alpha1
@@ -2382,7 +2384,7 @@ kinds:
   sample:
     kubernetesMountPath: example-kubernetes-mount-path
     kubernetes_ca_cert: example-kubernetes-ca-cert
-  readiness: fake
+  readiness: live
 - kind: KubernetesSecretBackendRole
   group: kubernetes.vault.hfl.dev
   version: v1alpha1
@@ -2413,7 +2415,7 @@ kinds:
     kubernetesMountPath: example-kubernetes-mount-path
     name: example-name
     allowed_kubernetes_namespace_selector: example-allowed-kubernetes-namespace-selector
-  readiness: fake
+  readiness: live
 - kind: KvSecretBackendV2
   group: kv.vault.hfl.dev
   version: v1alpha1
@@ -2708,7 +2710,7 @@ kinds:
     mongodbatlasMountPath: example-mongodbatlas-mount-path
     private_key: example-private-key
     public_key: example-public-key
-  readiness: fake
+  readiness: live
 - kind: MongodbatlasSecretRole
   group: mongodbatlas.vault.hfl.dev
   version: v1alpha1
@@ -2737,7 +2739,7 @@ kinds:
     name: example-name
     roles: []
     max_ttl: example-max-ttl
-  readiness: fake
+  readiness: live
 - kind: NomadSecretBackend
   group: nomad.vault.hfl.dev
   version: v1alpha1
@@ -2762,7 +2764,7 @@ kinds:
   sample:
     nomadMountPath: example-nomad-mount-path
     address: example-address
-  readiness: fake
+  readiness: live
 - kind: NomadSecretRole
   group: nomad.vault.hfl.dev
   version: v1alpha1
@@ -2782,6 +2784,8 @@ kinds:
     field: nomadMountPath
   - name: name
     field: name
+  compare:
+    policies: unordered
   compareReturnedOnly: true
   envelope: data
   terraform:
@@ -2790,7 +2794,7 @@ kinds:
     nomadMountPath: example-nomad-mount-path
     name: example-name
     type: example-type
-  readiness: fake
+  readiness: live
 - kind: OauthResourceServerConfigProfile
   group: oauth.vault.hfl.dev
   version: v1alpha1
@@ -3993,7 +3997,7 @@ kinds:
     rabbitmqMountPath: example-rabbitmq-mount-path
     name: example-name
     tags: example-tags
-  readiness: fake
+  readiness: live
 - kind: RadiusAuthBackend
   group: radius.vault.hfl.dev
   version: v1alpha1
@@ -4625,7 +4629,7 @@ kinds:
     sshMountPath: example-ssh-mount-path
     role: example-role
     allowed_critical_options: example-allowed-critical-options
-  readiness: fake
+  readiness: live
 - kind: SysConfigCors
   group: sys.vault.hfl.dev
   version: v1alpha1
@@ -6086,7 +6090,7 @@ kinds:
     rabbitmqMountPath: rabbitmq
     connection_uri: https://rabbitmq.example.com:15671
     username: vault
-  readiness: fake
+  readiness: live
 - kind: RotationPolicy
   group: rotation.vault.hfl.dev
   version: v1alpha1
@@ -6189,7 +6193,7 @@ kinds:
     sshMountPath: ssh
     generate_signing_key: true
     key_type: ed25519
-  readiness: fake
+  readiness: live
 - kind: TerraformCloudSecretBackend
   group: terraform.vault.hfl.dev
   version: v1alpha1
@@ -6217,7 +6221,7 @@ kinds:
   sample:
     terraformMountPath: terraform
     address: https://app.terraform.io
-  readiness: fake
+  readiness: live
 - kind: Token
   group: token.vault.hfl.dev
   version: v1alpha1

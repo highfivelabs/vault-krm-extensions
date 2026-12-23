@@ -1,0 +1,54 @@
+{
+  "recorded": "2000-01-01T00:02:04Z",
+  "target": "krm-rest-runtime fake API (built from types.yaml; not the vendor's API)",
+  "vars": {
+    "accessor": "rehearsal-accessor",
+    "caCert": "rehearsal-caCert",
+    "csr": "rehearsal-csr",
+    "entity": "rehearsal-entity",
+    "entityA": "rehearsal-entityA",
+    "entityB": "rehearsal-entityB",
+    "group": "rehearsal-group",
+    "issuer": "rehearsal-issuer",
+    "key": "rehearsal-key",
+    "mfa": "rehearsal-mfa",
+    "signed": "rehearsal-signed",
+    "tag": "rehearsal-tag"
+  },
+  "interactions": [
+    {
+      "method": "GET",
+      "path": "/sys/namespaces/example",
+      "status": 404,
+      "contentType": "text/plain; charset=utf-8",
+      "response": "{\"message\":\"Not Found\"}\n"
+    },
+    {
+      "method": "POST",
+      "path": "/sys/namespaces/example",
+      "body": "{\"custom_metadata\":{\"team\":\"example\"}}",
+      "status": 201,
+      "contentType": "application/json",
+      "response": "{\"data\":{\"custom_metadata\":{\"team\":\"example\"},\"id\":\"gsudj\"}}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/sys/namespaces/example",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"data\":{\"custom_metadata\":{\"team\":\"example\"},\"id\":\"gsudj\"}}\n"
+    },
+    {
+      "method": "DELETE",
+      "path": "/sys/namespaces/example",
+      "status": 204
+    },
+    {
+      "method": "GET",
+      "path": "/sys/namespaces/example",
+      "status": 404,
+      "contentType": "text/plain; charset=utf-8",
+      "response": "{\"message\":\"Not Found\"}\n"
+    }
+  ]
+}

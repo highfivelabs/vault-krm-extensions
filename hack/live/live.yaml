@@ -1258,7 +1258,7 @@ kinds:
   after:
   - {method: DELETE, path: "/sys/auth/{{name}}-okta", ok: [404]}
   replaceSample: true
-  spec: {oktaMountPath: "{{name}}-okta", org_name: hfl-live, api_token: hfl-live-not-a-secret, base_url: okta.example, token_policies: [hfl-live-b, hfl-live-a], token_ttl: 1h}
+  spec: {oktaMountPath: "{{name}}-okta", org_name: hfl-live, api_token: hfl-live-not-a-secret, base_url: okta.example, token_policies: [hfl-live-b, hfl-live-a], ttl: 1h}
   change: {base_url: okta-2.example}
   drift: okta-drift.example
 
@@ -1336,7 +1336,7 @@ kinds:
     name: "{{name}}"
     display_name: hfl-live
     allowed_common_names: [b.example, a.example]
-    token_policies: [hfl-live-b, hfl-live-a]
+    policies: [hfl-live-b, hfl-live-a]   # the old name: read back as token_policies too
     token_ttl: 1h
     certificate: |
       -----BEGIN CERTIFICATE-----
@@ -1360,3 +1360,162 @@ kinds:
   change: {allowed_common_names: [c.example]}
   drift: []                        # a lifted limit
   driftFull: true
+
+# Engines that issue credentials for other systems. Vault stores these settings
+# without calling them, except where a skip says otherwise.
+- kind: ConsulSecretBackend
+  before:
+  - {method: POST, path: "/sys/mounts/{{name}}-consul", body: {type: consul}}
+  after:
+  - {method: DELETE, path: "/sys/mounts/{{name}}-consul", ok: [404]}
+  replaceSample: true
+  spec: {consulMountPath: "{{name}}-consul", address: "a.example:8500", scheme: https, token: hfl-live-not-a-secret}
+  change: {address: "b.example:8500"}
+  drift: "drift.example:8500"
+  driftFull: true
+
+- kind: ConsulSecretBackendRole
+  before:
+  - {method: POST, path: "/sys/mounts/{{name}}-consul", body: {type: consul}}
+  after:
+  - {method: DELETE, path: "/sys/mounts/{{name}}-consul", ok: [404]}
+  replaceSample: true
+  spec: {consulMountPath: "{{name}}-consul", name: "{{name}}", consul_policies: [hfl-live-b, hfl-live-a], ttl: 1h}
+  change: {ttl: 2h}
+  drift: 3h
+  driftFull: true
+
+- kind: NomadSecretBackend
+  before:
+  - {method: POST, path: "/sys/mounts/{{name}}-nomad", body: {type: nomad}}
+  after:
+  - {method: DELETE, path: "/sys/mounts/{{name}}-nomad", ok: [404]}
+  replaceSample: true
+  spec: {nomadMountPath: "{{name}}-nomad", address: "https://a.example:4646", token: hfl-live-not-a-secret}
+  change: {address: "https://b.example:4646"}
+  drift: "https://drift.example:4646"
+
+- kind: NomadSecretRole
+  before:
+  - {method: POST, path: "/sys/mounts/{{name}}-nomad", body: {type: nomad}}
+  after:
+  - {method: DELETE, path: "/sys/mounts/{{name}}-nomad", ok: [404]}
+  replaceSample: true
+  spec: {nomadMountPath: "{{name}}-nomad", name: "{{name}}", type: client, policies: [hfl-live-b, hfl-live-a]}
+  change: {policies: [hfl-live-c]}
+  drift: [hfl-live-drift]
+  driftFull: true
+
+- kind: RabbitmqSecretBackend
+  before:
+  - {method: POST, path: "/sys/mounts/{{name}}-rabbitmq", body: {type: rabbitmq}}
+  after:
+  - {method: DELETE, path: "/sys/mounts/{{name}}-rabbitmq", ok: [404]}
+  replaceSample: true
+  spec: {rabbitmqMountPath: "{{name}}-rabbitmq", connection_uri: "https://a.example:15671", username: vault, password: hfl-live-not-a-secret, verify_connection: false}
+  change: {connection_uri: "https://b.example:15671"}
+
+- kind: RabbitmqSecretBackendLease
+  before:
+  - {method: POST, path: "/sys/mounts/{{name}}-rabbitmq", body: {type: rabbitmq}}
+  after:
+  - {method: DELETE, path: "/sys/mounts/{{name}}-rabbitmq", ok: [404]}
+  replaceSample: true
+  spec: {rabbitmqMountPath: "{{name}}-rabbitmq", ttl: 1h, max_ttl: 24h}
+  change: {ttl: 2h}
+  drift: 3h
+  driftFull: true
+
+- kind: RabbitmqSecretBackendRole
+  before:
+  - {method: POST, path: "/sys/mounts/{{name}}-rabbitmq", body: {type: rabbitmq}}
+  after:
+  - {method: DELETE, path: "/sys/mounts/{{name}}-rabbitmq", ok: [404]}
+  replaceSample: true
+  spec: {rabbitmqMountPath: "{{name}}-rabbitmq", name: "{{name}}", tags: "monitoring,policymaker", vhosts: '{"/": {"configure": "", "write": ".*", "read": ".*"}}'}
+  change: {tags: monitoring}
+  drift: administrator
+  driftFull: true
+  driftOmit: [vhosts, vhost_topics]  # read back as an object, which a write refuses
+
+- kind: SshSecretBackendCa
+  before:
+  - {method: POST, path: "/sys/mounts/{{name}}-ssh", body: {type: ssh}}
+  after:
+  - {method: DELETE, path: "/sys/mounts/{{name}}-ssh", ok: [404]}
+  replaceSample: true
+  spec: {sshMountPath: "{{name}}-ssh", generate_signing_key: true, key_type: ed25519}
+
+- kind: SshSecretBackendRole
+  before:
+  - {method: POST, path: "/sys/mounts/{{name}}-ssh", body: {type: ssh}}
+  after:
+  - {method: DELETE, path: "/sys/mounts/{{name}}-ssh", ok: [404]}
+  replaceSample: true
+  # A key length as a number: Vault answers a list.
+  spec: {sshMountPath: "{{name}}-ssh", role: "{{name}}", key_type: ca, allow_user_certificates: true, allowed_users: "hfl-live-b,hfl-live-a", allowed_user_key_lengths: {rsa: 2048}, default_extensions: {permit-pty: ""}, ttl: 1h}
+  change: {allowed_users: hfl-live-c}
+  drift: "*"
+  driftFull: true
+
+- kind: TerraformCloudSecretBackend
+  before:
+  - {method: POST, path: "/sys/mounts/{{name}}-terraform", body: {type: terraform}}
+  after:
+  - {method: DELETE, path: "/sys/mounts/{{name}}-terraform", ok: [404]}
+  replaceSample: true
+  # No token: Vault tries one as it is written.
+  spec: {terraformMountPath: "{{name}}-terraform", address: "https://a.example"}
+  change: {address: "https://b.example"}
+  drift: "https://drift.example"
+
+- kind: MongodbatlasSecretBackend
+  before:
+  - {method: POST, path: "/sys/mounts/{{name}}-mongodbatlas", body: {type: mongodbatlas}}
+  after:
+  - {method: DELETE, path: "/sys/mounts/{{name}}-mongodbatlas", ok: [404]}
+  replaceSample: true
+  spec: {mongodbatlasMountPath: "{{name}}-mongodbatlas", public_key: abcdefgh, private_key: hfl-live-not-a-secret}
+  change: {public_key: ijklmnop}
+  drift: qrstuvwx
+  driftFull: true
+
+- kind: MongodbatlasSecretRole
+  before:
+  - {method: POST, path: "/sys/mounts/{{name}}-mongodbatlas", body: {type: mongodbatlas}}
+  after:
+  - {method: DELETE, path: "/sys/mounts/{{name}}-mongodbatlas", ok: [404]}
+  replaceSample: true
+  spec: {mongodbatlasMountPath: "{{name}}-mongodbatlas", name: "{{name}}", organization_id: example-org, roles: [ORG_MEMBER], ttl: 1h}
+  change: {ttl: 2h}
+  drift: 3h
+  driftFull: true
+
+- kind: KubernetesSecretBackend
+  before:
+  - {method: POST, path: "/sys/mounts/{{name}}-kubernetes", body: {type: kubernetes}}
+  after:
+  - {method: DELETE, path: "/sys/mounts/{{name}}-kubernetes", ok: [404]}
+  replaceSample: true
+  spec: {kubernetesMountPath: "{{name}}-kubernetes", kubernetes_host: "https://a.example", service_account_jwt: hfl-live-not-a-secret, kubernetes_ca_cert: test-certificate, disable_local_ca_jwt: true}
+  change: {kubernetes_host: "https://b.example"}
+  drift: "https://drift.example"
+  driftFull: true
+
+- kind: KubernetesSecretBackendRole
+  before:
+  - {method: POST, path: "/sys/mounts/{{name}}-kubernetes", body: {type: kubernetes}}
+  after:
+  - {method: DELETE, path: "/sys/mounts/{{name}}-kubernetes", ok: [404]}
+  replaceSample: true
+  spec: {kubernetesMountPath: "{{name}}-kubernetes", name: "{{name}}", allowed_kubernetes_namespaces: [prod, dev], service_account_name: example-reader, token_default_ttl: 1h, token_max_ttl: 24h}
+  change: {allowed_kubernetes_namespaces: [prod]}
+  drift: ["*"]
+  driftFull: true
+  driftOmit: [name, kubernetes_role_ref_type]
+
+- {kind: TerraformCloudSecretRole, skip: "needs a real HCP Terraform token: Vault checks the role with it (on the dev server: 500, missing API token)"}
+- {kind: AwsAuthBackendRoletagDenylistEntry, skip: "needs a role tag that Vault signed for a role with a real EC2 instance's tag"}
+- {kind: Namespace, skip: "Vault Enterprise only: needs a Vault Enterprise license (KLIVE3); the open-source dev server answers 404 enterprise-only feature"}
+- {kind: QuotaLeaseCount, skip: "Vault Enterprise only: needs a Vault Enterprise license (KLIVE3); the open-source dev server answers 404 enterprise-only feature"}
+- {kind: RotationPolicy, skip: "Vault Enterprise only: needs a Vault Enterprise license (KLIVE3); the open-source dev server answers 404 unsupported path"}

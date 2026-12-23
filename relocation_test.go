@@ -13,7 +13,7 @@ import (
 // without a write (docs/relocation.md in krm-rest-runtime): fenced,
 // released, adopted observed, then managed.
 func TestRelocation(t *testing.T) {
-	rest, own := fakeAPIs(t, Types)
+	rest, own := fakeAPIs(t, sampledByNewNames(Types))
 	kindtest.Relocation(t, rest, Vendor, Hooks, nil)
 	kindtest.Relocation(t, own, Vendor, Hooks, nil)
 }

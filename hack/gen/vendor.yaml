@@ -258,6 +258,8 @@ overrides:
   # Vault keeps policies as a sorted set, so a list in any other order would
   # differ on every read.
   compare:
+    /{consul_mount_path}/roles/{name}: {policies: unordered}
+    /{nomad_mount_path}/role/{name}: {policies: unordered}
     /{kubernetes_mount_path}/roles/{name}: {allowed_kubernetes_namespaces: unordered, token_default_audiences: unordered}
     /auth/token/roles/{role_name}: {allowed_policies: unordered, disallowed_policies: unordered, allowed_policies_glob: unordered, disallowed_policies_glob: unordered}
     /auth/{approle_mount_path}/role/{role_name}: &policies {token_policies: unordered, policies: unordered}
