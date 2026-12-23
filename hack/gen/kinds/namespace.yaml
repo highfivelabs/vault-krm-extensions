@@ -1,0 +1,29 @@
+# Sources: Vault API docs (system/namespaces: "Create namespace", "Patch
+# namespace", "Read namespace information", "Delete namespace");
+# hashicorp/vault 5.14.0 for the Terraform type. Vault Enterprise only; Vault's
+# OpenAPI document has the path without its fields.
+#
+# One segment: a namespace inside another is made through a Connection whose
+# Secret names the outer one.
+terraform: [vault_namespace]
+kind: Namespace
+shape: upsert
+params:
+  path: {type: string, placeholder: path, pattern: '^[^/]+$'}
+fields:
+  custom_metadata:
+    type: object
+    additionalProperties: {type: string}
+envelope: data
+protect: Deleting this namespace deletes every engine, auth method, policy and secret in it. Vault keeps no copy.
+serverFields: {id: gsudj}
+sample:
+  path: example
+  custom_metadata: {team: example}
+read: {method: GET, path: "/sys/namespaces/{path}"}
+create: {method: POST, path: "/sys/namespaces/{path}"}
+update:
+  method: PATCH
+  path: "/sys/namespaces/{path}"
+  headers: {Content-Type: application/merge-patch+json}
+delete: {method: DELETE, path: "/sys/namespaces/{path}"}

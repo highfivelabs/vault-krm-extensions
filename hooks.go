@@ -19,6 +19,7 @@ var Hooks = map[string][]reconciler.Hook{
 	"AwsSecretBackendRole":            {compactJSON("policy_document")},
 	"DatabaseSecretBackendStaticRole": {onlyWhenMade("skip_import_rotation")},
 	"LdapSecretBackendStaticRole":     {onlyWhenMade("skip_import_rotation")},
+	"SshSecretBackendRole":            {listValues("allowed_user_key_lengths")},
 	"KubernetesAuthBackendRole": {renamed(map[string]string{
 		"policies":    "token_policies",
 		"bound_cidrs": "token_bound_cidrs",
@@ -86,6 +87,26 @@ func compactJSON(field string) reconciler.Hook {
 		if json.Compact(&out, []byte(doc)) == nil {
 			body[field] = out.String()
 		}
+		return nil
+	}
+}
+
+// listValues makes each value of an object a list. Vault takes a number for
+// one length and reads every one back in a list.
+func listValues(field string) reconciler.Hook {
+	return func(_ context.Context, _ *rest.Client, _ *descriptor.Kind, _ map[string]string, body map[string]any) error {
+		given, ok := body[field].(map[string]any)
+		if !ok {
+			return nil
+		}
+		lists := make(map[string]any, len(given))
+		for k, v := range given {
+			if _, ok := v.([]any); !ok {
+				v = []any{v}
+			}
+			lists[k] = v
+		}
+		body[field] = lists
 		return nil
 	}
 }

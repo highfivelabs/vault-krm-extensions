@@ -30,6 +30,31 @@ kinds:
   secretOutputs:
   - role_id
   readiness: fake
+- kind: AwsAuthBackendRoletagDenylistEntry
+  group: aws.vault.hfl.dev
+  version: v1alpha1
+  plural: awsauthbackendroletagdenylistentries
+  shape: upsert
+  read:
+    method: GET
+    path: /auth/{aws_mount_path}/roletag-denylist/{role_tag}
+  update:
+    method: POST
+    path: /auth/{aws_mount_path}/roletag-denylist/{role_tag}
+  delete:
+    method: DELETE
+    path: /auth/{aws_mount_path}/roletag-denylist/{role_tag}
+  params:
+  - name: aws_mount_path
+    field: awsMountPath
+  - name: role_tag
+    field: roleTag
+  envelope: data
+  terraform: []
+  sample:
+    awsMountPath: example-aws-mount-path
+    roleTag: example-role-tag
+  readiness: fake
 - kind: CertAuthBackendConfig
   group: cert.vault.hfl.dev
   version: v1alpha1
@@ -223,6 +248,27 @@ kinds:
   sample:
     pkiMountPath: example-pki-mount-path
     default: 4bcf2466-17e7-4cd9-9d48-6a068fa1f380
+  readiness: fake
+- kind: RabbitmqSecretBackendLease
+  group: rabbitmq.vault.hfl.dev
+  version: v1alpha1
+  plural: rabbitmqsecretbackendleases
+  shape: settings
+  read:
+    method: GET
+    path: /{rabbitmq_mount_path}/config/lease
+  update:
+    method: POST
+    path: /{rabbitmq_mount_path}/config/lease
+  params:
+  - name: rabbitmq_mount_path
+    field: rabbitmqMountPath
+  compareReturnedOnly: true
+  envelope: data
+  terraform: []
+  sample:
+    rabbitmqMountPath: example-rabbitmq-mount-path
+    max_ttl: example-max-ttl
   readiness: fake
 - kind: SshSecretBackendZeroAddressConfig
   group: ssh.vault.hfl.dev
@@ -1027,6 +1073,56 @@ kinds:
   serverFields:
     value: example-value
   readiness: live
+- kind: ConsulSecretBackend
+  group: consul.vault.hfl.dev
+  version: v1alpha1
+  plural: consulsecretbackends
+  shape: settings
+  read:
+    method: GET
+    path: /{consul_mount_path}/config/access
+  update:
+    method: POST
+    path: /{consul_mount_path}/config/access
+  params:
+  - name: consul_mount_path
+    field: consulMountPath
+  compareReturnedOnly: true
+  envelope: data
+  terraform:
+  - vault_consul_secret_backend
+  sample:
+    consulMountPath: example-consul-mount-path
+    address: example-address
+  readiness: fake
+- kind: ConsulSecretBackendRole
+  group: consul.vault.hfl.dev
+  version: v1alpha1
+  plural: consulsecretbackendroles
+  shape: upsert
+  read:
+    method: GET
+    path: /{consul_mount_path}/roles/{name}
+  update:
+    method: POST
+    path: /{consul_mount_path}/roles/{name}
+  delete:
+    method: DELETE
+    path: /{consul_mount_path}/roles/{name}
+  params:
+  - name: consul_mount_path
+    field: consulMountPath
+  - name: name
+    field: name
+  compareReturnedOnly: true
+  envelope: data
+  terraform:
+  - vault_consul_secret_backend_role
+  sample:
+    consulMountPath: example-consul-mount-path
+    name: example-name
+    consul_namespace: example-consul-namespace
+  readiness: fake
 - kind: DatabaseSecretBackendRole
   group: database.vault.hfl.dev
   version: v1alpha1
@@ -2262,6 +2358,62 @@ kinds:
     kubernetesMountPath: example-kubernetes-mount-path
     issuer: example-issuer
   readiness: live
+- kind: KubernetesSecretBackend
+  group: kubernetes.vault.hfl.dev
+  version: v1alpha1
+  plural: kubernetessecretbackends
+  shape: upsert
+  read:
+    method: GET
+    path: /{kubernetes_mount_path}/config
+  update:
+    method: POST
+    path: /{kubernetes_mount_path}/config
+  delete:
+    method: DELETE
+    path: /{kubernetes_mount_path}/config
+  params:
+  - name: kubernetes_mount_path
+    field: kubernetesMountPath
+  compareReturnedOnly: true
+  envelope: data
+  terraform:
+  - vault_kubernetes_secret_backend
+  sample:
+    kubernetesMountPath: example-kubernetes-mount-path
+    kubernetes_ca_cert: example-kubernetes-ca-cert
+  readiness: fake
+- kind: KubernetesSecretBackendRole
+  group: kubernetes.vault.hfl.dev
+  version: v1alpha1
+  plural: kubernetessecretbackendroles
+  shape: upsert
+  read:
+    method: GET
+    path: /{kubernetes_mount_path}/roles/{name}
+  update:
+    method: POST
+    path: /{kubernetes_mount_path}/roles/{name}
+  delete:
+    method: DELETE
+    path: /{kubernetes_mount_path}/roles/{name}
+  params:
+  - name: kubernetes_mount_path
+    field: kubernetesMountPath
+  - name: name
+    field: name
+  compare:
+    allowed_kubernetes_namespaces: unordered
+    token_default_audiences: unordered
+  compareReturnedOnly: true
+  envelope: data
+  terraform:
+  - vault_kubernetes_secret_backend_role
+  sample:
+    kubernetesMountPath: example-kubernetes-mount-path
+    name: example-name
+    allowed_kubernetes_namespace_selector: example-allowed-kubernetes-namespace-selector
+  readiness: fake
 - kind: KvSecretBackendV2
   group: kv.vault.hfl.dev
   version: v1alpha1
@@ -2533,6 +2685,111 @@ kinds:
   sample:
     name: example-name
     issuer: example-issuer
+  readiness: fake
+- kind: MongodbatlasSecretBackend
+  group: mongodbatlas.vault.hfl.dev
+  version: v1alpha1
+  plural: mongodbatlassecretbackends
+  shape: settings
+  read:
+    method: GET
+    path: /{mongodbatlas_mount_path}/config
+  update:
+    method: POST
+    path: /{mongodbatlas_mount_path}/config
+  params:
+  - name: mongodbatlas_mount_path
+    field: mongodbatlasMountPath
+  compareReturnedOnly: true
+  envelope: data
+  terraform:
+  - vault_mongodbatlas_secret_backend
+  sample:
+    mongodbatlasMountPath: example-mongodbatlas-mount-path
+    private_key: example-private-key
+    public_key: example-public-key
+  readiness: fake
+- kind: MongodbatlasSecretRole
+  group: mongodbatlas.vault.hfl.dev
+  version: v1alpha1
+  plural: mongodbatlassecretroles
+  shape: upsert
+  read:
+    method: GET
+    path: /{mongodbatlas_mount_path}/roles/{name}
+  update:
+    method: POST
+    path: /{mongodbatlas_mount_path}/roles/{name}
+  delete:
+    method: DELETE
+    path: /{mongodbatlas_mount_path}/roles/{name}
+  params:
+  - name: mongodbatlas_mount_path
+    field: mongodbatlasMountPath
+  - name: name
+    field: name
+  compareReturnedOnly: true
+  envelope: data
+  terraform:
+  - vault_mongodbatlas_secret_role
+  sample:
+    mongodbatlasMountPath: example-mongodbatlas-mount-path
+    name: example-name
+    roles: []
+    max_ttl: example-max-ttl
+  readiness: fake
+- kind: NomadSecretBackend
+  group: nomad.vault.hfl.dev
+  version: v1alpha1
+  plural: nomadsecretbackends
+  shape: upsert
+  read:
+    method: GET
+    path: /{nomad_mount_path}/config/access
+  update:
+    method: POST
+    path: /{nomad_mount_path}/config/access
+  delete:
+    method: DELETE
+    path: /{nomad_mount_path}/config/access
+  params:
+  - name: nomad_mount_path
+    field: nomadMountPath
+  compareReturnedOnly: true
+  envelope: data
+  terraform:
+  - vault_nomad_secret_backend
+  sample:
+    nomadMountPath: example-nomad-mount-path
+    address: example-address
+  readiness: fake
+- kind: NomadSecretRole
+  group: nomad.vault.hfl.dev
+  version: v1alpha1
+  plural: nomadsecretroles
+  shape: upsert
+  read:
+    method: GET
+    path: /{nomad_mount_path}/role/{name}
+  update:
+    method: POST
+    path: /{nomad_mount_path}/role/{name}
+  delete:
+    method: DELETE
+    path: /{nomad_mount_path}/role/{name}
+  params:
+  - name: nomad_mount_path
+    field: nomadMountPath
+  - name: name
+    field: name
+  compareReturnedOnly: true
+  envelope: data
+  terraform:
+  - vault_nomad_secret_role
+  sample:
+    nomadMountPath: example-nomad-mount-path
+    name: example-name
+    type: example-type
   readiness: fake
 - kind: OauthResourceServerConfigProfile
   group: oauth.vault.hfl.dev
@@ -3706,6 +3963,37 @@ kinds:
     name: example-name
     block_interval: example-block-interval
   readiness: live
+- kind: RabbitmqSecretBackendRole
+  group: rabbitmq.vault.hfl.dev
+  version: v1alpha1
+  plural: rabbitmqsecretbackendroles
+  shape: upsert
+  read:
+    method: GET
+    path: /{rabbitmq_mount_path}/roles/{name}
+  update:
+    method: POST
+    path: /{rabbitmq_mount_path}/roles/{name}
+  delete:
+    method: DELETE
+    path: /{rabbitmq_mount_path}/roles/{name}
+  params:
+  - name: rabbitmq_mount_path
+    field: rabbitmqMountPath
+  - name: name
+    field: name
+  writeOnly:
+  - vhost_topics
+  - vhosts
+  compareReturnedOnly: true
+  envelope: data
+  terraform:
+  - vault_rabbitmq_secret_backend_role
+  sample:
+    rabbitmqMountPath: example-rabbitmq-mount-path
+    name: example-name
+    tags: example-tags
+  readiness: fake
 - kind: RadiusAuthBackend
   group: radius.vault.hfl.dev
   version: v1alpha1
@@ -4310,6 +4598,34 @@ kinds:
     name: example-name
     template: example-template
   readiness: fake
+- kind: SshSecretBackendRole
+  group: ssh.vault.hfl.dev
+  version: v1alpha1
+  plural: sshsecretbackendroles
+  shape: upsert
+  read:
+    method: GET
+    path: /{ssh_mount_path}/roles/{role}
+  update:
+    method: POST
+    path: /{ssh_mount_path}/roles/{role}
+  delete:
+    method: DELETE
+    path: /{ssh_mount_path}/roles/{role}
+  params:
+  - name: ssh_mount_path
+    field: sshMountPath
+  - name: role
+    field: role
+  compareReturnedOnly: true
+  envelope: data
+  terraform:
+  - vault_ssh_secret_backend_role
+  sample:
+    sshMountPath: example-ssh-mount-path
+    role: example-role
+    allowed_critical_options: example-allowed-critical-options
+  readiness: fake
 - kind: SysConfigCors
   group: sys.vault.hfl.dev
   version: v1alpha1
@@ -4333,6 +4649,34 @@ kinds:
   serverFields:
     enabled: true
   readiness: live
+- kind: TerraformCloudSecretRole
+  group: terraform.vault.hfl.dev
+  version: v1alpha1
+  plural: terraformcloudsecretroles
+  shape: upsert
+  read:
+    method: GET
+    path: /{terraform_mount_path}/role/{name}
+  update:
+    method: POST
+    path: /{terraform_mount_path}/role/{name}
+  delete:
+    method: DELETE
+    path: /{terraform_mount_path}/role/{name}
+  params:
+  - name: terraform_mount_path
+    field: terraformMountPath
+  - name: name
+    field: name
+  compareReturnedOnly: true
+  envelope: data
+  terraform:
+  - vault_terraform_cloud_secret_role
+  sample:
+    terraformMountPath: example-terraform-mount-path
+    name: example-name
+    max_ttl: example-max-ttl
+  readiness: fake
 - kind: TokenAuthBackendRole
   group: token.vault.hfl.dev
   version: v1alpha1
@@ -5553,6 +5897,39 @@ kinds:
     accessor: kv_0a1b2c3d
     uuid: 9771d573-39f3-5414-7af6-212ce2f64b4b
   readiness: live
+- kind: Namespace
+  group: namespace.vault.hfl.dev
+  version: v1alpha1
+  plural: namespaces
+  shape: upsert
+  create:
+    method: POST
+    path: /sys/namespaces/{path}
+  read:
+    method: GET
+    path: /sys/namespaces/{path}
+  update:
+    method: PATCH
+    path: /sys/namespaces/{path}
+    headers:
+      Content-Type: application/merge-patch+json
+  delete:
+    method: DELETE
+    path: /sys/namespaces/{path}
+  params:
+  - name: path
+    field: path
+  envelope: data
+  protect: Deleting this namespace deletes every engine, auth method, policy and secret in it. Vault keeps no copy.
+  terraform:
+  - vault_namespace
+  sample:
+    path: example
+    custom_metadata:
+      team: example
+  serverFields:
+    id: gsudj
+  readiness: fake
 - kind: PkiSecretBackendExportKey
   group: pki.vault.hfl.dev
   version: v1alpha1
@@ -5663,6 +6040,78 @@ kinds:
     key_id: 4f1d4c3e-0000-4000-8000-000000000000
     key_type: ec
   readiness: fake
+- kind: QuotaLeaseCount
+  group: quota.vault.hfl.dev
+  version: v1alpha1
+  plural: quotaleasecounts
+  shape: upsert
+  read:
+    method: GET
+    path: /sys/quotas/lease-count/{name}
+  update:
+    method: POST
+    path: /sys/quotas/lease-count/{name}
+  delete:
+    method: DELETE
+    path: /sys/quotas/lease-count/{name}
+  params:
+  - name: name
+    field: name
+  envelope: data
+  compareReturnedOnly: true
+  terraform:
+  - vault_quota_lease_count
+  sample:
+    name: example
+    path: ""
+    max_leases: 1000
+  readiness: fake
+- kind: RabbitmqSecretBackend
+  group: rabbitmq.vault.hfl.dev
+  version: v1alpha1
+  plural: rabbitmqsecretbackends
+  shape: settings
+  update:
+    method: POST
+    path: /{rabbitmq_mount_path}/config/connection
+  params:
+  - name: rabbitmq_mount_path
+    field: rabbitmqMountPath
+  unread: Vault has no call that reads a RabbitMQ connection.
+  writeOnly:
+  - password
+  terraform:
+  - vault_rabbitmq_secret_backend
+  sample:
+    rabbitmqMountPath: rabbitmq
+    connection_uri: https://rabbitmq.example.com:15671
+    username: vault
+  readiness: fake
+- kind: RotationPolicy
+  group: rotation.vault.hfl.dev
+  version: v1alpha1
+  plural: rotationpolicies
+  shape: upsert
+  read:
+    method: GET
+    path: /sys/policies/rotation/{name}
+  update:
+    method: POST
+    path: /sys/policies/rotation/{name}
+  delete:
+    method: DELETE
+    path: /sys/policies/rotation/{name}
+  params:
+  - name: name
+    field: name
+  envelope: data
+  terraform:
+  - vault_rotation_policy
+  sample:
+    name: example
+    max_retries_per_cycle: 3
+    max_retry_cycles: 3
+  readiness: fake
 - kind: SecretsSyncAssociation
   group: secrets.vault.hfl.dev
   version: v1alpha1
@@ -5709,6 +6158,65 @@ kinds:
   serverFields:
     sync_status: SYNCED
     updated_at: '2023-11-02T14:24:28.719833506-04:00'
+  readiness: fake
+- kind: SshSecretBackendCa
+  group: ssh.vault.hfl.dev
+  version: v1alpha1
+  plural: sshsecretbackendcas
+  shape: upsert
+  create:
+    method: POST
+    path: /{ssh_mount_path}/config/ca
+  read:
+    method: GET
+    path: /{ssh_mount_path}/config/ca
+  delete:
+    method: DELETE
+    path: /{ssh_mount_path}/config/ca
+  params:
+  - name: ssh_mount_path
+    field: sshMountPath
+  envelope: data
+  protect: Deleting this key ends the certificate authority. Vault keeps no copy, and hosts that trust it accept no new certificate.
+  writeOnly:
+  - generate_signing_key
+  - key_bits
+  - key_type
+  - private_key
+  terraform:
+  - vault_ssh_secret_backend_ca
+  sample:
+    sshMountPath: ssh
+    generate_signing_key: true
+    key_type: ed25519
+  readiness: fake
+- kind: TerraformCloudSecretBackend
+  group: terraform.vault.hfl.dev
+  version: v1alpha1
+  plural: terraformcloudsecretbackends
+  shape: upsert
+  read:
+    method: GET
+    path: /{terraform_mount_path}/config
+  update:
+    method: POST
+    path: /{terraform_mount_path}/config
+  delete:
+    method: DELETE
+    path: /{terraform_mount_path}/config
+  params:
+  - name: terraform_mount_path
+    field: terraformMountPath
+  envelope: data
+  compareReturnedOnly: true
+  protect: Deleting this configuration deletes the HCP Terraform token the engine works with; one that Vault rotated is known nowhere else.
+  writeOnly:
+  - token
+  terraform:
+  - vault_terraform_cloud_secret_backend
+  sample:
+    terraformMountPath: terraform
+    address: https://app.terraform.io
   readiness: fake
 - kind: Token
   group: token.vault.hfl.dev

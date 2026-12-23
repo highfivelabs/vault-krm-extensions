@@ -1,0 +1,23 @@
+# Sources: Vault API docs (system/lease-count-quotas); hashicorp/vault 5.14.0
+# for the Terraform type. Vault Enterprise only; Vault's OpenAPI document has
+# the path without its fields.
+terraform: [vault_quota_lease_count]
+kind: QuotaLeaseCount
+shape: upsert
+params:
+  name: {type: string, placeholder: name}
+required: [max_leases]
+fields:
+  max_leases: {type: integer, minimum: 1}
+  path: {type: string}
+  role: {type: string}
+  inheritable: {type: boolean}
+compareReturnedOnly: true
+envelope: data
+sample:
+  name: example
+  path: ""
+  max_leases: 1000
+read: {method: GET, path: "/sys/quotas/lease-count/{name}"}
+update: {method: POST, path: "/sys/quotas/lease-count/{name}"}
+delete: {method: DELETE, path: "/sys/quotas/lease-count/{name}"}

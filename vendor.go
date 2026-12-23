@@ -67,7 +67,8 @@ func isMissingCertCRL(method, path string, status int, body []byte) bool {
 }
 
 // A read of a secrets engine or auth method that is not enabled, or of an
-// audited request header that is not set, returns 400, not 404. Match the
+// audited request header or an SSH engine's CA key that is not set, returns
+// 400, not 404. Match the
 // read's own path and Vault's exact message for it: taking another refusal
 // for an absent resource would try to make it again.
 func isMissingSysEntry(method, path string, status int, body []byte) bool {
@@ -81,6 +82,8 @@ func isMissingSysEntry(method, path string, status int, body []byte) bool {
 		want = "No auth engine at " + unescaped(name) + "/"
 	} else if strings.HasPrefix(path, "/sys/config/auditing/request-headers/") {
 		want = "Could not find header in config"
+	} else if strings.HasSuffix(path, "/config/ca") {
+		want = "keys haven't been configured yet" // an SSH engine with no CA key
 	} else {
 		return false
 	}

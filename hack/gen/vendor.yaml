@@ -46,6 +46,8 @@ postUpdates: true
 versionedMediaTypes: true
 overrides:
   apiKinds:
+    /{rabbitmq_mount_path}/config/lease: RabbitmqSecretBackendLease
+    /auth/{aws_mount_path}/roletag-denylist/{role_tag}: AwsAuthBackendRoletagDenylistEntry
     /auth/{cert_mount_path}/config: CertAuthBackendConfig
     /auth/{approle_mount_path}/role/{role_name}/role-id: ApproleAuthBackendRoleId
     /sys/internal/counters/config: SysClientCountRetention
@@ -103,6 +105,9 @@ overrides:
     vault_identity_oidc_client: /identity/oidc/client/{name}
     vault_aws_secret_backend: /{aws_mount_path}/config/root
     vault_ldap_secret_backend_dynamic_role: /{ldap_mount_path}/role/{name}
+    vault_consul_secret_backend: /{consul_mount_path}/config/access
+    vault_nomad_secret_backend: /{nomad_mount_path}/config/access
+    vault_terraform_cloud_secret_role: /{terraform_mount_path}/role/{name}
     vault_cert_auth_backend_role: /auth/{cert_mount_path}/certs/{name}
     # supplement/sys.yaml
     vault_config_control_group: /sys/config/control-group
@@ -253,6 +258,7 @@ overrides:
   # Vault keeps policies as a sorted set, so a list in any other order would
   # differ on every read.
   compare:
+    /{kubernetes_mount_path}/roles/{name}: {allowed_kubernetes_namespaces: unordered, token_default_audiences: unordered}
     /auth/token/roles/{role_name}: {allowed_policies: unordered, disallowed_policies: unordered, allowed_policies_glob: unordered, disallowed_policies_glob: unordered}
     /auth/{approle_mount_path}/role/{role_name}: &policies {token_policies: unordered, policies: unordered}
     /auth/{jwt_mount_path}/role/{name}: *policies
@@ -289,6 +295,8 @@ overrides:
   # Fields a read does not give back as written (not compared; written once
   # each time the spec changes). Checked against each plugin's read handler.
   writeOnly:
+    # Written as JSON text, read back as an object.
+    /{rabbitmq_mount_path}/roles/{name}: [vhosts, vhost_topics]
     # Rotating the root credentials changes access_key in Vault. Compared, it
     # would be put back to the key the rotation deleted.
     /{aws_mount_path}/config/root: [access_key, secret_key]
@@ -316,6 +324,9 @@ overrides:
   keepSlashes:
     /{kv_v2_mount_path}/metadata/{path}: [path]
   extraFields:
+    /{terraform_mount_path}/role/{name}:
+      credential_type: {type: string}
+      description: {type: string}
     /auth/{oci_mount_path}/config:
       home_tenancy_id: {type: string, required: true, example: ocid1.tenancy.oc1..example}
     # In Vault's API docs, not its OpenAPI document. Workload identity needs
@@ -614,6 +625,33 @@ describe:
     spec.skip_import_rotation: Leaves the user's password as it is until the first scheduled rotation. Vault Enterprise only; an open-source Vault ignores it and changes the password. Never read back.
   IdentityOidcProvider:
     spec.issuer: Scheme, host and port only (https://vault.example.com:8200). Vault reads it back with the provider's path added, so a change made elsewhere is not seen.
+  ConsulSecretBackend: &engineToken
+    spec.token: Supply it through spec.secretRefs.token. Vault never returns it.
+    spec.client_key: Supply it through spec.secretRefs.client_key. Vault never returns it.
+  NomadSecretBackend: *engineToken
+  KubernetesSecretBackend:
+    spec.service_account_jwt: Supply it through spec.secretRefs.service_account_jwt. Vault never returns it.
+  MongodbatlasSecretBackend:
+    spec.private_key: Supply it through spec.secretRefs.private_key. Vault never returns it.
+  Namespace:
+    spec.path: One segment. For a namespace inside another, use a Connection whose Secret names the outer one.
+    spec.custom_metadata: Entries taken out here stay in Vault, which merges them.
+  QuotaLeaseCount:
+    spec.path: As Vault reads it back, with a trailing slash for a namespace or a mount. Empty for the whole of Vault.
+  RabbitmqSecretBackend:
+    spec.password: Supply it through spec.secretRefs.password. Vault never returns it.
+    spec.verify_connection: Vault tries the connection when this is written, unless it is false.
+  RabbitmqSecretBackendRole:
+    spec.vhosts: Permissions for each virtual host, in JSON. Vault reads them back in another form, so a change made elsewhere is not seen.
+    spec.vhost_topics: Topic permissions for each virtual host, in JSON. Vault reads them back in another form, so a change made elsewhere is not seen.
+  SshSecretBackendCa:
+    spec.private_key: Supply it through spec.secretRefs.private_key, with public_key, to bring your own. Vault never returns it.
+    spec.generate_signing_key: Vault makes the key and keeps the private half. If somebody deletes it in Vault, this object makes another, and hosts must be told its public key.
+    spec.public_key: Required with private_key. Vault answers it in status either way.
+  SshSecretBackendRole:
+    spec.allowed_user_key_lengths: The allowed key lengths by key type, as a number or a list of them.
+  TerraformCloudSecretBackend:
+    spec.token: Supply it through spec.secretRefs.token. Vault never returns it. Remove the reference before Vault rotates it; any later write, a drift repair included, would put the old token back.
   CertAuthBackendRole:
     spec.certificate: The certificate, in PEM, that signed the clients' certificates, or the client's own.
   KerberosAuthBackendConfig:

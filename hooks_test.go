@@ -79,6 +79,19 @@ func TestOldTokenFieldsAreSentUnderTheirNewNames(t *testing.T) {
 	}
 }
 
+func TestKeyLengthsAreSentAsLists(t *testing.T) {
+	body := map[string]any{"allowed_user_key_lengths": map[string]any{"rsa": 2048, "ec": []any{256, 384}}}
+	for _, h := range Hooks["SshSecretBackendRole"] {
+		if err := h(t.Context(), nil, nil, nil, body); err != nil {
+			t.Fatal(err)
+		}
+	}
+	want := map[string]any{"allowed_user_key_lengths": map[string]any{"rsa": []any{2048}, "ec": []any{256, 384}}}
+	if !reflect.DeepEqual(body, want) {
+		t.Errorf("sent %v, want %v", body, want)
+	}
+}
+
 // A hook is found by its kind's name: one for a kind that is not there
 // would never run.
 func TestHooksNameKinds(t *testing.T) {
