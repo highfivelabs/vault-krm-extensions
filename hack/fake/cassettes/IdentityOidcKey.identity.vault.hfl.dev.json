@@ -1,0 +1,106 @@
+{
+  "recorded": "2000-01-01T00:02:04Z",
+  "target": "krm-rest-runtime fake API (built from types.yaml; not the vendor's API)",
+  "vars": {
+    "accessor": "rehearsal-accessor",
+    "caCert": "rehearsal-caCert",
+    "csr": "rehearsal-csr",
+    "entity": "rehearsal-entity",
+    "entityA": "rehearsal-entityA",
+    "entityB": "rehearsal-entityB",
+    "group": "rehearsal-group",
+    "issuer": "rehearsal-issuer",
+    "key": "rehearsal-key",
+    "mfa": "rehearsal-mfa",
+    "signed": "rehearsal-signed",
+    "tag": "rehearsal-tag"
+  },
+  "interactions": [
+    {
+      "method": "GET",
+      "path": "/identity/oidc/key/{{name}}",
+      "status": 404,
+      "contentType": "text/plain; charset=utf-8",
+      "response": "{\"message\":\"Not Found\"}\n"
+    },
+    {
+      "method": "POST",
+      "path": "/identity/oidc/key/{{name}}",
+      "body": "{\"algorithm\":\"ES256\",\"allowed_client_ids\":[\"hfl-live-b\",\"hfl-live-a\"],\"rotation_period\":\"12h\",\"verification_ttl\":\"24h\"}",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"data\":{\"algorithm\":\"ES256\",\"allowed_client_ids\":[\"hfl-live-a\",\"hfl-live-b\"],\"rotation_period\":\"12h\",\"verification_ttl\":\"24h\"}}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/identity/oidc/key/{{name}}",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"data\":{\"algorithm\":\"ES256\",\"allowed_client_ids\":[\"hfl-live-a\",\"hfl-live-b\"],\"rotation_period\":\"12h\",\"verification_ttl\":\"24h\"}}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/identity/oidc/key/{{name}}",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"data\":{\"algorithm\":\"ES256\",\"allowed_client_ids\":[\"hfl-live-a\",\"hfl-live-b\"],\"rotation_period\":\"12h\",\"verification_ttl\":\"24h\"}}\n"
+    },
+    {
+      "method": "POST",
+      "path": "/identity/oidc/key/{{name}}",
+      "body": "{\"algorithm\":\"ES256\",\"allowed_client_ids\":[\"hfl-live-b\",\"hfl-live-a\"],\"rotation_period\":\"6h\",\"verification_ttl\":\"24h\"}",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"data\":{\"algorithm\":\"ES256\",\"allowed_client_ids\":[\"hfl-live-a\",\"hfl-live-b\"],\"rotation_period\":\"6h\",\"verification_ttl\":\"24h\"}}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/identity/oidc/key/{{name}}",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"data\":{\"algorithm\":\"ES256\",\"allowed_client_ids\":[\"hfl-live-a\",\"hfl-live-b\"],\"rotation_period\":\"6h\",\"verification_ttl\":\"24h\"}}\n"
+    },
+    {
+      "method": "POST",
+      "path": "/identity/oidc/key/{{name}}",
+      "body": "{\"rotation_period\":\"8h\"}",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"data\":{\"algorithm\":\"ES256\",\"allowed_client_ids\":[\"hfl-live-a\",\"hfl-live-b\"],\"rotation_period\":\"8h\",\"verification_ttl\":\"24h\"}}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/identity/oidc/key/{{name}}",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"data\":{\"algorithm\":\"ES256\",\"allowed_client_ids\":[\"hfl-live-a\",\"hfl-live-b\"],\"rotation_period\":\"8h\",\"verification_ttl\":\"24h\"}}\n"
+    },
+    {
+      "method": "POST",
+      "path": "/identity/oidc/key/{{name}}",
+      "body": "{\"algorithm\":\"ES256\",\"allowed_client_ids\":[\"hfl-live-b\",\"hfl-live-a\"],\"rotation_period\":\"6h\",\"verification_ttl\":\"24h\"}",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"data\":{\"algorithm\":\"ES256\",\"allowed_client_ids\":[\"hfl-live-a\",\"hfl-live-b\"],\"rotation_period\":\"6h\",\"verification_ttl\":\"24h\"}}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/identity/oidc/key/{{name}}",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"data\":{\"algorithm\":\"ES256\",\"allowed_client_ids\":[\"hfl-live-a\",\"hfl-live-b\"],\"rotation_period\":\"6h\",\"verification_ttl\":\"24h\"}}\n"
+    },
+    {
+      "method": "DELETE",
+      "path": "/identity/oidc/key/{{name}}",
+      "status": 204
+    },
+    {
+      "method": "GET",
+      "path": "/identity/oidc/key/{{name}}",
+      "status": 404,
+      "contentType": "text/plain; charset=utf-8",
+      "response": "{\"message\":\"Not Found\"}\n"
+    }
+  ]
+}

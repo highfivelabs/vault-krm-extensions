@@ -1,0 +1,107 @@
+{
+  "recorded": "2026-12-23T14:26:40Z",
+  "target": "Vault dev server 2.2.2",
+  "interactions": [
+    {
+      "method": "GET",
+      "path": "/identity/entity/name/{{name}}",
+      "status": 404,
+      "contentType": "application/json",
+      "response": "{\"errors\":[]}\n"
+    },
+    {
+      "method": "POST",
+      "path": "/identity/entity/name/{{name}}",
+      "body": "{\"metadata\":{\"team\":\"hfl-live\"},\"policies\":[\"hfl-live-b\",\"hfl-live-a\"]}",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"request_id\":\"e736fe74-1450-ec72-f068-10e8ddfe82cc\",\"lease_id\":\"\",\"renewable\":false,\"lease_duration\":0,\"data\":{\"aliases\":null,\"id\":\"251cddaa-a6ec-7dff-4d55-69765a020065\",\"name\":\"{{name}}\"},\"wrap_info\":null,\"warnings\":null,\"auth\":null,\"mount_type\":\"identity\"}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/identity/entity/name/{{name}}",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"request_id\":\"fbbccb9d-c732-27a1-2549-2363f3be00e9\",\"lease_id\":\"\",\"renewable\":false,\"lease_duration\":0,\"data\":{\"aliases\":[],\"creation_time\":\"2026-12-23T14:26:40.558801696Z\",\"direct_group_ids\":[],\"disabled\":false,\"group_ids\":[],\"id\":\"251cddaa-a6ec-7dff-4d55-69765a020065\",\"inherited_group_ids\":[],\"last_update_time\":\"2026-12-23T14:26:40.558801696Z\",\"merged_entity_ids\":null,\"metadata\":{\"team\":\"hfl-live\"},\"name\":\"{{name}}\",\"namespace_id\":\"root\",\"policies\":[\"hfl-live-a\",\"hfl-live-b\"],\"scim_client_id\":\"\"},\"wrap_info\":null,\"warnings\":null,\"auth\":null,\"mount_type\":\"identity\"}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/identity/entity/name/{{name}}",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"request_id\":\"08ca0f11-6a63-7f3e-5983-6c919f306544\",\"lease_id\":\"\",\"renewable\":false,\"lease_duration\":0,\"data\":{\"aliases\":[],\"creation_time\":\"2026-12-23T14:26:40.558801696Z\",\"direct_group_ids\":[],\"disabled\":false,\"group_ids\":[],\"id\":\"251cddaa-a6ec-7dff-4d55-69765a020065\",\"inherited_group_ids\":[],\"last_update_time\":\"2026-12-23T14:26:40.558801696Z\",\"merged_entity_ids\":null,\"metadata\":{\"team\":\"hfl-live\"},\"name\":\"{{name}}\",\"namespace_id\":\"root\",\"policies\":[\"hfl-live-a\",\"hfl-live-b\"],\"scim_client_id\":\"\"},\"wrap_info\":null,\"warnings\":null,\"auth\":null,\"mount_type\":\"identity\"}\n"
+    },
+    {
+      "method": "POST",
+      "path": "/identity/entity/name/{{name}}",
+      "body": "{\"metadata\":{\"team\":\"hfl-live-2\"},\"policies\":[\"hfl-live-b\",\"hfl-live-a\"]}",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"request_id\":\"e1c3b46f-111e-0ff7-ac38-93fc06899fbc\",\"lease_id\":\"\",\"renewable\":false,\"lease_duration\":0,\"data\":null,\"wrap_info\":null,\"warnings\":null,\"auth\":null,\"mount_type\":\"identity\"}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/identity/entity/name/{{name}}",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"request_id\":\"c89893f1-28ec-a1ba-3f26-430b340ec880\",\"lease_id\":\"\",\"renewable\":false,\"lease_duration\":0,\"data\":{\"aliases\":[],\"creation_time\":\"2026-12-23T14:26:40.558801696Z\",\"direct_group_ids\":[],\"disabled\":false,\"group_ids\":[],\"id\":\"251cddaa-a6ec-7dff-4d55-69765a020065\",\"inherited_group_ids\":[],\"last_update_time\":\"2026-12-23T14:26:40.562507655Z\",\"merged_entity_ids\":null,\"metadata\":{\"team\":\"hfl-live-2\"},\"name\":\"{{name}}\",\"namespace_id\":\"root\",\"policies\":[\"hfl-live-a\",\"hfl-live-b\"],\"scim_client_id\":\"\"},\"wrap_info\":null,\"warnings\":null,\"auth\":null,\"mount_type\":\"identity\"}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/identity/entity/name/{{name}}",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"request_id\":\"281fc389-475f-7330-e0ca-28d97f55a9c3\",\"lease_id\":\"\",\"renewable\":false,\"lease_duration\":0,\"data\":{\"aliases\":[],\"creation_time\":\"2026-12-23T14:26:40.558801696Z\",\"direct_group_ids\":[],\"disabled\":false,\"group_ids\":[],\"id\":\"251cddaa-a6ec-7dff-4d55-69765a020065\",\"inherited_group_ids\":[],\"last_update_time\":\"2026-12-23T14:26:40.562507655Z\",\"merged_entity_ids\":null,\"metadata\":{\"team\":\"hfl-live-2\"},\"name\":\"{{name}}\",\"namespace_id\":\"root\",\"policies\":[\"hfl-live-a\",\"hfl-live-b\"],\"scim_client_id\":\"\"},\"wrap_info\":null,\"warnings\":null,\"auth\":null,\"mount_type\":\"identity\"}\n"
+    },
+    {
+      "method": "POST",
+      "path": "/identity/entity/name/{{name}}",
+      "body": "{\"metadata\":{\"team\":\"drift\"}}",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"request_id\":\"0e680ebc-1962-8f73-409c-f376e101150d\",\"lease_id\":\"\",\"renewable\":false,\"lease_duration\":0,\"data\":null,\"wrap_info\":null,\"warnings\":null,\"auth\":null,\"mount_type\":\"identity\"}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/identity/entity/name/{{name}}",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"request_id\":\"272d9581-e3ca-d0b2-a42f-643291d3a186\",\"lease_id\":\"\",\"renewable\":false,\"lease_duration\":0,\"data\":{\"aliases\":[],\"creation_time\":\"2026-12-23T14:26:40.558801696Z\",\"direct_group_ids\":[],\"disabled\":false,\"group_ids\":[],\"id\":\"251cddaa-a6ec-7dff-4d55-69765a020065\",\"inherited_group_ids\":[],\"last_update_time\":\"2026-12-23T14:26:40.564466446Z\",\"merged_entity_ids\":null,\"metadata\":{\"team\":\"drift\"},\"name\":\"{{name}}\",\"namespace_id\":\"root\",\"policies\":[\"hfl-live-a\",\"hfl-live-b\"],\"scim_client_id\":\"\"},\"wrap_info\":null,\"warnings\":null,\"auth\":null,\"mount_type\":\"identity\"}\n"
+    },
+    {
+      "method": "POST",
+      "path": "/identity/entity/name/{{name}}",
+      "body": "{\"metadata\":{\"team\":\"hfl-live-2\"},\"policies\":[\"hfl-live-b\",\"hfl-live-a\"]}",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"request_id\":\"c0a108b2-9001-649a-cd09-b5f8e9c04dc1\",\"lease_id\":\"\",\"renewable\":false,\"lease_duration\":0,\"data\":null,\"wrap_info\":null,\"warnings\":null,\"auth\":null,\"mount_type\":\"identity\"}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/identity/entity/name/{{name}}",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"request_id\":\"bd68eab8-3867-2236-c069-2d1690c4f77b\",\"lease_id\":\"\",\"renewable\":false,\"lease_duration\":0,\"data\":{\"aliases\":[],\"creation_time\":\"2026-12-23T14:26:40.558801696Z\",\"direct_group_ids\":[],\"disabled\":false,\"group_ids\":[],\"id\":\"251cddaa-a6ec-7dff-4d55-69765a020065\",\"inherited_group_ids\":[],\"last_update_time\":\"2026-12-23T14:26:40.565602488Z\",\"merged_entity_ids\":null,\"metadata\":{\"team\":\"hfl-live-2\"},\"name\":\"{{name}}\",\"namespace_id\":\"root\",\"policies\":[\"hfl-live-a\",\"hfl-live-b\"],\"scim_client_id\":\"\"},\"wrap_info\":null,\"warnings\":null,\"auth\":null,\"mount_type\":\"identity\"}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/identity/entity/name/{{name}}",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"request_id\":\"ab16c1ac-9ccc-40f6-e3bd-60b9237ad1d7\",\"lease_id\":\"\",\"renewable\":false,\"lease_duration\":0,\"data\":{\"aliases\":[],\"creation_time\":\"2026-12-23T14:26:40.558801696Z\",\"direct_group_ids\":[],\"disabled\":false,\"group_ids\":[],\"id\":\"251cddaa-a6ec-7dff-4d55-69765a020065\",\"inherited_group_ids\":[],\"last_update_time\":\"2026-12-23T14:26:40.565602488Z\",\"merged_entity_ids\":null,\"metadata\":{\"team\":\"hfl-live-2\"},\"name\":\"{{name}}\",\"namespace_id\":\"root\",\"policies\":[\"hfl-live-a\",\"hfl-live-b\"],\"scim_client_id\":\"\"},\"wrap_info\":null,\"warnings\":null,\"auth\":null,\"mount_type\":\"identity\"}\n"
+    },
+    {
+      "method": "DELETE",
+      "path": "/identity/entity/name/{{name}}",
+      "status": 204,
+      "contentType": "application/json"
+    },
+    {
+      "method": "GET",
+      "path": "/identity/entity/name/{{name}}",
+      "status": 404,
+      "contentType": "application/json",
+      "response": "{\"errors\":[]}\n"
+    }
+  ]
+}

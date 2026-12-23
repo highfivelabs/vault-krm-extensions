@@ -1,0 +1,130 @@
+{
+  "recorded": "2026-12-23T14:26:41Z",
+  "target": "Vault dev server 2.2.2",
+  "vars": {
+    "accessor": "auth_userpass_3ba6f9bd",
+    "entity": "d0a13945-6ada-aee8-fb45-3c596e544c4c",
+    "entityA": "6fd19b41-5efd-95e6-f630-df8dfa326885",
+    "entityB": "4ee6cacf-f084-9972-5049-4ebcb74d8642",
+    "group": "52dbe208-6951-8177-434e-6ef98d482e88"
+  },
+  "interactions": [
+    {
+      "method": "POST",
+      "path": "/sys/auth/{{name}}-github",
+      "body": "{\"type\":\"github\"}",
+      "status": 204,
+      "contentType": "application/json"
+    },
+    {
+      "method": "GET",
+      "path": "/auth/{{name}}-github/map/teams/hfl-live",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"request_id\":\"5f4254fc-1390-42ba-2c64-2d5cda612aa8\",\"lease_id\":\"\",\"renewable\":false,\"lease_duration\":0,\"data\":null,\"wrap_info\":null,\"warnings\":null,\"auth\":null,\"mount_type\":\"github\"}\n"
+    },
+    {
+      "method": "POST",
+      "path": "/auth/{{name}}-github/map/teams/hfl-live",
+      "body": "{\"value\":\"hfl-live-b,hfl-live-a\"}",
+      "status": 204,
+      "contentType": "application/json"
+    },
+    {
+      "method": "GET",
+      "path": "/auth/{{name}}-github/map/teams/hfl-live",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"request_id\":\"8bbc7965-a1a4-50d6-6b37-338947f7a689\",\"lease_id\":\"\",\"renewable\":false,\"lease_duration\":0,\"data\":{\"key\":\"hfl-live\",\"value\":\"hfl-live-b,hfl-live-a\"},\"wrap_info\":null,\"warnings\":null,\"auth\":null,\"mount_type\":\"github\"}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/auth/{{name}}-github/map/teams/hfl-live",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"request_id\":\"8b5097e8-691c-3512-00f1-1b1a767d5172\",\"lease_id\":\"\",\"renewable\":false,\"lease_duration\":0,\"data\":{\"key\":\"hfl-live\",\"value\":\"hfl-live-b,hfl-live-a\"},\"wrap_info\":null,\"warnings\":null,\"auth\":null,\"mount_type\":\"github\"}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/auth/{{name}}-github/map/teams/hfl-live",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"request_id\":\"57d26341-e357-ead2-1627-0c0bcc0068c9\",\"lease_id\":\"\",\"renewable\":false,\"lease_duration\":0,\"data\":{\"key\":\"hfl-live\",\"value\":\"hfl-live-b,hfl-live-a\"},\"wrap_info\":null,\"warnings\":null,\"auth\":null,\"mount_type\":\"github\"}\n"
+    },
+    {
+      "method": "POST",
+      "path": "/auth/{{name}}-github/map/teams/hfl-live",
+      "body": "{\"value\":\"hfl-live-c\"}",
+      "status": 204,
+      "contentType": "application/json"
+    },
+    {
+      "method": "GET",
+      "path": "/auth/{{name}}-github/map/teams/hfl-live",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"request_id\":\"20ddbc8c-a1c3-ac84-05d8-a3af090d9421\",\"lease_id\":\"\",\"renewable\":false,\"lease_duration\":0,\"data\":{\"key\":\"hfl-live\",\"value\":\"hfl-live-c\"},\"wrap_info\":null,\"warnings\":null,\"auth\":null,\"mount_type\":\"github\"}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/auth/{{name}}-github/map/teams/hfl-live",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"request_id\":\"78081ca0-b934-8bde-50d9-facb5acf5e68\",\"lease_id\":\"\",\"renewable\":false,\"lease_duration\":0,\"data\":{\"key\":\"hfl-live\",\"value\":\"hfl-live-c\"},\"wrap_info\":null,\"warnings\":null,\"auth\":null,\"mount_type\":\"github\"}\n"
+    },
+    {
+      "method": "POST",
+      "path": "/auth/{{name}}-github/map/teams/hfl-live",
+      "body": "{\"value\":\"hfl-live-drift\"}",
+      "status": 204,
+      "contentType": "application/json"
+    },
+    {
+      "method": "GET",
+      "path": "/auth/{{name}}-github/map/teams/hfl-live",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"request_id\":\"4bffcdb6-a907-06e1-1552-b8114d52f86d\",\"lease_id\":\"\",\"renewable\":false,\"lease_duration\":0,\"data\":{\"key\":\"hfl-live\",\"value\":\"hfl-live-drift\"},\"wrap_info\":null,\"warnings\":null,\"auth\":null,\"mount_type\":\"github\"}\n"
+    },
+    {
+      "method": "POST",
+      "path": "/auth/{{name}}-github/map/teams/hfl-live",
+      "body": "{\"value\":\"hfl-live-c\"}",
+      "status": 204,
+      "contentType": "application/json"
+    },
+    {
+      "method": "GET",
+      "path": "/auth/{{name}}-github/map/teams/hfl-live",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"request_id\":\"f32c97e0-6fa6-a257-bf60-ab9e6413e6f7\",\"lease_id\":\"\",\"renewable\":false,\"lease_duration\":0,\"data\":{\"key\":\"hfl-live\",\"value\":\"hfl-live-c\"},\"wrap_info\":null,\"warnings\":null,\"auth\":null,\"mount_type\":\"github\"}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/auth/{{name}}-github/map/teams/hfl-live",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"request_id\":\"25ea273c-9654-1169-5d71-f3736d62543c\",\"lease_id\":\"\",\"renewable\":false,\"lease_duration\":0,\"data\":{\"key\":\"hfl-live\",\"value\":\"hfl-live-c\"},\"wrap_info\":null,\"warnings\":null,\"auth\":null,\"mount_type\":\"github\"}\n"
+    },
+    {
+      "method": "DELETE",
+      "path": "/auth/{{name}}-github/map/teams/hfl-live",
+      "status": 204,
+      "contentType": "application/json"
+    },
+    {
+      "method": "GET",
+      "path": "/auth/{{name}}-github/map/teams/hfl-live",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"request_id\":\"44286f30-92ef-c008-d383-fc3a30cd4b53\",\"lease_id\":\"\",\"renewable\":false,\"lease_duration\":0,\"data\":null,\"wrap_info\":null,\"warnings\":null,\"auth\":null,\"mount_type\":\"github\"}\n"
+    },
+    {
+      "method": "DELETE",
+      "path": "/sys/auth/{{name}}-github",
+      "status": 204,
+      "contentType": "application/json"
+    }
+  ]
+}

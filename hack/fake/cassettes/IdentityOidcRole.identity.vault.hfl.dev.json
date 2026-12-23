@@ -1,0 +1,119 @@
+{
+  "recorded": "2000-01-01T00:02:04Z",
+  "target": "krm-rest-runtime fake API (built from types.yaml; not the vendor's API)",
+  "vars": {
+    "accessor": "rehearsal-accessor",
+    "caCert": "rehearsal-caCert",
+    "csr": "rehearsal-csr",
+    "entity": "rehearsal-entity",
+    "entityA": "rehearsal-entityA",
+    "entityB": "rehearsal-entityB",
+    "group": "rehearsal-group",
+    "issuer": "rehearsal-issuer",
+    "key": "rehearsal-key",
+    "mfa": "rehearsal-mfa",
+    "signed": "rehearsal-signed",
+    "tag": "rehearsal-tag"
+  },
+  "interactions": [
+    {
+      "method": "POST",
+      "path": "/identity/oidc/key/{{name}}",
+      "body": "{\"algorithm\":\"ES256\",\"allowed_client_ids\":[\"*\"]}",
+      "status": 201,
+      "contentType": "application/json",
+      "response": "{\"_stub\":\"rehearsal stand-in: the fake API has no such resource\",\"algorithm\":\"ES256\",\"allowed_client_ids\":[\"*\"],\"id\":280000066}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/identity/oidc/role/{{name}}",
+      "status": 404,
+      "contentType": "text/plain; charset=utf-8",
+      "response": "{\"message\":\"Not Found\"}\n"
+    },
+    {
+      "method": "POST",
+      "path": "/identity/oidc/role/{{name}}",
+      "body": "{\"key\":\"{{name}}\",\"template\":\"{}\",\"ttl\":\"1h\"}",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"data\":{\"key\":\"{{name}}\",\"template\":\"{}\",\"ttl\":\"1h\"}}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/identity/oidc/role/{{name}}",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"data\":{\"key\":\"{{name}}\",\"template\":\"{}\",\"ttl\":\"1h\"}}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/identity/oidc/role/{{name}}",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"data\":{\"key\":\"{{name}}\",\"template\":\"{}\",\"ttl\":\"1h\"}}\n"
+    },
+    {
+      "method": "POST",
+      "path": "/identity/oidc/role/{{name}}",
+      "body": "{\"key\":\"{{name}}\",\"template\":\"{}\",\"ttl\":\"2h\"}",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"data\":{\"key\":\"{{name}}\",\"template\":\"{}\",\"ttl\":\"2h\"}}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/identity/oidc/role/{{name}}",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"data\":{\"key\":\"{{name}}\",\"template\":\"{}\",\"ttl\":\"2h\"}}\n"
+    },
+    {
+      "method": "POST",
+      "path": "/identity/oidc/role/{{name}}",
+      "body": "{\"ttl\":\"3h\"}",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"data\":{\"key\":\"{{name}}\",\"template\":\"{}\",\"ttl\":\"3h\"}}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/identity/oidc/role/{{name}}",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"data\":{\"key\":\"{{name}}\",\"template\":\"{}\",\"ttl\":\"3h\"}}\n"
+    },
+    {
+      "method": "POST",
+      "path": "/identity/oidc/role/{{name}}",
+      "body": "{\"key\":\"{{name}}\",\"template\":\"{}\",\"ttl\":\"2h\"}",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"data\":{\"key\":\"{{name}}\",\"template\":\"{}\",\"ttl\":\"2h\"}}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/identity/oidc/role/{{name}}",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"data\":{\"key\":\"{{name}}\",\"template\":\"{}\",\"ttl\":\"2h\"}}\n"
+    },
+    {
+      "method": "DELETE",
+      "path": "/identity/oidc/role/{{name}}",
+      "status": 204
+    },
+    {
+      "method": "GET",
+      "path": "/identity/oidc/role/{{name}}",
+      "status": 404,
+      "contentType": "text/plain; charset=utf-8",
+      "response": "{\"message\":\"Not Found\"}\n"
+    },
+    {
+      "method": "DELETE",
+      "path": "/identity/oidc/key/{{name}}",
+      "status": 204
+    }
+  ]
+}

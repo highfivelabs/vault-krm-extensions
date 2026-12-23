@@ -1,0 +1,119 @@
+{
+  "recorded": "2000-01-01T00:02:04Z",
+  "target": "krm-rest-runtime fake API (built from types.yaml; not the vendor's API)",
+  "vars": {
+    "accessor": "rehearsal-accessor",
+    "caCert": "rehearsal-caCert",
+    "csr": "rehearsal-csr",
+    "entity": "rehearsal-entity",
+    "entityA": "rehearsal-entityA",
+    "entityB": "rehearsal-entityB",
+    "group": "rehearsal-group",
+    "issuer": "rehearsal-issuer",
+    "key": "rehearsal-key",
+    "mfa": "rehearsal-mfa",
+    "signed": "rehearsal-signed",
+    "tag": "rehearsal-tag"
+  },
+  "interactions": [
+    {
+      "method": "POST",
+      "path": "/identity/oidc/key/{{name}}",
+      "body": "{\"algorithm\":\"ES256\",\"allowed_client_ids\":[\"*\"]}",
+      "status": 201,
+      "contentType": "application/json",
+      "response": "{\"_stub\":\"rehearsal stand-in: the fake API has no such resource\",\"algorithm\":\"ES256\",\"allowed_client_ids\":[\"*\"],\"id\":280000064}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/identity/oidc/client/{{name}}",
+      "status": 404,
+      "contentType": "text/plain; charset=utf-8",
+      "response": "{\"message\":\"Not Found\"}\n"
+    },
+    {
+      "method": "POST",
+      "path": "/identity/oidc/client/{{name}}",
+      "body": "{\"access_token_ttl\":\"1h\",\"id_token_ttl\":\"30m\",\"key\":\"{{name}}\",\"redirect_uris\":[\"https://b.example/cb\",\"https://a.example/cb\"]}",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"data\":{\"access_token_ttl\":\"1h\",\"id_token_ttl\":\"30m\",\"key\":\"{{name}}\",\"redirect_uris\":[\"https://a.example/cb\",\"https://b.example/cb\"]}}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/identity/oidc/client/{{name}}",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"data\":{\"access_token_ttl\":\"1h\",\"id_token_ttl\":\"30m\",\"key\":\"{{name}}\",\"redirect_uris\":[\"https://a.example/cb\",\"https://b.example/cb\"]}}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/identity/oidc/client/{{name}}",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"data\":{\"access_token_ttl\":\"1h\",\"id_token_ttl\":\"30m\",\"key\":\"{{name}}\",\"redirect_uris\":[\"https://a.example/cb\",\"https://b.example/cb\"]}}\n"
+    },
+    {
+      "method": "POST",
+      "path": "/identity/oidc/client/{{name}}",
+      "body": "{\"access_token_ttl\":\"1h\",\"id_token_ttl\":\"45m\",\"key\":\"{{name}}\",\"redirect_uris\":[\"https://b.example/cb\",\"https://a.example/cb\"]}",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"data\":{\"access_token_ttl\":\"1h\",\"id_token_ttl\":\"45m\",\"key\":\"{{name}}\",\"redirect_uris\":[\"https://a.example/cb\",\"https://b.example/cb\"]}}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/identity/oidc/client/{{name}}",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"data\":{\"access_token_ttl\":\"1h\",\"id_token_ttl\":\"45m\",\"key\":\"{{name}}\",\"redirect_uris\":[\"https://a.example/cb\",\"https://b.example/cb\"]}}\n"
+    },
+    {
+      "method": "POST",
+      "path": "/identity/oidc/client/{{name}}",
+      "body": "{\"id_token_ttl\":\"20m\"}",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"data\":{\"access_token_ttl\":\"1h\",\"id_token_ttl\":\"20m\",\"key\":\"{{name}}\",\"redirect_uris\":[\"https://a.example/cb\",\"https://b.example/cb\"]}}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/identity/oidc/client/{{name}}",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"data\":{\"access_token_ttl\":\"1h\",\"id_token_ttl\":\"20m\",\"key\":\"{{name}}\",\"redirect_uris\":[\"https://a.example/cb\",\"https://b.example/cb\"]}}\n"
+    },
+    {
+      "method": "POST",
+      "path": "/identity/oidc/client/{{name}}",
+      "body": "{\"access_token_ttl\":\"1h\",\"id_token_ttl\":\"45m\",\"key\":\"{{name}}\",\"redirect_uris\":[\"https://b.example/cb\",\"https://a.example/cb\"]}",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"data\":{\"access_token_ttl\":\"1h\",\"id_token_ttl\":\"45m\",\"key\":\"{{name}}\",\"redirect_uris\":[\"https://a.example/cb\",\"https://b.example/cb\"]}}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/identity/oidc/client/{{name}}",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"data\":{\"access_token_ttl\":\"1h\",\"id_token_ttl\":\"45m\",\"key\":\"{{name}}\",\"redirect_uris\":[\"https://a.example/cb\",\"https://b.example/cb\"]}}\n"
+    },
+    {
+      "method": "DELETE",
+      "path": "/identity/oidc/client/{{name}}",
+      "status": 204
+    },
+    {
+      "method": "GET",
+      "path": "/identity/oidc/client/{{name}}",
+      "status": 404,
+      "contentType": "text/plain; charset=utf-8",
+      "response": "{\"message\":\"Not Found\"}\n"
+    },
+    {
+      "method": "DELETE",
+      "path": "/identity/oidc/key/{{name}}",
+      "status": 204
+    }
+  ]
+}

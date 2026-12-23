@@ -1,0 +1,103 @@
+{
+  "recorded": "2000-01-01T00:02:04Z",
+  "target": "krm-rest-runtime fake API (built from types.yaml; not the vendor's API)",
+  "vars": {
+    "caCert": "rehearsal-caCert",
+    "csr": "rehearsal-csr",
+    "entity": "rehearsal-entity",
+    "group": "rehearsal-group",
+    "issuer": "rehearsal-issuer",
+    "key": "rehearsal-key",
+    "mfa": "rehearsal-mfa",
+    "signed": "rehearsal-signed",
+    "tag": "rehearsal-tag"
+  },
+  "interactions": [
+    {
+      "method": "GET",
+      "path": "/identity/entity/name/{{name}}",
+      "status": 404,
+      "contentType": "text/plain; charset=utf-8",
+      "response": "{\"message\":\"Not Found\"}\n"
+    },
+    {
+      "method": "POST",
+      "path": "/identity/entity/name/{{name}}",
+      "body": "{\"metadata\":{\"team\":\"hfl-live\"},\"policies\":[\"hfl-live-b\",\"hfl-live-a\"]}",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"data\":{\"metadata\":{\"team\":\"hfl-live\"},\"policies\":[\"hfl-live-a\",\"hfl-live-b\"]}}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/identity/entity/name/{{name}}",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"data\":{\"metadata\":{\"team\":\"hfl-live\"},\"policies\":[\"hfl-live-a\",\"hfl-live-b\"]}}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/identity/entity/name/{{name}}",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"data\":{\"metadata\":{\"team\":\"hfl-live\"},\"policies\":[\"hfl-live-a\",\"hfl-live-b\"]}}\n"
+    },
+    {
+      "method": "POST",
+      "path": "/identity/entity/name/{{name}}",
+      "body": "{\"metadata\":{\"team\":\"hfl-live-2\"},\"policies\":[\"hfl-live-b\",\"hfl-live-a\"]}",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"data\":{\"metadata\":{\"team\":\"hfl-live-2\"},\"policies\":[\"hfl-live-a\",\"hfl-live-b\"]}}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/identity/entity/name/{{name}}",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"data\":{\"metadata\":{\"team\":\"hfl-live-2\"},\"policies\":[\"hfl-live-a\",\"hfl-live-b\"]}}\n"
+    },
+    {
+      "method": "POST",
+      "path": "/identity/entity/name/{{name}}",
+      "body": "{\"metadata\":{\"team\":\"drift\"}}",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"data\":{\"metadata\":{\"team\":\"drift\"},\"policies\":[\"hfl-live-a\",\"hfl-live-b\"]}}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/identity/entity/name/{{name}}",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"data\":{\"metadata\":{\"team\":\"drift\"},\"policies\":[\"hfl-live-a\",\"hfl-live-b\"]}}\n"
+    },
+    {
+      "method": "POST",
+      "path": "/identity/entity/name/{{name}}",
+      "body": "{\"metadata\":{\"team\":\"hfl-live-2\"},\"policies\":[\"hfl-live-b\",\"hfl-live-a\"]}",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"data\":{\"metadata\":{\"team\":\"hfl-live-2\"},\"policies\":[\"hfl-live-a\",\"hfl-live-b\"]}}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/identity/entity/name/{{name}}",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"data\":{\"metadata\":{\"team\":\"hfl-live-2\"},\"policies\":[\"hfl-live-a\",\"hfl-live-b\"]}}\n"
+    },
+    {
+      "method": "DELETE",
+      "path": "/identity/entity/name/{{name}}",
+      "status": 204
+    },
+    {
+      "method": "GET",
+      "path": "/identity/entity/name/{{name}}",
+      "status": 404,
+      "contentType": "text/plain; charset=utf-8",
+      "response": "{\"message\":\"Not Found\"}\n"
+    }
+  ]
+}

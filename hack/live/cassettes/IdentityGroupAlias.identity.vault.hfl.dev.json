@@ -1,0 +1,121 @@
+{
+  "recorded": "2026-12-23T14:26:40Z",
+  "target": "Vault dev server 2.2.2",
+  "vars": {
+    "accessor": "auth_userpass_3ba6f9bd",
+    "entity": "d0a13945-6ada-aee8-fb45-3c596e544c4c",
+    "entityA": "6fd19b41-5efd-95e6-f630-df8dfa326885",
+    "entityB": "4ee6cacf-f084-9972-5049-4ebcb74d8642",
+    "group": "52dbe208-6951-8177-434e-6ef98d482e88"
+  },
+  "interactions": [
+    {
+      "method": "POST",
+      "path": "/identity/group",
+      "body": "{\"name\":\"{{name}}\",\"type\":\"external\"}",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"request_id\":\"06c72029-eb94-3f98-3bc3-6d01393dd103\",\"lease_id\":\"\",\"renewable\":false,\"lease_duration\":0,\"data\":{\"id\":\"52dbe208-6951-8177-434e-6ef98d482e88\",\"name\":\"{{name}}\"},\"wrap_info\":null,\"warnings\":null,\"auth\":null,\"mount_type\":\"identity\"}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/sys/auth/{{run}}-userpass",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"plugin_version\":\"\",\"running_plugin_version\":\"v2.2.2+builtin.vault\",\"type\":\"userpass\",\"accessor\":\"auth_userpass_3ba6f9bd\",\"local\":false,\"external_entropy_access\":false,\"uuid\":\"396f6ff4-d2a9-9b84-62a4-63bd9c08b16d\",\"running_sha256\":\"\",\"deprecation_status\":\"supported\",\"config\":{\"default_lease_ttl\":0,\"force_no_cache\":false,\"max_lease_ttl\":0,\"token_type\":\"default-service\"},\"description\":\"\",\"seal_wrap\":false,\"options\":{},\"request_id\":\"fe2f51fc-b291-ad5c-cc44-345a5cba74f1\",\"lease_id\":\"\",\"renewable\":false,\"lease_duration\":0,\"data\":{\"accessor\":\"auth_userpass_3ba6f9bd\",\"config\":{\"default_lease_ttl\":0,\"force_no_cache\":false,\"max_lease_ttl\":0,\"token_type\":\"default-service\"},\"deprecation_status\":\"supported\",\"description\":\"\",\"external_entropy_access\":false,\"local\":false,\"options\":{},\"plugin_version\":\"\",\"running_plugin_version\":\"v2.2.2+builtin.vault\",\"running_sha256\":\"\",\"seal_wrap\":false,\"type\":\"userpass\",\"uuid\":\"396f6ff4-d2a9-9b84-62a4-63bd9c08b16d\"},\"wrap_info\":null,\"warnings\":null,\"auth\":null,\"mount_type\":\"system\"}\n"
+    },
+    {
+      "method": "POST",
+      "path": "/identity/group-alias",
+      "body": "{\"canonical_id\":\"52dbe208-6951-8177-434e-6ef98d482e88\",\"mount_accessor\":\"auth_userpass_3ba6f9bd\",\"name\":\"{{name}}\"}",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"request_id\":\"b37fd876-acc7-798d-002b-10c7ccd87dd5\",\"lease_id\":\"\",\"renewable\":false,\"lease_duration\":0,\"data\":{\"canonical_id\":\"52dbe208-6951-8177-434e-6ef98d482e88\",\"id\":\"a448ccdb-1c18-1c0e-a1d6-99c5db29bc55\"},\"wrap_info\":null,\"warnings\":null,\"auth\":null,\"mount_type\":\"identity\"}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/identity/group-alias/id/a448ccdb-1c18-1c0e-a1d6-99c5db29bc55",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"request_id\":\"020a451e-4a8b-b28a-bc50-80020a998268\",\"lease_id\":\"\",\"renewable\":false,\"lease_duration\":0,\"data\":{\"canonical_id\":\"52dbe208-6951-8177-434e-6ef98d482e88\",\"creation_time\":\"2026-12-23T14:26:40.620419738Z\",\"custom_metadata\":null,\"external_id\":\"\",\"id\":\"a448ccdb-1c18-1c0e-a1d6-99c5db29bc55\",\"issuer\":\"\",\"last_update_time\":\"2026-12-23T14:26:40.620441988Z\",\"local\":false,\"merged_from_canonical_ids\":null,\"metadata\":null,\"mount_accessor\":\"auth_userpass_3ba6f9bd\",\"mount_path\":\"auth/{{run}}-userpass/\",\"mount_type\":\"userpass\",\"name\":\"{{name}}\",\"namespace_id\":\"root\",\"scim_client_id\":\"\"},\"wrap_info\":null,\"warnings\":null,\"auth\":null,\"mount_type\":\"identity\"}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/identity/group-alias/id/a448ccdb-1c18-1c0e-a1d6-99c5db29bc55",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"request_id\":\"68c61975-bccf-8164-a190-e6ac30fc4154\",\"lease_id\":\"\",\"renewable\":false,\"lease_duration\":0,\"data\":{\"canonical_id\":\"52dbe208-6951-8177-434e-6ef98d482e88\",\"creation_time\":\"2026-12-23T14:26:40.620419738Z\",\"custom_metadata\":null,\"external_id\":\"\",\"id\":\"a448ccdb-1c18-1c0e-a1d6-99c5db29bc55\",\"issuer\":\"\",\"last_update_time\":\"2026-12-23T14:26:40.620441988Z\",\"local\":false,\"merged_from_canonical_ids\":null,\"metadata\":null,\"mount_accessor\":\"auth_userpass_3ba6f9bd\",\"mount_path\":\"auth/{{run}}-userpass/\",\"mount_type\":\"userpass\",\"name\":\"{{name}}\",\"namespace_id\":\"root\",\"scim_client_id\":\"\"},\"wrap_info\":null,\"warnings\":null,\"auth\":null,\"mount_type\":\"identity\"}\n"
+    },
+    {
+      "method": "POST",
+      "path": "/identity/group-alias/id/a448ccdb-1c18-1c0e-a1d6-99c5db29bc55",
+      "body": "{\"canonical_id\":\"52dbe208-6951-8177-434e-6ef98d482e88\",\"mount_accessor\":\"auth_userpass_3ba6f9bd\",\"name\":\"{{name}}-2\"}",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"request_id\":\"7d57016d-842a-17b5-035e-741753fa360f\",\"lease_id\":\"\",\"renewable\":false,\"lease_duration\":0,\"data\":{\"canonical_id\":\"52dbe208-6951-8177-434e-6ef98d482e88\",\"id\":\"a448ccdb-1c18-1c0e-a1d6-99c5db29bc55\"},\"wrap_info\":null,\"warnings\":null,\"auth\":null,\"mount_type\":\"identity\"}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/identity/group-alias/id/a448ccdb-1c18-1c0e-a1d6-99c5db29bc55",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"request_id\":\"b7ff2e42-19dd-7097-0217-30299fd67ecf\",\"lease_id\":\"\",\"renewable\":false,\"lease_duration\":0,\"data\":{\"canonical_id\":\"52dbe208-6951-8177-434e-6ef98d482e88\",\"creation_time\":\"2026-12-23T14:26:40.620419738Z\",\"custom_metadata\":null,\"external_id\":\"\",\"id\":\"a448ccdb-1c18-1c0e-a1d6-99c5db29bc55\",\"issuer\":\"\",\"last_update_time\":\"2026-12-23T14:26:40.622508405Z\",\"local\":false,\"merged_from_canonical_ids\":null,\"metadata\":null,\"mount_accessor\":\"auth_userpass_3ba6f9bd\",\"mount_path\":\"auth/{{run}}-userpass/\",\"mount_type\":\"userpass\",\"name\":\"{{name}}-2\",\"namespace_id\":\"root\",\"scim_client_id\":\"\"},\"wrap_info\":null,\"warnings\":null,\"auth\":null,\"mount_type\":\"identity\"}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/identity/group-alias/id/a448ccdb-1c18-1c0e-a1d6-99c5db29bc55",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"request_id\":\"784613ac-153d-7da1-d2aa-d6e2f8a8b34f\",\"lease_id\":\"\",\"renewable\":false,\"lease_duration\":0,\"data\":{\"canonical_id\":\"52dbe208-6951-8177-434e-6ef98d482e88\",\"creation_time\":\"2026-12-23T14:26:40.620419738Z\",\"custom_metadata\":null,\"external_id\":\"\",\"id\":\"a448ccdb-1c18-1c0e-a1d6-99c5db29bc55\",\"issuer\":\"\",\"last_update_time\":\"2026-12-23T14:26:40.622508405Z\",\"local\":false,\"merged_from_canonical_ids\":null,\"metadata\":null,\"mount_accessor\":\"auth_userpass_3ba6f9bd\",\"mount_path\":\"auth/{{run}}-userpass/\",\"mount_type\":\"userpass\",\"name\":\"{{name}}-2\",\"namespace_id\":\"root\",\"scim_client_id\":\"\"},\"wrap_info\":null,\"warnings\":null,\"auth\":null,\"mount_type\":\"identity\"}\n"
+    },
+    {
+      "method": "POST",
+      "path": "/identity/group-alias/id/a448ccdb-1c18-1c0e-a1d6-99c5db29bc55",
+      "body": "{\"canonical_id\":\"52dbe208-6951-8177-434e-6ef98d482e88\",\"creation_time\":\"2026-12-23T14:26:40.620419738Z\",\"custom_metadata\":null,\"external_id\":\"\",\"id\":\"a448ccdb-1c18-1c0e-a1d6-99c5db29bc55\",\"issuer\":\"\",\"last_update_time\":\"2026-12-23T14:26:40.622508405Z\",\"local\":false,\"merged_from_canonical_ids\":null,\"metadata\":null,\"mount_accessor\":\"auth_userpass_3ba6f9bd\",\"mount_path\":\"auth/{{run}}-userpass/\",\"mount_type\":\"userpass\",\"name\":\"{{name}}-drift\",\"namespace_id\":\"root\",\"scim_client_id\":\"\"}",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"request_id\":\"80ee913a-bc9e-037c-3086-6ff845bfb6ca\",\"lease_id\":\"\",\"renewable\":false,\"lease_duration\":0,\"data\":{\"canonical_id\":\"52dbe208-6951-8177-434e-6ef98d482e88\",\"id\":\"a448ccdb-1c18-1c0e-a1d6-99c5db29bc55\"},\"wrap_info\":null,\"warnings\":[\"Endpoint ignored these unrecognized parameters: [creation_time custom_metadata external_id issuer last_update_time local merged_from_canonical_ids metadata mount_path mount_type namespace_id scim_client_id]\",\"Endpoint replaced the value of these parameters with the values captured from the endpoint's path: [id]\"],\"auth\":null,\"mount_type\":\"identity\"}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/identity/group-alias/id/a448ccdb-1c18-1c0e-a1d6-99c5db29bc55",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"request_id\":\"7b8efa33-316d-cef5-6b29-b8c9223b0443\",\"lease_id\":\"\",\"renewable\":false,\"lease_duration\":0,\"data\":{\"canonical_id\":\"52dbe208-6951-8177-434e-6ef98d482e88\",\"creation_time\":\"2026-12-23T14:26:40.620419738Z\",\"custom_metadata\":null,\"external_id\":\"\",\"id\":\"a448ccdb-1c18-1c0e-a1d6-99c5db29bc55\",\"issuer\":\"\",\"last_update_time\":\"2026-12-23T14:26:40.624725655Z\",\"local\":false,\"merged_from_canonical_ids\":null,\"metadata\":null,\"mount_accessor\":\"auth_userpass_3ba6f9bd\",\"mount_path\":\"auth/{{run}}-userpass/\",\"mount_type\":\"userpass\",\"name\":\"{{name}}-drift\",\"namespace_id\":\"root\",\"scim_client_id\":\"\"},\"wrap_info\":null,\"warnings\":null,\"auth\":null,\"mount_type\":\"identity\"}\n"
+    },
+    {
+      "method": "POST",
+      "path": "/identity/group-alias/id/a448ccdb-1c18-1c0e-a1d6-99c5db29bc55",
+      "body": "{\"canonical_id\":\"52dbe208-6951-8177-434e-6ef98d482e88\",\"mount_accessor\":\"auth_userpass_3ba6f9bd\",\"name\":\"{{name}}-2\"}",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"request_id\":\"8c5381b8-98f4-beac-3306-ad2e4d38e2c6\",\"lease_id\":\"\",\"renewable\":false,\"lease_duration\":0,\"data\":{\"canonical_id\":\"52dbe208-6951-8177-434e-6ef98d482e88\",\"id\":\"a448ccdb-1c18-1c0e-a1d6-99c5db29bc55\"},\"wrap_info\":null,\"warnings\":null,\"auth\":null,\"mount_type\":\"identity\"}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/identity/group-alias/id/a448ccdb-1c18-1c0e-a1d6-99c5db29bc55",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"request_id\":\"d0234ea7-601f-bfa8-089a-e03afa1402a3\",\"lease_id\":\"\",\"renewable\":false,\"lease_duration\":0,\"data\":{\"canonical_id\":\"52dbe208-6951-8177-434e-6ef98d482e88\",\"creation_time\":\"2026-12-23T14:26:40.620419738Z\",\"custom_metadata\":null,\"external_id\":\"\",\"id\":\"a448ccdb-1c18-1c0e-a1d6-99c5db29bc55\",\"issuer\":\"\",\"last_update_time\":\"2026-12-23T14:26:40.62635053Z\",\"local\":false,\"merged_from_canonical_ids\":null,\"metadata\":null,\"mount_accessor\":\"auth_userpass_3ba6f9bd\",\"mount_path\":\"auth/{{run}}-userpass/\",\"mount_type\":\"userpass\",\"name\":\"{{name}}-2\",\"namespace_id\":\"root\",\"scim_client_id\":\"\"},\"wrap_info\":null,\"warnings\":null,\"auth\":null,\"mount_type\":\"identity\"}\n"
+    },
+    {
+      "method": "DELETE",
+      "path": "/identity/group-alias/id/a448ccdb-1c18-1c0e-a1d6-99c5db29bc55",
+      "status": 204,
+      "contentType": "application/json"
+    },
+    {
+      "method": "GET",
+      "path": "/identity/group-alias/id/a448ccdb-1c18-1c0e-a1d6-99c5db29bc55",
+      "status": 404,
+      "contentType": "application/json",
+      "response": "{\"errors\":[]}\n"
+    },
+    {
+      "method": "DELETE",
+      "path": "/identity/group/id/52dbe208-6951-8177-434e-6ef98d482e88",
+      "status": 204,
+      "contentType": "application/json"
+    }
+  ]
+}

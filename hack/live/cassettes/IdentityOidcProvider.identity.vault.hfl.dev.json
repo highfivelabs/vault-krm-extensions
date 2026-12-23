@@ -1,0 +1,130 @@
+{
+  "recorded": "2026-12-23T14:26:40Z",
+  "target": "Vault dev server 2.2.2",
+  "vars": {
+    "accessor": "auth_userpass_3ba6f9bd",
+    "entity": "d0a13945-6ada-aee8-fb45-3c596e544c4c",
+    "entityA": "6fd19b41-5efd-95e6-f630-df8dfa326885",
+    "entityB": "4ee6cacf-f084-9972-5049-4ebcb74d8642",
+    "group": "52dbe208-6951-8177-434e-6ef98d482e88"
+  },
+  "interactions": [
+    {
+      "method": "POST",
+      "path": "/identity/oidc/scope/{{name}}",
+      "body": "{\"template\":\"{}\"}",
+      "status": 204,
+      "contentType": "application/json"
+    },
+    {
+      "method": "GET",
+      "path": "/identity/oidc/provider/{{name}}",
+      "status": 404,
+      "contentType": "application/json",
+      "response": "{\"errors\":[]}\n"
+    },
+    {
+      "method": "POST",
+      "path": "/identity/oidc/provider/{{name}}",
+      "body": "{\"allowed_client_ids\":[\"hfl-live-b\",\"hfl-live-a\"],\"scopes_supported\":[\"{{name}}\"]}",
+      "status": 204,
+      "contentType": "application/json"
+    },
+    {
+      "method": "GET",
+      "path": "/identity/oidc/provider/{{name}}",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"request_id\":\"0e44e43b-c847-41eb-fd73-ceeaff158967\",\"lease_id\":\"\",\"renewable\":false,\"lease_duration\":0,\"data\":{\"allowed_client_ids\":[\"hfl-live-a\",\"hfl-live-b\"],\"issuer\":\"http://0.0.0.0:8200/v1/identity/oidc/provider/{{name}}\",\"scopes_supported\":[\"{{name}}\"]},\"wrap_info\":null,\"warnings\":null,\"auth\":null,\"mount_type\":\"identity\"}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/identity/oidc/provider/{{name}}",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"request_id\":\"69510c99-5d95-a217-2804-2d59cd9328c8\",\"lease_id\":\"\",\"renewable\":false,\"lease_duration\":0,\"data\":{\"allowed_client_ids\":[\"hfl-live-a\",\"hfl-live-b\"],\"issuer\":\"http://0.0.0.0:8200/v1/identity/oidc/provider/{{name}}\",\"scopes_supported\":[\"{{name}}\"]},\"wrap_info\":null,\"warnings\":null,\"auth\":null,\"mount_type\":\"identity\"}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/identity/oidc/provider/{{name}}",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"request_id\":\"13762def-3dfb-b0b8-8d2a-a54999f6e091\",\"lease_id\":\"\",\"renewable\":false,\"lease_duration\":0,\"data\":{\"allowed_client_ids\":[\"hfl-live-a\",\"hfl-live-b\"],\"issuer\":\"http://0.0.0.0:8200/v1/identity/oidc/provider/{{name}}\",\"scopes_supported\":[\"{{name}}\"]},\"wrap_info\":null,\"warnings\":null,\"auth\":null,\"mount_type\":\"identity\"}\n"
+    },
+    {
+      "method": "POST",
+      "path": "/identity/oidc/provider/{{name}}",
+      "body": "{\"allowed_client_ids\":[\"hfl-live-c\"],\"scopes_supported\":[\"{{name}}\"]}",
+      "status": 204,
+      "contentType": "application/json"
+    },
+    {
+      "method": "GET",
+      "path": "/identity/oidc/provider/{{name}}",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"request_id\":\"144b9303-c6e6-dc73-a39e-07332f9c8cdc\",\"lease_id\":\"\",\"renewable\":false,\"lease_duration\":0,\"data\":{\"allowed_client_ids\":[\"hfl-live-c\"],\"issuer\":\"http://0.0.0.0:8200/v1/identity/oidc/provider/{{name}}\",\"scopes_supported\":[\"{{name}}\"]},\"wrap_info\":null,\"warnings\":null,\"auth\":null,\"mount_type\":\"identity\"}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/identity/oidc/provider/{{name}}",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"request_id\":\"1386a852-30e0-26a8-83ef-a30a25536129\",\"lease_id\":\"\",\"renewable\":false,\"lease_duration\":0,\"data\":{\"allowed_client_ids\":[\"hfl-live-c\"],\"issuer\":\"http://0.0.0.0:8200/v1/identity/oidc/provider/{{name}}\",\"scopes_supported\":[\"{{name}}\"]},\"wrap_info\":null,\"warnings\":null,\"auth\":null,\"mount_type\":\"identity\"}\n"
+    },
+    {
+      "method": "POST",
+      "path": "/identity/oidc/provider/{{name}}",
+      "body": "{\"allowed_client_ids\":[\"hfl-live-drift\"]}",
+      "status": 204,
+      "contentType": "application/json"
+    },
+    {
+      "method": "GET",
+      "path": "/identity/oidc/provider/{{name}}",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"request_id\":\"fce747ef-9a16-5e86-1d7d-a7b93fcb45f1\",\"lease_id\":\"\",\"renewable\":false,\"lease_duration\":0,\"data\":{\"allowed_client_ids\":[\"hfl-live-drift\"],\"issuer\":\"http://0.0.0.0:8200/v1/identity/oidc/provider/{{name}}\",\"scopes_supported\":[\"{{name}}\"]},\"wrap_info\":null,\"warnings\":null,\"auth\":null,\"mount_type\":\"identity\"}\n"
+    },
+    {
+      "method": "POST",
+      "path": "/identity/oidc/provider/{{name}}",
+      "body": "{\"allowed_client_ids\":[\"hfl-live-c\"],\"scopes_supported\":[\"{{name}}\"]}",
+      "status": 204,
+      "contentType": "application/json"
+    },
+    {
+      "method": "GET",
+      "path": "/identity/oidc/provider/{{name}}",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"request_id\":\"7d81969a-8108-ca71-a72d-eef03eb1034c\",\"lease_id\":\"\",\"renewable\":false,\"lease_duration\":0,\"data\":{\"allowed_client_ids\":[\"hfl-live-c\"],\"issuer\":\"http://0.0.0.0:8200/v1/identity/oidc/provider/{{name}}\",\"scopes_supported\":[\"{{name}}\"]},\"wrap_info\":null,\"warnings\":null,\"auth\":null,\"mount_type\":\"identity\"}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/identity/oidc/provider/{{name}}",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"request_id\":\"bd1cd65c-eb1c-fa35-b5b7-8a997371d799\",\"lease_id\":\"\",\"renewable\":false,\"lease_duration\":0,\"data\":{\"allowed_client_ids\":[\"hfl-live-c\"],\"issuer\":\"http://0.0.0.0:8200/v1/identity/oidc/provider/{{name}}\",\"scopes_supported\":[\"{{name}}\"]},\"wrap_info\":null,\"warnings\":null,\"auth\":null,\"mount_type\":\"identity\"}\n"
+    },
+    {
+      "method": "DELETE",
+      "path": "/identity/oidc/provider/{{name}}",
+      "status": 204,
+      "contentType": "application/json"
+    },
+    {
+      "method": "GET",
+      "path": "/identity/oidc/provider/{{name}}",
+      "status": 404,
+      "contentType": "application/json",
+      "response": "{\"errors\":[]}\n"
+    },
+    {
+      "method": "DELETE",
+      "path": "/identity/oidc/scope/{{name}}",
+      "status": 204,
+      "contentType": "application/json"
+    }
+  ]
+}

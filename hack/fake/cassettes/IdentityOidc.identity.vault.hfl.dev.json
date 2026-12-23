@@ -1,0 +1,117 @@
+{
+  "recorded": "2000-01-01T00:02:04Z",
+  "target": "krm-rest-runtime fake API (built from types.yaml; not the vendor's API)",
+  "vars": {
+    "accessor": "rehearsal-accessor",
+    "caCert": "rehearsal-caCert",
+    "csr": "rehearsal-csr",
+    "entity": "rehearsal-entity",
+    "entityA": "rehearsal-entityA",
+    "entityB": "rehearsal-entityB",
+    "group": "rehearsal-group",
+    "issuer": "rehearsal-issuer",
+    "key": "rehearsal-key",
+    "mfa": "rehearsal-mfa",
+    "signed": "rehearsal-signed",
+    "tag": "rehearsal-tag"
+  },
+  "interactions": [
+    {
+      "method": "GET",
+      "path": "/identity/oidc/config",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"data\":{}}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/identity/oidc/config",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"data\":{}}\n"
+    },
+    {
+      "method": "POST",
+      "path": "/identity/oidc/config",
+      "body": "{\"issuer\":\"https://hfl-live.example\"}",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"data\":{\"issuer\":\"https://hfl-live.example\"}}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/identity/oidc/config",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"data\":{\"issuer\":\"https://hfl-live.example\"}}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/identity/oidc/config",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"data\":{\"issuer\":\"https://hfl-live.example\"}}\n"
+    },
+    {
+      "method": "POST",
+      "path": "/identity/oidc/config",
+      "body": "{\"issuer\":\"https://hfl-live-2.example\"}",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"data\":{\"issuer\":\"https://hfl-live-2.example\"}}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/identity/oidc/config",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"data\":{\"issuer\":\"https://hfl-live-2.example\"}}\n"
+    },
+    {
+      "method": "POST",
+      "path": "/identity/oidc/config",
+      "body": "{\"issuer\":\"https://drift.example\"}",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"data\":{\"issuer\":\"https://drift.example\"}}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/identity/oidc/config",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"data\":{\"issuer\":\"https://drift.example\"}}\n"
+    },
+    {
+      "method": "POST",
+      "path": "/identity/oidc/config",
+      "body": "{\"issuer\":\"https://hfl-live-2.example\"}",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"data\":{\"issuer\":\"https://hfl-live-2.example\"}}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/identity/oidc/config",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"data\":{\"issuer\":\"https://hfl-live-2.example\"}}\n"
+    },
+    {
+      "method": "POST",
+      "path": "/identity/oidc/config",
+      "body": "{}",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"data\":{\"issuer\":\"https://hfl-live-2.example\"}}\n"
+    },
+    {
+      "method": "POST",
+      "path": "/identity/oidc/config",
+      "body": "{\"issuer\":\"\"}",
+      "status": 201,
+      "contentType": "application/json",
+      "response": "{\"_stub\":\"rehearsal stand-in: the fake API has no such resource\",\"id\":280000063,\"issuer\":\"\"}\n"
+    }
+  ]
+}

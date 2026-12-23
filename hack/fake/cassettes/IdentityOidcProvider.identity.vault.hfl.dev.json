@@ -1,0 +1,119 @@
+{
+  "recorded": "2000-01-01T00:02:04Z",
+  "target": "krm-rest-runtime fake API (built from types.yaml; not the vendor's API)",
+  "vars": {
+    "accessor": "rehearsal-accessor",
+    "caCert": "rehearsal-caCert",
+    "csr": "rehearsal-csr",
+    "entity": "rehearsal-entity",
+    "entityA": "rehearsal-entityA",
+    "entityB": "rehearsal-entityB",
+    "group": "rehearsal-group",
+    "issuer": "rehearsal-issuer",
+    "key": "rehearsal-key",
+    "mfa": "rehearsal-mfa",
+    "signed": "rehearsal-signed",
+    "tag": "rehearsal-tag"
+  },
+  "interactions": [
+    {
+      "method": "POST",
+      "path": "/identity/oidc/scope/{{name}}",
+      "body": "{\"template\":\"{}\"}",
+      "status": 201,
+      "contentType": "application/json",
+      "response": "{\"_stub\":\"rehearsal stand-in: the fake API has no such resource\",\"id\":280000065,\"template\":\"{}\"}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/identity/oidc/provider/{{name}}",
+      "status": 404,
+      "contentType": "text/plain; charset=utf-8",
+      "response": "{\"message\":\"Not Found\"}\n"
+    },
+    {
+      "method": "POST",
+      "path": "/identity/oidc/provider/{{name}}",
+      "body": "{\"allowed_client_ids\":[\"hfl-live-b\",\"hfl-live-a\"],\"scopes_supported\":[\"{{name}}\"]}",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"data\":{\"allowed_client_ids\":[\"hfl-live-a\",\"hfl-live-b\"],\"scopes_supported\":[\"{{name}}\"]}}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/identity/oidc/provider/{{name}}",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"data\":{\"allowed_client_ids\":[\"hfl-live-a\",\"hfl-live-b\"],\"scopes_supported\":[\"{{name}}\"]}}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/identity/oidc/provider/{{name}}",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"data\":{\"allowed_client_ids\":[\"hfl-live-a\",\"hfl-live-b\"],\"scopes_supported\":[\"{{name}}\"]}}\n"
+    },
+    {
+      "method": "POST",
+      "path": "/identity/oidc/provider/{{name}}",
+      "body": "{\"allowed_client_ids\":[\"hfl-live-c\"],\"scopes_supported\":[\"{{name}}\"]}",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"data\":{\"allowed_client_ids\":[\"hfl-live-c\"],\"scopes_supported\":[\"{{name}}\"]}}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/identity/oidc/provider/{{name}}",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"data\":{\"allowed_client_ids\":[\"hfl-live-c\"],\"scopes_supported\":[\"{{name}}\"]}}\n"
+    },
+    {
+      "method": "POST",
+      "path": "/identity/oidc/provider/{{name}}",
+      "body": "{\"allowed_client_ids\":[\"hfl-live-drift\"]}",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"data\":{\"allowed_client_ids\":[\"hfl-live-drift\"],\"scopes_supported\":[\"{{name}}\"]}}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/identity/oidc/provider/{{name}}",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"data\":{\"allowed_client_ids\":[\"hfl-live-drift\"],\"scopes_supported\":[\"{{name}}\"]}}\n"
+    },
+    {
+      "method": "POST",
+      "path": "/identity/oidc/provider/{{name}}",
+      "body": "{\"allowed_client_ids\":[\"hfl-live-c\"],\"scopes_supported\":[\"{{name}}\"]}",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"data\":{\"allowed_client_ids\":[\"hfl-live-c\"],\"scopes_supported\":[\"{{name}}\"]}}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/identity/oidc/provider/{{name}}",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"data\":{\"allowed_client_ids\":[\"hfl-live-c\"],\"scopes_supported\":[\"{{name}}\"]}}\n"
+    },
+    {
+      "method": "DELETE",
+      "path": "/identity/oidc/provider/{{name}}",
+      "status": 204
+    },
+    {
+      "method": "GET",
+      "path": "/identity/oidc/provider/{{name}}",
+      "status": 404,
+      "contentType": "text/plain; charset=utf-8",
+      "response": "{\"message\":\"Not Found\"}\n"
+    },
+    {
+      "method": "DELETE",
+      "path": "/identity/oidc/scope/{{name}}",
+      "status": 204
+    }
+  ]
+}
