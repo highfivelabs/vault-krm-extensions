@@ -765,6 +765,8 @@ kinds:
     field: databaseMountPath
   - name: name
     field: name
+  writeOnly:
+  - skip_import_rotation
   compareReturnedOnly: true
   envelope: data
   terraform:
@@ -1003,32 +1005,6 @@ kinds:
   serverFields:
     key: example-key
   readiness: live
-- kind: IdentityEntity
-  group: identity.vault.hfl.dev
-  version: v1alpha1
-  plural: identityentities
-  shape: upsert
-  read:
-    method: GET
-    path: /identity/entity/name/{name}
-  update:
-    method: POST
-    path: /identity/entity/name/{name}
-  delete:
-    method: DELETE
-    path: /identity/entity/name/{name}
-  params:
-  - name: name
-    field: name
-  compare:
-    policies: unordered
-  compareReturnedOnly: true
-  envelope: data
-  terraform:
-  - vault_identity_entity
-  sample:
-    name: example-name
-  readiness: live
 - kind: IdentityEntityAssignment
   group: identity.vault.hfl.dev
   version: v1alpha1
@@ -1051,35 +1027,6 @@ kinds:
   sample:
     entityID: example-entity-id
     policies: []
-  readiness: live
-- kind: IdentityGroup
-  group: identity.vault.hfl.dev
-  version: v1alpha1
-  plural: identitygroups
-  shape: upsert
-  read:
-    method: GET
-    path: /identity/group/name/{name}
-  update:
-    method: POST
-    path: /identity/group/name/{name}
-  delete:
-    method: DELETE
-    path: /identity/group/name/{name}
-  params:
-  - name: name
-    field: name
-  compare:
-    policies: unordered
-    member_entity_ids: unordered
-    member_group_ids: unordered
-  compareReturnedOnly: true
-  envelope: data
-  terraform:
-  - vault_identity_group
-  sample:
-    name: example-name
-    type: example-type
   readiness: live
 - kind: IdentityGroupAssignment
   group: identity.vault.hfl.dev
@@ -1384,6 +1331,8 @@ kinds:
   params:
   - name: name
     field: name
+  writeOnly:
+  - issuer
   compare:
     allowed_client_ids: unordered
     scopes_supported: unordered
@@ -1393,7 +1342,6 @@ kinds:
   - vault_identity_oidc_provider
   sample:
     name: example-name
-    issuer: example-issuer
   readiness: live
 - kind: IdentityOidcRole
   group: identity.vault.hfl.dev
@@ -4531,6 +4479,38 @@ kinds:
     mount_type: userpass
     local: false
   readiness: live
+- kind: IdentityEntity
+  group: identity.vault.hfl.dev
+  version: v1alpha1
+  plural: identityentities
+  shape: upsert
+  read:
+    method: GET
+    path: /identity/entity/name/{name}
+  update:
+    method: POST
+    path: /identity/entity/name/{name}
+  delete:
+    method: DELETE
+    path: /identity/entity/name/{name}
+  params:
+  - name: name
+    field: name
+  envelope: data
+  protect: Deleting this entity deletes its aliases too, and its ID, which groups and OIDC assignments name; one made again has a new ID.
+  compare:
+    policies: unordered
+  terraform:
+  - vault_identity_entity
+  sample:
+    name: example-entity
+    policies:
+    - example-policy
+    metadata:
+      team: example
+  serverFields:
+    id: 9873080f-197e-bbf5-a1e5-28d1f8f65e74
+  readiness: live
 - kind: IdentityGroupAlias
   group: identity.vault.hfl.dev
   version: v1alpha1
@@ -4561,6 +4541,39 @@ kinds:
   serverFields:
     mount_path: auth/oidc/
     mount_type: oidc
+  readiness: live
+- kind: IdentityGroup
+  group: identity.vault.hfl.dev
+  version: v1alpha1
+  plural: identitygroups
+  shape: upsert
+  read:
+    method: GET
+    path: /identity/group/name/{name}
+  update:
+    method: POST
+    path: /identity/group/name/{name}
+  delete:
+    method: DELETE
+    path: /identity/group/name/{name}
+  params:
+  - name: name
+    field: name
+  envelope: data
+  protect: Deleting this group deletes its alias too, and its ID, which other groups and OIDC assignments name; one made again has a new ID.
+  compare:
+    policies: unordered
+    member_entity_ids: unordered
+    member_group_ids: unordered
+  terraform:
+  - vault_identity_group
+  sample:
+    name: example-group
+    type: internal
+    policies:
+    - example-policy
+  serverFields:
+    id: d57fc852-448b-058c-5138-d0fcc5cc6548
   readiness: live
 - kind: Mount
   group: mount.vault.hfl.dev

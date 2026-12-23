@@ -930,7 +930,7 @@ kinds:
   after:
   - {method: DELETE, path: "/identity/oidc/scope/{{name}}", ok: [404]}
   replaceSample: true
-  spec: {name: "{{name}}", allowed_client_ids: [hfl-live-b, hfl-live-a], scopes_supported: ["{{name}}"]}
+  spec: {name: "{{name}}", issuer: "https://hfl-live.example:8200", allowed_client_ids: [hfl-live-b, hfl-live-a], scopes_supported: ["{{name}}"]}
   change: {allowed_client_ids: [hfl-live-c]}
   drift: [hfl-live-drift]
 
@@ -989,7 +989,7 @@ kinds:
   - {method: DELETE, path: "/sys/auth/{{name}}-github", ok: [404]}
   replaceSample: true
   # With organization_id set, Vault does not ask GitHub for it.
-  spec: {githubMountPath: "{{name}}-github", organization: hfl-live-example, organization_id: 1, token_policies: [hfl-live-b, hfl-live-a], token_ttl: 1h}
+  spec: {githubMountPath: "{{name}}-github", organization: hfl-live-example, organization_id: 1, base_url: "https://ghe.example/api/v3/", token_policies: [hfl-live-b, hfl-live-a], token_ttl: 1h}
   change: {token_ttl: 2h}
   drift: 3h
   driftFull: true                  # a write without the organization is refused

@@ -1,0 +1,29 @@
+# Sources: Vault API docs (secret/identity/group, "Create/Update group by
+# name", "Read group by name", "Delete group by name") and Vault 2.2.2's
+# answers; hashicorp/vault 5.14.0 for the Terraform type.
+#
+# By name and protected, as identity-entity.yaml.
+terraform: [vault_identity_group]
+kind: IdentityGroup
+shape: upsert
+params:
+  name: {type: string}
+fields:
+  type: {type: string, enum: [internal, external]}
+  policies: {type: array, items: {type: string}}
+  member_entity_ids: {type: array, items: {type: string}}
+  member_group_ids: {type: array, items: {type: string}}
+  metadata:
+    type: object
+    additionalProperties: {type: string}
+compare: {policies: unordered, member_entity_ids: unordered, member_group_ids: unordered}
+envelope: data
+protect: Deleting this group deletes its alias too, and its ID, which other groups and OIDC assignments name; one made again has a new ID.
+serverFields: {id: d57fc852-448b-058c-5138-d0fcc5cc6548}
+sample:
+  name: example-group
+  type: internal
+  policies: [example-policy]
+read: {method: GET, path: "/identity/group/name/{name}"}
+update: {method: POST, path: "/identity/group/name/{name}"}
+delete: {method: DELETE, path: "/identity/group/name/{name}"}

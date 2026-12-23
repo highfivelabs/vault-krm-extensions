@@ -57,6 +57,7 @@ spec:
                   type: string
               issuer:
                 type: string
+                description: Scheme, host and port only (https://vault.example.com:8200). Vault reads it back with the provider's path added, so a change made elsewhere is not seen.
               scopes_supported:
                 type: array
                 items:

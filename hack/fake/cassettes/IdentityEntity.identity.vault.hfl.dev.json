@@ -26,21 +26,21 @@
       "body": "{\"metadata\":{\"team\":\"hfl-live\"},\"policies\":[\"hfl-live-b\",\"hfl-live-a\"]}",
       "status": 200,
       "contentType": "application/json",
-      "response": "{\"data\":{\"metadata\":{\"team\":\"hfl-live\"},\"policies\":[\"hfl-live-a\",\"hfl-live-b\"]}}\n"
+      "response": "{\"data\":{\"id\":\"9873080f-197e-bbf5-a1e5-28d1f8f65e74\",\"metadata\":{\"team\":\"hfl-live\"},\"policies\":[\"hfl-live-a\",\"hfl-live-b\"]}}\n"
     },
     {
       "method": "GET",
       "path": "/identity/entity/name/{{name}}",
       "status": 200,
       "contentType": "application/json",
-      "response": "{\"data\":{\"metadata\":{\"team\":\"hfl-live\"},\"policies\":[\"hfl-live-a\",\"hfl-live-b\"]}}\n"
+      "response": "{\"data\":{\"id\":\"9873080f-197e-bbf5-a1e5-28d1f8f65e74\",\"metadata\":{\"team\":\"hfl-live\"},\"policies\":[\"hfl-live-a\",\"hfl-live-b\"]}}\n"
     },
     {
       "method": "GET",
       "path": "/identity/entity/name/{{name}}",
       "status": 200,
       "contentType": "application/json",
-      "response": "{\"data\":{\"metadata\":{\"team\":\"hfl-live\"},\"policies\":[\"hfl-live-a\",\"hfl-live-b\"]}}\n"
+      "response": "{\"data\":{\"id\":\"9873080f-197e-bbf5-a1e5-28d1f8f65e74\",\"metadata\":{\"team\":\"hfl-live\"},\"policies\":[\"hfl-live-a\",\"hfl-live-b\"]}}\n"
     },
     {
       "method": "POST",
@@ -48,14 +48,14 @@
       "body": "{\"metadata\":{\"team\":\"hfl-live-2\"},\"policies\":[\"hfl-live-b\",\"hfl-live-a\"]}",
       "status": 200,
       "contentType": "application/json",
-      "response": "{\"data\":{\"metadata\":{\"team\":\"hfl-live-2\"},\"policies\":[\"hfl-live-a\",\"hfl-live-b\"]}}\n"
+      "response": "{\"data\":{\"id\":\"9873080f-197e-bbf5-a1e5-28d1f8f65e74\",\"metadata\":{\"team\":\"hfl-live-2\"},\"policies\":[\"hfl-live-a\",\"hfl-live-b\"]}}\n"
     },
     {
       "method": "GET",
       "path": "/identity/entity/name/{{name}}",
       "status": 200,
       "contentType": "application/json",
-      "response": "{\"data\":{\"metadata\":{\"team\":\"hfl-live-2\"},\"policies\":[\"hfl-live-a\",\"hfl-live-b\"]}}\n"
+      "response": "{\"data\":{\"id\":\"9873080f-197e-bbf5-a1e5-28d1f8f65e74\",\"metadata\":{\"team\":\"hfl-live-2\"},\"policies\":[\"hfl-live-a\",\"hfl-live-b\"]}}\n"
     },
     {
       "method": "POST",
@@ -63,14 +63,14 @@
       "body": "{\"metadata\":{\"team\":\"drift\"}}",
       "status": 200,
       "contentType": "application/json",
-      "response": "{\"data\":{\"metadata\":{\"team\":\"drift\"},\"policies\":[\"hfl-live-a\",\"hfl-live-b\"]}}\n"
+      "response": "{\"data\":{\"id\":\"9873080f-197e-bbf5-a1e5-28d1f8f65e74\",\"metadata\":{\"team\":\"drift\"},\"policies\":[\"hfl-live-a\",\"hfl-live-b\"]}}\n"
     },
     {
       "method": "GET",
       "path": "/identity/entity/name/{{name}}",
       "status": 200,
       "contentType": "application/json",
-      "response": "{\"data\":{\"metadata\":{\"team\":\"drift\"},\"policies\":[\"hfl-live-a\",\"hfl-live-b\"]}}\n"
+      "response": "{\"data\":{\"id\":\"9873080f-197e-bbf5-a1e5-28d1f8f65e74\",\"metadata\":{\"team\":\"drift\"},\"policies\":[\"hfl-live-a\",\"hfl-live-b\"]}}\n"
     },
     {
       "method": "POST",
@@ -78,14 +78,14 @@
       "body": "{\"metadata\":{\"team\":\"hfl-live-2\"},\"policies\":[\"hfl-live-b\",\"hfl-live-a\"]}",
       "status": 200,
       "contentType": "application/json",
-      "response": "{\"data\":{\"metadata\":{\"team\":\"hfl-live-2\"},\"policies\":[\"hfl-live-a\",\"hfl-live-b\"]}}\n"
+      "response": "{\"data\":{\"id\":\"9873080f-197e-bbf5-a1e5-28d1f8f65e74\",\"metadata\":{\"team\":\"hfl-live-2\"},\"policies\":[\"hfl-live-a\",\"hfl-live-b\"]}}\n"
     },
     {
       "method": "GET",
       "path": "/identity/entity/name/{{name}}",
       "status": 200,
       "contentType": "application/json",
-      "response": "{\"data\":{\"metadata\":{\"team\":\"hfl-live-2\"},\"policies\":[\"hfl-live-a\",\"hfl-live-b\"]}}\n"
+      "response": "{\"data\":{\"id\":\"9873080f-197e-bbf5-a1e5-28d1f8f65e74\",\"metadata\":{\"team\":\"hfl-live-2\"},\"policies\":[\"hfl-live-a\",\"hfl-live-b\"]}}\n"
     },
     {
       "method": "DELETE",

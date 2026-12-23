@@ -53,6 +53,7 @@ spec:
                 description: Fills {github_mount_path} in /auth/{github_mount_path}/config.
               base_url:
                 type: string
+                description: A GitHub Enterprise API address, ending in a slash as Vault reads it back (https://ghe.example.com/api/v3/); written without one it is reported as drift.
               max_ttl:
                 type: string
               organization:

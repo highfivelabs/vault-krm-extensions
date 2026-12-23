@@ -34,7 +34,7 @@
     {
       "method": "POST",
       "path": "/identity/oidc/provider/{{name}}",
-      "body": "{\"allowed_client_ids\":[\"hfl-live-b\",\"hfl-live-a\"],\"scopes_supported\":[\"{{name}}\"]}",
+      "body": "{\"allowed_client_ids\":[\"hfl-live-b\",\"hfl-live-a\"],\"issuer\":\"https://hfl-live.example:8200\",\"scopes_supported\":[\"{{name}}\"]}",
       "status": 200,
       "contentType": "application/json",
       "response": "{\"data\":{\"allowed_client_ids\":[\"hfl-live-a\",\"hfl-live-b\"],\"scopes_supported\":[\"{{name}}\"]}}\n"
@@ -56,7 +56,7 @@
     {
       "method": "POST",
       "path": "/identity/oidc/provider/{{name}}",
-      "body": "{\"allowed_client_ids\":[\"hfl-live-c\"],\"scopes_supported\":[\"{{name}}\"]}",
+      "body": "{\"allowed_client_ids\":[\"hfl-live-c\"],\"issuer\":\"https://hfl-live.example:8200\",\"scopes_supported\":[\"{{name}}\"]}",
       "status": 200,
       "contentType": "application/json",
       "response": "{\"data\":{\"allowed_client_ids\":[\"hfl-live-c\"],\"scopes_supported\":[\"{{name}}\"]}}\n"
@@ -86,7 +86,7 @@
     {
       "method": "POST",
       "path": "/identity/oidc/provider/{{name}}",
-      "body": "{\"allowed_client_ids\":[\"hfl-live-c\"],\"scopes_supported\":[\"{{name}}\"]}",
+      "body": "{\"allowed_client_ids\":[\"hfl-live-c\"],\"issuer\":\"https://hfl-live.example:8200\",\"scopes_supported\":[\"{{name}}\"]}",
       "status": 200,
       "contentType": "application/json",
       "response": "{\"data\":{\"allowed_client_ids\":[\"hfl-live-c\"],\"scopes_supported\":[\"{{name}}\"]}}\n"

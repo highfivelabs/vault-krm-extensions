@@ -45,21 +45,21 @@
       "body": "{\"member_entity_ids\":[\"rehearsal-entityB\",\"rehearsal-entityA\"],\"policies\":[\"hfl-live-b\",\"hfl-live-a\"],\"type\":\"internal\"}",
       "status": 200,
       "contentType": "application/json",
-      "response": "{\"data\":{\"member_entity_ids\":[\"rehearsal-entityA\",\"rehearsal-entityB\"],\"policies\":[\"hfl-live-a\",\"hfl-live-b\"],\"type\":\"internal\"}}\n"
+      "response": "{\"data\":{\"id\":\"d57fc852-448b-058c-5138-d0fcc5cc6548\",\"member_entity_ids\":[\"rehearsal-entityA\",\"rehearsal-entityB\"],\"policies\":[\"hfl-live-a\",\"hfl-live-b\"],\"type\":\"internal\"}}\n"
     },
     {
       "method": "GET",
       "path": "/identity/group/name/{{name}}",
       "status": 200,
       "contentType": "application/json",
-      "response": "{\"data\":{\"member_entity_ids\":[\"rehearsal-entityA\",\"rehearsal-entityB\"],\"policies\":[\"hfl-live-a\",\"hfl-live-b\"],\"type\":\"internal\"}}\n"
+      "response": "{\"data\":{\"id\":\"d57fc852-448b-058c-5138-d0fcc5cc6548\",\"member_entity_ids\":[\"rehearsal-entityA\",\"rehearsal-entityB\"],\"policies\":[\"hfl-live-a\",\"hfl-live-b\"],\"type\":\"internal\"}}\n"
     },
     {
       "method": "GET",
       "path": "/identity/group/name/{{name}}",
       "status": 200,
       "contentType": "application/json",
-      "response": "{\"data\":{\"member_entity_ids\":[\"rehearsal-entityA\",\"rehearsal-entityB\"],\"policies\":[\"hfl-live-a\",\"hfl-live-b\"],\"type\":\"internal\"}}\n"
+      "response": "{\"data\":{\"id\":\"d57fc852-448b-058c-5138-d0fcc5cc6548\",\"member_entity_ids\":[\"rehearsal-entityA\",\"rehearsal-entityB\"],\"policies\":[\"hfl-live-a\",\"hfl-live-b\"],\"type\":\"internal\"}}\n"
     },
     {
       "method": "POST",
@@ -67,14 +67,14 @@
       "body": "{\"member_entity_ids\":[\"rehearsal-entityB\",\"rehearsal-entityA\"],\"policies\":[\"hfl-live-c\"],\"type\":\"internal\"}",
       "status": 200,
       "contentType": "application/json",
-      "response": "{\"data\":{\"member_entity_ids\":[\"rehearsal-entityA\",\"rehearsal-entityB\"],\"policies\":[\"hfl-live-c\"],\"type\":\"internal\"}}\n"
+      "response": "{\"data\":{\"id\":\"d57fc852-448b-058c-5138-d0fcc5cc6548\",\"member_entity_ids\":[\"rehearsal-entityA\",\"rehearsal-entityB\"],\"policies\":[\"hfl-live-c\"],\"type\":\"internal\"}}\n"
     },
     {
       "method": "GET",
       "path": "/identity/group/name/{{name}}",
       "status": 200,
       "contentType": "application/json",
-      "response": "{\"data\":{\"member_entity_ids\":[\"rehearsal-entityA\",\"rehearsal-entityB\"],\"policies\":[\"hfl-live-c\"],\"type\":\"internal\"}}\n"
+      "response": "{\"data\":{\"id\":\"d57fc852-448b-058c-5138-d0fcc5cc6548\",\"member_entity_ids\":[\"rehearsal-entityA\",\"rehearsal-entityB\"],\"policies\":[\"hfl-live-c\"],\"type\":\"internal\"}}\n"
     },
     {
       "method": "POST",
@@ -82,14 +82,14 @@
       "body": "{\"policies\":[\"hfl-live-drift\"]}",
       "status": 200,
       "contentType": "application/json",
-      "response": "{\"data\":{\"member_entity_ids\":[\"rehearsal-entityA\",\"rehearsal-entityB\"],\"policies\":[\"hfl-live-drift\"],\"type\":\"internal\"}}\n"
+      "response": "{\"data\":{\"id\":\"d57fc852-448b-058c-5138-d0fcc5cc6548\",\"member_entity_ids\":[\"rehearsal-entityA\",\"rehearsal-entityB\"],\"policies\":[\"hfl-live-drift\"],\"type\":\"internal\"}}\n"
     },
     {
       "method": "GET",
       "path": "/identity/group/name/{{name}}",
       "status": 200,
       "contentType": "application/json",
-      "response": "{\"data\":{\"member_entity_ids\":[\"rehearsal-entityA\",\"rehearsal-entityB\"],\"policies\":[\"hfl-live-drift\"],\"type\":\"internal\"}}\n"
+      "response": "{\"data\":{\"id\":\"d57fc852-448b-058c-5138-d0fcc5cc6548\",\"member_entity_ids\":[\"rehearsal-entityA\",\"rehearsal-entityB\"],\"policies\":[\"hfl-live-drift\"],\"type\":\"internal\"}}\n"
     },
     {
       "method": "POST",
@@ -97,14 +97,14 @@
       "body": "{\"member_entity_ids\":[\"rehearsal-entityB\",\"rehearsal-entityA\"],\"policies\":[\"hfl-live-c\"],\"type\":\"internal\"}",
       "status": 200,
       "contentType": "application/json",
-      "response": "{\"data\":{\"member_entity_ids\":[\"rehearsal-entityA\",\"rehearsal-entityB\"],\"policies\":[\"hfl-live-c\"],\"type\":\"internal\"}}\n"
+      "response": "{\"data\":{\"id\":\"d57fc852-448b-058c-5138-d0fcc5cc6548\",\"member_entity_ids\":[\"rehearsal-entityA\",\"rehearsal-entityB\"],\"policies\":[\"hfl-live-c\"],\"type\":\"internal\"}}\n"
     },
     {
       "method": "GET",
       "path": "/identity/group/name/{{name}}",
       "status": 200,
       "contentType": "application/json",
-      "response": "{\"data\":{\"member_entity_ids\":[\"rehearsal-entityA\",\"rehearsal-entityB\"],\"policies\":[\"hfl-live-c\"],\"type\":\"internal\"}}\n"
+      "response": "{\"data\":{\"id\":\"d57fc852-448b-058c-5138-d0fcc5cc6548\",\"member_entity_ids\":[\"rehearsal-entityA\",\"rehearsal-entityB\"],\"policies\":[\"hfl-live-c\"],\"type\":\"internal\"}}\n"
     },
     {
       "method": "DELETE",

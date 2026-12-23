@@ -162,10 +162,15 @@ are not fields of `AuthBackend`: Vault takes them in one form and answers
 them in another.
 
 `IdentityEntity` and `IdentityGroup` are named by their Vault name, and take
-over one that has it already. `IdentityOidcClient` never shows its client
+over one that has it already. Deleting the object waits for the same
+annotation: a deleted entity or group loses its aliases and its ID. Where an
+`IdentityEntityAssignment` or `IdentityGroupAssignment` manages its policies
+or members, leave those fields unset. `IdentityOidcClient` never shows its client
 secret: name a Secret in `spec.writeSecretRef` to receive it.
 `DatabaseSecretBackendConnection` manages one connection on a mount that
-exists and applies every change to it. `DatabaseSecretsMount` makes the mount
+exists and applies every change to it. Before Vault rotates its root
+password, remove the password's `secretRefs` entry: every write sends it, a
+drift repair included. `DatabaseSecretsMount` makes the mount
 and removes any connection it does not list, so use one or the other on a
 mount.
 

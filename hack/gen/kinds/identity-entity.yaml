@@ -1,0 +1,29 @@
+# Sources: Vault API docs (secret/identity/entity, "Create/Update entity by
+# name", "Read entity by name", "Delete entity by name") and Vault 2.2.2's
+# answers; hashicorp/vault 5.14.0 for the Terraform type.
+#
+# By name: Vault answers a create of a name in use by changing the entity
+# there. Protected, because an object may take over an entity logins made, and
+# a deleted entity's ID and aliases do not come back.
+terraform: [vault_identity_entity]
+kind: IdentityEntity
+shape: upsert
+params:
+  name: {type: string}
+fields:
+  policies: {type: array, items: {type: string}}
+  metadata:
+    type: object
+    additionalProperties: {type: string}
+  disabled: {type: boolean}
+compare: {policies: unordered}
+envelope: data
+protect: Deleting this entity deletes its aliases too, and its ID, which groups and OIDC assignments name; one made again has a new ID.
+serverFields: {id: 9873080f-197e-bbf5-a1e5-28d1f8f65e74}
+sample:
+  name: example-entity
+  policies: [example-policy]
+  metadata: {team: example}
+read: {method: GET, path: "/identity/entity/name/{name}"}
+update: {method: POST, path: "/identity/entity/name/{name}"}
+delete: {method: DELETE, path: "/identity/entity/name/{name}"}

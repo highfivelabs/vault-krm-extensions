@@ -45,9 +45,7 @@ Terraform gap types: 160 of 173 covered by these kinds; 13 not built (vendor.yam
 | GithubAuthBackend | `github.vault.hfl.dev` | settings | `/auth/{github_mount_path}/config` | `vault_github_auth_backend` | live |
 | GithubTeam | `github.vault.hfl.dev` | upsert | `/auth/{github_mount_path}/map/teams/{key}` | `vault_github_team` | live |
 | GithubUser | `github.vault.hfl.dev` | upsert | `/auth/{github_mount_path}/map/users/{key}` | `vault_github_user` | live |
-| IdentityEntity | `identity.vault.hfl.dev` | upsert | `/identity/entity/name/{name}` | `vault_identity_entity` | live |
 | IdentityEntityAssignment | `identity.vault.hfl.dev` | settings | `/identity/entity/id/{entity_id}` | `vault_identity_entity_policies` | live |
-| IdentityGroup | `identity.vault.hfl.dev` | upsert | `/identity/group/name/{name}` | `vault_identity_group` | live |
 | IdentityGroupAssignment | `identity.vault.hfl.dev` | settings | `/identity/group/id/{group_id}` | `vault_identity_group_member_entity_ids`, `vault_identity_group_member_group_ids`, `vault_identity_group_policies` | live |
 | IdentityMfaDuo | `identity.vault.hfl.dev` | crud | `/identity/mfa/method/duo/{method_id}` | `vault_identity_mfa_duo` | live |
 | IdentityMfaLoginEnforcement | `identity.vault.hfl.dev` | upsert | `/identity/mfa/login-enforcement/{name}` | `vault_identity_mfa_login_enforcement` | live |
@@ -161,7 +159,9 @@ Terraform gap types: 160 of 173 covered by these kinds; 13 not built (vendor.yam
 | DatabaseSecretsMount | `database.vault.hfl.dev` | set | `/{path}/config` | `vault_database_secrets_mount` | live |
 | GenericEndpoint | `generic.vault.hfl.dev` | upsert | `/{+path}` | `vault_generic_endpoint` | live |
 | IdentityEntityAlias | `identity.vault.hfl.dev` | crud | `/identity/entity-alias/id/{id}` | `vault_identity_entity_alias` | live |
+| IdentityEntity | `identity.vault.hfl.dev` | upsert | `/identity/entity/name/{name}` | `vault_identity_entity` | live |
 | IdentityGroupAlias | `identity.vault.hfl.dev` | crud | `/identity/group-alias/id/{id}` | `vault_identity_group_alias` | live |
+| IdentityGroup | `identity.vault.hfl.dev` | upsert | `/identity/group/name/{name}` | `vault_identity_group` | live |
 | Mount | `mount.vault.hfl.dev` | crud | `/sys/mounts/{id}` | `vault_mount` | live |
 | PkiSecretBackendExportKey | `pki.vault.hfl.dev` | crud | `/{pki_mount_path}/export/{id}` | `vault_pki_secret_backend_export_key` | fake |
 | PkiExternalCaSecretBackendOrder | `pki.vault.hfl.dev` | crud | `/{pki_external_ca_mount_path}/role/{name}/order/{id}/status` | `vault_pki_external_ca_secret_backend_order` | fake |

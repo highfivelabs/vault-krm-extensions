@@ -5,7 +5,7 @@ metadata:
   name: identityentities.identity.vault.hfl.dev
   annotations:
     hfl.dev/terraform: vault_identity_entity
-    hfl.dev/api-path: /identity/entity/name/{name}
+    hfl.dev/api-path: GET /identity/entity/name/{name}; POST /identity/entity/name/{name}; DELETE /identity/entity/name/{name}
     hfl.dev/readiness: live
 spec:
   group: identity.vault.hfl.dev
@@ -37,7 +37,7 @@ spec:
     schema:
       openAPIV3Schema:
         type: object
-        description: "IdentityEntity: upsert resource at /identity/entity/name/{name}. Terraform equivalent: vault_identity_entity. Fields keep the API's own names."
+        description: "IdentityEntity: upsert resource at GET /identity/entity/name/{name}; POST /identity/entity/name/{name}; DELETE /identity/entity/name/{name}. Terraform equivalent: vault_identity_entity. Fields keep the API's own names."
         properties:
           apiVersion:
             type: string
@@ -50,19 +50,18 @@ spec:
             properties:
               name:
                 type: string
-                description: The entity's name. An object for a name Vault already has takes that entity over and brings it in line with the spec.
-              disabled:
-                type: boolean
-              id:
-                type: string
-                description: Leave unset; Vault makes the ID (status.atProvider.id).
-              metadata:
-                type: object
-                x-kubernetes-preserve-unknown-fields: true
+                description: The entity's name. An object for a name Vault already has takes that entity over and brings it in line with the spec. Vault makes the ID (status.atProvider.id).
               policies:
                 type: array
                 items:
                   type: string
+                description: Leave unset where an IdentityEntityAssignment manages the entity's policies; two objects with different lists would undo each other.
+              metadata:
+                type: object
+                additionalProperties:
+                  type: string
+              disabled:
+                type: boolean
               connectionRef:
                 type: object
                 description: The Connection to use; default "default" in the same namespace.
