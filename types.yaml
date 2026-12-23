@@ -4329,6 +4329,7 @@ kinds:
     field: name
   envelope: data
   compareReturnedOnly: true
+  protect: Deleting this connection stops credentials for its roles and the revocation of those it issued, and Vault forgets the root password; one that Vault rotated is known nowhere else.
   writeOnly:
   - connection_details.password
   - connection_details.private_key

@@ -77,6 +77,7 @@ compareReturnedOnly: true
 # root_rotation_statements is read back under another name.
 writeOnly: [root_rotation_statements, connection_details.password, connection_details.private_key, connection_details.service_account_json]
 secretOutputs: [connection_details]
+protect: Deleting this connection stops credentials for its roles and the revocation of those it issued, and Vault forgets the root password; one that Vault rotated is known nowhere else.
 sample:
   databaseMountPath: database
   name: example-postgres

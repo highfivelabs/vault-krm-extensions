@@ -523,7 +523,7 @@ describe:
     spec.name: The entity's name. An object for a name Vault already has takes that entity over and brings it in line with the spec. Vault makes the ID (status.atProvider.id).
     spec.policies: Leave unset where an IdentityEntityAssignment manages the entity's policies; two objects with different lists would undo each other.
   IdentityEntityAlias:
-    spec.name: The login's name in the auth method (a username, a role ID). A create for a name and accessor in use takes that alias over.
+    spec.name: The login's name in the auth method (a username, a role ID). To manage an alias Vault already has (one is made at a first login), put its ID in the annotation krm.hfl.dev/adopt-id.
     spec.canonical_id: ID of the entity the alias belongs to (an IdentityEntity's status.atProvider.id).
     spec.mount_accessor: Accessor of the auth method (an AuthBackend's status.atProvider.accessor).
   IdentityGroup:
@@ -545,6 +545,7 @@ describe:
   DatabaseSecretBackendConnection:
     spec.verify_connection: Vault opens the connection when it is written, unless this is false.
     spec.connection_details: The database plugin's settings; each plugin takes some of them. None of this is copied to the status, because a plugin may answer a key it was given.
+    spec.connection_details.connection_url: Write the user and password as {{username}} and {{password}}. Vault masks a password written here when it reads the address back, which would be reported as drift for ever.
     spec.connection_details.password: Supply it through spec.secretRefs, as connection_details.password. Vault never returns it. Remove this reference before Vault rotates the root password; any later write, a drift repair included, would send the old password again and Vault would store it.
     spec.connection_details.private_key: Supply it through spec.secretRefs, as connection_details.private_key.
     spec.connection_details.service_account_json: Supply it through spec.secretRefs, as connection_details.service_account_json.

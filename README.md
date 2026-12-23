@@ -163,7 +163,9 @@ them in another.
 
 `IdentityEntity` and `IdentityGroup` are named by their Vault name, and take
 over one that has it already. Deleting the object waits for the same
-annotation: a deleted entity or group loses its aliases and its ID. Where an
+annotation: a deleted entity or group loses its aliases and its ID. So does
+`DatabaseSecretBackendConnection`: Vault may hold the only copy of its
+password. Where an
 `IdentityEntityAssignment` or `IdentityGroupAssignment` manages its policies
 or members, leave those fields unset. `IdentityOidcClient` never shows its client
 secret: name a Secret in `spec.writeSecretRef` to receive it.
