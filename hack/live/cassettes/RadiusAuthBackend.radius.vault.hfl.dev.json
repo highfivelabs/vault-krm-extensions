@@ -1,0 +1,117 @@
+{
+  "recorded": "2026-12-23T15:05:08Z",
+  "target": "Vault dev server 2.2.2",
+  "interactions": [
+    {
+      "method": "POST",
+      "path": "/sys/auth/{{name}}-radius",
+      "body": "{\"type\":\"radius\"}",
+      "status": 204,
+      "contentType": "application/json"
+    },
+    {
+      "method": "GET",
+      "path": "/auth/{{name}}-radius/config",
+      "status": 404,
+      "contentType": "application/json",
+      "response": "{\"errors\":[]}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/auth/{{name}}-radius/config",
+      "status": 404,
+      "contentType": "application/json",
+      "response": "{\"errors\":[]}\n"
+    },
+    {
+      "method": "POST",
+      "path": "/auth/{{name}}-radius/config",
+      "body": "{\"host\":\"a.example\",\"secret\":\"{{redacted}}\",\"token_ttl\":\"1h\",\"unregistered_user_policies\":\"hfl-live-b,hfl-live-a\"}",
+      "status": 204,
+      "contentType": "application/json"
+    },
+    {
+      "method": "GET",
+      "path": "/auth/{{name}}-radius/config",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"request_id\":\"4bb4cea6-7895-a1d8-0e19-6666e96334f9\",\"lease_id\":\"\",\"renewable\":false,\"lease_duration\":0,\"data\":{\"alias_metadata\":{},\"case_insensitive_names\":false,\"dial_timeout\":10,\"host\":\"a.example\",\"nas_identifier\":\"\",\"nas_port\":10,\"port\":1812,\"read_timeout\":10,\"token_bound_cidrs\":[],\"token_explicit_max_ttl\":0,\"token_max_ttl\":0,\"token_no_default_policy\":false,\"token_num_uses\":0,\"token_period\":0,\"token_policies\":[],\"token_ttl\":3600,\"token_type\":\"default\",\"unregistered_user_policies\":[\"hfl-live-b\",\"hfl-live-a\"]},\"wrap_info\":null,\"warnings\":null,\"auth\":null,\"mount_type\":\"radius\"}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/auth/{{name}}-radius/config",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"request_id\":\"10a60044-ecc3-2173-0e29-2417f59b728a\",\"lease_id\":\"\",\"renewable\":false,\"lease_duration\":0,\"data\":{\"alias_metadata\":{},\"case_insensitive_names\":false,\"dial_timeout\":10,\"host\":\"a.example\",\"nas_identifier\":\"\",\"nas_port\":10,\"port\":1812,\"read_timeout\":10,\"token_bound_cidrs\":[],\"token_explicit_max_ttl\":0,\"token_max_ttl\":0,\"token_no_default_policy\":false,\"token_num_uses\":0,\"token_period\":0,\"token_policies\":[],\"token_ttl\":3600,\"token_type\":\"default\",\"unregistered_user_policies\":[\"hfl-live-b\",\"hfl-live-a\"]},\"wrap_info\":null,\"warnings\":null,\"auth\":null,\"mount_type\":\"radius\"}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/auth/{{name}}-radius/config",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"request_id\":\"5e21a6dc-e8d8-6de9-ff07-b79a857b57e9\",\"lease_id\":\"\",\"renewable\":false,\"lease_duration\":0,\"data\":{\"alias_metadata\":{},\"case_insensitive_names\":false,\"dial_timeout\":10,\"host\":\"a.example\",\"nas_identifier\":\"\",\"nas_port\":10,\"port\":1812,\"read_timeout\":10,\"token_bound_cidrs\":[],\"token_explicit_max_ttl\":0,\"token_max_ttl\":0,\"token_no_default_policy\":false,\"token_num_uses\":0,\"token_period\":0,\"token_policies\":[],\"token_ttl\":3600,\"token_type\":\"default\",\"unregistered_user_policies\":[\"hfl-live-b\",\"hfl-live-a\"]},\"wrap_info\":null,\"warnings\":null,\"auth\":null,\"mount_type\":\"radius\"}\n"
+    },
+    {
+      "method": "POST",
+      "path": "/auth/{{name}}-radius/config",
+      "body": "{\"host\":\"b.example\",\"secret\":\"{{redacted}}\",\"token_ttl\":\"1h\",\"unregistered_user_policies\":\"hfl-live-b,hfl-live-a\"}",
+      "status": 204,
+      "contentType": "application/json"
+    },
+    {
+      "method": "GET",
+      "path": "/auth/{{name}}-radius/config",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"request_id\":\"388ad033-773d-827d-0350-18adc221b384\",\"lease_id\":\"\",\"renewable\":false,\"lease_duration\":0,\"data\":{\"alias_metadata\":{},\"case_insensitive_names\":false,\"dial_timeout\":10,\"host\":\"b.example\",\"nas_identifier\":\"\",\"nas_port\":10,\"port\":1812,\"read_timeout\":10,\"token_bound_cidrs\":[],\"token_explicit_max_ttl\":0,\"token_max_ttl\":0,\"token_no_default_policy\":false,\"token_num_uses\":0,\"token_period\":0,\"token_policies\":[],\"token_ttl\":3600,\"token_type\":\"default\",\"unregistered_user_policies\":[\"hfl-live-b\",\"hfl-live-a\"]},\"wrap_info\":null,\"warnings\":null,\"auth\":null,\"mount_type\":\"radius\"}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/auth/{{name}}-radius/config",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"request_id\":\"f1385d20-dd21-6287-ae28-b877c3180eb7\",\"lease_id\":\"\",\"renewable\":false,\"lease_duration\":0,\"data\":{\"alias_metadata\":{},\"case_insensitive_names\":false,\"dial_timeout\":10,\"host\":\"b.example\",\"nas_identifier\":\"\",\"nas_port\":10,\"port\":1812,\"read_timeout\":10,\"token_bound_cidrs\":[],\"token_explicit_max_ttl\":0,\"token_max_ttl\":0,\"token_no_default_policy\":false,\"token_num_uses\":0,\"token_period\":0,\"token_policies\":[],\"token_ttl\":3600,\"token_type\":\"default\",\"unregistered_user_policies\":[\"hfl-live-b\",\"hfl-live-a\"]},\"wrap_info\":null,\"warnings\":null,\"auth\":null,\"mount_type\":\"radius\"}\n"
+    },
+    {
+      "method": "POST",
+      "path": "/auth/{{name}}-radius/config",
+      "body": "{\"host\":\"drift.example\"}",
+      "status": 204,
+      "contentType": "application/json"
+    },
+    {
+      "method": "GET",
+      "path": "/auth/{{name}}-radius/config",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"request_id\":\"3a97a028-b418-3601-bef0-7eabc77e9fce\",\"lease_id\":\"\",\"renewable\":false,\"lease_duration\":0,\"data\":{\"alias_metadata\":{},\"case_insensitive_names\":false,\"dial_timeout\":10,\"host\":\"drift.example\",\"nas_identifier\":\"\",\"nas_port\":10,\"port\":1812,\"read_timeout\":10,\"token_bound_cidrs\":[],\"token_explicit_max_ttl\":0,\"token_max_ttl\":0,\"token_no_default_policy\":false,\"token_num_uses\":0,\"token_period\":0,\"token_policies\":[],\"token_ttl\":3600,\"token_type\":\"default\",\"unregistered_user_policies\":[\"hfl-live-b\",\"hfl-live-a\"]},\"wrap_info\":null,\"warnings\":null,\"auth\":null,\"mount_type\":\"radius\"}\n"
+    },
+    {
+      "method": "POST",
+      "path": "/auth/{{name}}-radius/config",
+      "body": "{\"host\":\"b.example\",\"secret\":\"{{redacted}}\",\"token_ttl\":\"1h\",\"unregistered_user_policies\":\"hfl-live-b,hfl-live-a\"}",
+      "status": 204,
+      "contentType": "application/json"
+    },
+    {
+      "method": "GET",
+      "path": "/auth/{{name}}-radius/config",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"request_id\":\"6fae6276-e364-9aad-a64d-a857579b122d\",\"lease_id\":\"\",\"renewable\":false,\"lease_duration\":0,\"data\":{\"alias_metadata\":{},\"case_insensitive_names\":false,\"dial_timeout\":10,\"host\":\"b.example\",\"nas_identifier\":\"\",\"nas_port\":10,\"port\":1812,\"read_timeout\":10,\"token_bound_cidrs\":[],\"token_explicit_max_ttl\":0,\"token_max_ttl\":0,\"token_no_default_policy\":false,\"token_num_uses\":0,\"token_period\":0,\"token_policies\":[],\"token_ttl\":3600,\"token_type\":\"default\",\"unregistered_user_policies\":[\"hfl-live-b\",\"hfl-live-a\"]},\"wrap_info\":null,\"warnings\":null,\"auth\":null,\"mount_type\":\"radius\"}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/auth/{{name}}-radius/config",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"request_id\":\"3de09f93-6ea6-3b98-3418-0ae0ab1e919e\",\"lease_id\":\"\",\"renewable\":false,\"lease_duration\":0,\"data\":{\"alias_metadata\":{},\"case_insensitive_names\":false,\"dial_timeout\":10,\"host\":\"b.example\",\"nas_identifier\":\"\",\"nas_port\":10,\"port\":1812,\"read_timeout\":10,\"token_bound_cidrs\":[],\"token_explicit_max_ttl\":0,\"token_max_ttl\":0,\"token_no_default_policy\":false,\"token_num_uses\":0,\"token_period\":0,\"token_policies\":[],\"token_ttl\":3600,\"token_type\":\"default\",\"unregistered_user_policies\":[\"hfl-live-b\",\"hfl-live-a\"]},\"wrap_info\":null,\"warnings\":null,\"auth\":null,\"mount_type\":\"radius\"}\n"
+    },
+    {
+      "method": "DELETE",
+      "path": "/sys/auth/{{name}}-radius",
+      "status": 204,
+      "contentType": "application/json"
+    }
+  ]
+}

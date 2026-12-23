@@ -1,0 +1,34 @@
+# Sources: Vault API docs (secret/ldap, "Static roles") and Vault 2.2.2's answers;
+# hashicorp/vault 5.14.0 for the Terraform type.
+#
+# Protected: Vault changes this password itself, and then holds the only copy.
+#
+# Vault takes skip_import_rotation when it makes the role and refuses it later:
+# a hook (hooks.go) leaves it out for a role that exists.
+terraform: [vault_ldap_secret_backend_static_role]
+kind: LdapSecretBackendStaticRole
+shape: upsert
+params:
+  ldapMountPath: {type: string, placeholder: ldap_mount_path}
+  name: {type: string, placeholder: name}
+required: [username]
+fields:
+  username: {type: string}
+  dn: {type: string}
+  rotation_period: {type: string}
+  rotation_schedule: {type: string}
+  rotation_window: {type: string}
+  skip_import_rotation: {type: boolean}
+compareReturnedOnly: true
+writeOnly: [skip_import_rotation]
+envelope: data
+protect: Deleting this role leaves the directory account with a password that only Vault knew.
+sample:
+  ldapMountPath: ldap
+  name: example
+  username: app
+  dn: "cn=app,ou=people,dc=example,dc=com"
+  rotation_period: 24h
+read: {method: GET, path: "/{ldap_mount_path}/static-role/{name}"}
+update: {method: POST, path: "/{ldap_mount_path}/static-role/{name}"}
+delete: {method: DELETE, path: "/{ldap_mount_path}/static-role/{name}"}

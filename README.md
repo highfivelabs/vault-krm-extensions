@@ -7,12 +7,13 @@ vault-config-operator configures auth methods, secret engines, policies and
 identity, and Bank-Vaults' operator runs Vault and applies a config file.
 
 By the numbers: `hashicorp/vault` is the #13 Terraform provider by downloads
-(1,004,945,885); version 5.14.0 has 222 resources. The **185 kinds** here
-stand in for **179** of them. Eleven of the kinds manage settings directly
+(1,004,945,885); version 5.14.0 has 222 resources. The **198 kinds** here
+stand in for **191** of them. Eleven of the kinds manage settings directly
 from the Vault API.
 
-**Next to vault-config-operator.** 52 of the 179 are types that operator
-covers too, from mounts, policies and identity to cloud logins and databases.
+**Next to vault-config-operator.** 64 of the 191 are types that operator
+covers too, from mounts, policies and identity to cloud and directory logins
+and databases.
 These
 kinds reach Vault through a Connection in the object's own namespace, so one
 manager can serve several Vaults; that operator takes its Vault address from
@@ -21,7 +22,7 @@ each would undo the other's changes.
 
 **Limits.** Actions Terraform models as resources (issuing or signing a certificate, logging in, rotating a key) are not desired state and are left out. A kind writes under a mount; create the mount first with a `Mount` or an `AuthBackend`. Where a Terraform "backend" resource also enables the mount (`vault_kmip_secret_backend`, `vault_saml_auth_backend`, `vault_os_secret_backend`, `vault_alicloud_secret_backend`, `vault_gcpkms_secret_backend`, `vault_kv_secret_backend_v2`), its kind is the engine's or method's configuration only. Many kinds are for Vault Enterprise (Sentinel policies, control groups, managed keys, the legacy sys/mfa methods, Transform, KMIP, Key Management, secrets sync, SAML, SPIFFE, TPM, SCEP, EST/CMPv2, OS, PKI External CA, Agent Registry): they are fake-tested only, since the live tests run the open-source server.
 
-**Readiness: 99 of 185 kinds also proven against the real API** (Vault 2.2.2,
+**Readiness: 112 of 198 kinds also proven against the real API** (Vault 2.2.2,
 open source, dev mode); the others are `fake`. Every kind passes create, update, drift repair and
 delete against a fake built from the same descriptors (`TestEveryKindOnFake`).
 The kinds in `hack/live/live.yaml` run the same steps against a real Vault
@@ -183,9 +184,21 @@ remove the key and its `secretRefs` entry from the object: every write sends
 them, a drift repair included, and would put the old key back. Deleting the
 AWS client or an Azure configuration waits for the deletion annotation.
 
+The same goes for `LdapSecretBackend`'s bind password. A static role
+(`LdapSecretBackendStaticRole`, `DatabaseSecretBackendStaticRole`) takes over
+an account's password when it is made; deleting the role or the LDAP
+configuration waits for the deletion annotation, because Vault may hold the
+only copy. `skip_import_rotation` is sent only when the role is made.
+
 `GcpAuthBackendRole` and `KubernetesAuthBackendRole` see a limit on who may log
 in that somebody lifted in Vault, and put it back. The one exception is
-`bound_labels`, which Vault reads back in another form.
+`bound_labels`, which Vault reads back in another form. Login roles take
+Vault's old names for the token fields (`ttl`, `policies` and others) and send
+them as the `token_*` names, so a change to one is put back too.
+
+An object that only observes (`krm.hfl.dev/reconcile-policy: observe`) compares
+its spec as written. An AWS `policy_document` over several lines is reported as
+different there, because Vault keeps it on one.
 
 `QuotaRateLimit` with no `path` limits every request to Vault, this
 manager's included.
@@ -220,7 +233,9 @@ manager's included.
 | `azure.vault.hfl.dev/v1alpha1` `AzureSecretBackend` | `vault_azure_secret_backend` | upsert | `GET /{azure_mount_path}/config` |
 | `azure.vault.hfl.dev/v1alpha1` `AzureSecretBackendRole` | `vault_azure_secret_backend_role` | upsert | `GET /{azure_mount_path}/roles/{name}` |
 | `azure.vault.hfl.dev/v1alpha1` `AzureSecretBackendStaticRole` | `vault_azure_secret_backend_static_role` | upsert | `GET /{azure_mount_path}/static-roles/{name}` |
+| `cert.vault.hfl.dev/v1alpha1` `CertAuthBackendConfig` | | settings | `GET /auth/{cert_mount_path}/config` |
 | `cert.vault.hfl.dev/v1alpha1` `CertAuthBackendCrl` | | settings | `GET /auth/{cert_mount_path}/crls/{name}` |
+| `cert.vault.hfl.dev/v1alpha1` `CertAuthBackendRole` | `vault_cert_auth_backend_role` | upsert | `GET /auth/{cert_mount_path}/certs/{name}` |
 | `cf.vault.hfl.dev/v1alpha1` `CfAuthBackendConfig` | `vault_cf_auth_backend_config` | upsert | `GET /auth/{cf_mount_path}/config` |
 | `cf.vault.hfl.dev/v1alpha1` `CfAuthBackendRole` | `vault_cf_auth_backend_role` | upsert | `GET /auth/{cf_mount_path}/roles/{role}` |
 | `config.vault.hfl.dev/v1alpha1` `ConfigControlGroup` | `vault_config_control_group` | upsert | `GET /sys/config/control-group` |
@@ -268,6 +283,9 @@ manager's included.
 | `identity.vault.hfl.dev/v1alpha1` `IdentityTpmGroup` | `vault_identity_tpm_group` | crud | `GET /identity/tpmgroup/id/{id}` |
 | `jwt.vault.hfl.dev/v1alpha1` `JwtAuthBackend` | `vault_jwt_auth_backend` | settings | `GET /auth/{jwt_mount_path}/config` |
 | `jwt.vault.hfl.dev/v1alpha1` `JwtAuthBackendRole` | `vault_jwt_auth_backend_role` | upsert | `GET /auth/{jwt_mount_path}/role/{name}` |
+| `kerberos.vault.hfl.dev/v1alpha1` `KerberosAuthBackendConfig` | `vault_kerberos_auth_backend_config` | settings | `GET /auth/{kerberos_mount_path}/config` |
+| `kerberos.vault.hfl.dev/v1alpha1` `KerberosAuthBackendGroup` | `vault_kerberos_auth_backend_group` | upsert | `GET /auth/{kerberos_mount_path}/groups/{name}` |
+| `kerberos.vault.hfl.dev/v1alpha1` `KerberosAuthBackendLdapConfig` | `vault_kerberos_auth_backend_ldap_config` | settings | `GET /auth/{kerberos_mount_path}/config/ldap` |
 | `keymgmt.vault.hfl.dev/v1alpha1` `KeymgmtDistributeKey` | `vault_keymgmt_distribute_key` | upsert | `GET /{keymgmt_mount_path}/kms/{name}/key/{key_name}` |
 | `keymgmt.vault.hfl.dev/v1alpha1` `KeymgmtKey` | `vault_keymgmt_key` | upsert | `GET /{keymgmt_mount_path}/key/{name}` |
 | `keymgmt.vault.hfl.dev/v1alpha1` `KeymgmtKmsProvider` | `vault_keymgmt_aws_kms`, `vault_keymgmt_azure_kms`, `vault_keymgmt_gcp_kms` | upsert | `GET /{keymgmt_mount_path}/kms/{name}` |
@@ -282,8 +300,13 @@ manager's included.
 | `kv.vault.hfl.dev/v1alpha1` `KvSecret` | `vault_generic_secret`, `vault_kv_secret` | upsert | `GET /{kv_v1_mount_path}/{path}` |
 | `kv.vault.hfl.dev/v1alpha1` `KvSecretBackendV2` | `vault_kv_secret_backend_v2` | settings | `GET /{kv_v2_mount_path}/config` |
 | `kv.vault.hfl.dev/v1alpha1` `KvSecretV2Metadata` | | settings | `GET /{kv_v2_mount_path}/metadata/{path}` |
+| `ldap.vault.hfl.dev/v1alpha1` `LdapAuthBackend` | `vault_ldap_auth_backend` | settings | `GET /auth/{ldap_mount_path}/config` |
+| `ldap.vault.hfl.dev/v1alpha1` `LdapAuthBackendGroup` | `vault_ldap_auth_backend_group` | upsert | `GET /auth/{ldap_mount_path}/groups/{name}` |
 | `ldap.vault.hfl.dev/v1alpha1` `LdapAuthBackendUser` | `vault_ldap_auth_backend_user` | upsert | `GET /auth/{ldap_mount_path}/users/{name}` |
+| `ldap.vault.hfl.dev/v1alpha1` `LdapSecretBackend` | `vault_ldap_secret_backend` | upsert | `GET /{ldap_mount_path}/config` |
+| `ldap.vault.hfl.dev/v1alpha1` `LdapSecretBackendDynamicRole` | `vault_ldap_secret_backend_dynamic_role` | upsert | `GET /{ldap_mount_path}/role/{name}` |
 | `ldap.vault.hfl.dev/v1alpha1` `LdapSecretBackendLibrarySet` | `vault_ad_secret_library`, `vault_ldap_secret_backend_library_set` | upsert | `GET /{ldap_mount_path}/library/{name}` |
+| `ldap.vault.hfl.dev/v1alpha1` `LdapSecretBackendStaticRole` | `vault_ldap_secret_backend_static_role` | upsert | `GET /{ldap_mount_path}/static-role/{name}` |
 | `managed.vault.hfl.dev/v1alpha1` `ManagedKey` | `vault_managed_keys` | upsert | `GET /sys/managed-keys/{type}/{name}` |
 | `mfa.vault.hfl.dev/v1alpha1` `MfaDuo` | `vault_mfa_duo` | upsert | `GET /sys/mfa/method/duo/{name}` |
 | `mfa.vault.hfl.dev/v1alpha1` `MfaOkta` | `vault_mfa_okta` | upsert | `GET /sys/mfa/method/okta/{name}` |
@@ -294,6 +317,8 @@ manager's included.
 | `oauth.vault.hfl.dev/v1alpha1` `OauthResourceServerConfigProfile` | `vault_oauth_resource_server_config_profile` | upsert | `GET /sys/config/oauth-resource-server/{name}` |
 | `oci.vault.hfl.dev/v1alpha1` `OciAuthBackend` | `vault_oci_auth_backend` | upsert | `GET /auth/{oci_mount_path}/config` |
 | `oci.vault.hfl.dev/v1alpha1` `OciAuthBackendRole` | `vault_oci_auth_backend_role` | upsert | `GET /auth/{oci_mount_path}/role/{role}` |
+| `okta.vault.hfl.dev/v1alpha1` `OktaAuthBackend` | `vault_okta_auth_backend` | settings | `GET /auth/{okta_mount_path}/config` |
+| `okta.vault.hfl.dev/v1alpha1` `OktaAuthBackendGroup` | `vault_okta_auth_backend_group` | upsert | `GET /auth/{okta_mount_path}/groups/{name}` |
 | `okta.vault.hfl.dev/v1alpha1` `OktaAuthBackendUser` | `vault_okta_auth_backend_user` | upsert | `GET /auth/{okta_mount_path}/users/{name}` |
 | `os.vault.hfl.dev/v1alpha1` `OsSecretBackend` | `vault_os_secret_backend` | settings | `GET /{os_mount_path}/config` |
 | `os.vault.hfl.dev/v1alpha1` `OsSecretBackendAccount` | `vault_os_secret_backend_account` | upsert | `GET /{os_mount_path}/hosts/{host_ref}/accounts/{name}` |
@@ -332,6 +357,7 @@ manager's included.
 | `policy.vault.hfl.dev/v1alpha1` `Policy` | `vault_policy` | upsert | `GET /sys/policies/acl/{name}` |
 | `quota.vault.hfl.dev/v1alpha1` `QuotaConfig` | `vault_quota_config` | settings | `GET /sys/quotas/config` |
 | `quota.vault.hfl.dev/v1alpha1` `QuotaRateLimit` | `vault_quota_rate_limit` | upsert | `GET /sys/quotas/rate-limit/{name}` |
+| `radius.vault.hfl.dev/v1alpha1` `RadiusAuthBackend` | `vault_radius_auth_backend` | settings | `GET /auth/{radius_mount_path}/config` |
 | `radius.vault.hfl.dev/v1alpha1` `RadiusAuthBackendUser` | `vault_radius_auth_backend_user` | upsert | `GET /auth/{radius_mount_path}/users/{name}` |
 | `raft.vault.hfl.dev/v1alpha1` `RaftAutopilot` | `vault_raft_autopilot` | settings | `GET /sys/storage/raft/autopilot/configuration` |
 | `raft.vault.hfl.dev/v1alpha1` `RaftSnapshotAgentConfig` | `vault_raft_snapshot_agent_config` | upsert | `GET /sys/storage/raft/snapshot-auto/config/{name}` |
@@ -381,7 +407,7 @@ manager's included.
 ## Not covered
 
 <!-- BEGIN generated: not covered (krmgen.py, from vendor.yaml hardBlocks and draftNotes) -->
-13 of the 192 Terraform gap types have no kind: 13 are not built (`hardBlocks` in `hack/gen/vendor.yaml`).
+13 of the 204 Terraform gap types have no kind: 13 are not built (`hardBlocks` in `hack/gen/vendor.yaml`).
 
 | Terraform | Status | Why |
 | --- | --- | --- |

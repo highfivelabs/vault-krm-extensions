@@ -1,0 +1,126 @@
+{
+  "recorded": "2000-01-01T00:02:04Z",
+  "target": "krm-rest-runtime fake API (built from types.yaml; not the vendor's API)",
+  "vars": {
+    "accessor": "rehearsal-accessor",
+    "caCert": "rehearsal-caCert",
+    "csr": "rehearsal-csr",
+    "entity": "rehearsal-entity",
+    "entityA": "rehearsal-entityA",
+    "entityB": "rehearsal-entityB",
+    "group": "rehearsal-group",
+    "issuer": "rehearsal-issuer",
+    "key": "rehearsal-key",
+    "mfa": "rehearsal-mfa",
+    "signed": "rehearsal-signed",
+    "tag": "rehearsal-tag"
+  },
+  "interactions": [
+    {
+      "method": "POST",
+      "path": "/sys/auth/{{name}}-cert",
+      "body": "{\"type\":\"cert\"}",
+      "status": 201,
+      "contentType": "application/json",
+      "response": "{\"_stub\":\"rehearsal stand-in: the fake API has no such resource\",\"id\":280000098,\"type\":\"cert\"}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/auth/{{name}}-cert/certs/{{name}}",
+      "status": 404,
+      "contentType": "text/plain; charset=utf-8",
+      "response": "{\"message\":\"Not Found\"}\n"
+    },
+    {
+      "method": "POST",
+      "path": "/auth/{{name}}-cert/certs/{{name}}",
+      "body": "{\"allowed_common_names\":[\"b.example\",\"a.example\"],\"certificate\":\"-----BEGIN CERTIFICATE-----\\nMIIC5jCCAc6gAwIBAgIUb+E6o65OpAUK+8H7eNAVmfHs5xUwDQYJKoZIhvcNAQEL\\nBQAwEzERMA8GA1UEAwwIaGZsLWxpdmUwHhcNMjYxMjIzMTQzOTE3WhcNMzYxMjIw\\nMTQzOTE3WjATMREwDwYDVQQDDAhoZmwtbGl2ZTCCASIwDQYJKoZIhvcNAQEBBQAD\\nggEPADCCAQoCggEBAMRXhhp6yVBQ5pTaNyv/ZbdbBubmufDOFfSrsmB0iNS64QIX\\nCWgykthuNiaQzjNuc/GYhZs3FhghCnsQgvdghxIJR5AWMo+DE3fkofNmUv0ZHGOt\\niKeqJvtW4U1zu6W4IYycoyxYAYMBix10n0l8xtqxNO5wZ9MhxUZihkwlegoUvMo9\\nNlv5O/gABfntloV35xWqsAr3KXIWTkJTIO/ddz4ZTFaQqxGzS0eNJIABkob2r4VO\\nA31yerbahZG6fDV4YCsG0CwZ0Cmr6bef3Z7C+o3FudniQWME7yBcE3ZhTOU5R4Bx\\nZyEA/0c2LlkseVoljWbs8RupgKphgRsLPNX5BwECAwEAAaMyMDAwHQYDVR0OBBYE\\nFE82mZqdEIWnU7E41/Uqr7Vq3XaWMA8GA1UdEwEB/wQFMAMBAf8wDQYJKoZIhvcN\\nAQELBQADggEBAHmcNIvCCKIt6W69S3AG+j2IlVqFleTT5Qinl7Q02FjPMFuFmIwW\\nEWlUTKVyVdHcSDbCYXTsdgUkAWD0H9RHUawK8b5jtHlUjsotzztUSPs5jW6cIXEd\\n1N9i7FZ0tb03VHdY7QYE02HnyT8RNQU+yQ3Aw6kKOEr45mSYoGd3WMI2/7zdeuGb\\nmBGhrJmHaxgbun/1MbrXUO5A6Pr0KQuExrOGuHWB30O2aqWp5V+6MYaKPs4njXYT\\n0V+D/tvPI58qGU73xEGBY7sSgGZn7F5HUgMKZcc2m29dWN/4N1JAQFGLJ2QftBv1\\n5gJtXTwciTS04qkfmKR8lECszbEDTh7kU1U=\\n-----END CERTIFICATE-----\\n\",\"display_name\":\"hfl-live\",\"token_policies\":[\"hfl-live-b\",\"hfl-live-a\"],\"token_ttl\":\"1h\"}",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"data\":{\"allowed_common_names\":[\"b.example\",\"a.example\"],\"certificate\":\"-----BEGIN CERTIFICATE-----\\nMIIC5jCCAc6gAwIBAgIUb+E6o65OpAUK+8H7eNAVmfHs5xUwDQYJKoZIhvcNAQEL\\nBQAwEzERMA8GA1UEAwwIaGZsLWxpdmUwHhcNMjYxMjIzMTQzOTE3WhcNMzYxMjIw\\nMTQzOTE3WjATMREwDwYDVQQDDAhoZmwtbGl2ZTCCASIwDQYJKoZIhvcNAQEBBQAD\\nggEPADCCAQoCggEBAMRXhhp6yVBQ5pTaNyv/ZbdbBubmufDOFfSrsmB0iNS64QIX\\nCWgykthuNiaQzjNuc/GYhZs3FhghCnsQgvdghxIJR5AWMo+DE3fkofNmUv0ZHGOt\\niKeqJvtW4U1zu6W4IYycoyxYAYMBix10n0l8xtqxNO5wZ9MhxUZihkwlegoUvMo9\\nNlv5O/gABfntloV35xWqsAr3KXIWTkJTIO/ddz4ZTFaQqxGzS0eNJIABkob2r4VO\\nA31yerbahZG6fDV4YCsG0CwZ0Cmr6bef3Z7C+o3FudniQWME7yBcE3ZhTOU5R4Bx\\nZyEA/0c2LlkseVoljWbs8RupgKphgRsLPNX5BwECAwEAAaMyMDAwHQYDVR0OBBYE\\nFE82mZqdEIWnU7E41/Uqr7Vq3XaWMA8GA1UdEwEB/wQFMAMBAf8wDQYJKoZIhvcN\\nAQELBQADggEBAHmcNIvCCKIt6W69S3AG+j2IlVqFleTT5Qinl7Q02FjPMFuFmIwW\\nEWlUTKVyVdHcSDbCYXTsdgUkAWD0H9RHUawK8b5jtHlUjsotzztUSPs5jW6cIXEd\\n1N9i7FZ0tb03VHdY7QYE02HnyT8RNQU+yQ3Aw6kKOEr45mSYoGd3WMI2/7zdeuGb\\nmBGhrJmHaxgbun/1MbrXUO5A6Pr0KQuExrOGuHWB30O2aqWp5V+6MYaKPs4njXYT\\n0V+D/tvPI58qGU73xEGBY7sSgGZn7F5HUgMKZcc2m29dWN/4N1JAQFGLJ2QftBv1\\n5gJtXTwciTS04qkfmKR8lECszbEDTh7kU1U=\\n-----END CERTIFICATE-----\\n\",\"display_name\":\"hfl-live\",\"token_policies\":[\"hfl-live-a\",\"hfl-live-b\"],\"token_ttl\":\"1h\"}}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/auth/{{name}}-cert/certs/{{name}}",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"data\":{\"allowed_common_names\":[\"b.example\",\"a.example\"],\"certificate\":\"-----BEGIN CERTIFICATE-----\\nMIIC5jCCAc6gAwIBAgIUb+E6o65OpAUK+8H7eNAVmfHs5xUwDQYJKoZIhvcNAQEL\\nBQAwEzERMA8GA1UEAwwIaGZsLWxpdmUwHhcNMjYxMjIzMTQzOTE3WhcNMzYxMjIw\\nMTQzOTE3WjATMREwDwYDVQQDDAhoZmwtbGl2ZTCCASIwDQYJKoZIhvcNAQEBBQAD\\nggEPADCCAQoCggEBAMRXhhp6yVBQ5pTaNyv/ZbdbBubmufDOFfSrsmB0iNS64QIX\\nCWgykthuNiaQzjNuc/GYhZs3FhghCnsQgvdghxIJR5AWMo+DE3fkofNmUv0ZHGOt\\niKeqJvtW4U1zu6W4IYycoyxYAYMBix10n0l8xtqxNO5wZ9MhxUZihkwlegoUvMo9\\nNlv5O/gABfntloV35xWqsAr3KXIWTkJTIO/ddz4ZTFaQqxGzS0eNJIABkob2r4VO\\nA31yerbahZG6fDV4YCsG0CwZ0Cmr6bef3Z7C+o3FudniQWME7yBcE3ZhTOU5R4Bx\\nZyEA/0c2LlkseVoljWbs8RupgKphgRsLPNX5BwECAwEAAaMyMDAwHQYDVR0OBBYE\\nFE82mZqdEIWnU7E41/Uqr7Vq3XaWMA8GA1UdEwEB/wQFMAMBAf8wDQYJKoZIhvcN\\nAQELBQADggEBAHmcNIvCCKIt6W69S3AG+j2IlVqFleTT5Qinl7Q02FjPMFuFmIwW\\nEWlUTKVyVdHcSDbCYXTsdgUkAWD0H9RHUawK8b5jtHlUjsotzztUSPs5jW6cIXEd\\n1N9i7FZ0tb03VHdY7QYE02HnyT8RNQU+yQ3Aw6kKOEr45mSYoGd3WMI2/7zdeuGb\\nmBGhrJmHaxgbun/1MbrXUO5A6Pr0KQuExrOGuHWB30O2aqWp5V+6MYaKPs4njXYT\\n0V+D/tvPI58qGU73xEGBY7sSgGZn7F5HUgMKZcc2m29dWN/4N1JAQFGLJ2QftBv1\\n5gJtXTwciTS04qkfmKR8lECszbEDTh7kU1U=\\n-----END CERTIFICATE-----\\n\",\"display_name\":\"hfl-live\",\"token_policies\":[\"hfl-live-a\",\"hfl-live-b\"],\"token_ttl\":\"1h\"}}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/auth/{{name}}-cert/certs/{{name}}",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"data\":{\"allowed_common_names\":[\"b.example\",\"a.example\"],\"certificate\":\"-----BEGIN CERTIFICATE-----\\nMIIC5jCCAc6gAwIBAgIUb+E6o65OpAUK+8H7eNAVmfHs5xUwDQYJKoZIhvcNAQEL\\nBQAwEzERMA8GA1UEAwwIaGZsLWxpdmUwHhcNMjYxMjIzMTQzOTE3WhcNMzYxMjIw\\nMTQzOTE3WjATMREwDwYDVQQDDAhoZmwtbGl2ZTCCASIwDQYJKoZIhvcNAQEBBQAD\\nggEPADCCAQoCggEBAMRXhhp6yVBQ5pTaNyv/ZbdbBubmufDOFfSrsmB0iNS64QIX\\nCWgykthuNiaQzjNuc/GYhZs3FhghCnsQgvdghxIJR5AWMo+DE3fkofNmUv0ZHGOt\\niKeqJvtW4U1zu6W4IYycoyxYAYMBix10n0l8xtqxNO5wZ9MhxUZihkwlegoUvMo9\\nNlv5O/gABfntloV35xWqsAr3KXIWTkJTIO/ddz4ZTFaQqxGzS0eNJIABkob2r4VO\\nA31yerbahZG6fDV4YCsG0CwZ0Cmr6bef3Z7C+o3FudniQWME7yBcE3ZhTOU5R4Bx\\nZyEA/0c2LlkseVoljWbs8RupgKphgRsLPNX5BwECAwEAAaMyMDAwHQYDVR0OBBYE\\nFE82mZqdEIWnU7E41/Uqr7Vq3XaWMA8GA1UdEwEB/wQFMAMBAf8wDQYJKoZIhvcN\\nAQELBQADggEBAHmcNIvCCKIt6W69S3AG+j2IlVqFleTT5Qinl7Q02FjPMFuFmIwW\\nEWlUTKVyVdHcSDbCYXTsdgUkAWD0H9RHUawK8b5jtHlUjsotzztUSPs5jW6cIXEd\\n1N9i7FZ0tb03VHdY7QYE02HnyT8RNQU+yQ3Aw6kKOEr45mSYoGd3WMI2/7zdeuGb\\nmBGhrJmHaxgbun/1MbrXUO5A6Pr0KQuExrOGuHWB30O2aqWp5V+6MYaKPs4njXYT\\n0V+D/tvPI58qGU73xEGBY7sSgGZn7F5HUgMKZcc2m29dWN/4N1JAQFGLJ2QftBv1\\n5gJtXTwciTS04qkfmKR8lECszbEDTh7kU1U=\\n-----END CERTIFICATE-----\\n\",\"display_name\":\"hfl-live\",\"token_policies\":[\"hfl-live-a\",\"hfl-live-b\"],\"token_ttl\":\"1h\"}}\n"
+    },
+    {
+      "method": "POST",
+      "path": "/auth/{{name}}-cert/certs/{{name}}",
+      "body": "{\"allowed_common_names\":[\"c.example\"],\"certificate\":\"-----BEGIN CERTIFICATE-----\\nMIIC5jCCAc6gAwIBAgIUb+E6o65OpAUK+8H7eNAVmfHs5xUwDQYJKoZIhvcNAQEL\\nBQAwEzERMA8GA1UEAwwIaGZsLWxpdmUwHhcNMjYxMjIzMTQzOTE3WhcNMzYxMjIw\\nMTQzOTE3WjATMREwDwYDVQQDDAhoZmwtbGl2ZTCCASIwDQYJKoZIhvcNAQEBBQAD\\nggEPADCCAQoCggEBAMRXhhp6yVBQ5pTaNyv/ZbdbBubmufDOFfSrsmB0iNS64QIX\\nCWgykthuNiaQzjNuc/GYhZs3FhghCnsQgvdghxIJR5AWMo+DE3fkofNmUv0ZHGOt\\niKeqJvtW4U1zu6W4IYycoyxYAYMBix10n0l8xtqxNO5wZ9MhxUZihkwlegoUvMo9\\nNlv5O/gABfntloV35xWqsAr3KXIWTkJTIO/ddz4ZTFaQqxGzS0eNJIABkob2r4VO\\nA31yerbahZG6fDV4YCsG0CwZ0Cmr6bef3Z7C+o3FudniQWME7yBcE3ZhTOU5R4Bx\\nZyEA/0c2LlkseVoljWbs8RupgKphgRsLPNX5BwECAwEAAaMyMDAwHQYDVR0OBBYE\\nFE82mZqdEIWnU7E41/Uqr7Vq3XaWMA8GA1UdEwEB/wQFMAMBAf8wDQYJKoZIhvcN\\nAQELBQADggEBAHmcNIvCCKIt6W69S3AG+j2IlVqFleTT5Qinl7Q02FjPMFuFmIwW\\nEWlUTKVyVdHcSDbCYXTsdgUkAWD0H9RHUawK8b5jtHlUjsotzztUSPs5jW6cIXEd\\n1N9i7FZ0tb03VHdY7QYE02HnyT8RNQU+yQ3Aw6kKOEr45mSYoGd3WMI2/7zdeuGb\\nmBGhrJmHaxgbun/1MbrXUO5A6Pr0KQuExrOGuHWB30O2aqWp5V+6MYaKPs4njXYT\\n0V+D/tvPI58qGU73xEGBY7sSgGZn7F5HUgMKZcc2m29dWN/4N1JAQFGLJ2QftBv1\\n5gJtXTwciTS04qkfmKR8lECszbEDTh7kU1U=\\n-----END CERTIFICATE-----\\n\",\"display_name\":\"hfl-live\",\"token_policies\":[\"hfl-live-b\",\"hfl-live-a\"],\"token_ttl\":\"1h\"}",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"data\":{\"allowed_common_names\":[\"c.example\"],\"certificate\":\"-----BEGIN CERTIFICATE-----\\nMIIC5jCCAc6gAwIBAgIUb+E6o65OpAUK+8H7eNAVmfHs5xUwDQYJKoZIhvcNAQEL\\nBQAwEzERMA8GA1UEAwwIaGZsLWxpdmUwHhcNMjYxMjIzMTQzOTE3WhcNMzYxMjIw\\nMTQzOTE3WjATMREwDwYDVQQDDAhoZmwtbGl2ZTCCASIwDQYJKoZIhvcNAQEBBQAD\\nggEPADCCAQoCggEBAMRXhhp6yVBQ5pTaNyv/ZbdbBubmufDOFfSrsmB0iNS64QIX\\nCWgykthuNiaQzjNuc/GYhZs3FhghCnsQgvdghxIJR5AWMo+DE3fkofNmUv0ZHGOt\\niKeqJvtW4U1zu6W4IYycoyxYAYMBix10n0l8xtqxNO5wZ9MhxUZihkwlegoUvMo9\\nNlv5O/gABfntloV35xWqsAr3KXIWTkJTIO/ddz4ZTFaQqxGzS0eNJIABkob2r4VO\\nA31yerbahZG6fDV4YCsG0CwZ0Cmr6bef3Z7C+o3FudniQWME7yBcE3ZhTOU5R4Bx\\nZyEA/0c2LlkseVoljWbs8RupgKphgRsLPNX5BwECAwEAAaMyMDAwHQYDVR0OBBYE\\nFE82mZqdEIWnU7E41/Uqr7Vq3XaWMA8GA1UdEwEB/wQFMAMBAf8wDQYJKoZIhvcN\\nAQELBQADggEBAHmcNIvCCKIt6W69S3AG+j2IlVqFleTT5Qinl7Q02FjPMFuFmIwW\\nEWlUTKVyVdHcSDbCYXTsdgUkAWD0H9RHUawK8b5jtHlUjsotzztUSPs5jW6cIXEd\\n1N9i7FZ0tb03VHdY7QYE02HnyT8RNQU+yQ3Aw6kKOEr45mSYoGd3WMI2/7zdeuGb\\nmBGhrJmHaxgbun/1MbrXUO5A6Pr0KQuExrOGuHWB30O2aqWp5V+6MYaKPs4njXYT\\n0V+D/tvPI58qGU73xEGBY7sSgGZn7F5HUgMKZcc2m29dWN/4N1JAQFGLJ2QftBv1\\n5gJtXTwciTS04qkfmKR8lECszbEDTh7kU1U=\\n-----END CERTIFICATE-----\\n\",\"display_name\":\"hfl-live\",\"token_policies\":[\"hfl-live-a\",\"hfl-live-b\"],\"token_ttl\":\"1h\"}}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/auth/{{name}}-cert/certs/{{name}}",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"data\":{\"allowed_common_names\":[\"c.example\"],\"certificate\":\"-----BEGIN CERTIFICATE-----\\nMIIC5jCCAc6gAwIBAgIUb+E6o65OpAUK+8H7eNAVmfHs5xUwDQYJKoZIhvcNAQEL\\nBQAwEzERMA8GA1UEAwwIaGZsLWxpdmUwHhcNMjYxMjIzMTQzOTE3WhcNMzYxMjIw\\nMTQzOTE3WjATMREwDwYDVQQDDAhoZmwtbGl2ZTCCASIwDQYJKoZIhvcNAQEBBQAD\\nggEPADCCAQoCggEBAMRXhhp6yVBQ5pTaNyv/ZbdbBubmufDOFfSrsmB0iNS64QIX\\nCWgykthuNiaQzjNuc/GYhZs3FhghCnsQgvdghxIJR5AWMo+DE3fkofNmUv0ZHGOt\\niKeqJvtW4U1zu6W4IYycoyxYAYMBix10n0l8xtqxNO5wZ9MhxUZihkwlegoUvMo9\\nNlv5O/gABfntloV35xWqsAr3KXIWTkJTIO/ddz4ZTFaQqxGzS0eNJIABkob2r4VO\\nA31yerbahZG6fDV4YCsG0CwZ0Cmr6bef3Z7C+o3FudniQWME7yBcE3ZhTOU5R4Bx\\nZyEA/0c2LlkseVoljWbs8RupgKphgRsLPNX5BwECAwEAAaMyMDAwHQYDVR0OBBYE\\nFE82mZqdEIWnU7E41/Uqr7Vq3XaWMA8GA1UdEwEB/wQFMAMBAf8wDQYJKoZIhvcN\\nAQELBQADggEBAHmcNIvCCKIt6W69S3AG+j2IlVqFleTT5Qinl7Q02FjPMFuFmIwW\\nEWlUTKVyVdHcSDbCYXTsdgUkAWD0H9RHUawK8b5jtHlUjsotzztUSPs5jW6cIXEd\\n1N9i7FZ0tb03VHdY7QYE02HnyT8RNQU+yQ3Aw6kKOEr45mSYoGd3WMI2/7zdeuGb\\nmBGhrJmHaxgbun/1MbrXUO5A6Pr0KQuExrOGuHWB30O2aqWp5V+6MYaKPs4njXYT\\n0V+D/tvPI58qGU73xEGBY7sSgGZn7F5HUgMKZcc2m29dWN/4N1JAQFGLJ2QftBv1\\n5gJtXTwciTS04qkfmKR8lECszbEDTh7kU1U=\\n-----END CERTIFICATE-----\\n\",\"display_name\":\"hfl-live\",\"token_policies\":[\"hfl-live-a\",\"hfl-live-b\"],\"token_ttl\":\"1h\"}}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/auth/{{name}}-cert/certs/{{name}}",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"data\":{\"allowed_common_names\":[\"c.example\"],\"certificate\":\"-----BEGIN CERTIFICATE-----\\nMIIC5jCCAc6gAwIBAgIUb+E6o65OpAUK+8H7eNAVmfHs5xUwDQYJKoZIhvcNAQEL\\nBQAwEzERMA8GA1UEAwwIaGZsLWxpdmUwHhcNMjYxMjIzMTQzOTE3WhcNMzYxMjIw\\nMTQzOTE3WjATMREwDwYDVQQDDAhoZmwtbGl2ZTCCASIwDQYJKoZIhvcNAQEBBQAD\\nggEPADCCAQoCggEBAMRXhhp6yVBQ5pTaNyv/ZbdbBubmufDOFfSrsmB0iNS64QIX\\nCWgykthuNiaQzjNuc/GYhZs3FhghCnsQgvdghxIJR5AWMo+DE3fkofNmUv0ZHGOt\\niKeqJvtW4U1zu6W4IYycoyxYAYMBix10n0l8xtqxNO5wZ9MhxUZihkwlegoUvMo9\\nNlv5O/gABfntloV35xWqsAr3KXIWTkJTIO/ddz4ZTFaQqxGzS0eNJIABkob2r4VO\\nA31yerbahZG6fDV4YCsG0CwZ0Cmr6bef3Z7C+o3FudniQWME7yBcE3ZhTOU5R4Bx\\nZyEA/0c2LlkseVoljWbs8RupgKphgRsLPNX5BwECAwEAAaMyMDAwHQYDVR0OBBYE\\nFE82mZqdEIWnU7E41/Uqr7Vq3XaWMA8GA1UdEwEB/wQFMAMBAf8wDQYJKoZIhvcN\\nAQELBQADggEBAHmcNIvCCKIt6W69S3AG+j2IlVqFleTT5Qinl7Q02FjPMFuFmIwW\\nEWlUTKVyVdHcSDbCYXTsdgUkAWD0H9RHUawK8b5jtHlUjsotzztUSPs5jW6cIXEd\\n1N9i7FZ0tb03VHdY7QYE02HnyT8RNQU+yQ3Aw6kKOEr45mSYoGd3WMI2/7zdeuGb\\nmBGhrJmHaxgbun/1MbrXUO5A6Pr0KQuExrOGuHWB30O2aqWp5V+6MYaKPs4njXYT\\n0V+D/tvPI58qGU73xEGBY7sSgGZn7F5HUgMKZcc2m29dWN/4N1JAQFGLJ2QftBv1\\n5gJtXTwciTS04qkfmKR8lECszbEDTh7kU1U=\\n-----END CERTIFICATE-----\\n\",\"display_name\":\"hfl-live\",\"token_policies\":[\"hfl-live-a\",\"hfl-live-b\"],\"token_ttl\":\"1h\"}}\n"
+    },
+    {
+      "method": "POST",
+      "path": "/auth/{{name}}-cert/certs/{{name}}",
+      "body": "{\"allowed_common_names\":[],\"certificate\":\"-----BEGIN CERTIFICATE-----\\nMIIC5jCCAc6gAwIBAgIUb+E6o65OpAUK+8H7eNAVmfHs5xUwDQYJKoZIhvcNAQEL\\nBQAwEzERMA8GA1UEAwwIaGZsLWxpdmUwHhcNMjYxMjIzMTQzOTE3WhcNMzYxMjIw\\nMTQzOTE3WjATMREwDwYDVQQDDAhoZmwtbGl2ZTCCASIwDQYJKoZIhvcNAQEBBQAD\\nggEPADCCAQoCggEBAMRXhhp6yVBQ5pTaNyv/ZbdbBubmufDOFfSrsmB0iNS64QIX\\nCWgykthuNiaQzjNuc/GYhZs3FhghCnsQgvdghxIJR5AWMo+DE3fkofNmUv0ZHGOt\\niKeqJvtW4U1zu6W4IYycoyxYAYMBix10n0l8xtqxNO5wZ9MhxUZihkwlegoUvMo9\\nNlv5O/gABfntloV35xWqsAr3KXIWTkJTIO/ddz4ZTFaQqxGzS0eNJIABkob2r4VO\\nA31yerbahZG6fDV4YCsG0CwZ0Cmr6bef3Z7C+o3FudniQWME7yBcE3ZhTOU5R4Bx\\nZyEA/0c2LlkseVoljWbs8RupgKphgRsLPNX5BwECAwEAAaMyMDAwHQYDVR0OBBYE\\nFE82mZqdEIWnU7E41/Uqr7Vq3XaWMA8GA1UdEwEB/wQFMAMBAf8wDQYJKoZIhvcN\\nAQELBQADggEBAHmcNIvCCKIt6W69S3AG+j2IlVqFleTT5Qinl7Q02FjPMFuFmIwW\\nEWlUTKVyVdHcSDbCYXTsdgUkAWD0H9RHUawK8b5jtHlUjsotzztUSPs5jW6cIXEd\\n1N9i7FZ0tb03VHdY7QYE02HnyT8RNQU+yQ3Aw6kKOEr45mSYoGd3WMI2/7zdeuGb\\nmBGhrJmHaxgbun/1MbrXUO5A6Pr0KQuExrOGuHWB30O2aqWp5V+6MYaKPs4njXYT\\n0V+D/tvPI58qGU73xEGBY7sSgGZn7F5HUgMKZcc2m29dWN/4N1JAQFGLJ2QftBv1\\n5gJtXTwciTS04qkfmKR8lECszbEDTh7kU1U=\\n-----END CERTIFICATE-----\\n\",\"display_name\":\"hfl-live\",\"policies\":[\"hfl-live-b\",\"hfl-live-a\"],\"token_policies\":[\"hfl-live-a\",\"hfl-live-b\"],\"token_ttl\":\"1h\"}",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"data\":{\"allowed_common_names\":[],\"certificate\":\"-----BEGIN CERTIFICATE-----\\nMIIC5jCCAc6gAwIBAgIUb+E6o65OpAUK+8H7eNAVmfHs5xUwDQYJKoZIhvcNAQEL\\nBQAwEzERMA8GA1UEAwwIaGZsLWxpdmUwHhcNMjYxMjIzMTQzOTE3WhcNMzYxMjIw\\nMTQzOTE3WjATMREwDwYDVQQDDAhoZmwtbGl2ZTCCASIwDQYJKoZIhvcNAQEBBQAD\\nggEPADCCAQoCggEBAMRXhhp6yVBQ5pTaNyv/ZbdbBubmufDOFfSrsmB0iNS64QIX\\nCWgykthuNiaQzjNuc/GYhZs3FhghCnsQgvdghxIJR5AWMo+DE3fkofNmUv0ZHGOt\\niKeqJvtW4U1zu6W4IYycoyxYAYMBix10n0l8xtqxNO5wZ9MhxUZihkwlegoUvMo9\\nNlv5O/gABfntloV35xWqsAr3KXIWTkJTIO/ddz4ZTFaQqxGzS0eNJIABkob2r4VO\\nA31yerbahZG6fDV4YCsG0CwZ0Cmr6bef3Z7C+o3FudniQWME7yBcE3ZhTOU5R4Bx\\nZyEA/0c2LlkseVoljWbs8RupgKphgRsLPNX5BwECAwEAAaMyMDAwHQYDVR0OBBYE\\nFE82mZqdEIWnU7E41/Uqr7Vq3XaWMA8GA1UdEwEB/wQFMAMBAf8wDQYJKoZIhvcN\\nAQELBQADggEBAHmcNIvCCKIt6W69S3AG+j2IlVqFleTT5Qinl7Q02FjPMFuFmIwW\\nEWlUTKVyVdHcSDbCYXTsdgUkAWD0H9RHUawK8b5jtHlUjsotzztUSPs5jW6cIXEd\\n1N9i7FZ0tb03VHdY7QYE02HnyT8RNQU+yQ3Aw6kKOEr45mSYoGd3WMI2/7zdeuGb\\nmBGhrJmHaxgbun/1MbrXUO5A6Pr0KQuExrOGuHWB30O2aqWp5V+6MYaKPs4njXYT\\n0V+D/tvPI58qGU73xEGBY7sSgGZn7F5HUgMKZcc2m29dWN/4N1JAQFGLJ2QftBv1\\n5gJtXTwciTS04qkfmKR8lECszbEDTh7kU1U=\\n-----END CERTIFICATE-----\\n\",\"display_name\":\"hfl-live\",\"policies\":[\"hfl-live-a\",\"hfl-live-b\"],\"token_policies\":[\"hfl-live-b\",\"hfl-live-a\"],\"token_ttl\":\"1h\"}}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/auth/{{name}}-cert/certs/{{name}}",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"data\":{\"allowed_common_names\":[],\"certificate\":\"-----BEGIN CERTIFICATE-----\\nMIIC5jCCAc6gAwIBAgIUb+E6o65OpAUK+8H7eNAVmfHs5xUwDQYJKoZIhvcNAQEL\\nBQAwEzERMA8GA1UEAwwIaGZsLWxpdmUwHhcNMjYxMjIzMTQzOTE3WhcNMzYxMjIw\\nMTQzOTE3WjATMREwDwYDVQQDDAhoZmwtbGl2ZTCCASIwDQYJKoZIhvcNAQEBBQAD\\nggEPADCCAQoCggEBAMRXhhp6yVBQ5pTaNyv/ZbdbBubmufDOFfSrsmB0iNS64QIX\\nCWgykthuNiaQzjNuc/GYhZs3FhghCnsQgvdghxIJR5AWMo+DE3fkofNmUv0ZHGOt\\niKeqJvtW4U1zu6W4IYycoyxYAYMBix10n0l8xtqxNO5wZ9MhxUZihkwlegoUvMo9\\nNlv5O/gABfntloV35xWqsAr3KXIWTkJTIO/ddz4ZTFaQqxGzS0eNJIABkob2r4VO\\nA31yerbahZG6fDV4YCsG0CwZ0Cmr6bef3Z7C+o3FudniQWME7yBcE3ZhTOU5R4Bx\\nZyEA/0c2LlkseVoljWbs8RupgKphgRsLPNX5BwECAwEAAaMyMDAwHQYDVR0OBBYE\\nFE82mZqdEIWnU7E41/Uqr7Vq3XaWMA8GA1UdEwEB/wQFMAMBAf8wDQYJKoZIhvcN\\nAQELBQADggEBAHmcNIvCCKIt6W69S3AG+j2IlVqFleTT5Qinl7Q02FjPMFuFmIwW\\nEWlUTKVyVdHcSDbCYXTsdgUkAWD0H9RHUawK8b5jtHlUjsotzztUSPs5jW6cIXEd\\n1N9i7FZ0tb03VHdY7QYE02HnyT8RNQU+yQ3Aw6kKOEr45mSYoGd3WMI2/7zdeuGb\\nmBGhrJmHaxgbun/1MbrXUO5A6Pr0KQuExrOGuHWB30O2aqWp5V+6MYaKPs4njXYT\\n0V+D/tvPI58qGU73xEGBY7sSgGZn7F5HUgMKZcc2m29dWN/4N1JAQFGLJ2QftBv1\\n5gJtXTwciTS04qkfmKR8lECszbEDTh7kU1U=\\n-----END CERTIFICATE-----\\n\",\"display_name\":\"hfl-live\",\"policies\":[\"hfl-live-a\",\"hfl-live-b\"],\"token_policies\":[\"hfl-live-b\",\"hfl-live-a\"],\"token_ttl\":\"1h\"}}\n"
+    },
+    {
+      "method": "POST",
+      "path": "/auth/{{name}}-cert/certs/{{name}}",
+      "body": "{\"allowed_common_names\":[\"c.example\"],\"certificate\":\"-----BEGIN CERTIFICATE-----\\nMIIC5jCCAc6gAwIBAgIUb+E6o65OpAUK+8H7eNAVmfHs5xUwDQYJKoZIhvcNAQEL\\nBQAwEzERMA8GA1UEAwwIaGZsLWxpdmUwHhcNMjYxMjIzMTQzOTE3WhcNMzYxMjIw\\nMTQzOTE3WjATMREwDwYDVQQDDAhoZmwtbGl2ZTCCASIwDQYJKoZIhvcNAQEBBQAD\\nggEPADCCAQoCggEBAMRXhhp6yVBQ5pTaNyv/ZbdbBubmufDOFfSrsmB0iNS64QIX\\nCWgykthuNiaQzjNuc/GYhZs3FhghCnsQgvdghxIJR5AWMo+DE3fkofNmUv0ZHGOt\\niKeqJvtW4U1zu6W4IYycoyxYAYMBix10n0l8xtqxNO5wZ9MhxUZihkwlegoUvMo9\\nNlv5O/gABfntloV35xWqsAr3KXIWTkJTIO/ddz4ZTFaQqxGzS0eNJIABkob2r4VO\\nA31yerbahZG6fDV4YCsG0CwZ0Cmr6bef3Z7C+o3FudniQWME7yBcE3ZhTOU5R4Bx\\nZyEA/0c2LlkseVoljWbs8RupgKphgRsLPNX5BwECAwEAAaMyMDAwHQYDVR0OBBYE\\nFE82mZqdEIWnU7E41/Uqr7Vq3XaWMA8GA1UdEwEB/wQFMAMBAf8wDQYJKoZIhvcN\\nAQELBQADggEBAHmcNIvCCKIt6W69S3AG+j2IlVqFleTT5Qinl7Q02FjPMFuFmIwW\\nEWlUTKVyVdHcSDbCYXTsdgUkAWD0H9RHUawK8b5jtHlUjsotzztUSPs5jW6cIXEd\\n1N9i7FZ0tb03VHdY7QYE02HnyT8RNQU+yQ3Aw6kKOEr45mSYoGd3WMI2/7zdeuGb\\nmBGhrJmHaxgbun/1MbrXUO5A6Pr0KQuExrOGuHWB30O2aqWp5V+6MYaKPs4njXYT\\n0V+D/tvPI58qGU73xEGBY7sSgGZn7F5HUgMKZcc2m29dWN/4N1JAQFGLJ2QftBv1\\n5gJtXTwciTS04qkfmKR8lECszbEDTh7kU1U=\\n-----END CERTIFICATE-----\\n\",\"display_name\":\"hfl-live\",\"token_policies\":[\"hfl-live-b\",\"hfl-live-a\"],\"token_ttl\":\"1h\"}",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"data\":{\"allowed_common_names\":[\"c.example\"],\"certificate\":\"-----BEGIN CERTIFICATE-----\\nMIIC5jCCAc6gAwIBAgIUb+E6o65OpAUK+8H7eNAVmfHs5xUwDQYJKoZIhvcNAQEL\\nBQAwEzERMA8GA1UEAwwIaGZsLWxpdmUwHhcNMjYxMjIzMTQzOTE3WhcNMzYxMjIw\\nMTQzOTE3WjATMREwDwYDVQQDDAhoZmwtbGl2ZTCCASIwDQYJKoZIhvcNAQEBBQAD\\nggEPADCCAQoCggEBAMRXhhp6yVBQ5pTaNyv/ZbdbBubmufDOFfSrsmB0iNS64QIX\\nCWgykthuNiaQzjNuc/GYhZs3FhghCnsQgvdghxIJR5AWMo+DE3fkofNmUv0ZHGOt\\niKeqJvtW4U1zu6W4IYycoyxYAYMBix10n0l8xtqxNO5wZ9MhxUZihkwlegoUvMo9\\nNlv5O/gABfntloV35xWqsAr3KXIWTkJTIO/ddz4ZTFaQqxGzS0eNJIABkob2r4VO\\nA31yerbahZG6fDV4YCsG0CwZ0Cmr6bef3Z7C+o3FudniQWME7yBcE3ZhTOU5R4Bx\\nZyEA/0c2LlkseVoljWbs8RupgKphgRsLPNX5BwECAwEAAaMyMDAwHQYDVR0OBBYE\\nFE82mZqdEIWnU7E41/Uqr7Vq3XaWMA8GA1UdEwEB/wQFMAMBAf8wDQYJKoZIhvcN\\nAQELBQADggEBAHmcNIvCCKIt6W69S3AG+j2IlVqFleTT5Qinl7Q02FjPMFuFmIwW\\nEWlUTKVyVdHcSDbCYXTsdgUkAWD0H9RHUawK8b5jtHlUjsotzztUSPs5jW6cIXEd\\n1N9i7FZ0tb03VHdY7QYE02HnyT8RNQU+yQ3Aw6kKOEr45mSYoGd3WMI2/7zdeuGb\\nmBGhrJmHaxgbun/1MbrXUO5A6Pr0KQuExrOGuHWB30O2aqWp5V+6MYaKPs4njXYT\\n0V+D/tvPI58qGU73xEGBY7sSgGZn7F5HUgMKZcc2m29dWN/4N1JAQFGLJ2QftBv1\\n5gJtXTwciTS04qkfmKR8lECszbEDTh7kU1U=\\n-----END CERTIFICATE-----\\n\",\"display_name\":\"hfl-live\",\"policies\":[\"hfl-live-a\",\"hfl-live-b\"],\"token_policies\":[\"hfl-live-a\",\"hfl-live-b\"],\"token_ttl\":\"1h\"}}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/auth/{{name}}-cert/certs/{{name}}",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"data\":{\"allowed_common_names\":[\"c.example\"],\"certificate\":\"-----BEGIN CERTIFICATE-----\\nMIIC5jCCAc6gAwIBAgIUb+E6o65OpAUK+8H7eNAVmfHs5xUwDQYJKoZIhvcNAQEL\\nBQAwEzERMA8GA1UEAwwIaGZsLWxpdmUwHhcNMjYxMjIzMTQzOTE3WhcNMzYxMjIw\\nMTQzOTE3WjATMREwDwYDVQQDDAhoZmwtbGl2ZTCCASIwDQYJKoZIhvcNAQEBBQAD\\nggEPADCCAQoCggEBAMRXhhp6yVBQ5pTaNyv/ZbdbBubmufDOFfSrsmB0iNS64QIX\\nCWgykthuNiaQzjNuc/GYhZs3FhghCnsQgvdghxIJR5AWMo+DE3fkofNmUv0ZHGOt\\niKeqJvtW4U1zu6W4IYycoyxYAYMBix10n0l8xtqxNO5wZ9MhxUZihkwlegoUvMo9\\nNlv5O/gABfntloV35xWqsAr3KXIWTkJTIO/ddz4ZTFaQqxGzS0eNJIABkob2r4VO\\nA31yerbahZG6fDV4YCsG0CwZ0Cmr6bef3Z7C+o3FudniQWME7yBcE3ZhTOU5R4Bx\\nZyEA/0c2LlkseVoljWbs8RupgKphgRsLPNX5BwECAwEAAaMyMDAwHQYDVR0OBBYE\\nFE82mZqdEIWnU7E41/Uqr7Vq3XaWMA8GA1UdEwEB/wQFMAMBAf8wDQYJKoZIhvcN\\nAQELBQADggEBAHmcNIvCCKIt6W69S3AG+j2IlVqFleTT5Qinl7Q02FjPMFuFmIwW\\nEWlUTKVyVdHcSDbCYXTsdgUkAWD0H9RHUawK8b5jtHlUjsotzztUSPs5jW6cIXEd\\n1N9i7FZ0tb03VHdY7QYE02HnyT8RNQU+yQ3Aw6kKOEr45mSYoGd3WMI2/7zdeuGb\\nmBGhrJmHaxgbun/1MbrXUO5A6Pr0KQuExrOGuHWB30O2aqWp5V+6MYaKPs4njXYT\\n0V+D/tvPI58qGU73xEGBY7sSgGZn7F5HUgMKZcc2m29dWN/4N1JAQFGLJ2QftBv1\\n5gJtXTwciTS04qkfmKR8lECszbEDTh7kU1U=\\n-----END CERTIFICATE-----\\n\",\"display_name\":\"hfl-live\",\"policies\":[\"hfl-live-a\",\"hfl-live-b\"],\"token_policies\":[\"hfl-live-a\",\"hfl-live-b\"],\"token_ttl\":\"1h\"}}\n"
+    },
+    {
+      "method": "DELETE",
+      "path": "/auth/{{name}}-cert/certs/{{name}}",
+      "status": 204
+    },
+    {
+      "method": "GET",
+      "path": "/auth/{{name}}-cert/certs/{{name}}",
+      "status": 404,
+      "contentType": "text/plain; charset=utf-8",
+      "response": "{\"message\":\"Not Found\"}\n"
+    },
+    {
+      "method": "DELETE",
+      "path": "/sys/auth/{{name}}-cert",
+      "status": 204
+    }
+  ]
+}

@@ -1,0 +1,123 @@
+{
+  "recorded": "2026-12-23T15:05:08Z",
+  "target": "Vault dev server 2.2.2",
+  "interactions": [
+    {
+      "method": "POST",
+      "path": "/sys/auth/{{name}}-ldap",
+      "body": "{\"type\":\"ldap\"}",
+      "status": 204,
+      "contentType": "application/json"
+    },
+    {
+      "method": "GET",
+      "path": "/auth/{{name}}-ldap/groups/{{name}}",
+      "status": 404,
+      "contentType": "application/json",
+      "response": "{\"errors\":[]}\n"
+    },
+    {
+      "method": "POST",
+      "path": "/auth/{{name}}-ldap/groups/{{name}}",
+      "body": "{\"policies\":[\"hfl-live-b\",\"hfl-live-a\"]}",
+      "status": 204,
+      "contentType": "application/json"
+    },
+    {
+      "method": "GET",
+      "path": "/auth/{{name}}-ldap/groups/{{name}}",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"request_id\":\"c9c222d5-6573-28cf-868a-000e827c2681\",\"lease_id\":\"\",\"renewable\":false,\"lease_duration\":0,\"data\":{\"policies\":[\"hfl-live-a\",\"hfl-live-b\"]},\"wrap_info\":null,\"warnings\":null,\"auth\":null,\"mount_type\":\"ldap\"}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/auth/{{name}}-ldap/groups/{{name}}",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"request_id\":\"ea08f5fc-cdb6-c9c4-31d4-946a7e408e9a\",\"lease_id\":\"\",\"renewable\":false,\"lease_duration\":0,\"data\":{\"policies\":[\"hfl-live-a\",\"hfl-live-b\"]},\"wrap_info\":null,\"warnings\":null,\"auth\":null,\"mount_type\":\"ldap\"}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/auth/{{name}}-ldap/groups/{{name}}",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"request_id\":\"1c9c729a-908b-19cd-e4c1-66abc342db1e\",\"lease_id\":\"\",\"renewable\":false,\"lease_duration\":0,\"data\":{\"policies\":[\"hfl-live-a\",\"hfl-live-b\"]},\"wrap_info\":null,\"warnings\":null,\"auth\":null,\"mount_type\":\"ldap\"}\n"
+    },
+    {
+      "method": "POST",
+      "path": "/auth/{{name}}-ldap/groups/{{name}}",
+      "body": "{\"policies\":[\"hfl-live-c\",\"hfl-live-a\"]}",
+      "status": 204,
+      "contentType": "application/json"
+    },
+    {
+      "method": "GET",
+      "path": "/auth/{{name}}-ldap/groups/{{name}}",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"request_id\":\"49e62417-faa3-5155-858a-b23e47433861\",\"lease_id\":\"\",\"renewable\":false,\"lease_duration\":0,\"data\":{\"policies\":[\"hfl-live-a\",\"hfl-live-c\"]},\"wrap_info\":null,\"warnings\":null,\"auth\":null,\"mount_type\":\"ldap\"}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/auth/{{name}}-ldap/groups/{{name}}",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"request_id\":\"f8d3b786-6c2d-90eb-f074-8a52e6d01934\",\"lease_id\":\"\",\"renewable\":false,\"lease_duration\":0,\"data\":{\"policies\":[\"hfl-live-a\",\"hfl-live-c\"]},\"wrap_info\":null,\"warnings\":null,\"auth\":null,\"mount_type\":\"ldap\"}\n"
+    },
+    {
+      "method": "POST",
+      "path": "/auth/{{name}}-ldap/groups/{{name}}",
+      "body": "{\"policies\":[\"hfl-live-drift\"]}",
+      "status": 204,
+      "contentType": "application/json"
+    },
+    {
+      "method": "GET",
+      "path": "/auth/{{name}}-ldap/groups/{{name}}",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"request_id\":\"b04fb914-def0-3434-8867-e3935039b9f4\",\"lease_id\":\"\",\"renewable\":false,\"lease_duration\":0,\"data\":{\"policies\":[\"hfl-live-drift\"]},\"wrap_info\":null,\"warnings\":null,\"auth\":null,\"mount_type\":\"ldap\"}\n"
+    },
+    {
+      "method": "POST",
+      "path": "/auth/{{name}}-ldap/groups/{{name}}",
+      "body": "{\"policies\":[\"hfl-live-c\",\"hfl-live-a\"]}",
+      "status": 204,
+      "contentType": "application/json"
+    },
+    {
+      "method": "GET",
+      "path": "/auth/{{name}}-ldap/groups/{{name}}",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"request_id\":\"3fd4d729-bdc1-9f40-d90b-2c5e90b513f5\",\"lease_id\":\"\",\"renewable\":false,\"lease_duration\":0,\"data\":{\"policies\":[\"hfl-live-a\",\"hfl-live-c\"]},\"wrap_info\":null,\"warnings\":null,\"auth\":null,\"mount_type\":\"ldap\"}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/auth/{{name}}-ldap/groups/{{name}}",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"request_id\":\"a9506f4d-b93e-1c63-86f6-8c0555fe28b9\",\"lease_id\":\"\",\"renewable\":false,\"lease_duration\":0,\"data\":{\"policies\":[\"hfl-live-a\",\"hfl-live-c\"]},\"wrap_info\":null,\"warnings\":null,\"auth\":null,\"mount_type\":\"ldap\"}\n"
+    },
+    {
+      "method": "DELETE",
+      "path": "/auth/{{name}}-ldap/groups/{{name}}",
+      "status": 204,
+      "contentType": "application/json"
+    },
+    {
+      "method": "GET",
+      "path": "/auth/{{name}}-ldap/groups/{{name}}",
+      "status": 404,
+      "contentType": "application/json",
+      "response": "{\"errors\":[]}\n"
+    },
+    {
+      "method": "DELETE",
+      "path": "/sys/auth/{{name}}-ldap",
+      "status": 204,
+      "contentType": "application/json"
+    }
+  ]
+}

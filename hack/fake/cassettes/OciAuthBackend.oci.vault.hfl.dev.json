@@ -1,20 +1,6 @@
 {
-  "recorded": "2000-01-01T00:02:04Z",
+  "recorded": "2000-01-01T00:00:00Z",
   "target": "krm-rest-runtime fake API (built from types.yaml; not the vendor's API)",
-  "vars": {
-    "accessor": "rehearsal-accessor",
-    "caCert": "rehearsal-caCert",
-    "csr": "rehearsal-csr",
-    "entity": "rehearsal-entity",
-    "entityA": "rehearsal-entityA",
-    "entityB": "rehearsal-entityB",
-    "group": "rehearsal-group",
-    "issuer": "rehearsal-issuer",
-    "key": "rehearsal-key",
-    "mfa": "rehearsal-mfa",
-    "signed": "rehearsal-signed",
-    "tag": "rehearsal-tag"
-  },
   "interactions": [
     {
       "method": "POST",
@@ -22,7 +8,7 @@
       "body": "{\"type\":\"oci\"}",
       "status": 201,
       "contentType": "application/json",
-      "response": "{\"_stub\":\"rehearsal stand-in: the fake API has no such resource\",\"id\":280000083,\"type\":\"oci\"}\n"
+      "response": "{\"_stub\":\"rehearsal stand-in: the fake API has no such resource\",\"id\":280000008,\"type\":\"oci\"}\n"
     },
     {
       "method": "GET",

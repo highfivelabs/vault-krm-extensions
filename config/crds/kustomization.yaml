@@ -30,7 +30,9 @@ resources:
 - azure.vault.hfl.dev_azuresecretbackendroles.yaml
 - azure.vault.hfl.dev_azuresecretbackends.yaml
 - azure.vault.hfl.dev_azuresecretbackendstaticroles.yaml
+- cert.vault.hfl.dev_certauthbackendconfigs.yaml
 - cert.vault.hfl.dev_certauthbackendcrls.yaml
+- cert.vault.hfl.dev_certauthbackendroles.yaml
 - cf.vault.hfl.dev_cfauthbackendconfigs.yaml
 - cf.vault.hfl.dev_cfauthbackendroles.yaml
 - config.vault.hfl.dev_configcontrolgroups.yaml
@@ -79,6 +81,9 @@ resources:
 - identity.vault.hfl.dev_identitytpms.yaml
 - jwt.vault.hfl.dev_jwtauthbackendroles.yaml
 - jwt.vault.hfl.dev_jwtauthbackends.yaml
+- kerberos.vault.hfl.dev_kerberosauthbackendconfigs.yaml
+- kerberos.vault.hfl.dev_kerberosauthbackendgroups.yaml
+- kerberos.vault.hfl.dev_kerberosauthbackendldapconfigs.yaml
 - keymgmt.vault.hfl.dev_keymgmtdistributekeys.yaml
 - keymgmt.vault.hfl.dev_keymgmtkeys.yaml
 - keymgmt.vault.hfl.dev_keymgmtkmsproviders.yaml
@@ -93,8 +98,13 @@ resources:
 - kv.vault.hfl.dev_kvsecretbackendv2s.yaml
 - kv.vault.hfl.dev_kvsecrets.yaml
 - kv.vault.hfl.dev_kvsecretv2metadatas.yaml
+- ldap.vault.hfl.dev_ldapauthbackendgroups.yaml
+- ldap.vault.hfl.dev_ldapauthbackends.yaml
 - ldap.vault.hfl.dev_ldapauthbackendusers.yaml
+- ldap.vault.hfl.dev_ldapsecretbackenddynamicroles.yaml
 - ldap.vault.hfl.dev_ldapsecretbackendlibrarysets.yaml
+- ldap.vault.hfl.dev_ldapsecretbackends.yaml
+- ldap.vault.hfl.dev_ldapsecretbackendstaticroles.yaml
 - managed.vault.hfl.dev_managedkeys.yaml
 - mfa.vault.hfl.dev_mfaduos.yaml
 - mfa.vault.hfl.dev_mfaoktas.yaml
@@ -105,6 +115,8 @@ resources:
 - oauth.vault.hfl.dev_oauthresourceserverconfigprofiles.yaml
 - oci.vault.hfl.dev_ociauthbackendroles.yaml
 - oci.vault.hfl.dev_ociauthbackends.yaml
+- okta.vault.hfl.dev_oktaauthbackendgroups.yaml
+- okta.vault.hfl.dev_oktaauthbackends.yaml
 - okta.vault.hfl.dev_oktaauthbackendusers.yaml
 - os.vault.hfl.dev_ossecretbackendaccounts.yaml
 - os.vault.hfl.dev_ossecretbackendhosts.yaml
@@ -143,6 +155,7 @@ resources:
 - policy.vault.hfl.dev_policies.yaml
 - quota.vault.hfl.dev_quotaconfigs.yaml
 - quota.vault.hfl.dev_quotaratelimits.yaml
+- radius.vault.hfl.dev_radiusauthbackends.yaml
 - radius.vault.hfl.dev_radiusauthbackendusers.yaml
 - raft.vault.hfl.dev_raftautopilots.yaml
 - raft.vault.hfl.dev_raftsnapshotagentconfigs.yaml

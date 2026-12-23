@@ -1,0 +1,125 @@
+{
+  "recorded": "2026-12-23T15:05:09Z",
+  "target": "Vault dev server 2.2.2",
+  "interactions": [
+    {
+      "method": "POST",
+      "path": "/sys/auth/{{name}}-cert",
+      "body": "{\"type\":\"cert\"}",
+      "status": 204,
+      "contentType": "application/json"
+    },
+    {
+      "method": "GET",
+      "path": "/auth/{{name}}-cert/config",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"request_id\":\"909c6989-8538-0c44-64f5-c08cdada367b\",\"lease_id\":\"\",\"renewable\":false,\"lease_duration\":0,\"data\":{\"disable_binding\":false,\"enable_identity_alias_metadata\":false,\"enable_metadata_on_failures\":false,\"ocsp_cache_size\":0,\"role_cache_size\":0},\"wrap_info\":null,\"warnings\":null,\"auth\":null,\"mount_type\":\"cert\"}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/auth/{{name}}-cert/config",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"request_id\":\"621796b0-5bf5-9543-4a14-b795a8b1c0eb\",\"lease_id\":\"\",\"renewable\":false,\"lease_duration\":0,\"data\":{\"disable_binding\":false,\"enable_identity_alias_metadata\":false,\"enable_metadata_on_failures\":false,\"ocsp_cache_size\":0,\"role_cache_size\":0},\"wrap_info\":null,\"warnings\":null,\"auth\":null,\"mount_type\":\"cert\"}\n"
+    },
+    {
+      "method": "POST",
+      "path": "/auth/{{name}}-cert/config",
+      "body": "{\"ocsp_cache_size\":50,\"role_cache_size\":100}",
+      "status": 204,
+      "contentType": "application/json"
+    },
+    {
+      "method": "GET",
+      "path": "/auth/{{name}}-cert/config",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"request_id\":\"e8ae07f9-f204-7f78-310d-660105e3a70e\",\"lease_id\":\"\",\"renewable\":false,\"lease_duration\":0,\"data\":{\"disable_binding\":false,\"enable_identity_alias_metadata\":false,\"enable_metadata_on_failures\":false,\"ocsp_cache_size\":50,\"role_cache_size\":100},\"wrap_info\":null,\"warnings\":null,\"auth\":null,\"mount_type\":\"cert\"}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/auth/{{name}}-cert/config",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"request_id\":\"34d23849-35d5-bc35-f04b-d847b2b26455\",\"lease_id\":\"\",\"renewable\":false,\"lease_duration\":0,\"data\":{\"disable_binding\":false,\"enable_identity_alias_metadata\":false,\"enable_metadata_on_failures\":false,\"ocsp_cache_size\":50,\"role_cache_size\":100},\"wrap_info\":null,\"warnings\":null,\"auth\":null,\"mount_type\":\"cert\"}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/auth/{{name}}-cert/config",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"request_id\":\"d2434c31-b874-69f6-791a-4068c4ca1a08\",\"lease_id\":\"\",\"renewable\":false,\"lease_duration\":0,\"data\":{\"disable_binding\":false,\"enable_identity_alias_metadata\":false,\"enable_metadata_on_failures\":false,\"ocsp_cache_size\":50,\"role_cache_size\":100},\"wrap_info\":null,\"warnings\":null,\"auth\":null,\"mount_type\":\"cert\"}\n"
+    },
+    {
+      "method": "POST",
+      "path": "/auth/{{name}}-cert/config",
+      "body": "{\"ocsp_cache_size\":60,\"role_cache_size\":100}",
+      "status": 204,
+      "contentType": "application/json"
+    },
+    {
+      "method": "GET",
+      "path": "/auth/{{name}}-cert/config",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"request_id\":\"d8953c5a-3cb6-6ac9-3a17-e78d8abb12e6\",\"lease_id\":\"\",\"renewable\":false,\"lease_duration\":0,\"data\":{\"disable_binding\":false,\"enable_identity_alias_metadata\":false,\"enable_metadata_on_failures\":false,\"ocsp_cache_size\":60,\"role_cache_size\":100},\"wrap_info\":null,\"warnings\":null,\"auth\":null,\"mount_type\":\"cert\"}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/auth/{{name}}-cert/config",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"request_id\":\"9d0fbbff-bf21-992f-d46a-ac985d4d003d\",\"lease_id\":\"\",\"renewable\":false,\"lease_duration\":0,\"data\":{\"disable_binding\":false,\"enable_identity_alias_metadata\":false,\"enable_metadata_on_failures\":false,\"ocsp_cache_size\":60,\"role_cache_size\":100},\"wrap_info\":null,\"warnings\":null,\"auth\":null,\"mount_type\":\"cert\"}\n"
+    },
+    {
+      "method": "POST",
+      "path": "/auth/{{name}}-cert/config",
+      "body": "{\"ocsp_cache_size\":70}",
+      "status": 204,
+      "contentType": "application/json"
+    },
+    {
+      "method": "GET",
+      "path": "/auth/{{name}}-cert/config",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"request_id\":\"da33f3cc-a2fb-71e4-ddf5-0dc2f572c468\",\"lease_id\":\"\",\"renewable\":false,\"lease_duration\":0,\"data\":{\"disable_binding\":false,\"enable_identity_alias_metadata\":false,\"enable_metadata_on_failures\":false,\"ocsp_cache_size\":70,\"role_cache_size\":100},\"wrap_info\":null,\"warnings\":null,\"auth\":null,\"mount_type\":\"cert\"}\n"
+    },
+    {
+      "method": "POST",
+      "path": "/auth/{{name}}-cert/config",
+      "body": "{\"ocsp_cache_size\":60,\"role_cache_size\":100}",
+      "status": 204,
+      "contentType": "application/json"
+    },
+    {
+      "method": "GET",
+      "path": "/auth/{{name}}-cert/config",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"request_id\":\"d32f26bc-5373-30da-bbe7-97d2e6819a95\",\"lease_id\":\"\",\"renewable\":false,\"lease_duration\":0,\"data\":{\"disable_binding\":false,\"enable_identity_alias_metadata\":false,\"enable_metadata_on_failures\":false,\"ocsp_cache_size\":60,\"role_cache_size\":100},\"wrap_info\":null,\"warnings\":null,\"auth\":null,\"mount_type\":\"cert\"}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/auth/{{name}}-cert/config",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"request_id\":\"ba1081fb-f0a5-10aa-cb8c-09d62fcc26e2\",\"lease_id\":\"\",\"renewable\":false,\"lease_duration\":0,\"data\":{\"disable_binding\":false,\"enable_identity_alias_metadata\":false,\"enable_metadata_on_failures\":false,\"ocsp_cache_size\":60,\"role_cache_size\":100},\"wrap_info\":null,\"warnings\":null,\"auth\":null,\"mount_type\":\"cert\"}\n"
+    },
+    {
+      "method": "POST",
+      "path": "/auth/{{name}}-cert/config",
+      "body": "{\"ocsp_cache_size\":0,\"role_cache_size\":0}",
+      "status": 400,
+      "contentType": "application/json",
+      "response": "{\"errors\":[\"invalid ocsp cache size, must be \\u003e= 2 and \\u003c= 100000\"]}\n"
+    },
+    {
+      "method": "DELETE",
+      "path": "/sys/auth/{{name}}-cert",
+      "status": 204,
+      "contentType": "application/json"
+    }
+  ]
+}

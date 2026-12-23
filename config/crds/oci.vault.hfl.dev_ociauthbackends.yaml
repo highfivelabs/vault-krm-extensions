@@ -93,6 +93,8 @@ spec:
                       type: string
                       description: Default status.id.
             x-kubernetes-validations:
+            - rule: has(self.home_tenancy_id) || (has(self.fieldRefs) && 'home_tenancy_id' in self.fieldRefs) || (has(self.secretRefs) && 'home_tenancy_id' in self.secretRefs)
+              message: spec.home_tenancy_id is required (or set it from spec.fieldRefs.home_tenancy_id or spec.secretRefs.home_tenancy_id)
             - rule: has(self.ociMountPath) || (has(self.fieldRefs) && 'ociMountPath' in self.fieldRefs)
               message: spec.ociMountPath is required (or set it from spec.fieldRefs.ociMountPath)
           status:

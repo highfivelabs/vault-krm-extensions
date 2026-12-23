@@ -1,0 +1,122 @@
+{
+  "recorded": "2000-01-01T00:02:04Z",
+  "target": "krm-rest-runtime fake API (built from types.yaml; not the vendor's API)",
+  "vars": {
+    "accessor": "rehearsal-accessor",
+    "caCert": "rehearsal-caCert",
+    "csr": "rehearsal-csr",
+    "entity": "rehearsal-entity",
+    "entityA": "rehearsal-entityA",
+    "entityB": "rehearsal-entityB",
+    "group": "rehearsal-group",
+    "issuer": "rehearsal-issuer",
+    "key": "rehearsal-key",
+    "mfa": "rehearsal-mfa",
+    "signed": "rehearsal-signed",
+    "tag": "rehearsal-tag"
+  },
+  "interactions": [
+    {
+      "method": "POST",
+      "path": "/sys/auth/{{name}}-cert",
+      "body": "{\"type\":\"cert\"}",
+      "status": 201,
+      "contentType": "application/json",
+      "response": "{\"_stub\":\"rehearsal stand-in: the fake API has no such resource\",\"id\":280000097,\"type\":\"cert\"}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/auth/{{name}}-cert/config",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"data\":{}}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/auth/{{name}}-cert/config",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"data\":{}}\n"
+    },
+    {
+      "method": "POST",
+      "path": "/auth/{{name}}-cert/config",
+      "body": "{\"ocsp_cache_size\":50,\"role_cache_size\":100}",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"data\":{\"ocsp_cache_size\":50,\"role_cache_size\":100}}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/auth/{{name}}-cert/config",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"data\":{\"ocsp_cache_size\":50,\"role_cache_size\":100}}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/auth/{{name}}-cert/config",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"data\":{\"ocsp_cache_size\":50,\"role_cache_size\":100}}\n"
+    },
+    {
+      "method": "POST",
+      "path": "/auth/{{name}}-cert/config",
+      "body": "{\"ocsp_cache_size\":60,\"role_cache_size\":100}",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"data\":{\"ocsp_cache_size\":60,\"role_cache_size\":100}}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/auth/{{name}}-cert/config",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"data\":{\"ocsp_cache_size\":60,\"role_cache_size\":100}}\n"
+    },
+    {
+      "method": "POST",
+      "path": "/auth/{{name}}-cert/config",
+      "body": "{\"ocsp_cache_size\":70}",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"data\":{\"ocsp_cache_size\":70,\"role_cache_size\":100}}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/auth/{{name}}-cert/config",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"data\":{\"ocsp_cache_size\":70,\"role_cache_size\":100}}\n"
+    },
+    {
+      "method": "POST",
+      "path": "/auth/{{name}}-cert/config",
+      "body": "{\"ocsp_cache_size\":60,\"role_cache_size\":100}",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"data\":{\"ocsp_cache_size\":60,\"role_cache_size\":100}}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/auth/{{name}}-cert/config",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"data\":{\"ocsp_cache_size\":60,\"role_cache_size\":100}}\n"
+    },
+    {
+      "method": "POST",
+      "path": "/auth/{{name}}-cert/config",
+      "body": "{}",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"data\":{\"ocsp_cache_size\":60,\"role_cache_size\":100}}\n"
+    },
+    {
+      "method": "DELETE",
+      "path": "/sys/auth/{{name}}-cert",
+      "status": 204
+    }
+  ]
+}

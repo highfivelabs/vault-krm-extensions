@@ -1,0 +1,122 @@
+{
+  "recorded": "2000-01-01T00:02:04Z",
+  "target": "krm-rest-runtime fake API (built from types.yaml; not the vendor's API)",
+  "vars": {
+    "accessor": "rehearsal-accessor",
+    "caCert": "rehearsal-caCert",
+    "csr": "rehearsal-csr",
+    "entity": "rehearsal-entity",
+    "entityA": "rehearsal-entityA",
+    "entityB": "rehearsal-entityB",
+    "group": "rehearsal-group",
+    "issuer": "rehearsal-issuer",
+    "key": "rehearsal-key",
+    "mfa": "rehearsal-mfa",
+    "signed": "rehearsal-signed",
+    "tag": "rehearsal-tag"
+  },
+  "interactions": [
+    {
+      "method": "POST",
+      "path": "/sys/auth/{{name}}-radius",
+      "body": "{\"type\":\"radius\"}",
+      "status": 201,
+      "contentType": "application/json",
+      "response": "{\"_stub\":\"rehearsal stand-in: the fake API has no such resource\",\"id\":280000093,\"type\":\"radius\"}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/auth/{{name}}-radius/config",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"data\":{}}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/auth/{{name}}-radius/config",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"data\":{}}\n"
+    },
+    {
+      "method": "POST",
+      "path": "/auth/{{name}}-radius/config",
+      "body": "{\"host\":\"a.example\",\"secret\":\"{{redacted}}\",\"token_ttl\":\"1h\",\"unregistered_user_policies\":\"hfl-live-b,hfl-live-a\"}",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"data\":{\"host\":\"a.example\",\"secret\":\"{{redacted}}\",\"token_ttl\":\"1h\",\"unregistered_user_policies\":\"hfl-live-b,hfl-live-a\"}}"
+    },
+    {
+      "method": "GET",
+      "path": "/auth/{{name}}-radius/config",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"data\":{\"host\":\"a.example\",\"secret\":\"{{redacted}}\",\"token_ttl\":\"1h\",\"unregistered_user_policies\":\"hfl-live-b,hfl-live-a\"}}"
+    },
+    {
+      "method": "GET",
+      "path": "/auth/{{name}}-radius/config",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"data\":{\"host\":\"a.example\",\"secret\":\"{{redacted}}\",\"token_ttl\":\"1h\",\"unregistered_user_policies\":\"hfl-live-b,hfl-live-a\"}}"
+    },
+    {
+      "method": "POST",
+      "path": "/auth/{{name}}-radius/config",
+      "body": "{\"host\":\"b.example\",\"secret\":\"{{redacted}}\",\"token_ttl\":\"1h\",\"unregistered_user_policies\":\"hfl-live-b,hfl-live-a\"}",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"data\":{\"host\":\"b.example\",\"secret\":\"{{redacted}}\",\"token_ttl\":\"1h\",\"unregistered_user_policies\":\"hfl-live-b,hfl-live-a\"}}"
+    },
+    {
+      "method": "GET",
+      "path": "/auth/{{name}}-radius/config",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"data\":{\"host\":\"b.example\",\"secret\":\"{{redacted}}\",\"token_ttl\":\"1h\",\"unregistered_user_policies\":\"hfl-live-b,hfl-live-a\"}}"
+    },
+    {
+      "method": "POST",
+      "path": "/auth/{{name}}-radius/config",
+      "body": "{\"host\":\"drift.example\"}",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"data\":{\"host\":\"drift.example\",\"secret\":\"{{redacted}}\",\"token_ttl\":\"1h\",\"unregistered_user_policies\":\"hfl-live-b,hfl-live-a\"}}"
+    },
+    {
+      "method": "GET",
+      "path": "/auth/{{name}}-radius/config",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"data\":{\"host\":\"drift.example\",\"secret\":\"{{redacted}}\",\"token_ttl\":\"1h\",\"unregistered_user_policies\":\"hfl-live-b,hfl-live-a\"}}"
+    },
+    {
+      "method": "POST",
+      "path": "/auth/{{name}}-radius/config",
+      "body": "{\"host\":\"b.example\",\"secret\":\"{{redacted}}\",\"token_ttl\":\"1h\",\"unregistered_user_policies\":\"hfl-live-b,hfl-live-a\"}",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"data\":{\"host\":\"b.example\",\"secret\":\"{{redacted}}\",\"token_ttl\":\"1h\",\"unregistered_user_policies\":\"hfl-live-b,hfl-live-a\"}}"
+    },
+    {
+      "method": "GET",
+      "path": "/auth/{{name}}-radius/config",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"data\":{\"host\":\"b.example\",\"secret\":\"{{redacted}}\",\"token_ttl\":\"1h\",\"unregistered_user_policies\":\"hfl-live-b,hfl-live-a\"}}"
+    },
+    {
+      "method": "POST",
+      "path": "/auth/{{name}}-radius/config",
+      "body": "{}",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"data\":{\"host\":\"b.example\",\"secret\":\"{{redacted}}\",\"token_ttl\":\"1h\",\"unregistered_user_policies\":\"hfl-live-b,hfl-live-a\"}}"
+    },
+    {
+      "method": "DELETE",
+      "path": "/sys/auth/{{name}}-radius",
+      "status": 204
+    }
+  ]
+}

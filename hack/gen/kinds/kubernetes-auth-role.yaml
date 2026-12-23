@@ -3,12 +3,12 @@
 #
 # Hand-written so that every field is compared. Vault leaves an empty audience
 # out of a role's read; a generated kind compares only what a read returns, and
-# would not see that somebody lifted it. For the same reason audience,
-# policies and bound_cidrs are not empty here.
+# would not see that somebody lifted it. For the same reason audience is not
+# empty here.
 #
 # Vault's old names for the token_* fields are kept. A read has them only when
-# they are set, and not when they are 0, so the times and the count are
-# compared under their new names only.
+# they are set, so a hook (hooks.go) sends and compares each under its new
+# name, which a read always has.
 terraform: [vault_kubernetes_auth_backend_role]
 kind: KubernetesAuthBackendRole
 shape: upsert
@@ -31,13 +31,12 @@ fields:
   token_type: {type: string}
   token_bound_cidrs: {type: array, items: {type: string}}
   token_no_default_policy: {type: boolean}
-  policies: {type: array, minItems: 1, items: {type: string}}
-  bound_cidrs: {type: array, minItems: 1, items: {type: string}}
+  policies: {type: array, items: {type: string}}
+  bound_cidrs: {type: array, items: {type: string}}
   ttl: {type: string}
   max_ttl: {type: string}
   period: {type: string}
   num_uses: {type: integer}
-writeOnly: [ttl, max_ttl, period, num_uses]
 compare: {token_policies: unordered, policies: unordered}
 envelope: data
 sample:

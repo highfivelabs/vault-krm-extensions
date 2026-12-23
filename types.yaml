@@ -30,6 +30,26 @@ kinds:
   secretOutputs:
   - role_id
   readiness: fake
+- kind: CertAuthBackendConfig
+  group: cert.vault.hfl.dev
+  version: v1alpha1
+  plural: certauthbackendconfigs
+  shape: settings
+  read:
+    method: GET
+    path: /auth/{cert_mount_path}/config
+  update:
+    method: POST
+    path: /auth/{cert_mount_path}/config
+  params:
+  - name: cert_mount_path
+    field: certMountPath
+  compareReturnedOnly: true
+  envelope: data
+  terraform: []
+  sample:
+    certMountPath: example-cert-mount-path
+  readiness: live
 - kind: CertAuthBackendCrl
   group: cert.vault.hfl.dev
   version: v1alpha1
@@ -802,6 +822,37 @@ kinds:
     name: example-name
     application_object_id: example-application-object-id
   readiness: fake
+- kind: CertAuthBackendRole
+  group: cert.vault.hfl.dev
+  version: v1alpha1
+  plural: certauthbackendroles
+  shape: upsert
+  read:
+    method: GET
+    path: /auth/{cert_mount_path}/certs/{name}
+  update:
+    method: POST
+    path: /auth/{cert_mount_path}/certs/{name}
+  delete:
+    method: DELETE
+    path: /auth/{cert_mount_path}/certs/{name}
+  params:
+  - name: cert_mount_path
+    field: certMountPath
+  - name: name
+    field: name
+  compare:
+    token_policies: unordered
+    policies: unordered
+  compareReturnedOnly: true
+  envelope: data
+  terraform:
+  - vault_cert_auth_backend_role
+  sample:
+    certMountPath: example-cert-mount-path
+    name: example-name
+    certificate: example-certificate
+  readiness: live
 - kind: CfAuthBackendConfig
   group: cf.vault.hfl.dev
   version: v1alpha1
@@ -1004,36 +1055,6 @@ kinds:
     name: example-name
     credential_type: example-credential-type
   readiness: live
-- kind: DatabaseSecretBackendStaticRole
-  group: database.vault.hfl.dev
-  version: v1alpha1
-  plural: databasesecretbackendstaticroles
-  shape: upsert
-  read:
-    method: GET
-    path: /{database_mount_path}/static-roles/{name}
-  update:
-    method: POST
-    path: /{database_mount_path}/static-roles/{name}
-  delete:
-    method: DELETE
-    path: /{database_mount_path}/static-roles/{name}
-  params:
-  - name: database_mount_path
-    field: databaseMountPath
-  - name: name
-    field: name
-  writeOnly:
-  - skip_import_rotation
-  compareReturnedOnly: true
-  envelope: data
-  terraform:
-  - vault_database_secret_backend_static_role
-  sample:
-    databaseMountPath: example-database-mount-path
-    name: example-name
-    credential_type: example-credential-type
-  readiness: fake
 - kind: EgpPolicy
   group: egp.vault.hfl.dev
   version: v1alpha1
@@ -1862,6 +1883,82 @@ kinds:
     name: example-name
     bound_claims_type: example-bound-claims-type
   readiness: live
+- kind: KerberosAuthBackendConfig
+  group: kerberos.vault.hfl.dev
+  version: v1alpha1
+  plural: kerberosauthbackendconfigs
+  shape: settings
+  read:
+    method: GET
+    path: /auth/{kerberos_mount_path}/config
+  update:
+    method: POST
+    path: /auth/{kerberos_mount_path}/config
+  params:
+  - name: kerberos_mount_path
+    field: kerberosMountPath
+  compareReturnedOnly: true
+  envelope: data
+  terraform:
+  - vault_kerberos_auth_backend_config
+  sample:
+    kerberosMountPath: example-kerberos-mount-path
+    keytab: example-keytab
+  readiness: live
+- kind: KerberosAuthBackendGroup
+  group: kerberos.vault.hfl.dev
+  version: v1alpha1
+  plural: kerberosauthbackendgroups
+  shape: upsert
+  read:
+    method: GET
+    path: /auth/{kerberos_mount_path}/groups/{name}
+  update:
+    method: POST
+    path: /auth/{kerberos_mount_path}/groups/{name}
+  delete:
+    method: DELETE
+    path: /auth/{kerberos_mount_path}/groups/{name}
+  params:
+  - name: kerberos_mount_path
+    field: kerberosMountPath
+  - name: name
+    field: name
+  compare:
+    token_policies: unordered
+    policies: unordered
+  compareReturnedOnly: true
+  envelope: data
+  terraform:
+  - vault_kerberos_auth_backend_group
+  sample:
+    kerberosMountPath: example-kerberos-mount-path
+    name: example-name
+  readiness: live
+- kind: KerberosAuthBackendLdapConfig
+  group: kerberos.vault.hfl.dev
+  version: v1alpha1
+  plural: kerberosauthbackendldapconfigs
+  shape: settings
+  read:
+    method: GET
+    path: /auth/{kerberos_mount_path}/config/ldap
+  update:
+    method: POST
+    path: /auth/{kerberos_mount_path}/config/ldap
+  params:
+  - name: kerberos_mount_path
+    field: kerberosMountPath
+  compare:
+    token_policies: unordered
+  compareReturnedOnly: true
+  envelope: data
+  terraform:
+  - vault_kerberos_auth_backend_ldap_config
+  sample:
+    kerberosMountPath: example-kerberos-mount-path
+    binddn: example-binddn
+  readiness: live
 - kind: KeymgmtKmsProvider
   group: keymgmt.vault.hfl.dev
   version: v1alpha1
@@ -2186,6 +2283,60 @@ kinds:
     kvV2MountPath: example-kv-v2-mount-path
     delete_version_after: example-delete-version-after
   readiness: live
+- kind: LdapAuthBackend
+  group: ldap.vault.hfl.dev
+  version: v1alpha1
+  plural: ldapauthbackends
+  shape: settings
+  read:
+    method: GET
+    path: /auth/{ldap_mount_path}/config
+  update:
+    method: POST
+    path: /auth/{ldap_mount_path}/config
+  params:
+  - name: ldap_mount_path
+    field: ldapMountPath
+  compare:
+    token_policies: unordered
+  compareReturnedOnly: true
+  envelope: data
+  terraform:
+  - vault_ldap_auth_backend
+  sample:
+    ldapMountPath: example-ldap-mount-path
+    binddn: example-binddn
+  readiness: live
+- kind: LdapAuthBackendGroup
+  group: ldap.vault.hfl.dev
+  version: v1alpha1
+  plural: ldapauthbackendgroups
+  shape: upsert
+  read:
+    method: GET
+    path: /auth/{ldap_mount_path}/groups/{name}
+  update:
+    method: POST
+    path: /auth/{ldap_mount_path}/groups/{name}
+  delete:
+    method: DELETE
+    path: /auth/{ldap_mount_path}/groups/{name}
+  params:
+  - name: ldap_mount_path
+    field: ldapMountPath
+  - name: name
+    field: name
+  compare:
+    token_policies: unordered
+    policies: unordered
+  compareReturnedOnly: true
+  envelope: data
+  terraform:
+  - vault_ldap_auth_backend_group
+  sample:
+    ldapMountPath: example-ldap-mount-path
+    name: example-name
+  readiness: live
 - kind: LdapAuthBackendUser
   group: ldap.vault.hfl.dev
   version: v1alpha1
@@ -2216,6 +2367,35 @@ kinds:
   sample:
     ldapMountPath: example-ldap-mount-path
     name: example-name
+  readiness: live
+- kind: LdapSecretBackendDynamicRole
+  group: ldap.vault.hfl.dev
+  version: v1alpha1
+  plural: ldapsecretbackenddynamicroles
+  shape: upsert
+  read:
+    method: GET
+    path: /{ldap_mount_path}/role/{name}
+  update:
+    method: POST
+    path: /{ldap_mount_path}/role/{name}
+  delete:
+    method: DELETE
+    path: /{ldap_mount_path}/role/{name}
+  params:
+  - name: ldap_mount_path
+    field: ldapMountPath
+  - name: name
+    field: name
+  compareReturnedOnly: true
+  envelope: data
+  terraform:
+  - vault_ldap_secret_backend_dynamic_role
+  sample:
+    ldapMountPath: example-ldap-mount-path
+    name: example-name
+    creation_ldif: example-creation-ldif
+    deletion_ldif: example-deletion-ldif
   readiness: live
 - kind: ManagedKey
   group: managed.vault.hfl.dev
@@ -2402,6 +2582,7 @@ kinds:
   - vault_oci_auth_backend
   sample:
     ociMountPath: example-oci-mount-path
+    home_tenancy_id: ocid1.tenancy.oc1..example
   readiness: live
 - kind: OciAuthBackendRole
   group: oci.vault.hfl.dev
@@ -2432,6 +2613,60 @@ kinds:
     ociMountPath: example-oci-mount-path
     role: example-role
     token_explicit_max_ttl: example-token-explicit-max-ttl
+  readiness: live
+- kind: OktaAuthBackend
+  group: okta.vault.hfl.dev
+  version: v1alpha1
+  plural: oktaauthbackends
+  shape: settings
+  read:
+    method: GET
+    path: /auth/{okta_mount_path}/config
+  update:
+    method: POST
+    path: /auth/{okta_mount_path}/config
+  params:
+  - name: okta_mount_path
+    field: oktaMountPath
+  compare:
+    token_policies: unordered
+  compareReturnedOnly: true
+  envelope: data
+  terraform:
+  - vault_okta_auth_backend
+  sample:
+    oktaMountPath: example-okta-mount-path
+    api_token: example-api-token
+  readiness: live
+- kind: OktaAuthBackendGroup
+  group: okta.vault.hfl.dev
+  version: v1alpha1
+  plural: oktaauthbackendgroups
+  shape: upsert
+  read:
+    method: GET
+    path: /auth/{okta_mount_path}/groups/{name}
+  update:
+    method: POST
+    path: /auth/{okta_mount_path}/groups/{name}
+  delete:
+    method: DELETE
+    path: /auth/{okta_mount_path}/groups/{name}
+  params:
+  - name: okta_mount_path
+    field: oktaMountPath
+  - name: name
+    field: name
+  compare:
+    token_policies: unordered
+    policies: unordered
+  compareReturnedOnly: true
+  envelope: data
+  terraform:
+  - vault_okta_auth_backend_group
+  sample:
+    oktaMountPath: example-okta-mount-path
+    name: example-name
   readiness: live
 - kind: OktaAuthBackendUser
   group: okta.vault.hfl.dev
@@ -3470,6 +3705,32 @@ kinds:
   sample:
     name: example-name
     block_interval: example-block-interval
+  readiness: live
+- kind: RadiusAuthBackend
+  group: radius.vault.hfl.dev
+  version: v1alpha1
+  plural: radiusauthbackends
+  shape: settings
+  read:
+    method: GET
+    path: /auth/{radius_mount_path}/config
+  update:
+    method: POST
+    path: /auth/{radius_mount_path}/config
+  params:
+  - name: radius_mount_path
+    field: radiusMountPath
+  writeOnly:
+  - unregistered_user_policies
+  compare:
+    token_policies: unordered
+  compareReturnedOnly: true
+  envelope: data
+  terraform:
+  - vault_radius_auth_backend
+  sample:
+    radiusMountPath: example-radius-mount-path
+    dial_timeout: example-dial-timeout
   readiness: live
 - kind: RadiusAuthBackendUser
   group: radius.vault.hfl.dev
@@ -4901,6 +5162,39 @@ kinds:
       allowed_roles:
       - app
   readiness: live
+- kind: DatabaseSecretBackendStaticRole
+  group: database.vault.hfl.dev
+  version: v1alpha1
+  plural: databasesecretbackendstaticroles
+  shape: upsert
+  read:
+    method: GET
+    path: /{database_mount_path}/static-roles/{name}
+  update:
+    method: POST
+    path: /{database_mount_path}/static-roles/{name}
+  delete:
+    method: DELETE
+    path: /{database_mount_path}/static-roles/{name}
+  params:
+  - name: database_mount_path
+    field: databaseMountPath
+  - name: name
+    field: name
+  envelope: data
+  compareReturnedOnly: true
+  protect: Deleting this role leaves the database user with a password that only Vault knew.
+  writeOnly:
+  - skip_import_rotation
+  terraform:
+  - vault_database_secret_backend_static_role
+  sample:
+    databaseMountPath: database
+    name: example
+    db_name: app
+    username: app
+    rotation_period: 24h
+  readiness: fake
 - kind: GcpAuthBackendRole
   group: gcp.vault.hfl.dev
   version: v1alpha1
@@ -5116,11 +5410,6 @@ kinds:
   - name: name
     field: name
   envelope: data
-  writeOnly:
-  - max_ttl
-  - num_uses
-  - period
-  - ttl
   compare:
     token_policies: unordered
     policies: unordered
@@ -5136,6 +5425,71 @@ kinds:
     audience: vault
     token_policies:
     - default
+  readiness: live
+- kind: LdapSecretBackend
+  group: ldap.vault.hfl.dev
+  version: v1alpha1
+  plural: ldapsecretbackends
+  shape: upsert
+  read:
+    method: GET
+    path: /{ldap_mount_path}/config
+  update:
+    method: POST
+    path: /{ldap_mount_path}/config
+  delete:
+    method: DELETE
+    path: /{ldap_mount_path}/config
+  params:
+  - name: ldap_mount_path
+    field: ldapMountPath
+  envelope: data
+  compareReturnedOnly: true
+  protect: Deleting this configuration deletes the directory password Vault binds with; one that Vault rotated is known nowhere else.
+  writeOnly:
+  - bindpass
+  - client_tls_cert
+  - client_tls_key
+  terraform:
+  - vault_ldap_secret_backend
+  sample:
+    ldapMountPath: ldap
+    url: ldaps://ldap.example.com
+    binddn: cn=vault,ou=services,dc=example,dc=com
+    userdn: ou=people,dc=example,dc=com
+  readiness: live
+- kind: LdapSecretBackendStaticRole
+  group: ldap.vault.hfl.dev
+  version: v1alpha1
+  plural: ldapsecretbackendstaticroles
+  shape: upsert
+  read:
+    method: GET
+    path: /{ldap_mount_path}/static-role/{name}
+  update:
+    method: POST
+    path: /{ldap_mount_path}/static-role/{name}
+  delete:
+    method: DELETE
+    path: /{ldap_mount_path}/static-role/{name}
+  params:
+  - name: ldap_mount_path
+    field: ldapMountPath
+  - name: name
+    field: name
+  envelope: data
+  compareReturnedOnly: true
+  protect: Deleting this role leaves the directory account with a password that only Vault knew.
+  writeOnly:
+  - skip_import_rotation
+  terraform:
+  - vault_ldap_secret_backend_static_role
+  sample:
+    ldapMountPath: ldap
+    name: example
+    username: app
+    dn: cn=app,ou=people,dc=example,dc=com
+    rotation_period: 24h
   readiness: live
 - kind: Mount
   group: mount.vault.hfl.dev

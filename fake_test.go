@@ -5,6 +5,7 @@ package extensions
 
 import (
 	"bytes"
+	"context"
 	"testing"
 )
 
@@ -13,7 +14,17 @@ import (
 // the runtime's fake answers a path from the first kind that has it. Vault has
 // one object there, whichever kind made it, so only the fake needs this: the
 // live run and its replay test the kinds together.
-var ownFake = map[string]bool{"Mount": true, "DatabaseSecretBackendConnection": true}
+//
+// The others keep a login method's settings at /auth/{mount}/config, where
+// most methods' settings cannot be deleted. Theirs can, but the fake does not
+// know a mount's type, and another method's settings answer once they are gone.
+var ownFake = map[string]bool{
+	"Mount":                           true,
+	"DatabaseSecretBackendConnection": true,
+	"AzureAuthBackendConfig":          true,
+	"CfAuthBackendConfig":             true,
+	"OciAuthBackend":                  true,
+}
 
 // fakeAPIs splits a list of kinds (types.yaml, live.yaml) in two, every kind
 // in exactly one: all but ownFake's, then those.
@@ -60,4 +71,28 @@ func withoutProtection(t *testing.T, types []byte, kind string) []byte {
 	from += at
 	to := bytes.IndexByte(types[from+1:], '\n')
 	return append(bytes.Clone(types[:from]), types[from+1+to:]...)
+}
+
+// sampledByNewNames moves a sample's old token fields (tokenNames) to the
+// names that replaced them, in the kinds whose hook does the same. Vault
+// answers a field under both names; the fake keeps only what it was sent.
+func sampledByNewNames(types []byte) []byte {
+	out := bytes.Split(types, []byte("\n- kind: "))
+	for i, kind := range out {
+		name, _, _ := bytes.Cut(kind, []byte("\n"))
+		body := map[string]any{"ttl": ""}
+		for _, h := range Hooks[string(name)] {
+			_ = h(context.Background(), nil, nil, nil, body)
+		}
+		at := bytes.Index(kind, []byte("\n  sample:\n"))
+		if _, renames := body["token_ttl"]; !renames || at < 0 {
+			continue
+		}
+		sample := bytes.Clone(kind[at:])
+		for old, now := range tokenNames {
+			sample = bytes.Replace(sample, []byte("\n    "+old+": "), []byte("\n    "+now+": "), 1)
+		}
+		out[i] = append(bytes.Clone(kind[:at]), sample...)
+	}
+	return bytes.Join(out, []byte("\n- kind: "))
 }

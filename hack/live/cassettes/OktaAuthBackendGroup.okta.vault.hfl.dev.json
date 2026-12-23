@@ -1,0 +1,123 @@
+{
+  "recorded": "2026-12-23T15:05:08Z",
+  "target": "Vault dev server 2.2.2",
+  "interactions": [
+    {
+      "method": "POST",
+      "path": "/sys/auth/{{name}}-okta",
+      "body": "{\"type\":\"okta\"}",
+      "status": 204,
+      "contentType": "application/json"
+    },
+    {
+      "method": "GET",
+      "path": "/auth/{{name}}-okta/groups/{{name}}",
+      "status": 404,
+      "contentType": "application/json",
+      "response": "{\"errors\":[]}\n"
+    },
+    {
+      "method": "POST",
+      "path": "/auth/{{name}}-okta/groups/{{name}}",
+      "body": "{\"policies\":[\"hfl-live-b\",\"hfl-live-a\"]}",
+      "status": 204,
+      "contentType": "application/json"
+    },
+    {
+      "method": "GET",
+      "path": "/auth/{{name}}-okta/groups/{{name}}",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"request_id\":\"27ab8db6-4231-48e4-a4cf-fc06cedcf9dc\",\"lease_id\":\"\",\"renewable\":false,\"lease_duration\":0,\"data\":{\"policies\":[\"hfl-live-a\",\"hfl-live-b\"]},\"wrap_info\":null,\"warnings\":null,\"auth\":null,\"mount_type\":\"okta\"}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/auth/{{name}}-okta/groups/{{name}}",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"request_id\":\"def5d856-0059-05df-fc50-650a90c43e8b\",\"lease_id\":\"\",\"renewable\":false,\"lease_duration\":0,\"data\":{\"policies\":[\"hfl-live-a\",\"hfl-live-b\"]},\"wrap_info\":null,\"warnings\":null,\"auth\":null,\"mount_type\":\"okta\"}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/auth/{{name}}-okta/groups/{{name}}",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"request_id\":\"8812bde6-7656-f28d-7ab9-552a02fae949\",\"lease_id\":\"\",\"renewable\":false,\"lease_duration\":0,\"data\":{\"policies\":[\"hfl-live-a\",\"hfl-live-b\"]},\"wrap_info\":null,\"warnings\":null,\"auth\":null,\"mount_type\":\"okta\"}\n"
+    },
+    {
+      "method": "POST",
+      "path": "/auth/{{name}}-okta/groups/{{name}}",
+      "body": "{\"policies\":[\"hfl-live-c\",\"hfl-live-a\"]}",
+      "status": 204,
+      "contentType": "application/json"
+    },
+    {
+      "method": "GET",
+      "path": "/auth/{{name}}-okta/groups/{{name}}",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"request_id\":\"e98ac148-324c-c924-8148-ef79038cdd44\",\"lease_id\":\"\",\"renewable\":false,\"lease_duration\":0,\"data\":{\"policies\":[\"hfl-live-a\",\"hfl-live-c\"]},\"wrap_info\":null,\"warnings\":null,\"auth\":null,\"mount_type\":\"okta\"}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/auth/{{name}}-okta/groups/{{name}}",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"request_id\":\"97f88a3d-9490-be61-05c8-1f12f24cca8c\",\"lease_id\":\"\",\"renewable\":false,\"lease_duration\":0,\"data\":{\"policies\":[\"hfl-live-a\",\"hfl-live-c\"]},\"wrap_info\":null,\"warnings\":null,\"auth\":null,\"mount_type\":\"okta\"}\n"
+    },
+    {
+      "method": "POST",
+      "path": "/auth/{{name}}-okta/groups/{{name}}",
+      "body": "{\"policies\":[\"hfl-live-drift\"]}",
+      "status": 204,
+      "contentType": "application/json"
+    },
+    {
+      "method": "GET",
+      "path": "/auth/{{name}}-okta/groups/{{name}}",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"request_id\":\"6a540089-5f70-25ae-9a5c-3a53663b622a\",\"lease_id\":\"\",\"renewable\":false,\"lease_duration\":0,\"data\":{\"policies\":[\"hfl-live-drift\"]},\"wrap_info\":null,\"warnings\":null,\"auth\":null,\"mount_type\":\"okta\"}\n"
+    },
+    {
+      "method": "POST",
+      "path": "/auth/{{name}}-okta/groups/{{name}}",
+      "body": "{\"policies\":[\"hfl-live-c\",\"hfl-live-a\"]}",
+      "status": 204,
+      "contentType": "application/json"
+    },
+    {
+      "method": "GET",
+      "path": "/auth/{{name}}-okta/groups/{{name}}",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"request_id\":\"82dae92a-38cc-9b1e-b178-8937e4d686b0\",\"lease_id\":\"\",\"renewable\":false,\"lease_duration\":0,\"data\":{\"policies\":[\"hfl-live-a\",\"hfl-live-c\"]},\"wrap_info\":null,\"warnings\":null,\"auth\":null,\"mount_type\":\"okta\"}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/auth/{{name}}-okta/groups/{{name}}",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"request_id\":\"278a09a6-2b2a-5fa0-856b-0ac67f02a446\",\"lease_id\":\"\",\"renewable\":false,\"lease_duration\":0,\"data\":{\"policies\":[\"hfl-live-a\",\"hfl-live-c\"]},\"wrap_info\":null,\"warnings\":null,\"auth\":null,\"mount_type\":\"okta\"}\n"
+    },
+    {
+      "method": "DELETE",
+      "path": "/auth/{{name}}-okta/groups/{{name}}",
+      "status": 204,
+      "contentType": "application/json"
+    },
+    {
+      "method": "GET",
+      "path": "/auth/{{name}}-okta/groups/{{name}}",
+      "status": 404,
+      "contentType": "application/json",
+      "response": "{\"errors\":[]}\n"
+    },
+    {
+      "method": "DELETE",
+      "path": "/sys/auth/{{name}}-okta",
+      "status": 204,
+      "contentType": "application/json"
+    }
+  ]
+}
