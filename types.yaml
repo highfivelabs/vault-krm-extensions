@@ -5,6 +5,186 @@ connection:
   version: v1alpha1
   kind: Connection
 kinds:
+- kind: ApproleAuthBackendRoleId
+  group: approle.vault.hfl.dev
+  version: v1alpha1
+  plural: approleauthbackendroleids
+  shape: settings
+  read:
+    method: GET
+    path: /auth/{approle_mount_path}/role/{role_name}/role-id
+  update:
+    method: POST
+    path: /auth/{approle_mount_path}/role/{role_name}/role-id
+  params:
+  - name: approle_mount_path
+    field: approleMountPath
+  - name: role_name
+    field: roleName
+  envelope: data
+  terraform: []
+  sample:
+    approleMountPath: example-approle-mount-path
+    roleName: example-role-name
+    role_id: example-role-id
+  secretOutputs:
+  - role_id
+  readiness: fake
+- kind: CertAuthBackendCrl
+  group: cert.vault.hfl.dev
+  version: v1alpha1
+  plural: certauthbackendcrls
+  shape: settings
+  read:
+    method: GET
+    path: /auth/{cert_mount_path}/crls/{name}
+  update:
+    method: POST
+    path: /auth/{cert_mount_path}/crls/{name}
+  params:
+  - name: cert_mount_path
+    field: certMountPath
+  - name: name
+    field: name
+  writeOnly:
+  - crl
+  compareReturnedOnly: true
+  envelope: data
+  terraform: []
+  sample:
+    certMountPath: example-cert-mount-path
+    name: example-name
+    crl: '-----BEGIN X509 CRL-----
+
+      MIHqMIGQAgEBMAoGCCqGSM49BAMCMBoxGDAWBgNVBAMTD2V4YW1wbGUgdGVzdCBD
+
+      QRcNMjYwMTAxMDAwMDAwWhcNMzYwMTAxMDAwMDAwWjAUMBICASoXDTI2MDEwMTAw
+
+      MDAwMFqgLzAtMB8GA1UdIwQYMBaAFNA7R91bbBTogxSM4Wl2Nhe4jzhDMAoGA1Ud
+
+      FAQDAgEBMAoGCCqGSM49BAMCA0kAMEYCIQD6lLFSEkDn3r9sRoPfqpN+vXUUPQ/u
+
+      SUvOogSJUqYTsQIhAOdGpG4RUoY3WuIpRBjDFDiZDkGuAMyNAeb6NfJAQoiM
+
+      -----END X509 CRL-----
+
+      '
+  readiness: fake
+- kind: SysClientCountRetention
+  group: sys.vault.hfl.dev
+  version: v1alpha1
+  plural: sysclientcountretentions
+  shape: settings
+  read:
+    method: GET
+    path: /sys/internal/counters/config
+  update:
+    method: POST
+    path: /sys/internal/counters/config
+  compareReturnedOnly: true
+  envelope: data
+  terraform: []
+  sample:
+    retention_months: 54
+  readiness: fake
+- kind: KvSecretV2Metadata
+  group: kv.vault.hfl.dev
+  version: v1alpha1
+  plural: kvsecretv2metadatas
+  shape: settings
+  read:
+    method: GET
+    path: /{kv_v2_mount_path}/metadata/{+path}
+  update:
+    method: POST
+    path: /{kv_v2_mount_path}/metadata/{+path}
+  params:
+  - name: kv_v2_mount_path
+    field: kvV2MountPath
+  - name: path
+    field: path
+  envelope: data
+  terraform: []
+  sample:
+    kvV2MountPath: example-kv-v2-mount-path
+    path: example-path
+    delete_version_after: 0s
+    max_versions: 7
+    custom_metadata:
+      purpose: example
+  serverFields:
+    created_time: '2000-01-01T00:00:00Z'
+    current_version: 1
+    oldest_version: 1
+    updated_time: '2000-01-01T00:00:00Z'
+    versions: {}
+  readiness: fake
+- kind: NomadSecretBackendLeaseConfig
+  group: nomad.vault.hfl.dev
+  version: v1alpha1
+  plural: nomadsecretbackendleaseconfigs
+  shape: upsert
+  read:
+    method: GET
+    path: /{nomad_mount_path}/config/lease
+  update:
+    method: POST
+    path: /{nomad_mount_path}/config/lease
+  delete:
+    method: DELETE
+    path: /{nomad_mount_path}/config/lease
+  params:
+  - name: nomad_mount_path
+    field: nomadMountPath
+  compareReturnedOnly: true
+  envelope: data
+  terraform: []
+  sample:
+    nomadMountPath: example-nomad-mount-path
+    ttl: 1800
+    max_ttl: 3600
+  readiness: fake
+- kind: PkiSecretBackendKeyConfig
+  group: pki.vault.hfl.dev
+  version: v1alpha1
+  plural: pkisecretbackendkeyconfigs
+  shape: settings
+  read:
+    method: GET
+    path: /{pki_mount_path}/config/keys
+  update:
+    method: POST
+    path: /{pki_mount_path}/config/keys
+  params:
+  - name: pki_mount_path
+    field: pkiMountPath
+  envelope: data
+  terraform: []
+  sample:
+    pkiMountPath: example-pki-mount-path
+    default: 4bcf2466-17e7-4cd9-9d48-6a068fa1f380
+  readiness: fake
+- kind: TransitSecretBackendKeyConfig
+  group: transit.vault.hfl.dev
+  version: v1alpha1
+  plural: transitsecretbackendkeyconfigs
+  shape: settings
+  read:
+    method: GET
+    path: /{transit_mount_path}/config/keys
+  update:
+    method: POST
+    path: /{transit_mount_path}/config/keys
+  params:
+  - name: transit_mount_path
+    field: transitMountPath
+  compareReturnedOnly: true
+  envelope: data
+  terraform: []
+  sample:
+    transitMountPath: example-transit-mount-path
+    disable_upsert: true
+  readiness: fake
 - kind: LdapSecretBackendLibrarySet
   group: ldap.vault.hfl.dev
   version: v1alpha1

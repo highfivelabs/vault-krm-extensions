@@ -6,20 +6,21 @@ Kubernetes kinds for the Vault configuration that Terraform's
 By the numbers: `hashicorp/vault` is the #13 Terraform provider by downloads
 (1,004,945,885); version 5.13.0 has 217 resources. Operators
 cover 82. This repository adds **117 kinds** standing in for
-**122 more** of the 135 left. Each gap kind is listed below with its Terraform
-equivalent; the rest, and why, are under "Not covered".
+**122 more** of the 135 left. Seven additional kinds manage settings directly
+from the Vault API. Each gap kind is listed below, with its Terraform
+equivalent when one exists.
 
 **Limits.** Actions Terraform models as resources (issuing or signing a certificate, logging in, rotating a key) are not desired state and are left out. A kind writes under a mount; create the mount first (vault-config-operator's SecretEngineMount or AuthEngineMount). Where a Terraform "backend" resource also enables the mount (`vault_kmip_secret_backend`, `vault_saml_auth_backend`, `vault_os_secret_backend`, `vault_alicloud_secret_backend`, `vault_gcpkms_secret_backend`, `vault_kv_secret_backend_v2`), its kind is the engine's or method's configuration only. Many kinds are for Vault Enterprise (Sentinel policies, control groups, managed keys, the legacy sys/mfa methods, Transform, KMIP, Key Management, secrets sync, SAML, SPIFFE, TPM, SCEP, EST/CMPv2, OS, PKI External CA, Agent Registry): they are fake-tested only, since the live tests run the open-source server.
 
-**Readiness: 46 of 117 kinds also proven against the real API** (Vault 2.2.2,
+**Readiness: 46 of 124 kinds also proven against the real API** (Vault 2.2.2,
 open source, dev mode); the others are `fake`. Every kind passes create, update, drift repair and
 delete against a fake built from the same descriptors (`TestEveryKindOnFake`).
 The kinds in `hack/live/live.yaml` run the same steps against a real Vault
 (`TestEveryKindLive`, built only with `-tags live`); `hack/live/records.json`
 holds each one's last result, and `zz_generated.report.md` marks those that
 passed `live`. The sandbox also runs OpenLDAP
-and a second Vault on Raft storage for the kinds that need them. The other 71 are skipped in
-`live.yaml`, each with its reason: nearly all are Vault Enterprise; the rest need a real
+and a second Vault on Raft storage for the kinds that need them. The skips in
+`live.yaml` give the reason for each unavailable case. Nearly all are Vault Enterprise; the rest need a real
 cloud account (GcpSecretImpersonatedAccount, GcpkmsSecretBackendKey and the AWS and Azure
 static roles), a wrapped key no live step can compute, or a runtime fix (DatabaseSecretsMount). IdentityMfaPingid skips the drift step: a read returns
 nothing its spec sets.
@@ -35,12 +36,19 @@ task live:sandbox:vault:down    # delete it
 The kinds are generated, not hand-written. `hack/gen/vendor.yaml` pins
 Vault's OpenAPI spec; [krm-rest-runtime](https://github.com/highfivelabs/krm-rest-runtime)'s
 generator finds every resource the API exposes in a create/read/update/delete
-shape, keeps those that stand in for a Terraform resource in the gap list
-(`hack/gen/terraform-gaps.json`), and writes:
+shape. It selects matches to the Terraform gap list
+(`hack/gen/terraform-gaps.json`) and explicit `overrides.apiKinds` paths. Run
+`RUNTIME=../krm-rest-runtime hack/gen/generate.sh` with the runtime checkout
+at the `sibling-ref` in `.github/workflows/hfl-ci.yml` to regenerate:
 
 - `types.yaml`: per kind, its API calls, path parameters and Terraform equivalents
 - `config/crds/`: one CRD per kind, its spec the API's request body
 - `zz_generated.report.md`: the full list
+- `docs/coverage/`: API coverage and the ranked work list
+
+The generation script applies local patches to the pinned generator
+in a temporary copy. It selects API-only resources and preserves engine
+names when matching Vault paths in the coverage report.
 
 One generic manager (`cmd/manager`) runs every kind on krm-rest-runtime's
 reconciler: it creates the resource, reads it back every 10 minutes and
@@ -77,6 +85,29 @@ and pass `--groups` to the manager.
 
 ## Kinds
 
+`ApproleAuthBackendRoleId` configures the identifier of an existing AppRole.
+Supply the desired value through `spec.secretRefs.role_id`. Changing an ID
+requires clients to use the new value. The runtime keeps the observed ID
+out of Kubernetes status.
+
+`SysClientCountRetention` sets the client activity retention period in
+months using a Vault Connection in the root namespace. Deleting either
+Kubernetes settings object leaves the last setting in Vault.
+
+`CertAuthBackendCrl` uploads an inline PEM revocation list to an existing
+TLS certificate auth mount. Vault returns the revoked serials, so the
+controller writes the PEM when the spec changes or the list is missing.
+Deleting the Kubernetes object leaves the list in effect in Vault.
+
+`KvSecretV2Metadata` writes metadata for one KV v2 path and leaves that
+metadata and its secret versions in Vault when the Kubernetes object is
+deleted. Write `delete_version_after` as Vault reads it back (`24h0m0s`, not
+`24h`). Lowering `max_versions` can remove older versions on later writes
+to the secret. Vault includes custom metadata in its secret read responses.
+
+`NomadSecretBackendLeaseConfig` sets both lease durations in seconds on a
+Nomad mount. Deleting the object removes the mount's lease override.
+
 | Kind | Terraform equivalent | Shape | Read |
 | --- | --- | --- | --- |
 | `activation.vault.hfl.dev/v1alpha1` `ActivationFlag` | `vault_activation_flags` | settings | `GET /sys/activation-flags` (finds `feature`) |
@@ -84,6 +115,7 @@ and pass `--groups` to the manager.
 | `alicloud.vault.hfl.dev/v1alpha1` `AlicloudSecretBackend` | `vault_alicloud_secret_backend` | upsert | `GET /{alicloud_mount_path}/config` |
 | `alicloud.vault.hfl.dev/v1alpha1` `AlicloudSecretBackendRole` | `vault_alicloud_secret_backend_role` | upsert | `GET /{alicloud_mount_path}/role/{name}` |
 | `approle.vault.hfl.dev/v1alpha1` `ApproleAuthBackendRoleCustomSecretId` | `vault_approle_auth_backend_role_secret_id` | crud | `POST /auth/{approle_mount_path}/role/{role_name}/secret-id-accessor/lookup` |
+| `approle.vault.hfl.dev/v1alpha1` `ApproleAuthBackendRoleId` | | settings | `GET /auth/{approle_mount_path}/role/{role_name}/role-id` |
 | `approle.vault.hfl.dev/v1alpha1` `ApproleAuthBackendRoleSecretId` | `vault_approle_auth_backend_role_secret_id` | crud | `POST /auth/{approle_mount_path}/role/{role_name}/secret-id-accessor/lookup` |
 | `aws.vault.hfl.dev/v1alpha1` `AwsAuthBackendCert` | `vault_aws_auth_backend_cert` | upsert | `GET /auth/{aws_mount_path}/config/certificate/{cert_name}` |
 | `aws.vault.hfl.dev/v1alpha1` `AwsAuthBackendIdentityWhitelist` | `vault_aws_auth_backend_identity_whitelist` | upsert | `GET /auth/{aws_mount_path}/config/tidy/identity-whitelist` |
@@ -91,6 +123,7 @@ and pass `--groups` to the manager.
 | `aws.vault.hfl.dev/v1alpha1` `AwsAuthBackendStsRole` | `vault_aws_auth_backend_sts_role` | upsert | `GET /auth/{aws_mount_path}/config/sts/{account_id}` |
 | `aws.vault.hfl.dev/v1alpha1` `AwsSecretBackendStaticRole` | `vault_aws_secret_backend_static_role` | upsert | `GET /{aws_mount_path}/static-roles/{name}` |
 | `azure.vault.hfl.dev/v1alpha1` `AzureSecretBackendStaticRole` | `vault_azure_secret_backend_static_role` | upsert | `GET /{azure_mount_path}/static-roles/{name}` |
+| `cert.vault.hfl.dev/v1alpha1` `CertAuthBackendCrl` | | settings | `GET /auth/{cert_mount_path}/crls/{name}` |
 | `config.vault.hfl.dev/v1alpha1` `ConfigControlGroup` | `vault_config_control_group` | upsert | `GET /sys/config/control-group` |
 | `config.vault.hfl.dev/v1alpha1` `ConfigGroupPolicyApplication` | `vault_config_group_policy_application` | settings | `GET /sys/config/group-policy-application` |
 | `config.vault.hfl.dev/v1alpha1` `ConfigUiCustomMessage` | `vault_config_ui_custom_messages` | crud | `GET /sys/config/ui/custom-messages/{id}` |
@@ -122,6 +155,7 @@ and pass `--groups` to the manager.
 | `kmip.vault.hfl.dev/v1alpha1` `KmipSecretRole` | `vault_kmip_secret_role` | upsert | `GET /{kmip_mount_path}/scope/{scope}/role/{role}` |
 | `kmip.vault.hfl.dev/v1alpha1` `KmipSecretScope` | `vault_kmip_secret_scope` | upsert | `GET /{kmip_mount_path}/scope` |
 | `kv.vault.hfl.dev/v1alpha1` `KvSecret` | `vault_generic_secret`, `vault_kv_secret` | upsert | `GET /{kv_v1_mount_path}/{path}` |
+| `kv.vault.hfl.dev/v1alpha1` `KvSecretV2Metadata` | | settings | `GET /{kv_v2_mount_path}/metadata/{path}` |
 | `kv.vault.hfl.dev/v1alpha1` `KvSecretBackendV2` | `vault_kv_secret_backend_v2` | settings | `GET /{kv_v2_mount_path}/config` |
 | `ldap.vault.hfl.dev/v1alpha1` `LdapAuthBackendUser` | `vault_ldap_auth_backend_user` | upsert | `GET /auth/{ldap_mount_path}/users/{name}` |
 | `ldap.vault.hfl.dev/v1alpha1` `LdapSecretBackendLibrarySet` | `vault_ad_secret_backend_library`, `vault_ldap_secret_backend_library_set` | upsert | `GET /{ldap_mount_path}/library/{name}` |
@@ -130,6 +164,7 @@ and pass `--groups` to the manager.
 | `mfa.vault.hfl.dev/v1alpha1` `MfaOkta` | `vault_mfa_okta` | upsert | `GET /sys/mfa/method/okta/{name}` |
 | `mfa.vault.hfl.dev/v1alpha1` `MfaPingid` | `vault_mfa_pingid` | upsert | `GET /sys/mfa/method/pingid/{name}` |
 | `mfa.vault.hfl.dev/v1alpha1` `MfaTotp` | `vault_mfa_totp` | upsert | `GET /sys/mfa/method/totp/{name}` |
+| `nomad.vault.hfl.dev/v1alpha1` `NomadSecretBackendLeaseConfig` | | upsert | `GET /{nomad_mount_path}/config/lease` |
 | `oauth.vault.hfl.dev/v1alpha1` `OauthResourceServerConfigProfile` | `vault_oauth_resource_server_config_profile` | upsert | `GET /sys/config/oauth-resource-server/{name}` |
 | `okta.vault.hfl.dev/v1alpha1` `OktaAuthBackendUser` | `vault_okta_auth_backend_user` | upsert | `GET /auth/{okta_mount_path}/users/{name}` |
 | `os.vault.hfl.dev/v1alpha1` `OsSecretBackend` | `vault_os_secret_backend` | settings | `GET /{os_mount_path}/config` |
@@ -156,6 +191,7 @@ and pass `--groups` to the manager.
 | `pki.vault.hfl.dev/v1alpha1` `PkiSecretBackendIntermediateCertRequest` | `vault_pki_secret_backend_intermediate_cert_request` | crud | `GET /{pki_mount_path}/key/{key_ref}` |
 | `pki.vault.hfl.dev/v1alpha1` `PkiSecretBackendIntermediateSetSigned` | `vault_pki_secret_backend_intermediate_set_signed` | crud | `GET /{pki_mount_path}/issuer/{issuer_ref}` |
 | `pki.vault.hfl.dev/v1alpha1` `PkiSecretBackendIssuer` | `vault_pki_secret_backend_issuer` | upsert | `GET /{pki_mount_path}/issuer/{issuer_ref}` |
+| `pki.vault.hfl.dev/v1alpha1` `PkiSecretBackendKeyConfig` | | settings | `GET /{pki_mount_path}/config/keys` |
 | `pki.vault.hfl.dev/v1alpha1` `PkiSecretBackendKey` | `vault_pki_secret_backend_key` | upsert | `GET /{pki_mount_path}/key/{key_ref}` |
 | `pki.vault.hfl.dev/v1alpha1` `PkiSecretBackendRootCert` | `vault_pki_secret_backend_root_cert` | crud | `GET /{pki_mount_path}/issuer/{issuer_ref}` |
 | `pki.vault.hfl.dev/v1alpha1` `PkiSecretBackendWrappedKeyImport` | `vault_pki_secret_backend_wrapped_key_import` | crud | `GET /{pki_mount_path}/key/{id}` |
@@ -182,6 +218,7 @@ and pass `--groups` to the manager.
 | `spiffe.vault.hfl.dev/v1alpha1` `SpiffeAuthBackendRole` | `vault_spiffe_auth_backend_role` | upsert | `GET /auth/{spiffe_mount_path}/role/{name}` |
 | `spiffe.vault.hfl.dev/v1alpha1` `SpiffeSecretBackendConfig` | `vault_spiffe_secret_backend_config` | settings | `GET /{spiffe_mount_path}/config` |
 | `spiffe.vault.hfl.dev/v1alpha1` `SpiffeSecretBackendRole` | `vault_spiffe_secret_backend_role` | upsert | `GET /{spiffe_mount_path}/role/{name}` |
+| `sys.vault.hfl.dev/v1alpha1` `SysClientCountRetention` | | settings | `GET /sys/internal/counters/config` |
 | `sys.vault.hfl.dev/v1alpha1` `SysConfigCors` | `vault_sys_config_cors` | upsert | `GET /sys/config/cors` |
 | `token.vault.hfl.dev/v1alpha1` `Token` | `vault_token` | crud | `POST /auth/token/lookup-accessor` |
 | `token.vault.hfl.dev/v1alpha1` `TokenAuthBackendRole` | `vault_token_auth_backend_role` | upsert | `GET /auth/token/roles/{role_name}` |
@@ -195,6 +232,7 @@ and pass `--groups` to the manager.
 | `transform.vault.hfl.dev/v1alpha1` `TransformTransformationTokenization` | `vault_transform_transformation_tokenization` | upsert | `GET /{transform_mount_path}/transformations/tokenization/{name}` |
 | `transform.vault.hfl.dev/v1alpha1` `TransformTransformationTokenizationStore` | `vault_transform_transformation_tokenization_store` | upsert | `GET /{transform_mount_path}/stores/{name}` |
 | `transit.vault.hfl.dev/v1alpha1` `TransitSecretBackendCacheConfig` | `vault_transit_secret_backend_cache_config` | settings | `GET /{transit_mount_path}/cache-config` |
+| `transit.vault.hfl.dev/v1alpha1` `TransitSecretBackendKeyConfig` | | settings | `GET /{transit_mount_path}/config/keys` |
 | `userpass.vault.hfl.dev/v1alpha1` `UserpassAuthBackendUser` | `vault_userpass_auth_backend_user` | upsert | `GET /auth/{userpass_mount_path}/users/{username}` |
 
 ## Not covered

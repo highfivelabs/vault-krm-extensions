@@ -1,0 +1,14 @@
+scope,resource,tier,category,rationale
+terraform,vault_transform_transformation_fpe,1,terraform-parity,Use the typed write API and verify ownership on the shared read and delete paths.
+terraform,vault_transform_transformation_masking,1,terraform-parity,Use the typed write API and verify ownership on the shared read and delete paths.
+terraform,vault_transit_secret_backend_imported_key,1,terraform-parity,Verify adopt and update semantics for externally generated key material.
+terraform,vault_transform_transformation_fpe_imported_key,1,terraform-parity,Verify adoption and protection against deleting a different transformation.
+terraform,vault_transform_transformation_tokenization_imported_key,1,terraform-parity,Verify version import and protect the existing transformation on adoption.
+api,/{transit_mount_path}/config/keys,2,mount-settings,Allow operators to require explicit key provisioning across a Transit mount.
+api,/{pki_mount_path}/config/keys,2,mount-settings,Keep the default key reference consistent across reconciliations.
+api,/{kv_v2_mount_path}/metadata/{path},2,mount-settings,Support per-key KV v2 metadata without deleting secret versions.
+api,/auth/{cert_mount_path}/crls/{name},2,certificate-auth,Manage inline PEM without removing revocations when the Kubernetes object is deleted.
+api,/{rabbitmq_mount_path}/config/lease,3,operator-covered,RabbitMQSecretEngineConfig already exposes and reconciles lease TTLs.
+api,/{nomad_mount_path}/config/lease,3,mount-settings,Manage the TTL and maximum TTL returned as seconds by the Nomad engine.
+api,/auth/{approle_mount_path}/role/{role_name}/role-id,2,auth-settings,Preserve stable identifiers when the parent AppRole is managed independently.
+api,/sys/internal/counters/config,3,cluster-settings,Manage the retention window for client activity with a root namespace connection.

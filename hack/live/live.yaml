@@ -98,11 +98,70 @@ kinds:
   drift: hfl-live-drift
   driftFull: true                  # a write replaces the whole secret
 
+- kind: KvSecretV2Metadata
+  before:
+  - {method: POST, path: "/sys/mounts/{{run}}-kv2", body: {type: kv, options: {version: "2"}}}
+  after:
+  - {method: DELETE, path: "/sys/mounts/{{run}}-kv2", ok: [404]}
+  replaceSample: true
+  spec:
+    kvV2MountPath: "{{run}}-kv2"
+    path: "app/{{name}}"
+    custom_metadata: {purpose: example}
+    max_versions: 7
+    delete_version_after: 0s
+  change: {max_versions: 10}
+  drift: 12
+
+- kind: NomadSecretBackendLeaseConfig
+  before:
+  - {method: POST, path: "/sys/mounts/{{run}}-nomad", body: {type: nomad}}
+  after:
+  - {method: DELETE, path: "/sys/mounts/{{run}}-nomad", ok: [404]}
+  replaceSample: true
+  spec: {nomadMountPath: "{{run}}-nomad", ttl: 1800, max_ttl: 3600}
+  change: {max_ttl: 5400}
+  drift: 7200
+  driftFull: true
+
+- kind: ApproleAuthBackendRoleId
+  before:
+  - {method: POST, path: "/sys/auth/{{run}}-approle", body: {type: approle}}
+  - {method: POST, path: "/auth/{{run}}-approle/role/{{name}}", body: {bind_secret_id: true, token_policies: [default]}}
+  after:
+  - {method: DELETE, path: "/sys/auth/{{run}}-approle", ok: [404]}
+  replaceSample: true
+  spec: {approleMountPath: "{{run}}-approle", roleName: "{{name}}", role_id: "{{name}}-initial"}
+  change: {role_id: "{{name}}-updated"}
+  drift: "{{name}}-drift"
+
+- kind: SysClientCountRetention
+  replaceSample: true
+  spec: {retention_months: 54}
+  change: {retention_months: 57}
+  drift: 59
+
+- kind: CertAuthBackendCrl
+  before:
+  - {method: POST, path: "/sys/auth/{{run}}-cert", body: {type: cert}}
+  after:
+  - {method: DELETE, path: "/sys/auth/{{run}}-cert", ok: [404]}
+  spec: {certMountPath: "{{run}}-cert", name: "{{name}}"}
+  # Vault returns revoked serials. The submitted PEM is write-only.
+  noUpdate: The static test CRL supplies a single enrollment fixture.
+  noDrift: Vault does not return the submitted PEM for comparison.
+
 - kind: TransitSecretBackendCacheConfig
   replaceSample: true
   spec: {transitMountPath: "{{run}}-transit", size: 500}
   change: {size: 600}
   drift: 700
+
+- kind: TransitSecretBackendKeyConfig
+  replaceSample: true
+  spec: {transitMountPath: "{{run}}-transit", disable_upsert: true}
+  change: {disable_upsert: false}
+  drift: true
 
 - kind: PkiSecretBackendConfigCluster
   replaceSample: true

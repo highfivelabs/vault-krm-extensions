@@ -4,6 +4,7 @@
 package extensions
 
 import (
+	"encoding/json"
 	"net/http"
 	"strings"
 
@@ -23,6 +24,7 @@ var Vendor = &rest.Vendor{
 			r.Header.Set("X-Vault-Namespace", ns)
 		}
 	},
+	NotFoundReq: isMissingCertCRL,
 	// A read of a PKI issuer or key that does not exist (deleted, or never
 	// made) is an HTTP 500 naming the reference, not a 404. A Google Cloud
 	// KMS engine's read or delete of a key it does not hold is an HTTP 400
@@ -41,4 +43,22 @@ var Vendor = &rest.Vendor{
 		}
 		return false
 	},
+}
+
+// A named cert auth CRL returns 400 when it is absent. Match Vault's
+// specific message on the read path so other request errors still surface.
+func isMissingCertCRL(method, path string, status int, body []byte) bool {
+	if method != http.MethodGet || status != http.StatusBadRequest {
+		return false
+	}
+	parts := strings.Split(strings.TrimPrefix(path, "/"), "/")
+	if len(parts) < 4 || parts[0] != "auth" || parts[len(parts)-2] != "crls" {
+		return false
+	}
+	name := parts[len(parts)-1]
+	var failure struct {
+		Errors []string `json:"errors"`
+	}
+	return name != "" && json.Unmarshal(body, &failure) == nil &&
+		len(failure.Errors) == 1 && failure.Errors[0] == "no such CRL "+strings.ToLower(name)
 }

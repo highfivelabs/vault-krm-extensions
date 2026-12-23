@@ -7,6 +7,7 @@ resources:
 - alicloud.vault.hfl.dev_alicloudsecretbackendroles.yaml
 - alicloud.vault.hfl.dev_alicloudsecretbackends.yaml
 - approle.vault.hfl.dev_approleauthbackendrolecustomsecretids.yaml
+- approle.vault.hfl.dev_approleauthbackendroleids.yaml
 - approle.vault.hfl.dev_approleauthbackendrolesecretids.yaml
 - aws.vault.hfl.dev_awsauthbackendcerts.yaml
 - aws.vault.hfl.dev_awsauthbackendidentitywhitelists.yaml
@@ -14,6 +15,7 @@ resources:
 - aws.vault.hfl.dev_awsauthbackendstsroles.yaml
 - aws.vault.hfl.dev_awssecretbackendstaticroles.yaml
 - azure.vault.hfl.dev_azuresecretbackendstaticroles.yaml
+- cert.vault.hfl.dev_certauthbackendcrls.yaml
 - config.vault.hfl.dev_configcontrolgroups.yaml
 - config.vault.hfl.dev_configgrouppolicyapplications.yaml
 - config.vault.hfl.dev_configuicustommessages.yaml
@@ -47,6 +49,7 @@ resources:
 - kmip.vault.hfl.dev_kmipsecretscopes.yaml
 - kv.vault.hfl.dev_kvsecretbackendv2s.yaml
 - kv.vault.hfl.dev_kvsecrets.yaml
+- kv.vault.hfl.dev_kvsecretv2metadatas.yaml
 - ldap.vault.hfl.dev_ldapauthbackendusers.yaml
 - ldap.vault.hfl.dev_ldapsecretbackendlibrarysets.yaml
 - managed.vault.hfl.dev_managedkeys.yaml
@@ -54,6 +57,7 @@ resources:
 - mfa.vault.hfl.dev_mfaoktas.yaml
 - mfa.vault.hfl.dev_mfapingids.yaml
 - mfa.vault.hfl.dev_mfatotps.yaml
+- nomad.vault.hfl.dev_nomadsecretbackendleaseconfigs.yaml
 - oauth.vault.hfl.dev_oauthresourceserverconfigprofiles.yaml
 - okta.vault.hfl.dev_oktaauthbackendusers.yaml
 - os.vault.hfl.dev_ossecretbackendaccounts.yaml
@@ -80,6 +84,7 @@ resources:
 - pki.vault.hfl.dev_pkisecretbackendintermediatecertrequests.yaml
 - pki.vault.hfl.dev_pkisecretbackendintermediatesetsigneds.yaml
 - pki.vault.hfl.dev_pkisecretbackendissuers.yaml
+- pki.vault.hfl.dev_pkisecretbackendkeyconfigs.yaml
 - pki.vault.hfl.dev_pkisecretbackendkeys.yaml
 - pki.vault.hfl.dev_pkisecretbackendrootcerts.yaml
 - pki.vault.hfl.dev_pkisecretbackendwrappedkeyimports.yaml
@@ -106,6 +111,7 @@ resources:
 - spiffe.vault.hfl.dev_spiffeauthbackendroles.yaml
 - spiffe.vault.hfl.dev_spiffesecretbackendconfigs.yaml
 - spiffe.vault.hfl.dev_spiffesecretbackendroles.yaml
+- sys.vault.hfl.dev_sysclientcountretentions.yaml
 - sys.vault.hfl.dev_sysconfigcorses.yaml
 - token.vault.hfl.dev_tokenauthbackendroles.yaml
 - token.vault.hfl.dev_tokens.yaml
@@ -119,4 +125,5 @@ resources:
 - transform.vault.hfl.dev_transformtransformationtokenizations.yaml
 - transform.vault.hfl.dev_transformtransformationtokenizationstores.yaml
 - transit.vault.hfl.dev_transitsecretbackendcacheconfigs.yaml
+- transit.vault.hfl.dev_transitsecretbackendkeyconfigs.yaml
 - userpass.vault.hfl.dev_userpassauthbackendusers.yaml

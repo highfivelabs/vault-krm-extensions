@@ -1,0 +1,119 @@
+{
+  "recorded": "2000-01-01T00:00:00Z",
+  "target": "krm-rest-runtime fake API (built from types.yaml; not the vendor's API)",
+  "vars": {
+    "mfa": "rehearsal-mfa"
+  },
+  "interactions": [
+    {
+      "method": "POST",
+      "path": "/sys/auth/{{run}}-approle",
+      "body": "{\"type\":\"approle\"}",
+      "status": 201,
+      "contentType": "application/json",
+      "response": "{\"_stub\":\"rehearsal stand-in: the fake API has no such resource\",\"id\":280000009,\"type\":\"approle\"}\n"
+    },
+    {
+      "method": "POST",
+      "path": "/auth/{{run}}-approle/role/{{name}}",
+      "body": "{\"bind_secret_id\":true,\"token_policies\":[\"default\"]}",
+      "status": 201,
+      "contentType": "application/json",
+      "response": "{\"_stub\":\"rehearsal stand-in: the fake API has no such resource\",\"bind_secret_id\":true,\"id\":280000010,\"token_policies\":[\"default\"]}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/auth/{{run}}-approle/role/{{name}}/role-id",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"data\":{}}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/auth/{{run}}-approle/role/{{name}}/role-id",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"data\":{}}\n"
+    },
+    {
+      "method": "POST",
+      "path": "/auth/{{run}}-approle/role/{{name}}/role-id",
+      "body": "{\"role_id\":\"{{redacted}}\"}",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"data\":{\"role_id\":\"{{redacted}}\"}}"
+    },
+    {
+      "method": "GET",
+      "path": "/auth/{{run}}-approle/role/{{name}}/role-id",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"data\":{\"role_id\":\"{{redacted}}\"}}"
+    },
+    {
+      "method": "GET",
+      "path": "/auth/{{run}}-approle/role/{{name}}/role-id",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"data\":{\"role_id\":\"{{redacted}}\"}}"
+    },
+    {
+      "method": "POST",
+      "path": "/auth/{{run}}-approle/role/{{name}}/role-id",
+      "body": "{\"role_id\":\"{{redacted}}\"}",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"data\":{\"role_id\":\"{{redacted}}\"}}"
+    },
+    {
+      "method": "GET",
+      "path": "/auth/{{run}}-approle/role/{{name}}/role-id",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"data\":{\"role_id\":\"{{redacted}}\"}}"
+    },
+    {
+      "method": "POST",
+      "path": "/auth/{{run}}-approle/role/{{name}}/role-id",
+      "body": "{\"role_id\":\"{{redacted}}\"}",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"data\":{\"role_id\":\"{{redacted}}\"}}"
+    },
+    {
+      "method": "GET",
+      "path": "/auth/{{run}}-approle/role/{{name}}/role-id",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"data\":{\"role_id\":\"{{redacted}}\"}}"
+    },
+    {
+      "method": "POST",
+      "path": "/auth/{{run}}-approle/role/{{name}}/role-id",
+      "body": "{\"role_id\":\"{{redacted}}\"}",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"data\":{\"role_id\":\"{{redacted}}\"}}"
+    },
+    {
+      "method": "GET",
+      "path": "/auth/{{run}}-approle/role/{{name}}/role-id",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"data\":{\"role_id\":\"{{redacted}}\"}}"
+    },
+    {
+      "method": "POST",
+      "path": "/auth/{{run}}-approle/role/{{name}}/role-id",
+      "body": "{}",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"data\":{\"role_id\":\"{{redacted}}\"}}"
+    },
+    {
+      "method": "DELETE",
+      "path": "/sys/auth/{{run}}-approle",
+      "status": 204
+    }
+  ]
+}

@@ -1,0 +1,42 @@
+{
+  "summary": "Enroll named PEM certificate revocation lists on Vault TLS certificate auth mounts from Kubernetes.",
+  "primer": {
+    "question": "How should an operator publish a certificate revocation list from Kubernetes?",
+    "use_cases": [
+      {
+        "name": "Rotate the inline CRL used by a Vault certificate auth mount",
+        "teams": ["Vault operators"],
+        "resources": ["hack/gen/vendor.yaml", "vendor.go", "config/rbac/rbac.yaml"],
+        "decided": ["Each object manages a named PEM list on an existing mount.", "The list stays in effect when its Kubernetes object is deleted."],
+        "open_rows": []
+      }
+    ]
+  },
+  "decisions": [
+    {
+      "title": "Write inline PEM and leave revocations in effect on removal",
+      "rationale": "Vault uses the submitted list to check certificates. Keeping the list after object deletion preserves existing revocations. The read returns revoked serials, so an update to the approved PEM is applied when the spec changes.",
+      "example": "An operator changes spec.crl to an updated signed CRL. Vault stores the new set of revoked serials. Removing the Kubernetes object later leaves the list in effect.",
+      "eli5": "Vault keeps checking the most recently submitted list of revoked certificates after the Kubernetes object is gone.",
+      "artifacts": [
+        {
+          "kind": "code",
+          "language": "yaml",
+          "code": "apiVersion: cert.vault.hfl.dev/v1alpha1\nkind: CertAuthBackendCrl\nmetadata:\n  name: client-revocations\nspec:\n  certMountPath: cert\n  name: client-revocations\n  secretRefs:\n    crl:\n      name: client-crl\n      key: revoked.pem"
+        }
+      ]
+    },
+    {
+      "title": "Recognize the missing-list response on its own read path",
+      "rationale": "Vault reports an absent CRL as a bad request. Scoped matching preserves errors from other API calls.",
+      "example": "A read for an absent list returns the Vault missing-list message and the controller creates it. A permission error stays visible.",
+      "eli5": "The controller creates the list when Vault says the named list is missing."
+    }
+  ],
+  "risks": [
+    "Secrets: the sample PEM contains a public test revocation list. The object uses the existing Connection for Vault credentials.",
+    "Permissions: the manager gains object, status and finalizer verbs for the new kind.",
+    "Drift: Vault reads return serials. The controller can recover missing lists and apply spec changes to existing lists."
+  ],
+  "questions": []
+}

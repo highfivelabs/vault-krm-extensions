@@ -58,6 +58,7 @@ rules:
   - pkisecretbackendconfigissuerses
   - pkisecretbackendcrlconfigs
   - pkisecretbackendissuers
+  - pkisecretbackendkeyconfigs
   - pkisecretbackendkeys
   - pluginruntimes
   - plugins
@@ -65,6 +66,7 @@ rules:
   - sysconfigcorses
   - tokenauthbackendroles
   - transitsecretbackendcacheconfigs
+  - transitsecretbackendkeyconfigs
   - userpassauthbackendusers
   verbs:
   - get
@@ -100,6 +102,7 @@ rules:
   - pkisecretbackendconfigissuerses/status
   - pkisecretbackendcrlconfigs/status
   - pkisecretbackendissuers/status
+  - pkisecretbackendkeyconfigs/status
   - pkisecretbackendkeys/status
   - pluginruntimes/status
   - plugins/status
@@ -107,6 +110,7 @@ rules:
   - sysconfigcorses/status
   - tokenauthbackendroles/status
   - transitsecretbackendcacheconfigs/status
+  - transitsecretbackendkeyconfigs/status
   - userpassauthbackendusers/status
   verbs:
   - get
@@ -140,6 +144,7 @@ rules:
   - pkisecretbackendconfigissuerses/finalizers
   - pkisecretbackendcrlconfigs/finalizers
   - pkisecretbackendissuers/finalizers
+  - pkisecretbackendkeyconfigs/finalizers
   - pkisecretbackendkeys/finalizers
   - pluginruntimes/finalizers
   - plugins/finalizers
@@ -147,9 +152,55 @@ rules:
   - sysconfigcorses/finalizers
   - tokenauthbackendroles/finalizers
   - transitsecretbackendcacheconfigs/finalizers
+  - transitsecretbackendkeyconfigs/finalizers
   - userpassauthbackendusers/finalizers
   verbs:
   - update
+- apiGroups: [kv.vault.hfl.dev]
+  resources: [kvsecretv2metadatas]
+  verbs: [get, list, watch, update, patch]
+- apiGroups: [kv.vault.hfl.dev]
+  resources: [kvsecretv2metadatas/status]
+  verbs: [get, update, patch]
+- apiGroups: [kv.vault.hfl.dev]
+  resources: [kvsecretv2metadatas/finalizers]
+  verbs: [update]
+- apiGroups: [nomad.vault.hfl.dev]
+  resources: [nomadsecretbackendleaseconfigs]
+  verbs: [get, list, watch, update, patch]
+- apiGroups: [nomad.vault.hfl.dev]
+  resources: [nomadsecretbackendleaseconfigs/status]
+  verbs: [get, update, patch]
+- apiGroups: [nomad.vault.hfl.dev]
+  resources: [nomadsecretbackendleaseconfigs/finalizers]
+  verbs: [update]
+- apiGroups: [cert.vault.hfl.dev]
+  resources: [certauthbackendcrls]
+  verbs: [get, list, watch, update, patch]
+- apiGroups: [cert.vault.hfl.dev]
+  resources: [certauthbackendcrls/status]
+  verbs: [get, update, patch]
+- apiGroups: [cert.vault.hfl.dev]
+  resources: [certauthbackendcrls/finalizers]
+  verbs: [update]
+- apiGroups: [approle.vault.hfl.dev]
+  resources: [approleauthbackendroleids]
+  verbs: [get, list, watch, update, patch]
+- apiGroups: [approle.vault.hfl.dev]
+  resources: [approleauthbackendroleids/status]
+  verbs: [get, update, patch]
+- apiGroups: [approle.vault.hfl.dev]
+  resources: [approleauthbackendroleids/finalizers]
+  verbs: [update]
+- apiGroups: [sys.vault.hfl.dev]
+  resources: [sysclientcountretentions]
+  verbs: [get, list, watch, update, patch]
+- apiGroups: [sys.vault.hfl.dev]
+  resources: [sysclientcountretentions/status]
+  verbs: [get, update, patch]
+- apiGroups: [sys.vault.hfl.dev]
+  resources: [sysclientcountretentions/finalizers]
+  verbs: [update]
 - apiGroups:
   - core.vault.hfl.dev
   resources:
