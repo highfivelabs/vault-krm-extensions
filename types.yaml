@@ -314,6 +314,9 @@ kinds:
     field: totpMountPath
   - name: name
     field: name
+  writeOnly:
+  - key
+  - url
   compareReturnedOnly: true
   envelope: data
   terraform: []
@@ -859,6 +862,8 @@ kinds:
     field: azureMountPath
   - name: name
     field: name
+  writeOnly:
+  - client_secret
   compareReturnedOnly: true
   envelope: data
   terraform:
@@ -916,6 +921,11 @@ kinds:
   params:
   - name: cf_mount_path
     field: cfMountPath
+  writeOnly:
+  - cf_api_mutual_tls_key
+  - cf_client_secret
+  - cf_password
+  - pcf_password
   compareReturnedOnly: true
   envelope: data
   terraform:
@@ -1087,6 +1097,9 @@ kinds:
   params:
   - name: consul_mount_path
     field: consulMountPath
+  writeOnly:
+  - client_key
+  - token
   compareReturnedOnly: true
   envelope: data
   terraform:
@@ -1193,6 +1206,8 @@ kinds:
   params:
   - name: gcp_mount_path
     field: gcpMountPath
+  writeOnly:
+  - credentials
   compare:
     iam_metadata: unordered
     gce_metadata: unordered
@@ -1202,7 +1217,7 @@ kinds:
   - vault_gcp_auth_backend
   sample:
     gcpMountPath: example-gcp-mount-path
-    credentials: example-credentials
+    gce_alias: example-gce-alias
   readiness: live
 - kind: GcpSecretBackend
   group: gcp.vault.hfl.dev
@@ -1218,13 +1233,15 @@ kinds:
   params:
   - name: gcp_mount_path
     field: gcpMountPath
+  writeOnly:
+  - credentials
   compareReturnedOnly: true
   envelope: data
   terraform:
   - vault_gcp_secret_backend
   sample:
     gcpMountPath: example-gcp-mount-path
-    credentials: example-credentials
+    max_ttl: example-max-ttl
   readiness: live
 - kind: GcpSecretImpersonatedAccount
   group: gcp.vault.hfl.dev
@@ -1556,6 +1573,8 @@ kinds:
   id:
     param: method_id
     from: id
+  writeOnly:
+  - secret_key
   compareReturnedOnly: true
   envelope: data
   terraform:
@@ -1608,12 +1627,14 @@ kinds:
   id:
     param: method_id
     from: id
+  writeOnly:
+  - api_token
   compareReturnedOnly: true
   envelope: data
   terraform:
   - vault_identity_mfa_okta
   sample:
-    api_token: example-api-token
+    base_url: example-base-url
   readiness: live
 - kind: IdentityMfaPingid
   group: identity.vault.hfl.dev
@@ -1942,6 +1963,8 @@ kinds:
   params:
   - name: jwt_mount_path
     field: jwtMountPath
+  writeOnly:
+  - oidc_client_secret
   compareReturnedOnly: true
   envelope: data
   terraform:
@@ -1995,13 +2018,15 @@ kinds:
   params:
   - name: kerberos_mount_path
     field: kerberosMountPath
+  writeOnly:
+  - keytab
   compareReturnedOnly: true
   envelope: data
   terraform:
   - vault_kerberos_auth_backend_config
   sample:
     kerberosMountPath: example-kerberos-mount-path
-    keytab: example-keytab
+    service_account: example-service-account
   readiness: live
 - kind: KerberosAuthBackendGroup
   group: kerberos.vault.hfl.dev
@@ -2047,6 +2072,9 @@ kinds:
   params:
   - name: kerberos_mount_path
     field: kerberosMountPath
+  writeOnly:
+  - bindpass
+  - client_tls_key
   compare:
     token_policies: unordered
   compareReturnedOnly: true
@@ -2352,6 +2380,8 @@ kinds:
   params:
   - name: kubernetes_mount_path
     field: kubernetesMountPath
+  writeOnly:
+  - token_reviewer_jwt
   compareReturnedOnly: true
   envelope: data
   terraform:
@@ -2377,6 +2407,8 @@ kinds:
   params:
   - name: kubernetes_mount_path
     field: kubernetesMountPath
+  writeOnly:
+  - service_account_jwt
   compareReturnedOnly: true
   envelope: data
   terraform:
@@ -2451,6 +2483,9 @@ kinds:
   params:
   - name: ldap_mount_path
     field: ldapMountPath
+  writeOnly:
+  - bindpass
+  - client_tls_key
   compare:
     token_policies: unordered
   compareReturnedOnly: true
@@ -2570,6 +2605,10 @@ kinds:
     field: type
   - name: name
     field: name
+  writeOnly:
+  - client_secret
+  - credentials
+  - secret_key
   compareReturnedOnly: true
   envelope: data
   terraform:
@@ -2702,6 +2741,8 @@ kinds:
   params:
   - name: mongodbatlas_mount_path
     field: mongodbatlasMountPath
+  writeOnly:
+  - private_key
   compareReturnedOnly: true
   envelope: data
   terraform:
@@ -2757,6 +2798,9 @@ kinds:
   params:
   - name: nomad_mount_path
     field: nomadMountPath
+  writeOnly:
+  - client_key
+  - token
   compareReturnedOnly: true
   envelope: data
   terraform:
@@ -2889,6 +2933,9 @@ kinds:
   params:
   - name: okta_mount_path
     field: oktaMountPath
+  writeOnly:
+  - api_token
+  - token
   compare:
     token_policies: unordered
   compareReturnedOnly: true
@@ -2897,7 +2944,7 @@ kinds:
   - vault_okta_auth_backend
   sample:
     oktaMountPath: example-okta-mount-path
-    api_token: example-api-token
+    base_url: example-base-url
   readiness: live
 - kind: OktaAuthBackendGroup
   group: okta.vault.hfl.dev
@@ -4013,6 +4060,7 @@ kinds:
   - name: radius_mount_path
     field: radiusMountPath
   writeOnly:
+  - secret
   - unregistered_user_policies
   compare:
     token_policies: unordered
@@ -5007,6 +5055,8 @@ kinds:
     field: userpassMountPath
   - name: username
     field: username
+  writeOnly:
+  - password
   compare:
     token_policies: unordered
     policies: unordered

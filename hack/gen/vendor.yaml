@@ -297,6 +297,26 @@ overrides:
   # Fields a read does not give back as written (not compared; written once
   # each time the spec changes). Checked against each plugin's read handler.
   writeOnly:
+    # Secrets. No read answers one; listed so that none could reach a status.
+    /{totp_mount_path}/keys/{name}: [key, url]
+    /auth/{cf_mount_path}/config: [cf_password, cf_client_secret, cf_api_mutual_tls_key, pcf_password]
+    /{consul_mount_path}/config/access: [token, client_key]
+    /{nomad_mount_path}/config/access: [token, client_key]
+    /auth/{gcp_mount_path}/config: [credentials]
+    /{gcp_mount_path}/config: [credentials]
+    /auth/{jwt_mount_path}/config: [oidc_client_secret]
+    /auth/{kerberos_mount_path}/config: [keytab]
+    /auth/{kerberos_mount_path}/config/ldap: [bindpass, client_tls_key]
+    /auth/{ldap_mount_path}/config: [bindpass, client_tls_key]
+    /auth/{kubernetes_mount_path}/config: [token_reviewer_jwt]
+    /{kubernetes_mount_path}/config: [service_account_jwt]
+    /{mongodbatlas_mount_path}/config: [private_key]
+    /auth/{okta_mount_path}/config: [api_token, token]
+    /auth/{userpass_mount_path}/users/{username}: [password]
+    /identity/mfa/method/duo/{method_id}: [secret_key]
+    /identity/mfa/method/okta/{method_id}: [api_token]
+    /sys/managed-keys/{type}/{name}: [secret_key, client_secret, credentials]
+    /{azure_mount_path}/static-roles/{name}: [client_secret]
     # Written as JSON text, read back as an object.
     /{rabbitmq_mount_path}/roles/{name}: [vhosts, vhost_topics]
     # Rotating the root credentials changes access_key in Vault. Compared, it
@@ -310,7 +330,7 @@ overrides:
     # Read back with the provider's path added.
     /identity/oidc/provider/{name}: [issuer]
     # Written as text, read back as a list.
-    /auth/{radius_mount_path}/config: [unregistered_user_policies]
+    /auth/{radius_mount_path}/config: [unregistered_user_policies, secret]
     /auth/{cert_mount_path}/crls/{name}: [crl]
     # Never returned (Terraform's secret_key_wo / credentials_wo).
     /{alicloud_mount_path}/config: [secret_key]
