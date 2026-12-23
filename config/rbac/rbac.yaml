@@ -42,16 +42,19 @@ rules:
   verbs: [update]
 - apiGroups: [alicloud.vault.hfl.dev]
   resources:
+  - alicloudauthbackendroles
   - alicloudsecretbackendroles
   - alicloudsecretbackends
   verbs: [get, list, watch, update, patch]
 - apiGroups: [alicloud.vault.hfl.dev]
   resources:
+  - alicloudauthbackendroles/status
   - alicloudsecretbackendroles/status
   - alicloudsecretbackends/status
   verbs: [get, update, patch]
 - apiGroups: [alicloud.vault.hfl.dev]
   resources:
+  - alicloudauthbackendroles/finalizers
   - alicloudsecretbackendroles/finalizers
   - alicloudsecretbackends/finalizers
   verbs: [update]
@@ -106,40 +109,67 @@ rules:
 - apiGroups: [aws.vault.hfl.dev]
   resources:
   - awsauthbackendcerts
+  - awsauthbackendclients
+  - awsauthbackendconfigidentities
   - awsauthbackendidentitywhitelists
+  - awsauthbackendroles
   - awsauthbackendroletagblacklists
   - awsauthbackendstsroles
   - awssecretbackendleaseconfigs
+  - awssecretbackendroles
+  - awssecretbackends
   - awssecretbackendstaticroles
   verbs: [get, list, watch, update, patch]
 - apiGroups: [aws.vault.hfl.dev]
   resources:
   - awsauthbackendcerts/status
+  - awsauthbackendclients/status
+  - awsauthbackendconfigidentities/status
   - awsauthbackendidentitywhitelists/status
+  - awsauthbackendroles/status
   - awsauthbackendroletagblacklists/status
   - awsauthbackendstsroles/status
   - awssecretbackendleaseconfigs/status
+  - awssecretbackendroles/status
+  - awssecretbackends/status
   - awssecretbackendstaticroles/status
   verbs: [get, update, patch]
 - apiGroups: [aws.vault.hfl.dev]
   resources:
   - awsauthbackendcerts/finalizers
+  - awsauthbackendclients/finalizers
+  - awsauthbackendconfigidentities/finalizers
   - awsauthbackendidentitywhitelists/finalizers
+  - awsauthbackendroles/finalizers
   - awsauthbackendroletagblacklists/finalizers
   - awsauthbackendstsroles/finalizers
   - awssecretbackendleaseconfigs/finalizers
+  - awssecretbackendroles/finalizers
+  - awssecretbackends/finalizers
   - awssecretbackendstaticroles/finalizers
   verbs: [update]
 - apiGroups: [azure.vault.hfl.dev]
   resources:
+  - azureauthbackendconfigs
+  - azureauthbackendroles
+  - azuresecretbackendroles
+  - azuresecretbackends
   - azuresecretbackendstaticroles
   verbs: [get, list, watch, update, patch]
 - apiGroups: [azure.vault.hfl.dev]
   resources:
+  - azureauthbackendconfigs/status
+  - azureauthbackendroles/status
+  - azuresecretbackendroles/status
+  - azuresecretbackends/status
   - azuresecretbackendstaticroles/status
   verbs: [get, update, patch]
 - apiGroups: [azure.vault.hfl.dev]
   resources:
+  - azureauthbackendconfigs/finalizers
+  - azureauthbackendroles/finalizers
+  - azuresecretbackendroles/finalizers
+  - azuresecretbackends/finalizers
   - azuresecretbackendstaticroles/finalizers
   verbs: [update]
 - apiGroups: [cert.vault.hfl.dev]
@@ -153,6 +183,21 @@ rules:
 - apiGroups: [cert.vault.hfl.dev]
   resources:
   - certauthbackendcrls/finalizers
+  verbs: [update]
+- apiGroups: [cf.vault.hfl.dev]
+  resources:
+  - cfauthbackendconfigs
+  - cfauthbackendroles
+  verbs: [get, list, watch, update, patch]
+- apiGroups: [cf.vault.hfl.dev]
+  resources:
+  - cfauthbackendconfigs/status
+  - cfauthbackendroles/status
+  verbs: [get, update, patch]
+- apiGroups: [cf.vault.hfl.dev]
+  resources:
+  - cfauthbackendconfigs/finalizers
+  - cfauthbackendroles/finalizers
   verbs: [update]
 - apiGroups: [config.vault.hfl.dev]
   resources:
@@ -213,15 +258,30 @@ rules:
   verbs: [update]
 - apiGroups: [gcp.vault.hfl.dev]
   resources:
+  - gcpauthbackendroles
+  - gcpauthbackends
+  - gcpsecretbackends
   - gcpsecretimpersonatedaccounts
+  - gcpsecretrolesets
+  - gcpsecretstaticaccounts
   verbs: [get, list, watch, update, patch]
 - apiGroups: [gcp.vault.hfl.dev]
   resources:
+  - gcpauthbackendroles/status
+  - gcpauthbackends/status
+  - gcpsecretbackends/status
   - gcpsecretimpersonatedaccounts/status
+  - gcpsecretrolesets/status
+  - gcpsecretstaticaccounts/status
   verbs: [get, update, patch]
 - apiGroups: [gcp.vault.hfl.dev]
   resources:
+  - gcpauthbackendroles/finalizers
+  - gcpauthbackends/finalizers
+  - gcpsecretbackends/finalizers
   - gcpsecretimpersonatedaccounts/finalizers
+  - gcpsecretrolesets/finalizers
+  - gcpsecretstaticaccounts/finalizers
   verbs: [update]
 - apiGroups: [gcpkms.vault.hfl.dev]
   resources:
@@ -516,6 +576,21 @@ rules:
 - apiGroups: [oauth.vault.hfl.dev]
   resources:
   - oauthresourceserverconfigprofiles/finalizers
+  verbs: [update]
+- apiGroups: [oci.vault.hfl.dev]
+  resources:
+  - ociauthbackendroles
+  - ociauthbackends
+  verbs: [get, list, watch, update, patch]
+- apiGroups: [oci.vault.hfl.dev]
+  resources:
+  - ociauthbackendroles/status
+  - ociauthbackends/status
+  verbs: [get, update, patch]
+- apiGroups: [oci.vault.hfl.dev]
+  resources:
+  - ociauthbackendroles/finalizers
+  - ociauthbackends/finalizers
   verbs: [update]
 - apiGroups: [okta.vault.hfl.dev]
   resources:

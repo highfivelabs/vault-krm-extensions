@@ -1,0 +1,119 @@
+{
+  "recorded": "2000-01-01T00:02:04Z",
+  "target": "krm-rest-runtime fake API (built from types.yaml; not the vendor's API)",
+  "vars": {
+    "accessor": "rehearsal-accessor",
+    "caCert": "rehearsal-caCert",
+    "csr": "rehearsal-csr",
+    "entity": "rehearsal-entity",
+    "entityA": "rehearsal-entityA",
+    "entityB": "rehearsal-entityB",
+    "group": "rehearsal-group",
+    "issuer": "rehearsal-issuer",
+    "key": "rehearsal-key",
+    "mfa": "rehearsal-mfa",
+    "signed": "rehearsal-signed",
+    "tag": "rehearsal-tag"
+  },
+  "interactions": [
+    {
+      "method": "POST",
+      "path": "/sys/auth/{{name}}-aws",
+      "body": "{\"type\":\"aws\"}",
+      "status": 201,
+      "contentType": "application/json",
+      "response": "{\"_stub\":\"rehearsal stand-in: the fake API has no such resource\",\"id\":280000071,\"type\":\"aws\"}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/auth/{{name}}-aws/config/client",
+      "status": 404,
+      "contentType": "text/plain; charset=utf-8",
+      "response": "{\"message\":\"Not Found\"}\n"
+    },
+    {
+      "method": "POST",
+      "path": "/auth/{{name}}-aws/config/client",
+      "body": "{\"access_key\":\"{{redacted}}\",\"allowed_sts_header_values\":[\"X-Custom-B\",\"X-Custom-A\"],\"secret_key\":\"{{redacted}}\",\"sts_endpoint\":\"https://sts.example\",\"sts_region\":\"us-east-1\"}",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"data\":{\"allowed_sts_header_values\":[\"X-Custom-B\",\"X-Custom-A\"],\"sts_endpoint\":\"https://sts.example\",\"sts_region\":\"us-east-1\"}}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/auth/{{name}}-aws/config/client",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"data\":{\"allowed_sts_header_values\":[\"X-Custom-B\",\"X-Custom-A\"],\"sts_endpoint\":\"https://sts.example\",\"sts_region\":\"us-east-1\"}}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/auth/{{name}}-aws/config/client",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"data\":{\"allowed_sts_header_values\":[\"X-Custom-B\",\"X-Custom-A\"],\"sts_endpoint\":\"https://sts.example\",\"sts_region\":\"us-east-1\"}}\n"
+    },
+    {
+      "method": "POST",
+      "path": "/auth/{{name}}-aws/config/client",
+      "body": "{\"access_key\":\"{{redacted}}\",\"allowed_sts_header_values\":[\"X-Custom-B\",\"X-Custom-A\"],\"secret_key\":\"{{redacted}}\",\"sts_endpoint\":\"https://sts.example\",\"sts_region\":\"us-east-2\"}",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"data\":{\"allowed_sts_header_values\":[\"X-Custom-B\",\"X-Custom-A\"],\"sts_endpoint\":\"https://sts.example\",\"sts_region\":\"us-east-2\"}}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/auth/{{name}}-aws/config/client",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"data\":{\"allowed_sts_header_values\":[\"X-Custom-B\",\"X-Custom-A\"],\"sts_endpoint\":\"https://sts.example\",\"sts_region\":\"us-east-2\"}}\n"
+    },
+    {
+      "method": "POST",
+      "path": "/auth/{{name}}-aws/config/client",
+      "body": "{\"sts_region\":\"us-west-2\"}",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"data\":{\"allowed_sts_header_values\":[\"X-Custom-B\",\"X-Custom-A\"],\"sts_endpoint\":\"https://sts.example\",\"sts_region\":\"us-west-2\"}}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/auth/{{name}}-aws/config/client",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"data\":{\"allowed_sts_header_values\":[\"X-Custom-B\",\"X-Custom-A\"],\"sts_endpoint\":\"https://sts.example\",\"sts_region\":\"us-west-2\"}}\n"
+    },
+    {
+      "method": "POST",
+      "path": "/auth/{{name}}-aws/config/client",
+      "body": "{\"access_key\":\"{{redacted}}\",\"allowed_sts_header_values\":[\"X-Custom-B\",\"X-Custom-A\"],\"secret_key\":\"{{redacted}}\",\"sts_endpoint\":\"https://sts.example\",\"sts_region\":\"us-east-2\"}",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"data\":{\"allowed_sts_header_values\":[\"X-Custom-B\",\"X-Custom-A\"],\"sts_endpoint\":\"https://sts.example\",\"sts_region\":\"us-east-2\"}}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/auth/{{name}}-aws/config/client",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"data\":{\"allowed_sts_header_values\":[\"X-Custom-B\",\"X-Custom-A\"],\"sts_endpoint\":\"https://sts.example\",\"sts_region\":\"us-east-2\"}}\n"
+    },
+    {
+      "method": "DELETE",
+      "path": "/auth/{{name}}-aws/config/client",
+      "status": 204
+    },
+    {
+      "method": "GET",
+      "path": "/auth/{{name}}-aws/config/client",
+      "status": 404,
+      "contentType": "text/plain; charset=utf-8",
+      "response": "{\"message\":\"Not Found\"}\n"
+    },
+    {
+      "method": "DELETE",
+      "path": "/sys/auth/{{name}}-aws",
+      "status": 204
+    }
+  ]
+}

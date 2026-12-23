@@ -17,7 +17,7 @@ import (
 // starts a dev server in kind and runs this). Results go to
 // hack/live/records.json, which sets each kind's readiness.
 func TestEveryKindLive(t *testing.T) {
-	kindtest.Live(t, Types, Vendor, nil, liveYAML)
+	kindtest.Live(t, Types, Vendor, Hooks, liveYAML)
 }
 
 // Deletes every live-test leftover (KRM_LIVE=1 KRM_LIVE_SWEEP=1).

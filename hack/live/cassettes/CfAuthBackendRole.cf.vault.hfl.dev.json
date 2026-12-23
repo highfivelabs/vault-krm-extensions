@@ -1,0 +1,123 @@
+{
+  "recorded": "2026-12-23T14:36:37Z",
+  "target": "Vault dev server 2.2.2",
+  "interactions": [
+    {
+      "method": "POST",
+      "path": "/sys/auth/{{name}}-cf",
+      "body": "{\"type\":\"cf\"}",
+      "status": 204,
+      "contentType": "application/json"
+    },
+    {
+      "method": "GET",
+      "path": "/auth/{{name}}-cf/roles/{{name}}",
+      "status": 404,
+      "contentType": "application/json",
+      "response": "{\"errors\":[]}\n"
+    },
+    {
+      "method": "POST",
+      "path": "/auth/{{name}}-cf/roles/{{name}}",
+      "body": "{\"bound_application_ids\":[\"hfl-live-b\",\"hfl-live-a\"],\"token_policies\":[\"hfl-live-b\",\"hfl-live-a\"],\"token_ttl\":\"1h\"}",
+      "status": 204,
+      "contentType": "application/json"
+    },
+    {
+      "method": "GET",
+      "path": "/auth/{{name}}-cf/roles/{{name}}",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"request_id\":\"37df966c-d6ea-28e4-00e1-c105fbf7e211\",\"lease_id\":\"\",\"renewable\":false,\"lease_duration\":0,\"data\":{\"alias_metadata\":{},\"bound_application_ids\":[\"hfl-live-b\",\"hfl-live-a\"],\"bound_instance_ids\":null,\"bound_organization_ids\":null,\"bound_space_ids\":null,\"disable_ip_matching\":false,\"token_bound_cidrs\":[],\"token_explicit_max_ttl\":0,\"token_max_ttl\":0,\"token_no_default_policy\":false,\"token_num_uses\":0,\"token_period\":0,\"token_policies\":[\"hfl-live-a\",\"hfl-live-b\"],\"token_ttl\":3600,\"token_type\":\"default\"},\"wrap_info\":null,\"warnings\":null,\"auth\":null,\"mount_type\":\"cf\"}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/auth/{{name}}-cf/roles/{{name}}",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"request_id\":\"65303408-2e95-3a1b-3734-52eb4031bdb5\",\"lease_id\":\"\",\"renewable\":false,\"lease_duration\":0,\"data\":{\"alias_metadata\":{},\"bound_application_ids\":[\"hfl-live-b\",\"hfl-live-a\"],\"bound_instance_ids\":null,\"bound_organization_ids\":null,\"bound_space_ids\":null,\"disable_ip_matching\":false,\"token_bound_cidrs\":[],\"token_explicit_max_ttl\":0,\"token_max_ttl\":0,\"token_no_default_policy\":false,\"token_num_uses\":0,\"token_period\":0,\"token_policies\":[\"hfl-live-a\",\"hfl-live-b\"],\"token_ttl\":3600,\"token_type\":\"default\"},\"wrap_info\":null,\"warnings\":null,\"auth\":null,\"mount_type\":\"cf\"}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/auth/{{name}}-cf/roles/{{name}}",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"request_id\":\"afdbb203-c172-2f79-642d-3d30912969a6\",\"lease_id\":\"\",\"renewable\":false,\"lease_duration\":0,\"data\":{\"alias_metadata\":{},\"bound_application_ids\":[\"hfl-live-b\",\"hfl-live-a\"],\"bound_instance_ids\":null,\"bound_organization_ids\":null,\"bound_space_ids\":null,\"disable_ip_matching\":false,\"token_bound_cidrs\":[],\"token_explicit_max_ttl\":0,\"token_max_ttl\":0,\"token_no_default_policy\":false,\"token_num_uses\":0,\"token_period\":0,\"token_policies\":[\"hfl-live-a\",\"hfl-live-b\"],\"token_ttl\":3600,\"token_type\":\"default\"},\"wrap_info\":null,\"warnings\":null,\"auth\":null,\"mount_type\":\"cf\"}\n"
+    },
+    {
+      "method": "POST",
+      "path": "/auth/{{name}}-cf/roles/{{name}}",
+      "body": "{\"bound_application_ids\":[\"hfl-live-b\",\"hfl-live-a\"],\"token_policies\":[\"hfl-live-b\",\"hfl-live-a\"],\"token_ttl\":\"2h\"}",
+      "status": 204,
+      "contentType": "application/json"
+    },
+    {
+      "method": "GET",
+      "path": "/auth/{{name}}-cf/roles/{{name}}",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"request_id\":\"51265b59-8a8a-6c3e-591c-b774d1f90205\",\"lease_id\":\"\",\"renewable\":false,\"lease_duration\":0,\"data\":{\"alias_metadata\":{},\"bound_application_ids\":[\"hfl-live-b\",\"hfl-live-a\"],\"bound_instance_ids\":null,\"bound_organization_ids\":null,\"bound_space_ids\":null,\"disable_ip_matching\":false,\"token_bound_cidrs\":[],\"token_explicit_max_ttl\":0,\"token_max_ttl\":0,\"token_no_default_policy\":false,\"token_num_uses\":0,\"token_period\":0,\"token_policies\":[\"hfl-live-a\",\"hfl-live-b\"],\"token_ttl\":7200,\"token_type\":\"default\"},\"wrap_info\":null,\"warnings\":null,\"auth\":null,\"mount_type\":\"cf\"}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/auth/{{name}}-cf/roles/{{name}}",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"request_id\":\"fc534eac-ea9b-2a1e-c3dc-6ad90a1fde63\",\"lease_id\":\"\",\"renewable\":false,\"lease_duration\":0,\"data\":{\"alias_metadata\":{},\"bound_application_ids\":[\"hfl-live-b\",\"hfl-live-a\"],\"bound_instance_ids\":null,\"bound_organization_ids\":null,\"bound_space_ids\":null,\"disable_ip_matching\":false,\"token_bound_cidrs\":[],\"token_explicit_max_ttl\":0,\"token_max_ttl\":0,\"token_no_default_policy\":false,\"token_num_uses\":0,\"token_period\":0,\"token_policies\":[\"hfl-live-a\",\"hfl-live-b\"],\"token_ttl\":7200,\"token_type\":\"default\"},\"wrap_info\":null,\"warnings\":null,\"auth\":null,\"mount_type\":\"cf\"}\n"
+    },
+    {
+      "method": "POST",
+      "path": "/auth/{{name}}-cf/roles/{{name}}",
+      "body": "{\"token_ttl\":\"3h\"}",
+      "status": 204,
+      "contentType": "application/json"
+    },
+    {
+      "method": "GET",
+      "path": "/auth/{{name}}-cf/roles/{{name}}",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"request_id\":\"b8ee7ebc-f240-9c64-4e4d-ffb71e4b7915\",\"lease_id\":\"\",\"renewable\":false,\"lease_duration\":0,\"data\":{\"alias_metadata\":{},\"bound_application_ids\":[\"hfl-live-b\",\"hfl-live-a\"],\"bound_instance_ids\":null,\"bound_organization_ids\":null,\"bound_space_ids\":null,\"disable_ip_matching\":false,\"token_bound_cidrs\":[],\"token_explicit_max_ttl\":0,\"token_max_ttl\":0,\"token_no_default_policy\":false,\"token_num_uses\":0,\"token_period\":0,\"token_policies\":[\"hfl-live-a\",\"hfl-live-b\"],\"token_ttl\":10800,\"token_type\":\"default\"},\"wrap_info\":null,\"warnings\":null,\"auth\":null,\"mount_type\":\"cf\"}\n"
+    },
+    {
+      "method": "POST",
+      "path": "/auth/{{name}}-cf/roles/{{name}}",
+      "body": "{\"bound_application_ids\":[\"hfl-live-b\",\"hfl-live-a\"],\"token_policies\":[\"hfl-live-b\",\"hfl-live-a\"],\"token_ttl\":\"2h\"}",
+      "status": 204,
+      "contentType": "application/json"
+    },
+    {
+      "method": "GET",
+      "path": "/auth/{{name}}-cf/roles/{{name}}",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"request_id\":\"a41f3de6-e9d8-0c8e-23b2-2ac1caa247e8\",\"lease_id\":\"\",\"renewable\":false,\"lease_duration\":0,\"data\":{\"alias_metadata\":{},\"bound_application_ids\":[\"hfl-live-b\",\"hfl-live-a\"],\"bound_instance_ids\":null,\"bound_organization_ids\":null,\"bound_space_ids\":null,\"disable_ip_matching\":false,\"token_bound_cidrs\":[],\"token_explicit_max_ttl\":0,\"token_max_ttl\":0,\"token_no_default_policy\":false,\"token_num_uses\":0,\"token_period\":0,\"token_policies\":[\"hfl-live-a\",\"hfl-live-b\"],\"token_ttl\":7200,\"token_type\":\"default\"},\"wrap_info\":null,\"warnings\":null,\"auth\":null,\"mount_type\":\"cf\"}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/auth/{{name}}-cf/roles/{{name}}",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"request_id\":\"def713ae-a2ef-f3bd-97a7-56c6da56ab55\",\"lease_id\":\"\",\"renewable\":false,\"lease_duration\":0,\"data\":{\"alias_metadata\":{},\"bound_application_ids\":[\"hfl-live-b\",\"hfl-live-a\"],\"bound_instance_ids\":null,\"bound_organization_ids\":null,\"bound_space_ids\":null,\"disable_ip_matching\":false,\"token_bound_cidrs\":[],\"token_explicit_max_ttl\":0,\"token_max_ttl\":0,\"token_no_default_policy\":false,\"token_num_uses\":0,\"token_period\":0,\"token_policies\":[\"hfl-live-a\",\"hfl-live-b\"],\"token_ttl\":7200,\"token_type\":\"default\"},\"wrap_info\":null,\"warnings\":null,\"auth\":null,\"mount_type\":\"cf\"}\n"
+    },
+    {
+      "method": "DELETE",
+      "path": "/auth/{{name}}-cf/roles/{{name}}",
+      "status": 204,
+      "contentType": "application/json"
+    },
+    {
+      "method": "GET",
+      "path": "/auth/{{name}}-cf/roles/{{name}}",
+      "status": 404,
+      "contentType": "application/json",
+      "response": "{\"errors\":[]}\n"
+    },
+    {
+      "method": "DELETE",
+      "path": "/sys/auth/{{name}}-cf",
+      "status": 204,
+      "contentType": "application/json"
+    }
+  ]
+}

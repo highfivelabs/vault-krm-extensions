@@ -1,0 +1,123 @@
+{
+  "recorded": "2026-12-23T14:36:37Z",
+  "target": "Vault dev server 2.2.2",
+  "interactions": [
+    {
+      "method": "POST",
+      "path": "/sys/auth/{{name}}-azure",
+      "body": "{\"type\":\"azure\"}",
+      "status": 204,
+      "contentType": "application/json"
+    },
+    {
+      "method": "GET",
+      "path": "/auth/{{name}}-azure/role/{{name}}",
+      "status": 404,
+      "contentType": "application/json",
+      "response": "{\"errors\":[]}\n"
+    },
+    {
+      "method": "POST",
+      "path": "/auth/{{name}}-azure/role/{{name}}",
+      "body": "{\"bound_subscription_ids\":[\"hfl-live-b\",\"hfl-live-a\"],\"token_policies\":[\"hfl-live-b\",\"hfl-live-a\"],\"token_ttl\":\"1h\"}",
+      "status": 204,
+      "contentType": "application/json"
+    },
+    {
+      "method": "GET",
+      "path": "/auth/{{name}}-azure/role/{{name}}",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"request_id\":\"b659e9c3-6e51-c600-4721-9c3a1e4c43a7\",\"lease_id\":\"\",\"renewable\":false,\"lease_duration\":0,\"data\":{\"alias_metadata\":{},\"bound_group_ids\":null,\"bound_locations\":null,\"bound_resource_groups\":null,\"bound_scale_sets\":null,\"bound_service_principal_ids\":null,\"bound_subscription_ids\":[\"hfl-live-b\",\"hfl-live-a\"],\"token_bound_cidrs\":[],\"token_explicit_max_ttl\":0,\"token_max_ttl\":0,\"token_no_default_policy\":false,\"token_num_uses\":0,\"token_period\":0,\"token_policies\":[\"hfl-live-a\",\"hfl-live-b\"],\"token_ttl\":3600,\"token_type\":\"default\"},\"wrap_info\":null,\"warnings\":null,\"auth\":null,\"mount_type\":\"azure\"}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/auth/{{name}}-azure/role/{{name}}",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"request_id\":\"86fa00cb-5ca3-eb11-74c9-76b5a3e2ebb9\",\"lease_id\":\"\",\"renewable\":false,\"lease_duration\":0,\"data\":{\"alias_metadata\":{},\"bound_group_ids\":null,\"bound_locations\":null,\"bound_resource_groups\":null,\"bound_scale_sets\":null,\"bound_service_principal_ids\":null,\"bound_subscription_ids\":[\"hfl-live-b\",\"hfl-live-a\"],\"token_bound_cidrs\":[],\"token_explicit_max_ttl\":0,\"token_max_ttl\":0,\"token_no_default_policy\":false,\"token_num_uses\":0,\"token_period\":0,\"token_policies\":[\"hfl-live-a\",\"hfl-live-b\"],\"token_ttl\":3600,\"token_type\":\"default\"},\"wrap_info\":null,\"warnings\":null,\"auth\":null,\"mount_type\":\"azure\"}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/auth/{{name}}-azure/role/{{name}}",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"request_id\":\"b2ad3bc9-9443-23e6-36d3-a22fb09fe8ac\",\"lease_id\":\"\",\"renewable\":false,\"lease_duration\":0,\"data\":{\"alias_metadata\":{},\"bound_group_ids\":null,\"bound_locations\":null,\"bound_resource_groups\":null,\"bound_scale_sets\":null,\"bound_service_principal_ids\":null,\"bound_subscription_ids\":[\"hfl-live-b\",\"hfl-live-a\"],\"token_bound_cidrs\":[],\"token_explicit_max_ttl\":0,\"token_max_ttl\":0,\"token_no_default_policy\":false,\"token_num_uses\":0,\"token_period\":0,\"token_policies\":[\"hfl-live-a\",\"hfl-live-b\"],\"token_ttl\":3600,\"token_type\":\"default\"},\"wrap_info\":null,\"warnings\":null,\"auth\":null,\"mount_type\":\"azure\"}\n"
+    },
+    {
+      "method": "POST",
+      "path": "/auth/{{name}}-azure/role/{{name}}",
+      "body": "{\"bound_subscription_ids\":[\"hfl-live-b\",\"hfl-live-a\"],\"token_policies\":[\"hfl-live-b\",\"hfl-live-a\"],\"token_ttl\":\"2h\"}",
+      "status": 204,
+      "contentType": "application/json"
+    },
+    {
+      "method": "GET",
+      "path": "/auth/{{name}}-azure/role/{{name}}",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"request_id\":\"f00c6899-c267-d62f-a94e-5194461931b4\",\"lease_id\":\"\",\"renewable\":false,\"lease_duration\":0,\"data\":{\"alias_metadata\":{},\"bound_group_ids\":null,\"bound_locations\":null,\"bound_resource_groups\":null,\"bound_scale_sets\":null,\"bound_service_principal_ids\":null,\"bound_subscription_ids\":[\"hfl-live-b\",\"hfl-live-a\"],\"token_bound_cidrs\":[],\"token_explicit_max_ttl\":0,\"token_max_ttl\":0,\"token_no_default_policy\":false,\"token_num_uses\":0,\"token_period\":0,\"token_policies\":[\"hfl-live-a\",\"hfl-live-b\"],\"token_ttl\":7200,\"token_type\":\"default\"},\"wrap_info\":null,\"warnings\":null,\"auth\":null,\"mount_type\":\"azure\"}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/auth/{{name}}-azure/role/{{name}}",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"request_id\":\"ec030996-e4ae-ec8c-2ab8-36c707fe71fc\",\"lease_id\":\"\",\"renewable\":false,\"lease_duration\":0,\"data\":{\"alias_metadata\":{},\"bound_group_ids\":null,\"bound_locations\":null,\"bound_resource_groups\":null,\"bound_scale_sets\":null,\"bound_service_principal_ids\":null,\"bound_subscription_ids\":[\"hfl-live-b\",\"hfl-live-a\"],\"token_bound_cidrs\":[],\"token_explicit_max_ttl\":0,\"token_max_ttl\":0,\"token_no_default_policy\":false,\"token_num_uses\":0,\"token_period\":0,\"token_policies\":[\"hfl-live-a\",\"hfl-live-b\"],\"token_ttl\":7200,\"token_type\":\"default\"},\"wrap_info\":null,\"warnings\":null,\"auth\":null,\"mount_type\":\"azure\"}\n"
+    },
+    {
+      "method": "POST",
+      "path": "/auth/{{name}}-azure/role/{{name}}",
+      "body": "{\"token_ttl\":\"3h\"}",
+      "status": 204,
+      "contentType": "application/json"
+    },
+    {
+      "method": "GET",
+      "path": "/auth/{{name}}-azure/role/{{name}}",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"request_id\":\"67b2444f-5b33-822f-f0cd-0f9a9efd1b89\",\"lease_id\":\"\",\"renewable\":false,\"lease_duration\":0,\"data\":{\"alias_metadata\":{},\"bound_group_ids\":null,\"bound_locations\":null,\"bound_resource_groups\":null,\"bound_scale_sets\":null,\"bound_service_principal_ids\":null,\"bound_subscription_ids\":[\"hfl-live-b\",\"hfl-live-a\"],\"token_bound_cidrs\":[],\"token_explicit_max_ttl\":0,\"token_max_ttl\":0,\"token_no_default_policy\":false,\"token_num_uses\":0,\"token_period\":0,\"token_policies\":[\"hfl-live-a\",\"hfl-live-b\"],\"token_ttl\":10800,\"token_type\":\"default\"},\"wrap_info\":null,\"warnings\":null,\"auth\":null,\"mount_type\":\"azure\"}\n"
+    },
+    {
+      "method": "POST",
+      "path": "/auth/{{name}}-azure/role/{{name}}",
+      "body": "{\"bound_subscription_ids\":[\"hfl-live-b\",\"hfl-live-a\"],\"token_policies\":[\"hfl-live-b\",\"hfl-live-a\"],\"token_ttl\":\"2h\"}",
+      "status": 204,
+      "contentType": "application/json"
+    },
+    {
+      "method": "GET",
+      "path": "/auth/{{name}}-azure/role/{{name}}",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"request_id\":\"4e8324a3-b2f2-9375-8ee3-b15f9dceecb6\",\"lease_id\":\"\",\"renewable\":false,\"lease_duration\":0,\"data\":{\"alias_metadata\":{},\"bound_group_ids\":null,\"bound_locations\":null,\"bound_resource_groups\":null,\"bound_scale_sets\":null,\"bound_service_principal_ids\":null,\"bound_subscription_ids\":[\"hfl-live-b\",\"hfl-live-a\"],\"token_bound_cidrs\":[],\"token_explicit_max_ttl\":0,\"token_max_ttl\":0,\"token_no_default_policy\":false,\"token_num_uses\":0,\"token_period\":0,\"token_policies\":[\"hfl-live-a\",\"hfl-live-b\"],\"token_ttl\":7200,\"token_type\":\"default\"},\"wrap_info\":null,\"warnings\":null,\"auth\":null,\"mount_type\":\"azure\"}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/auth/{{name}}-azure/role/{{name}}",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"request_id\":\"ac749974-14d8-6363-6d89-138e8bb4c738\",\"lease_id\":\"\",\"renewable\":false,\"lease_duration\":0,\"data\":{\"alias_metadata\":{},\"bound_group_ids\":null,\"bound_locations\":null,\"bound_resource_groups\":null,\"bound_scale_sets\":null,\"bound_service_principal_ids\":null,\"bound_subscription_ids\":[\"hfl-live-b\",\"hfl-live-a\"],\"token_bound_cidrs\":[],\"token_explicit_max_ttl\":0,\"token_max_ttl\":0,\"token_no_default_policy\":false,\"token_num_uses\":0,\"token_period\":0,\"token_policies\":[\"hfl-live-a\",\"hfl-live-b\"],\"token_ttl\":7200,\"token_type\":\"default\"},\"wrap_info\":null,\"warnings\":null,\"auth\":null,\"mount_type\":\"azure\"}\n"
+    },
+    {
+      "method": "DELETE",
+      "path": "/auth/{{name}}-azure/role/{{name}}",
+      "status": 204,
+      "contentType": "application/json"
+    },
+    {
+      "method": "GET",
+      "path": "/auth/{{name}}-azure/role/{{name}}",
+      "status": 404,
+      "contentType": "application/json",
+      "response": "{\"errors\":[]}\n"
+    },
+    {
+      "method": "DELETE",
+      "path": "/sys/auth/{{name}}-azure",
+      "status": 204,
+      "contentType": "application/json"
+    }
+  ]
+}

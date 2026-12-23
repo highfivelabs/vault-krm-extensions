@@ -14,6 +14,6 @@ import (
 // released, adopted observed, then managed.
 func TestRelocation(t *testing.T) {
 	rest, own := fakeAPIs(t, Types)
-	kindtest.Relocation(t, rest, Vendor, nil, nil)
-	kindtest.Relocation(t, own, Vendor, nil, nil)
+	kindtest.Relocation(t, rest, Vendor, Hooks, nil)
+	kindtest.Relocation(t, own, Vendor, Hooks, nil)
 }

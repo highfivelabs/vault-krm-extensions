@@ -1,0 +1,30 @@
+# Sources: Vault API docs (auth/azure, "Configure") and Vault 2.2.2's answers;
+# hashicorp/vault 5.14.0 for the Terraform type.
+#
+# Protected: Vault can rotate this secret itself, and then holds the only copy.
+terraform: [vault_azure_auth_backend_config]
+kind: AzureAuthBackendConfig
+shape: upsert
+params:
+  azureMountPath: {type: string, placeholder: azure_mount_path}
+fields:
+  tenant_id: {type: string}
+  client_id: {type: string}
+  client_secret: {type: string}
+  identity_token_audience: {type: string}
+  identity_token_ttl: {type: string}
+  resource: {type: string}
+  environment: {type: string}
+  root_password_ttl: {type: string}
+compareReturnedOnly: true
+writeOnly: [client_secret]
+envelope: data
+protect: Deleting this configuration deletes the Azure client secret Vault logs in with; one that Vault rotated is known nowhere else.
+sample:
+  azureMountPath: azure
+  tenant_id: 00000000-0000-0000-0000-000000000001
+  client_id: 00000000-0000-0000-0000-000000000002
+  resource: https://vault.example.com
+read: {method: GET, path: "/auth/{azure_mount_path}/config"}
+update: {method: POST, path: "/auth/{azure_mount_path}/config"}
+delete: {method: DELETE, path: "/auth/{azure_mount_path}/config"}

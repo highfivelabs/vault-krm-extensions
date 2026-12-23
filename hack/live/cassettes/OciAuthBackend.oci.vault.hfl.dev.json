@@ -1,0 +1,127 @@
+{
+  "recorded": "2026-12-23T14:36:37Z",
+  "target": "Vault dev server 2.2.2",
+  "interactions": [
+    {
+      "method": "POST",
+      "path": "/sys/auth/{{name}}-oci",
+      "body": "{\"type\":\"oci\"}",
+      "status": 204,
+      "contentType": "application/json"
+    },
+    {
+      "method": "GET",
+      "path": "/auth/{{name}}-oci/config",
+      "status": 404,
+      "contentType": "application/json",
+      "response": "{\"errors\":[]}\n"
+    },
+    {
+      "method": "POST",
+      "path": "/auth/{{name}}-oci/config",
+      "body": "{\"home_tenancy_id\":\"ocid1.tenancy.oc1..hflliveaaaa\"}",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"request_id\":\"cfdd81c3-6b01-8faf-e7c1-3de8a259ad01\",\"lease_id\":\"\",\"renewable\":false,\"lease_duration\":0,\"data\":null,\"wrap_info\":null,\"warnings\":null,\"auth\":null,\"mount_type\":\"oci\"}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/auth/{{name}}-oci/config",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"request_id\":\"305d2d3b-dbc7-cbb0-abd0-8146b0037ee3\",\"lease_id\":\"\",\"renewable\":false,\"lease_duration\":0,\"data\":{\"home_tenancy_id\":\"ocid1.tenancy.oc1..hflliveaaaa\"},\"wrap_info\":null,\"warnings\":null,\"auth\":null,\"mount_type\":\"oci\"}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/auth/{{name}}-oci/config",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"request_id\":\"11c608a0-f65e-56ad-2d1b-c7c7588f7091\",\"lease_id\":\"\",\"renewable\":false,\"lease_duration\":0,\"data\":{\"home_tenancy_id\":\"ocid1.tenancy.oc1..hflliveaaaa\"},\"wrap_info\":null,\"warnings\":null,\"auth\":null,\"mount_type\":\"oci\"}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/auth/{{name}}-oci/config",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"request_id\":\"87a56b69-dd78-7875-4c42-7dd0468ea528\",\"lease_id\":\"\",\"renewable\":false,\"lease_duration\":0,\"data\":{\"home_tenancy_id\":\"ocid1.tenancy.oc1..hflliveaaaa\"},\"wrap_info\":null,\"warnings\":null,\"auth\":null,\"mount_type\":\"oci\"}\n"
+    },
+    {
+      "method": "POST",
+      "path": "/auth/{{name}}-oci/config",
+      "body": "{\"home_tenancy_id\":\"ocid1.tenancy.oc1..hfllivebbbb\"}",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"request_id\":\"cb2ff2bd-b8be-b35e-002a-3c79af00c94c\",\"lease_id\":\"\",\"renewable\":false,\"lease_duration\":0,\"data\":null,\"wrap_info\":null,\"warnings\":null,\"auth\":null,\"mount_type\":\"oci\"}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/auth/{{name}}-oci/config",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"request_id\":\"75a1fead-b6c1-b8fb-b364-1b4bc574b3ba\",\"lease_id\":\"\",\"renewable\":false,\"lease_duration\":0,\"data\":{\"home_tenancy_id\":\"ocid1.tenancy.oc1..hfllivebbbb\"},\"wrap_info\":null,\"warnings\":null,\"auth\":null,\"mount_type\":\"oci\"}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/auth/{{name}}-oci/config",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"request_id\":\"382db486-3ca8-f070-2355-ad25770626d5\",\"lease_id\":\"\",\"renewable\":false,\"lease_duration\":0,\"data\":{\"home_tenancy_id\":\"ocid1.tenancy.oc1..hfllivebbbb\"},\"wrap_info\":null,\"warnings\":null,\"auth\":null,\"mount_type\":\"oci\"}\n"
+    },
+    {
+      "method": "POST",
+      "path": "/auth/{{name}}-oci/config",
+      "body": "{\"home_tenancy_id\":\"ocid1.tenancy.oc1..hfllivedrift\"}",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"request_id\":\"bb58f8b3-0333-34bd-6408-a2deb2ae587a\",\"lease_id\":\"\",\"renewable\":false,\"lease_duration\":0,\"data\":null,\"wrap_info\":null,\"warnings\":null,\"auth\":null,\"mount_type\":\"oci\"}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/auth/{{name}}-oci/config",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"request_id\":\"8c2fdc98-782a-2863-bb0c-ac11d0b62d16\",\"lease_id\":\"\",\"renewable\":false,\"lease_duration\":0,\"data\":{\"home_tenancy_id\":\"ocid1.tenancy.oc1..hfllivedrift\"},\"wrap_info\":null,\"warnings\":null,\"auth\":null,\"mount_type\":\"oci\"}\n"
+    },
+    {
+      "method": "POST",
+      "path": "/auth/{{name}}-oci/config",
+      "body": "{\"home_tenancy_id\":\"ocid1.tenancy.oc1..hfllivebbbb\"}",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"request_id\":\"90e59c03-08a9-4cdc-9baf-69694f296126\",\"lease_id\":\"\",\"renewable\":false,\"lease_duration\":0,\"data\":null,\"wrap_info\":null,\"warnings\":null,\"auth\":null,\"mount_type\":\"oci\"}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/auth/{{name}}-oci/config",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"request_id\":\"0acfcb28-4d92-316c-ad7d-2fc47ac96e90\",\"lease_id\":\"\",\"renewable\":false,\"lease_duration\":0,\"data\":{\"home_tenancy_id\":\"ocid1.tenancy.oc1..hfllivebbbb\"},\"wrap_info\":null,\"warnings\":null,\"auth\":null,\"mount_type\":\"oci\"}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/auth/{{name}}-oci/config",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"request_id\":\"f6b41989-7433-a28c-8ce2-939f7719afc5\",\"lease_id\":\"\",\"renewable\":false,\"lease_duration\":0,\"data\":{\"home_tenancy_id\":\"ocid1.tenancy.oc1..hfllivebbbb\"},\"wrap_info\":null,\"warnings\":null,\"auth\":null,\"mount_type\":\"oci\"}\n"
+    },
+    {
+      "method": "DELETE",
+      "path": "/auth/{{name}}-oci/config",
+      "status": 204,
+      "contentType": "application/json"
+    },
+    {
+      "method": "GET",
+      "path": "/auth/{{name}}-oci/config",
+      "status": 404,
+      "contentType": "application/json",
+      "response": "{\"errors\":[]}\n"
+    },
+    {
+      "method": "DELETE",
+      "path": "/sys/auth/{{name}}-oci",
+      "status": 204,
+      "contentType": "application/json"
+    }
+  ]
+}

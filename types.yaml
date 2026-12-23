@@ -345,6 +345,37 @@ kinds:
     creation_time: example-creation-time
     last_updated_time: example-last-updated-time
   readiness: fake
+- kind: AlicloudAuthBackendRole
+  group: alicloud.vault.hfl.dev
+  version: v1alpha1
+  plural: alicloudauthbackendroles
+  shape: upsert
+  read:
+    method: GET
+    path: /auth/{alicloud_mount_path}/role/{role}
+  update:
+    method: POST
+    path: /auth/{alicloud_mount_path}/role/{role}
+  delete:
+    method: DELETE
+    path: /auth/{alicloud_mount_path}/role/{role}
+  params:
+  - name: alicloud_mount_path
+    field: alicloudMountPath
+  - name: role
+    field: role
+  compare:
+    token_policies: unordered
+    policies: unordered
+  compareReturnedOnly: true
+  envelope: data
+  terraform:
+  - vault_alicloud_auth_backend_role
+  sample:
+    alicloudMountPath: example-alicloud-mount-path
+    role: example-role
+    arn: example-arn
+  readiness: live
 - kind: AlicloudSecretBackend
   group: alicloud.vault.hfl.dev
   version: v1alpha1
@@ -466,6 +497,31 @@ kinds:
     certName: example-cert-name
     aws_public_cert: example-aws-public-cert
   readiness: live
+- kind: AwsAuthBackendConfigIdentity
+  group: aws.vault.hfl.dev
+  version: v1alpha1
+  plural: awsauthbackendconfigidentities
+  shape: settings
+  read:
+    method: GET
+    path: /auth/{aws_mount_path}/config/identity
+  update:
+    method: POST
+    path: /auth/{aws_mount_path}/config/identity
+  params:
+  - name: aws_mount_path
+    field: awsMountPath
+  compare:
+    iam_metadata: unordered
+    ec2_metadata: unordered
+  compareReturnedOnly: true
+  envelope: data
+  terraform:
+  - vault_aws_auth_backend_config_identity
+  sample:
+    awsMountPath: example-aws-mount-path
+    ec2_alias: example-ec2-alias
+  readiness: live
 - kind: AwsAuthBackendIdentityWhitelist
   group: aws.vault.hfl.dev
   version: v1alpha1
@@ -490,6 +546,37 @@ kinds:
   sample:
     awsMountPath: example-aws-mount-path
     safety_buffer: example-safety-buffer
+  readiness: live
+- kind: AwsAuthBackendRole
+  group: aws.vault.hfl.dev
+  version: v1alpha1
+  plural: awsauthbackendroles
+  shape: upsert
+  read:
+    method: GET
+    path: /auth/{aws_mount_path}/role/{role}
+  update:
+    method: POST
+    path: /auth/{aws_mount_path}/role/{role}
+  delete:
+    method: DELETE
+    path: /auth/{aws_mount_path}/role/{role}
+  params:
+  - name: aws_mount_path
+    field: awsMountPath
+  - name: role
+    field: role
+  compare:
+    token_policies: unordered
+    policies: unordered
+  compareReturnedOnly: true
+  envelope: data
+  terraform:
+  - vault_aws_auth_backend_role
+  sample:
+    awsMountPath: example-aws-mount-path
+    role: example-role
+    auth_type: example-auth-type
   readiness: live
 - kind: AwsAuthBackendRoletagBlacklist
   group: aws.vault.hfl.dev
@@ -545,6 +632,59 @@ kinds:
     accountID: example-account-id
     sts_role: example-sts-role
   readiness: live
+- kind: AwsSecretBackend
+  group: aws.vault.hfl.dev
+  version: v1alpha1
+  plural: awssecretbackends
+  shape: settings
+  read:
+    method: GET
+    path: /{aws_mount_path}/config/root
+  update:
+    method: POST
+    path: /{aws_mount_path}/config/root
+  params:
+  - name: aws_mount_path
+    field: awsMountPath
+  writeOnly:
+  - access_key
+  - secret_key
+  compareReturnedOnly: true
+  envelope: data
+  terraform:
+  - vault_aws_secret_backend
+  sample:
+    awsMountPath: example-aws-mount-path
+    iam_endpoint: example-iam-endpoint
+  readiness: live
+- kind: AwsSecretBackendRole
+  group: aws.vault.hfl.dev
+  version: v1alpha1
+  plural: awssecretbackendroles
+  shape: upsert
+  read:
+    method: GET
+    path: /{aws_mount_path}/roles/{name}
+  update:
+    method: POST
+    path: /{aws_mount_path}/roles/{name}
+  delete:
+    method: DELETE
+    path: /{aws_mount_path}/roles/{name}
+  params:
+  - name: aws_mount_path
+    field: awsMountPath
+  - name: name
+    field: name
+  compareReturnedOnly: true
+  envelope: data
+  terraform:
+  - vault_aws_secret_backend_role
+  sample:
+    awsMountPath: example-aws-mount-path
+    name: example-name
+    arn: example-arn
+  readiness: live
 - kind: AwsSecretBackendStaticRole
   group: aws.vault.hfl.dev
   version: v1alpha1
@@ -571,6 +711,68 @@ kinds:
     awsMountPath: example-aws-mount-path
     name: example-name
     rotation_period: example-rotation-period
+  readiness: fake
+- kind: AzureAuthBackendRole
+  group: azure.vault.hfl.dev
+  version: v1alpha1
+  plural: azureauthbackendroles
+  shape: upsert
+  read:
+    method: GET
+    path: /auth/{azure_mount_path}/role/{name}
+  update:
+    method: POST
+    path: /auth/{azure_mount_path}/role/{name}
+  delete:
+    method: DELETE
+    path: /auth/{azure_mount_path}/role/{name}
+  params:
+  - name: azure_mount_path
+    field: azureMountPath
+  - name: name
+    field: name
+  compare:
+    token_policies: unordered
+    policies: unordered
+  compareReturnedOnly: true
+  envelope: data
+  terraform:
+  - vault_azure_auth_backend_role
+  sample:
+    azureMountPath: example-azure-mount-path
+    name: example-name
+    max_ttl: example-max-ttl
+  readiness: live
+- kind: AzureSecretBackendRole
+  group: azure.vault.hfl.dev
+  version: v1alpha1
+  plural: azuresecretbackendroles
+  shape: upsert
+  read:
+    method: GET
+    path: /{azure_mount_path}/roles/{name}
+  update:
+    method: POST
+    path: /{azure_mount_path}/roles/{name}
+  delete:
+    method: DELETE
+    path: /{azure_mount_path}/roles/{name}
+  params:
+  - name: azure_mount_path
+    field: azureMountPath
+  - name: name
+    field: name
+  writeOnly:
+  - azure_groups
+  - azure_roles
+  compareReturnedOnly: true
+  envelope: data
+  terraform:
+  - vault_azure_secret_backend_role
+  sample:
+    azureMountPath: example-azure-mount-path
+    name: example-name
+    max_ttl: example-max-ttl
   readiness: fake
 - kind: AzureSecretBackendStaticRole
   group: azure.vault.hfl.dev
@@ -600,6 +802,62 @@ kinds:
     name: example-name
     application_object_id: example-application-object-id
   readiness: fake
+- kind: CfAuthBackendConfig
+  group: cf.vault.hfl.dev
+  version: v1alpha1
+  plural: cfauthbackendconfigs
+  shape: upsert
+  read:
+    method: GET
+    path: /auth/{cf_mount_path}/config
+  update:
+    method: POST
+    path: /auth/{cf_mount_path}/config
+  delete:
+    method: DELETE
+    path: /auth/{cf_mount_path}/config
+  params:
+  - name: cf_mount_path
+    field: cfMountPath
+  compareReturnedOnly: true
+  envelope: data
+  terraform:
+  - vault_cf_auth_backend_config
+  sample:
+    cfMountPath: example-cf-mount-path
+    cf_api_addr: example-cf-api-addr
+  readiness: fake
+- kind: CfAuthBackendRole
+  group: cf.vault.hfl.dev
+  version: v1alpha1
+  plural: cfauthbackendroles
+  shape: upsert
+  read:
+    method: GET
+    path: /auth/{cf_mount_path}/roles/{role}
+  update:
+    method: POST
+    path: /auth/{cf_mount_path}/roles/{role}
+  delete:
+    method: DELETE
+    path: /auth/{cf_mount_path}/roles/{role}
+  params:
+  - name: cf_mount_path
+    field: cfMountPath
+  - name: role
+    field: role
+  compare:
+    token_policies: unordered
+    policies: unordered
+  compareReturnedOnly: true
+  envelope: data
+  terraform:
+  - vault_cf_auth_backend_role
+  sample:
+    cfMountPath: example-cf-mount-path
+    role: example-role
+    max_ttl: example-max-ttl
+  readiness: live
 - kind: ConfigControlGroup
   group: config.vault.hfl.dev
   version: v1alpha1
@@ -802,6 +1060,53 @@ kinds:
     enforcement_level: advisory
     paths: []
   readiness: fake
+- kind: GcpAuthBackend
+  group: gcp.vault.hfl.dev
+  version: v1alpha1
+  plural: gcpauthbackends
+  shape: settings
+  read:
+    method: GET
+    path: /auth/{gcp_mount_path}/config
+  update:
+    method: POST
+    path: /auth/{gcp_mount_path}/config
+  params:
+  - name: gcp_mount_path
+    field: gcpMountPath
+  compare:
+    iam_metadata: unordered
+    gce_metadata: unordered
+  compareReturnedOnly: true
+  envelope: data
+  terraform:
+  - vault_gcp_auth_backend
+  sample:
+    gcpMountPath: example-gcp-mount-path
+    credentials: example-credentials
+  readiness: live
+- kind: GcpSecretBackend
+  group: gcp.vault.hfl.dev
+  version: v1alpha1
+  plural: gcpsecretbackends
+  shape: settings
+  read:
+    method: GET
+    path: /{gcp_mount_path}/config
+  update:
+    method: POST
+    path: /{gcp_mount_path}/config
+  params:
+  - name: gcp_mount_path
+    field: gcpMountPath
+  compareReturnedOnly: true
+  envelope: data
+  terraform:
+  - vault_gcp_secret_backend
+  sample:
+    gcpMountPath: example-gcp-mount-path
+    credentials: example-credentials
+  readiness: live
 - kind: GcpSecretImpersonatedAccount
   group: gcp.vault.hfl.dev
   version: v1alpha1
@@ -829,6 +1134,66 @@ kinds:
     gcpMountPath: example-gcp-mount-path
     name: example-name
     service_account_email: example-service-account-email
+  readiness: fake
+- kind: GcpSecretRoleset
+  group: gcp.vault.hfl.dev
+  version: v1alpha1
+  plural: gcpsecretrolesets
+  shape: upsert
+  read:
+    method: GET
+    path: /{gcp_mount_path}/roleset/{name}
+  update:
+    method: POST
+    path: /{gcp_mount_path}/roleset/{name}
+  delete:
+    method: DELETE
+    path: /{gcp_mount_path}/roleset/{name}
+  params:
+  - name: gcp_mount_path
+    field: gcpMountPath
+  - name: name
+    field: name
+  writeOnly:
+  - bindings
+  compareReturnedOnly: true
+  envelope: data
+  terraform:
+  - vault_gcp_secret_roleset
+  sample:
+    gcpMountPath: example-gcp-mount-path
+    name: example-name
+    project: example-project
+  readiness: fake
+- kind: GcpSecretStaticAccount
+  group: gcp.vault.hfl.dev
+  version: v1alpha1
+  plural: gcpsecretstaticaccounts
+  shape: upsert
+  read:
+    method: GET
+    path: /{gcp_mount_path}/static-account/{name}
+  update:
+    method: POST
+    path: /{gcp_mount_path}/static-account/{name}
+  delete:
+    method: DELETE
+    path: /{gcp_mount_path}/static-account/{name}
+  params:
+  - name: gcp_mount_path
+    field: gcpMountPath
+  - name: name
+    field: name
+  writeOnly:
+  - bindings
+  compareReturnedOnly: true
+  envelope: data
+  terraform:
+  - vault_gcp_secret_static_account
+  sample:
+    gcpMountPath: example-gcp-mount-path
+    name: example-name
+    secret_type: example-secret-type
   readiness: fake
 - kind: GcpkmsSecretBackend
   group: gcpkms.vault.hfl.dev
@@ -1800,37 +2165,6 @@ kinds:
     kubernetesMountPath: example-kubernetes-mount-path
     issuer: example-issuer
   readiness: live
-- kind: KubernetesAuthBackendRole
-  group: kubernetes.vault.hfl.dev
-  version: v1alpha1
-  plural: kubernetesauthbackendroles
-  shape: upsert
-  read:
-    method: GET
-    path: /auth/{kubernetes_mount_path}/role/{name}
-  update:
-    method: POST
-    path: /auth/{kubernetes_mount_path}/role/{name}
-  delete:
-    method: DELETE
-    path: /auth/{kubernetes_mount_path}/role/{name}
-  params:
-  - name: kubernetes_mount_path
-    field: kubernetesMountPath
-  - name: name
-    field: name
-  compare:
-    token_policies: unordered
-    policies: unordered
-  compareReturnedOnly: true
-  envelope: data
-  terraform:
-  - vault_kubernetes_auth_backend_role
-  sample:
-    kubernetesMountPath: example-kubernetes-mount-path
-    name: example-name
-    alias_name_source: example-alias-name-source
-  readiness: live
 - kind: KvSecretBackendV2
   group: kv.vault.hfl.dev
   version: v1alpha1
@@ -2045,6 +2379,60 @@ kinds:
     name: example-name
     issuer_id: example-issuer-id
   readiness: fake
+- kind: OciAuthBackend
+  group: oci.vault.hfl.dev
+  version: v1alpha1
+  plural: ociauthbackends
+  shape: upsert
+  read:
+    method: GET
+    path: /auth/{oci_mount_path}/config
+  update:
+    method: POST
+    path: /auth/{oci_mount_path}/config
+  delete:
+    method: DELETE
+    path: /auth/{oci_mount_path}/config
+  params:
+  - name: oci_mount_path
+    field: ociMountPath
+  compareReturnedOnly: true
+  envelope: data
+  terraform:
+  - vault_oci_auth_backend
+  sample:
+    ociMountPath: example-oci-mount-path
+  readiness: live
+- kind: OciAuthBackendRole
+  group: oci.vault.hfl.dev
+  version: v1alpha1
+  plural: ociauthbackendroles
+  shape: upsert
+  read:
+    method: GET
+    path: /auth/{oci_mount_path}/role/{role}
+  update:
+    method: POST
+    path: /auth/{oci_mount_path}/role/{role}
+  delete:
+    method: DELETE
+    path: /auth/{oci_mount_path}/role/{role}
+  params:
+  - name: oci_mount_path
+    field: ociMountPath
+  - name: role
+    field: role
+  compare:
+    token_policies: unordered
+  compareReturnedOnly: true
+  envelope: data
+  terraform:
+  - vault_oci_auth_backend_role
+  sample:
+    ociMountPath: example-oci-mount-path
+    role: example-role
+    token_explicit_max_ttl: example-token-explicit-max-ttl
+  readiness: live
 - kind: OktaAuthBackendUser
   group: okta.vault.hfl.dev
   version: v1alpha1
@@ -4254,6 +4642,98 @@ kinds:
     accessor: auth_approle_0a1b2c3d
     uuid: bf1adc46-9fb4-2b79-e4a5-17a0c902a35d
   readiness: live
+- kind: AwsAuthBackendClient
+  group: aws.vault.hfl.dev
+  version: v1alpha1
+  plural: awsauthbackendclients
+  shape: upsert
+  read:
+    method: GET
+    path: /auth/{aws_mount_path}/config/client
+  update:
+    method: POST
+    path: /auth/{aws_mount_path}/config/client
+  delete:
+    method: DELETE
+    path: /auth/{aws_mount_path}/config/client
+  params:
+  - name: aws_mount_path
+    field: awsMountPath
+  envelope: data
+  compareReturnedOnly: true
+  protect: Deleting this configuration deletes the AWS key Vault logs in with; one that Vault rotated is known nowhere else.
+  writeOnly:
+  - access_key
+  - secret_key
+  terraform:
+  - vault_aws_auth_backend_client
+  sample:
+    awsMountPath: aws
+    access_key: AKIAIOSFODNN7EXAMPLE
+    sts_region: us-east-1
+  readiness: live
+- kind: AzureAuthBackendConfig
+  group: azure.vault.hfl.dev
+  version: v1alpha1
+  plural: azureauthbackendconfigs
+  shape: upsert
+  read:
+    method: GET
+    path: /auth/{azure_mount_path}/config
+  update:
+    method: POST
+    path: /auth/{azure_mount_path}/config
+  delete:
+    method: DELETE
+    path: /auth/{azure_mount_path}/config
+  params:
+  - name: azure_mount_path
+    field: azureMountPath
+  envelope: data
+  compareReturnedOnly: true
+  protect: Deleting this configuration deletes the Azure client secret Vault logs in with; one that Vault rotated is known nowhere else.
+  writeOnly:
+  - client_secret
+  terraform:
+  - vault_azure_auth_backend_config
+  sample:
+    azureMountPath: azure
+    tenant_id: 00000000-0000-0000-0000-000000000001
+    client_id: 00000000-0000-0000-0000-000000000002
+    resource: https://vault.example.com
+  readiness: live
+- kind: AzureSecretBackend
+  group: azure.vault.hfl.dev
+  version: v1alpha1
+  plural: azuresecretbackends
+  shape: upsert
+  read:
+    method: GET
+    path: /{azure_mount_path}/config
+    absent:
+      tenant_id: null
+  update:
+    method: POST
+    path: /{azure_mount_path}/config
+  delete:
+    method: DELETE
+    path: /{azure_mount_path}/config
+  params:
+  - name: azure_mount_path
+    field: azureMountPath
+  envelope: data
+  compareReturnedOnly: true
+  protect: Deleting this configuration deletes the Azure client secret the engine works with; one that Vault rotated is known nowhere else.
+  writeOnly:
+  - client_secret
+  terraform:
+  - vault_azure_secret_backend
+  sample:
+    azureMountPath: azure
+    subscription_id: 00000000-0000-0000-0000-000000000003
+    tenant_id: 00000000-0000-0000-0000-000000000001
+    client_id: 00000000-0000-0000-0000-000000000002
+  readiness: live
 - kind: DatabaseSecretBackendConnection
   group: database.vault.hfl.dev
   version: v1alpha1
@@ -4421,6 +4901,46 @@ kinds:
       allowed_roles:
       - app
   readiness: live
+- kind: GcpAuthBackendRole
+  group: gcp.vault.hfl.dev
+  version: v1alpha1
+  plural: gcpauthbackendroles
+  shape: upsert
+  read:
+    method: GET
+    path: /auth/{gcp_mount_path}/role/{name}
+  update:
+    method: POST
+    path: /auth/{gcp_mount_path}/role/{name}
+  delete:
+    method: DELETE
+    path: /auth/{gcp_mount_path}/role/{name}
+  params:
+  - name: gcp_mount_path
+    field: gcpMountPath
+  - name: name
+    field: name
+  envelope: data
+  writeOnly:
+  - bound_labels
+  compare:
+    token_policies: unordered
+    bound_service_accounts: unordered
+    bound_projects: unordered
+    bound_zones: unordered
+    bound_regions: unordered
+    bound_instance_groups: unordered
+  terraform:
+  - vault_gcp_auth_backend_role
+  sample:
+    gcpMountPath: gcp
+    name: example
+    type: iam
+    bound_service_accounts:
+    - app@example.iam.gserviceaccount.com
+    token_policies:
+    - default
+  readiness: live
 - kind: GenericEndpoint
   group: generic.vault.hfl.dev
   version: v1alpha1
@@ -4575,6 +5095,47 @@ kinds:
     - example-policy
   serverFields:
     id: d57fc852-448b-058c-5138-d0fcc5cc6548
+  readiness: live
+- kind: KubernetesAuthBackendRole
+  group: kubernetes.vault.hfl.dev
+  version: v1alpha1
+  plural: kubernetesauthbackendroles
+  shape: upsert
+  read:
+    method: GET
+    path: /auth/{kubernetes_mount_path}/role/{name}
+  update:
+    method: POST
+    path: /auth/{kubernetes_mount_path}/role/{name}
+  delete:
+    method: DELETE
+    path: /auth/{kubernetes_mount_path}/role/{name}
+  params:
+  - name: kubernetes_mount_path
+    field: kubernetesMountPath
+  - name: name
+    field: name
+  envelope: data
+  writeOnly:
+  - max_ttl
+  - num_uses
+  - period
+  - ttl
+  compare:
+    token_policies: unordered
+    policies: unordered
+  terraform:
+  - vault_kubernetes_auth_backend_role
+  sample:
+    kubernetesMountPath: kubernetes
+    name: example
+    bound_service_account_names:
+    - app
+    bound_service_account_namespaces:
+    - default
+    audience: vault
+    token_policies:
+    - default
   readiness: live
 - kind: Mount
   group: mount.vault.hfl.dev

@@ -100,6 +100,7 @@ overrides:
     vault_policy: /sys/policies/acl/{name}
     vault_identity_oidc: /identity/oidc/config
     vault_identity_oidc_client: /identity/oidc/client/{name}
+    vault_aws_secret_backend: /{aws_mount_path}/config/root
     # supplement/sys.yaml
     vault_config_control_group: /sys/config/control-group
     vault_config_group_policy_application: /sys/config/group-policy-application
@@ -252,7 +253,6 @@ overrides:
     /auth/token/roles/{role_name}: {allowed_policies: unordered, disallowed_policies: unordered, allowed_policies_glob: unordered, disallowed_policies_glob: unordered}
     /auth/{approle_mount_path}/role/{role_name}: &policies {token_policies: unordered, policies: unordered}
     /auth/{jwt_mount_path}/role/{name}: *policies
-    /auth/{kubernetes_mount_path}/role/{name}: *policies
     /auth/{userpass_mount_path}/users/{username}: *policies
     /auth/{ldap_mount_path}/users/{name}: &user {policies: unordered}
     /auth/{okta_mount_path}/users/{name}: *user
@@ -268,9 +268,24 @@ overrides:
     /identity/oidc/key/{name}: {allowed_client_ids: unordered}
     /identity/oidc/provider/{name}: {allowed_client_ids: unordered, scopes_supported: unordered}
     /auth/{github_mount_path}/config: *role
+    /auth/{alicloud_mount_path}/role/{role}: *policies
+    /auth/{aws_mount_path}/role/{role}: *policies
+    /auth/{azure_mount_path}/role/{name}: *policies
+    /auth/{cf_mount_path}/roles/{role}: *policies
+    /auth/{oci_mount_path}/role/{role}: *role
+    /auth/{gcp_mount_path}/config: &aliases {iam_metadata: unordered, gce_metadata: unordered}
+    /auth/{aws_mount_path}/config/identity: {iam_metadata: unordered, ec2_metadata: unordered}
   # Fields a read does not give back as written (not compared; written once
   # each time the spec changes). Checked against each plugin's read handler.
   writeOnly:
+    # Rotating the root credentials changes access_key in Vault. Compared, it
+    # would be put back to the key the rotation deleted.
+    /{aws_mount_path}/config/root: [access_key, secret_key]
+    # Written as HCL or JSON text, read back as an object.
+    /{gcp_mount_path}/roleset/{name}: [bindings]
+    /{gcp_mount_path}/static-account/{name}: [bindings]
+    # Written as JSON text, read back as a list with more in it.
+    /{azure_mount_path}/roles/{name}: [azure_roles, azure_groups]
     # Read back with the provider's path added.
     /identity/oidc/provider/{name}: [issuer]
     /{database_mount_path}/static-roles/{name}: [skip_import_rotation]
@@ -289,6 +304,22 @@ overrides:
   keepSlashes:
     /{kv_v2_mount_path}/metadata/{path}: [path]
   extraFields:
+    # In Vault's API docs, not its OpenAPI document. Workload identity needs
+    # Vault Enterprise.
+    /{aws_mount_path}/config/root:
+      role_arn: {type: string}
+      identity_token_audience: {type: string}
+      identity_token_ttl: {type: string}
+      sts_region: {type: string}
+    /{aws_mount_path}/roles/{name}:
+      external_id: {type: string}
+      session_tags: {type: object, additionalProperties: {type: string}}
+      mfa_serial_number: {type: string}
+    /auth/{gcp_mount_path}/config: &gcpIdentity
+      identity_token_audience: {type: string}
+      identity_token_ttl: {type: string}
+      service_account_email: {type: string}
+    /{gcp_mount_path}/config: *gcpIdentity
     # In Vault's API docs, not its OpenAPI document.
     /{database_mount_path}/static-roles/{name}:
       skip_import_rotation: {type: boolean}
@@ -558,6 +589,45 @@ describe:
     spec.skip_import_rotation: Leaves the user's password as it is until the first scheduled rotation. Vault Enterprise only; an open-source Vault ignores it and changes the password. Never read back.
   IdentityOidcProvider:
     spec.issuer: Scheme, host and port only (https://vault.example.com:8200). Vault reads it back with the provider's path added, so a change made elsewhere is not seen.
+  AwsAuthBackendClient: &awsKeys
+    spec.access_key: Not compared with Vault, because a root rotation changes it there. Before Vault rotates it, remove this field and the secret_key reference; any later write, a drift repair included, would put the old key back.
+    spec.secret_key: Supply it through spec.secretRefs.secret_key. Vault never returns it.
+    spec.role_arn: The role for workload identity federation (Vault Enterprise), in place of an access key.
+  AwsSecretBackend: *awsKeys
+  AwsSecretBackendRole:
+    spec.policy_document: An IAM policy in JSON. White space between its parts does not matter.
+    spec.policy_arns: Compared in order, as Vault keeps them.
+  AzureAuthBackendConfig: &azureSecret
+    spec.client_secret: Supply it through spec.secretRefs.client_secret. Vault never returns it. Remove the reference before Vault rotates it; any later write, a drift repair included, would put the old secret back.
+  AzureSecretBackend: *azureSecret
+  AzureSecretBackendRole:
+    spec.azure_roles: A JSON list of role assignments. Vault reads it back with more in it, so a change made elsewhere is not seen.
+    spec.azure_groups: A JSON list of groups. Vault reads it back with more in it, so a change made elsewhere is not seen.
+  CfAuthBackendConfig:
+    spec.cf_password: Supply it through spec.secretRefs.cf_password. Vault never returns it.
+    spec.cf_client_secret: Supply it through spec.secretRefs.cf_client_secret. Vault never returns it.
+    spec.cf_api_mutual_tls_key: Supply it through spec.secretRefs.cf_api_mutual_tls_key. Vault never returns it.
+  GcpAuthBackend: &gcpCredentials
+    spec.credentials: A service account key in JSON. Supply it through spec.secretRefs.credentials. Vault never returns it. Remove the reference before Vault rotates it; any later write, a drift repair included, would put the old key back.
+  GcpSecretBackend: *gcpCredentials
+  GcpAuthBackendRole:
+    spec.type: iam or gce. Fixed once the role exists.
+    spec.max_jwt_exp: For an iam role only.
+    spec.allow_gce_inference: For an iam role only.
+    spec.bound_labels: Labels as key:value. Vault reads them back in another form, so a change made elsewhere is not seen.
+  KubernetesAuthBackendRole:
+    spec.audience: The audience a service account's token must name. Without it Vault accepts any.
+    spec.policies: The old name of token_policies. Set only one of the two.
+    spec.bound_cidrs: The old name of token_bound_cidrs. Set only one of the two.
+    spec.ttl: The old name of token_ttl, under which a change made elsewhere is seen.
+    spec.max_ttl: The old name of token_max_ttl, under which a change made elsewhere is seen.
+    spec.period: The old name of token_period, under which a change made elsewhere is seen.
+    spec.num_uses: The old name of token_num_uses, under which a change made elsewhere is seen.
+  GcpSecretRoleset:
+    spec.bindings: IAM bindings in HCL or JSON. Vault reads them back in another form, so a change made elsewhere is not seen. A changed list makes a new service account.
+  GcpSecretStaticAccount:
+    spec.bindings: IAM bindings in HCL or JSON. Vault reads them back in another form, so a change made elsewhere is not seen.
+    spec.service_account_email: The account must exist. Fixed once the static account exists.
   GithubAuthBackend:
     spec.base_url: A GitHub Enterprise API address, ending in a slash as Vault reads it back (https://ghe.example.com/api/v3/); written without one it is reported as drift.
     spec.organization_id: Vault asks GitHub for it when it is unset.

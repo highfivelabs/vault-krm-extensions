@@ -4,6 +4,7 @@ kind: Kustomization
 resources:
 - activation.vault.hfl.dev_activationflags.yaml
 - agent.vault.hfl.dev_agentregistrations.yaml
+- alicloud.vault.hfl.dev_alicloudauthbackendroles.yaml
 - alicloud.vault.hfl.dev_alicloudsecretbackendroles.yaml
 - alicloud.vault.hfl.dev_alicloudsecretbackends.yaml
 - approle.vault.hfl.dev_approleauthbackendrolecustomsecretids.yaml
@@ -14,13 +15,24 @@ resources:
 - audit.vault.hfl.dev_audits.yaml
 - auth.vault.hfl.dev_authbackends.yaml
 - aws.vault.hfl.dev_awsauthbackendcerts.yaml
+- aws.vault.hfl.dev_awsauthbackendclients.yaml
+- aws.vault.hfl.dev_awsauthbackendconfigidentities.yaml
 - aws.vault.hfl.dev_awsauthbackendidentitywhitelists.yaml
+- aws.vault.hfl.dev_awsauthbackendroles.yaml
 - aws.vault.hfl.dev_awsauthbackendroletagblacklists.yaml
 - aws.vault.hfl.dev_awsauthbackendstsroles.yaml
 - aws.vault.hfl.dev_awssecretbackendleaseconfigs.yaml
+- aws.vault.hfl.dev_awssecretbackendroles.yaml
+- aws.vault.hfl.dev_awssecretbackends.yaml
 - aws.vault.hfl.dev_awssecretbackendstaticroles.yaml
+- azure.vault.hfl.dev_azureauthbackendconfigs.yaml
+- azure.vault.hfl.dev_azureauthbackendroles.yaml
+- azure.vault.hfl.dev_azuresecretbackendroles.yaml
+- azure.vault.hfl.dev_azuresecretbackends.yaml
 - azure.vault.hfl.dev_azuresecretbackendstaticroles.yaml
 - cert.vault.hfl.dev_certauthbackendcrls.yaml
+- cf.vault.hfl.dev_cfauthbackendconfigs.yaml
+- cf.vault.hfl.dev_cfauthbackendroles.yaml
 - config.vault.hfl.dev_configcontrolgroups.yaml
 - config.vault.hfl.dev_configgrouppolicyapplications.yaml
 - config.vault.hfl.dev_configuicustommessages.yaml
@@ -32,7 +44,12 @@ resources:
 - database.vault.hfl.dev_databasesecretbackendstaticroles.yaml
 - database.vault.hfl.dev_databasesecretsmounts.yaml
 - egp.vault.hfl.dev_egppolicies.yaml
+- gcp.vault.hfl.dev_gcpauthbackendroles.yaml
+- gcp.vault.hfl.dev_gcpauthbackends.yaml
+- gcp.vault.hfl.dev_gcpsecretbackends.yaml
 - gcp.vault.hfl.dev_gcpsecretimpersonatedaccounts.yaml
+- gcp.vault.hfl.dev_gcpsecretrolesets.yaml
+- gcp.vault.hfl.dev_gcpsecretstaticaccounts.yaml
 - gcpkms.vault.hfl.dev_gcpkmssecretbackendkeys.yaml
 - gcpkms.vault.hfl.dev_gcpkmssecretbackends.yaml
 - generic.vault.hfl.dev_genericendpoints.yaml
@@ -86,6 +103,8 @@ resources:
 - mount.vault.hfl.dev_mounts.yaml
 - nomad.vault.hfl.dev_nomadsecretbackendleaseconfigs.yaml
 - oauth.vault.hfl.dev_oauthresourceserverconfigprofiles.yaml
+- oci.vault.hfl.dev_ociauthbackendroles.yaml
+- oci.vault.hfl.dev_ociauthbackends.yaml
 - okta.vault.hfl.dev_oktaauthbackendusers.yaml
 - os.vault.hfl.dev_ossecretbackendaccounts.yaml
 - os.vault.hfl.dev_ossecretbackendhosts.yaml

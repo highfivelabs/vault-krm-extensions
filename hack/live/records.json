@@ -1,4 +1,19 @@
 {
+  "AlicloudAuthBackendRole.alicloud.vault.hfl.dev": {
+    "result": "pass",
+    "steps": [
+      "create",
+      "read",
+      "update",
+      "drift",
+      "delete",
+      "gone"
+    ],
+    "run": "hfl-live-2612231436-e360",
+    "date": "2026-12-23T14:36:37Z",
+    "target": "Vault dev server 2.2.2",
+    "lastPass": "2026-12-23T14:36:37Z"
+  },
   "AlicloudSecretBackend.alicloud.vault.hfl.dev": {
     "result": "pass",
     "steps": [
@@ -128,6 +143,35 @@
     "target": "Vault dev server 2.2.2",
     "lastPass": "2026-12-09T19:54:50Z"
   },
+  "AwsAuthBackendClient.aws.vault.hfl.dev": {
+    "result": "pass",
+    "steps": [
+      "create",
+      "read",
+      "update",
+      "drift",
+      "delete",
+      "gone"
+    ],
+    "run": "hfl-live-2612231436-e360",
+    "date": "2026-12-23T14:36:37Z",
+    "target": "Vault dev server 2.2.2",
+    "lastPass": "2026-12-23T14:36:37Z"
+  },
+  "AwsAuthBackendConfigIdentity.aws.vault.hfl.dev": {
+    "result": "pass",
+    "steps": [
+      "create",
+      "read",
+      "update",
+      "drift",
+      "delete"
+    ],
+    "run": "hfl-live-2612231436-e360",
+    "date": "2026-12-23T14:36:37Z",
+    "target": "Vault dev server 2.2.2",
+    "lastPass": "2026-12-23T14:36:37Z"
+  },
   "AwsAuthBackendIdentityWhitelist.aws.vault.hfl.dev": {
     "result": "pass",
     "steps": [
@@ -142,6 +186,21 @@
     "date": "2026-12-09T19:54:50Z",
     "target": "Vault dev server 2.2.2",
     "lastPass": "2026-12-09T19:54:50Z"
+  },
+  "AwsAuthBackendRole.aws.vault.hfl.dev": {
+    "result": "pass",
+    "steps": [
+      "create",
+      "read",
+      "update",
+      "drift",
+      "delete",
+      "gone"
+    ],
+    "run": "hfl-live-2612231436-e360",
+    "date": "2026-12-23T14:36:37Z",
+    "target": "Vault dev server 2.2.2",
+    "lastPass": "2026-12-23T14:36:37Z"
   },
   "AwsAuthBackendRoletagBlacklist.aws.vault.hfl.dev": {
     "result": "pass",
@@ -171,6 +230,20 @@
     "target": "Vault dev server 2.2.2",
     "lastPass": "2026-12-09T19:54:50Z"
   },
+  "AwsSecretBackend.aws.vault.hfl.dev": {
+    "result": "pass",
+    "steps": [
+      "create",
+      "read",
+      "update",
+      "drift",
+      "delete"
+    ],
+    "run": "hfl-live-2612231436-e360",
+    "date": "2026-12-23T14:36:37Z",
+    "target": "Vault dev server 2.2.2",
+    "lastPass": "2026-12-23T14:36:37Z"
+  },
   "AwsSecretBackendLeaseConfig.aws.vault.hfl.dev": {
     "result": "pass",
     "steps": [
@@ -184,6 +257,81 @@
     "date": "2026-12-23T07:38:27Z",
     "target": "Vault dev server 2.2.2",
     "lastPass": "2026-12-23T07:38:27Z"
+  },
+  "AwsSecretBackendRole.aws.vault.hfl.dev": {
+    "result": "pass",
+    "steps": [
+      "create",
+      "read",
+      "update",
+      "drift",
+      "delete",
+      "gone"
+    ],
+    "run": "hfl-live-2612231436-e360",
+    "date": "2026-12-23T14:36:37Z",
+    "target": "Vault dev server 2.2.2",
+    "lastPass": "2026-12-23T14:36:37Z"
+  },
+  "AzureAuthBackendConfig.azure.vault.hfl.dev": {
+    "result": "pass",
+    "steps": [
+      "create",
+      "read",
+      "update",
+      "drift",
+      "delete",
+      "gone"
+    ],
+    "run": "hfl-live-2612231436-e360",
+    "date": "2026-12-23T14:36:37Z",
+    "target": "Vault dev server 2.2.2",
+    "lastPass": "2026-12-23T14:36:37Z"
+  },
+  "AzureAuthBackendRole.azure.vault.hfl.dev": {
+    "result": "pass",
+    "steps": [
+      "create",
+      "read",
+      "update",
+      "drift",
+      "delete",
+      "gone"
+    ],
+    "run": "hfl-live-2612231436-e360",
+    "date": "2026-12-23T14:36:37Z",
+    "target": "Vault dev server 2.2.2",
+    "lastPass": "2026-12-23T14:36:37Z"
+  },
+  "AzureSecretBackend.azure.vault.hfl.dev": {
+    "result": "pass",
+    "steps": [
+      "create",
+      "read",
+      "update",
+      "drift",
+      "delete",
+      "gone"
+    ],
+    "run": "hfl-live-2612231436-e360",
+    "date": "2026-12-23T14:36:37Z",
+    "target": "Vault dev server 2.2.2",
+    "lastPass": "2026-12-23T14:36:37Z"
+  },
+  "CfAuthBackendRole.cf.vault.hfl.dev": {
+    "result": "pass",
+    "steps": [
+      "create",
+      "read",
+      "update",
+      "drift",
+      "delete",
+      "gone"
+    ],
+    "run": "hfl-live-2612231436-e360",
+    "date": "2026-12-23T14:36:37Z",
+    "target": "Vault dev server 2.2.2",
+    "lastPass": "2026-12-23T14:36:37Z"
   },
   "ConfigUiHeader.config.vault.hfl.dev": {
     "result": "pass",
@@ -242,6 +390,49 @@
     "date": "2026-12-23T14:28:37Z",
     "target": "Vault dev server 2.2.2",
     "lastPass": "2026-12-23T14:28:37Z"
+  },
+  "GcpAuthBackend.gcp.vault.hfl.dev": {
+    "result": "pass",
+    "steps": [
+      "create",
+      "read",
+      "update",
+      "drift",
+      "delete"
+    ],
+    "run": "hfl-live-2612231436-e360",
+    "date": "2026-12-23T14:36:37Z",
+    "target": "Vault dev server 2.2.2",
+    "lastPass": "2026-12-23T14:36:37Z"
+  },
+  "GcpAuthBackendRole.gcp.vault.hfl.dev": {
+    "result": "pass",
+    "steps": [
+      "create",
+      "read",
+      "update",
+      "drift",
+      "delete",
+      "gone"
+    ],
+    "run": "hfl-live-2612231441-0f42",
+    "date": "2026-12-23T14:41:19Z",
+    "target": "Vault dev server 2.2.2",
+    "lastPass": "2026-12-23T14:41:19Z"
+  },
+  "GcpSecretBackend.gcp.vault.hfl.dev": {
+    "result": "pass",
+    "steps": [
+      "create",
+      "read",
+      "update",
+      "drift",
+      "delete"
+    ],
+    "run": "hfl-live-2612231436-e360",
+    "date": "2026-12-23T14:36:37Z",
+    "target": "Vault dev server 2.2.2",
+    "lastPass": "2026-12-23T14:36:37Z"
   },
   "GcpkmsSecretBackend.gcpkms.vault.hfl.dev": {
     "result": "pass",
@@ -648,10 +839,10 @@
       "delete",
       "gone"
     ],
-    "run": "hfl-live-2612231413-6573",
-    "date": "2026-12-23T14:13:58Z",
+    "run": "hfl-live-2612231444-871f",
+    "date": "2026-12-23T14:44:16Z",
     "target": "Vault dev server 2.2.2",
-    "lastPass": "2026-12-23T14:13:58Z"
+    "lastPass": "2026-12-23T14:44:16Z"
   },
   "KvSecret.kv.vault.hfl.dev": {
     "result": "pass",
@@ -726,6 +917,36 @@
     "date": "2026-12-23T14:17:40Z",
     "target": "Vault dev server 2.2.2",
     "lastPass": "2026-12-23T14:17:40Z"
+  },
+  "OciAuthBackend.oci.vault.hfl.dev": {
+    "result": "pass",
+    "steps": [
+      "create",
+      "read",
+      "update",
+      "drift",
+      "delete",
+      "gone"
+    ],
+    "run": "hfl-live-2612231436-e360",
+    "date": "2026-12-23T14:36:37Z",
+    "target": "Vault dev server 2.2.2",
+    "lastPass": "2026-12-23T14:36:37Z"
+  },
+  "OciAuthBackendRole.oci.vault.hfl.dev": {
+    "result": "pass",
+    "steps": [
+      "create",
+      "read",
+      "update",
+      "drift",
+      "delete",
+      "gone"
+    ],
+    "run": "hfl-live-2612231436-e360",
+    "date": "2026-12-23T14:36:37Z",
+    "target": "Vault dev server 2.2.2",
+    "lastPass": "2026-12-23T14:36:37Z"
   },
   "OktaAuthBackendUser.okta.vault.hfl.dev": {
     "result": "pass",

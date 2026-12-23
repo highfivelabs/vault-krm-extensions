@@ -1,0 +1,114 @@
+{
+  "recorded": "2000-01-01T00:02:04Z",
+  "target": "krm-rest-runtime fake API (built from types.yaml; not the vendor's API)",
+  "vars": {
+    "accessor": "rehearsal-accessor",
+    "caCert": "rehearsal-caCert",
+    "csr": "rehearsal-csr",
+    "entity": "rehearsal-entity",
+    "entityA": "rehearsal-entityA",
+    "entityB": "rehearsal-entityB",
+    "group": "rehearsal-group",
+    "issuer": "rehearsal-issuer",
+    "key": "rehearsal-key",
+    "mfa": "rehearsal-mfa",
+    "signed": "rehearsal-signed",
+    "tag": "rehearsal-tag"
+  },
+  "interactions": [
+    {
+      "method": "POST",
+      "path": "/sys/auth/{{name}}-gcp",
+      "body": "{\"type\":\"gcp\"}",
+      "status": 201,
+      "contentType": "application/json",
+      "response": "{\"_stub\":\"rehearsal stand-in: the fake API has no such resource\",\"id\":280000079,\"type\":\"gcp\"}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/auth/{{name}}-gcp/config",
+      "status": 404,
+      "contentType": "text/plain; charset=utf-8",
+      "response": "{\"message\":\"Not Found\"}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/auth/{{name}}-gcp/config",
+      "status": 404,
+      "contentType": "text/plain; charset=utf-8",
+      "response": "{\"message\":\"Not Found\"}\n"
+    },
+    {
+      "method": "POST",
+      "path": "/auth/{{name}}-gcp/config",
+      "body": "{\"iam_alias\":\"unique_id\",\"iam_metadata\":[\"role\",\"project_id\"]}",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"data\":{\"iam_alias\":\"unique_id\",\"iam_metadata\":[\"role\",\"project_id\"]}}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/auth/{{name}}-gcp/config",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"data\":{\"iam_alias\":\"unique_id\",\"iam_metadata\":[\"role\",\"project_id\"]}}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/auth/{{name}}-gcp/config",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"data\":{\"iam_alias\":\"unique_id\",\"iam_metadata\":[\"role\",\"project_id\"]}}\n"
+    },
+    {
+      "method": "POST",
+      "path": "/auth/{{name}}-gcp/config",
+      "body": "{\"iam_alias\":\"role_id\",\"iam_metadata\":[\"role\",\"project_id\"]}",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"data\":{\"iam_alias\":\"role_id\",\"iam_metadata\":[\"role\",\"project_id\"]}}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/auth/{{name}}-gcp/config",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"data\":{\"iam_alias\":\"role_id\",\"iam_metadata\":[\"role\",\"project_id\"]}}\n"
+    },
+    {
+      "method": "POST",
+      "path": "/auth/{{name}}-gcp/config",
+      "body": "{\"iam_alias\":\"unique_id\"}",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"data\":{\"iam_alias\":\"unique_id\",\"iam_metadata\":[\"role\",\"project_id\"]}}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/auth/{{name}}-gcp/config",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"data\":{\"iam_alias\":\"unique_id\",\"iam_metadata\":[\"role\",\"project_id\"]}}\n"
+    },
+    {
+      "method": "POST",
+      "path": "/auth/{{name}}-gcp/config",
+      "body": "{\"iam_alias\":\"role_id\",\"iam_metadata\":[\"role\",\"project_id\"]}",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"data\":{\"iam_alias\":\"role_id\",\"iam_metadata\":[\"role\",\"project_id\"]}}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/auth/{{name}}-gcp/config",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"data\":{\"iam_alias\":\"role_id\",\"iam_metadata\":[\"role\",\"project_id\"]}}\n"
+    },
+    {
+      "method": "DELETE",
+      "path": "/sys/auth/{{name}}-gcp",
+      "status": 204
+    }
+  ]
+}
