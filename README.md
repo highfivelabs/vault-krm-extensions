@@ -7,14 +7,13 @@ vault-config-operator configures auth methods, secret engines, policies and
 identity, and Bank-Vaults' operator runs Vault and applies a config file.
 
 By the numbers: `hashicorp/vault` is the #13 Terraform provider by downloads
-(1,004,945,885); version 5.14.0 has 222 resources. The **166 kinds** here
-stand in for **160** of them. Eleven of the kinds manage settings directly
+(1,004,945,885); version 5.14.0 has 222 resources. The **185 kinds** here
+stand in for **179** of them. Eleven of the kinds manage settings directly
 from the Vault API.
 
-**Next to vault-config-operator.** 33 of the 160 are types that operator
-covers too: mounts, auth methods, audit devices, policies, identity, AppRole,
-Kubernetes, JWT and GitHub logins, PKI roles and URLs, databases, Transit keys
-and quotas. These
+**Next to vault-config-operator.** 52 of the 179 are types that operator
+covers too, from mounts, policies and identity to cloud logins and databases.
+These
 kinds reach Vault through a Connection in the object's own namespace, so one
 manager can serve several Vaults; that operator takes its Vault address from
 its deployment. Manage each Vault object with one of the two, never both:
@@ -22,7 +21,7 @@ each would undo the other's changes.
 
 **Limits.** Actions Terraform models as resources (issuing or signing a certificate, logging in, rotating a key) are not desired state and are left out. A kind writes under a mount; create the mount first with a `Mount` or an `AuthBackend`. Where a Terraform "backend" resource also enables the mount (`vault_kmip_secret_backend`, `vault_saml_auth_backend`, `vault_os_secret_backend`, `vault_alicloud_secret_backend`, `vault_gcpkms_secret_backend`, `vault_kv_secret_backend_v2`), its kind is the engine's or method's configuration only. Many kinds are for Vault Enterprise (Sentinel policies, control groups, managed keys, the legacy sys/mfa methods, Transform, KMIP, Key Management, secrets sync, SAML, SPIFFE, TPM, SCEP, EST/CMPv2, OS, PKI External CA, Agent Registry): they are fake-tested only, since the live tests run the open-source server.
 
-**Readiness: 84 of 166 kinds also proven against the real API** (Vault 2.2.2,
+**Readiness: 99 of 185 kinds also proven against the real API** (Vault 2.2.2,
 open source, dev mode); the others are `fake`. Every kind passes create, update, drift repair and
 delete against a fake built from the same descriptors (`TestEveryKindOnFake`).
 The kinds in `hack/live/live.yaml` run the same steps against a real Vault
@@ -32,7 +31,8 @@ passed `live`. The sandbox also runs OpenLDAP
 and a second Vault on Raft storage for the kinds that need them. The skips in
 `live.yaml` give the reason for each unavailable case. Nearly all are Vault Enterprise; the rest need a real
 database (DatabaseSecretBackendStaticRole), a real
-cloud account (GcpSecretImpersonatedAccount, GcpkmsSecretBackendKey and the AWS and Azure
+cloud account (AzureSecretBackendRole, CfAuthBackendConfig, GcpSecretRoleset,
+GcpSecretStaticAccount, GcpSecretImpersonatedAccount, GcpkmsSecretBackendKey and the AWS and Azure
 static roles) or a wrapped key no live step can compute. IdentityMfaPingid skips the drift step: a read returns
 nothing its spec sets.
 
@@ -176,6 +176,13 @@ drift repair included. `DatabaseSecretsMount` makes the mount
 and removes any connection it does not list, so use one or the other on a
 mount.
 
+Vault can rotate the root credentials it uses for a cloud
+(`AwsAuthBackendClient`, `AwsSecretBackend`, `AzureAuthBackendConfig`,
+`AzureSecretBackend`, `GcpAuthBackend`, `GcpSecretBackend`). Before it does,
+remove the key and its `secretRefs` entry from the object: every write sends
+them, a drift repair included, and would put the old key back. Deleting the
+AWS client or an Azure configuration waits for the deletion annotation.
+
 `QuotaRateLimit` with no `path` limits every request to Vault, this
 manager's included.
 
@@ -183,6 +190,7 @@ manager's included.
 | --- | --- | --- | --- |
 | `activation.vault.hfl.dev/v1alpha1` `ActivationFlag` | `vault_activation_flags` | settings | `GET /sys/activation-flags` (finds `feature`) |
 | `agent.vault.hfl.dev/v1alpha1` `AgentRegistration` | `vault_agent_registration` | crud | `GET /agent-registry/registration/id/{id}` |
+| `alicloud.vault.hfl.dev/v1alpha1` `AlicloudAuthBackendRole` | `vault_alicloud_auth_backend_role` | upsert | `GET /auth/{alicloud_mount_path}/role/{role}` |
 | `alicloud.vault.hfl.dev/v1alpha1` `AlicloudSecretBackend` | `vault_alicloud_secret_backend` | upsert | `GET /{alicloud_mount_path}/config` |
 | `alicloud.vault.hfl.dev/v1alpha1` `AlicloudSecretBackendRole` | `vault_alicloud_secret_backend_role` | upsert | `GET /{alicloud_mount_path}/role/{name}` |
 | `approle.vault.hfl.dev/v1alpha1` `ApproleAuthBackendRole` | `vault_approle_auth_backend_role` | upsert | `GET /auth/{approle_mount_path}/role/{role_name}` |
@@ -193,13 +201,24 @@ manager's included.
 | `audit.vault.hfl.dev/v1alpha1` `AuditRequestHeader` | `vault_audit_request_header` | upsert | `GET /sys/config/auditing/request-headers/{header}` (finds `{header}`) |
 | `auth.vault.hfl.dev/v1alpha1` `AuthBackend` | `vault_auth_backend` | crud | `GET /sys/auth/{id}` |
 | `aws.vault.hfl.dev/v1alpha1` `AwsAuthBackendCert` | `vault_aws_auth_backend_cert` | upsert | `GET /auth/{aws_mount_path}/config/certificate/{cert_name}` |
+| `aws.vault.hfl.dev/v1alpha1` `AwsAuthBackendClient` | `vault_aws_auth_backend_client` | upsert | `GET /auth/{aws_mount_path}/config/client` |
+| `aws.vault.hfl.dev/v1alpha1` `AwsAuthBackendConfigIdentity` | `vault_aws_auth_backend_config_identity` | settings | `GET /auth/{aws_mount_path}/config/identity` |
 | `aws.vault.hfl.dev/v1alpha1` `AwsAuthBackendIdentityWhitelist` | `vault_aws_auth_backend_identity_whitelist` | upsert | `GET /auth/{aws_mount_path}/config/tidy/identity-whitelist` |
+| `aws.vault.hfl.dev/v1alpha1` `AwsAuthBackendRole` | `vault_aws_auth_backend_role` | upsert | `GET /auth/{aws_mount_path}/role/{role}` |
 | `aws.vault.hfl.dev/v1alpha1` `AwsAuthBackendRoletagBlacklist` | `vault_aws_auth_backend_roletag_blacklist` | upsert | `GET /auth/{aws_mount_path}/roletag-blacklist/{role_tag}` |
 | `aws.vault.hfl.dev/v1alpha1` `AwsAuthBackendStsRole` | `vault_aws_auth_backend_sts_role` | upsert | `GET /auth/{aws_mount_path}/config/sts/{account_id}` |
+| `aws.vault.hfl.dev/v1alpha1` `AwsSecretBackend` | `vault_aws_secret_backend` | settings | `GET /{aws_mount_path}/config/root` |
 | `aws.vault.hfl.dev/v1alpha1` `AwsSecretBackendLeaseConfig` | | settings | `GET /{aws_mount_path}/config/lease` |
+| `aws.vault.hfl.dev/v1alpha1` `AwsSecretBackendRole` | `vault_aws_secret_backend_role` | upsert | `GET /{aws_mount_path}/roles/{name}` |
 | `aws.vault.hfl.dev/v1alpha1` `AwsSecretBackendStaticRole` | `vault_aws_secret_backend_static_role` | upsert | `GET /{aws_mount_path}/static-roles/{name}` |
+| `azure.vault.hfl.dev/v1alpha1` `AzureAuthBackendConfig` | `vault_azure_auth_backend_config` | upsert | `GET /auth/{azure_mount_path}/config` |
+| `azure.vault.hfl.dev/v1alpha1` `AzureAuthBackendRole` | `vault_azure_auth_backend_role` | upsert | `GET /auth/{azure_mount_path}/role/{name}` |
+| `azure.vault.hfl.dev/v1alpha1` `AzureSecretBackend` | `vault_azure_secret_backend` | upsert | `GET /{azure_mount_path}/config` |
+| `azure.vault.hfl.dev/v1alpha1` `AzureSecretBackendRole` | `vault_azure_secret_backend_role` | upsert | `GET /{azure_mount_path}/roles/{name}` |
 | `azure.vault.hfl.dev/v1alpha1` `AzureSecretBackendStaticRole` | `vault_azure_secret_backend_static_role` | upsert | `GET /{azure_mount_path}/static-roles/{name}` |
 | `cert.vault.hfl.dev/v1alpha1` `CertAuthBackendCrl` | | settings | `GET /auth/{cert_mount_path}/crls/{name}` |
+| `cf.vault.hfl.dev/v1alpha1` `CfAuthBackendConfig` | `vault_cf_auth_backend_config` | upsert | `GET /auth/{cf_mount_path}/config` |
+| `cf.vault.hfl.dev/v1alpha1` `CfAuthBackendRole` | `vault_cf_auth_backend_role` | upsert | `GET /auth/{cf_mount_path}/roles/{role}` |
 | `config.vault.hfl.dev/v1alpha1` `ConfigControlGroup` | `vault_config_control_group` | upsert | `GET /sys/config/control-group` |
 | `config.vault.hfl.dev/v1alpha1` `ConfigGroupPolicyApplication` | `vault_config_group_policy_application` | settings | `GET /sys/config/group-policy-application` |
 | `config.vault.hfl.dev/v1alpha1` `ConfigUiCustomMessage` | `vault_config_ui_custom_message` | crud | `GET /sys/config/ui/custom-messages/{id}` |
@@ -210,7 +229,12 @@ manager's included.
 | `database.vault.hfl.dev/v1alpha1` `DatabaseSecretBackendStaticRole` | `vault_database_secret_backend_static_role` | upsert | `GET /{database_mount_path}/static-roles/{name}` |
 | `database.vault.hfl.dev/v1alpha1` `DatabaseSecretsMount` | `vault_database_secrets_mount` | set | `GET /{path}/config` |
 | `egp.vault.hfl.dev/v1alpha1` `EgpPolicy` | `vault_egp_policy` | upsert | `GET /sys/policies/egp/{name}` |
+| `gcp.vault.hfl.dev/v1alpha1` `GcpAuthBackend` | `vault_gcp_auth_backend` | settings | `GET /auth/{gcp_mount_path}/config` |
+| `gcp.vault.hfl.dev/v1alpha1` `GcpAuthBackendRole` | `vault_gcp_auth_backend_role` | upsert | `GET /auth/{gcp_mount_path}/role/{name}` |
+| `gcp.vault.hfl.dev/v1alpha1` `GcpSecretBackend` | `vault_gcp_secret_backend` | settings | `GET /{gcp_mount_path}/config` |
 | `gcp.vault.hfl.dev/v1alpha1` `GcpSecretImpersonatedAccount` | `vault_gcp_secret_impersonated_account` | upsert | `GET /{gcp_mount_path}/impersonated-account/{name}` |
+| `gcp.vault.hfl.dev/v1alpha1` `GcpSecretRoleset` | `vault_gcp_secret_roleset` | upsert | `GET /{gcp_mount_path}/roleset/{name}` |
+| `gcp.vault.hfl.dev/v1alpha1` `GcpSecretStaticAccount` | `vault_gcp_secret_static_account` | upsert | `GET /{gcp_mount_path}/static-account/{name}` |
 | `gcpkms.vault.hfl.dev/v1alpha1` `GcpkmsSecretBackend` | `vault_gcpkms_secret_backend` | upsert | `GET /{gcpkms_mount_path}/config` |
 | `gcpkms.vault.hfl.dev/v1alpha1` `GcpkmsSecretBackendKey` | `vault_gcpkms_secret_backend_key` | upsert | `GET /{gcpkms_mount_path}/keys/{key}` |
 | `generic.vault.hfl.dev/v1alpha1` `GenericEndpoint` | `vault_generic_endpoint` | upsert | `GET /{+path}` |
@@ -264,6 +288,8 @@ manager's included.
 | `mount.vault.hfl.dev/v1alpha1` `Mount` | `vault_mount` | crud | `GET /sys/mounts/{id}` |
 | `nomad.vault.hfl.dev/v1alpha1` `NomadSecretBackendLeaseConfig` | | upsert | `GET /{nomad_mount_path}/config/lease` |
 | `oauth.vault.hfl.dev/v1alpha1` `OauthResourceServerConfigProfile` | `vault_oauth_resource_server_config_profile` | upsert | `GET /sys/config/oauth-resource-server/{name}` |
+| `oci.vault.hfl.dev/v1alpha1` `OciAuthBackend` | `vault_oci_auth_backend` | upsert | `GET /auth/{oci_mount_path}/config` |
+| `oci.vault.hfl.dev/v1alpha1` `OciAuthBackendRole` | `vault_oci_auth_backend_role` | upsert | `GET /auth/{oci_mount_path}/role/{role}` |
 | `okta.vault.hfl.dev/v1alpha1` `OktaAuthBackendUser` | `vault_okta_auth_backend_user` | upsert | `GET /auth/{okta_mount_path}/users/{name}` |
 | `os.vault.hfl.dev/v1alpha1` `OsSecretBackend` | `vault_os_secret_backend` | settings | `GET /{os_mount_path}/config` |
 | `os.vault.hfl.dev/v1alpha1` `OsSecretBackendAccount` | `vault_os_secret_backend_account` | upsert | `GET /{os_mount_path}/hosts/{host_ref}/accounts/{name}` |

@@ -269,12 +269,12 @@ overrides:
     /identity/oidc/key/{name}: {allowed_client_ids: unordered}
     /identity/oidc/provider/{name}: {allowed_client_ids: unordered, scopes_supported: unordered}
     /auth/{github_mount_path}/config: *role
-    /auth/{alicloud_mount_path}/role/{role}: *role
-    /auth/{aws_mount_path}/role/{role}: *role
-    /auth/{azure_mount_path}/role/{name}: *role
-    /auth/{cf_mount_path}/roles/{role}: *role
+    /auth/{alicloud_mount_path}/role/{role}: *policies
+    /auth/{aws_mount_path}/role/{role}: *policies
+    /auth/{azure_mount_path}/role/{name}: *policies
+    /auth/{cf_mount_path}/roles/{role}: *policies
     /auth/{oci_mount_path}/role/{role}: *role
-    /auth/{gcp_mount_path}/role/{name}: {token_policies: unordered, bound_service_accounts: unordered, bound_projects: unordered, bound_zones: unordered, bound_regions: unordered, bound_instance_groups: unordered}
+    /auth/{gcp_mount_path}/role/{name}: {token_policies: unordered, policies: unordered, bound_service_accounts: unordered, bound_projects: unordered, bound_zones: unordered, bound_regions: unordered, bound_instance_groups: unordered}
     /auth/{gcp_mount_path}/config: &aliases {iam_metadata: unordered, gce_metadata: unordered}
     /auth/{aws_mount_path}/config/identity: {iam_metadata: unordered, ec2_metadata: unordered}
   # Fields a read does not give back as written (not compared; written once

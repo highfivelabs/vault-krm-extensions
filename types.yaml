@@ -366,6 +366,7 @@ kinds:
     field: role
   compare:
     token_policies: unordered
+    policies: unordered
   compareReturnedOnly: true
   envelope: data
   terraform:
@@ -567,6 +568,7 @@ kinds:
     field: role
   compare:
     token_policies: unordered
+    policies: unordered
   compareReturnedOnly: true
   envelope: data
   terraform:
@@ -731,6 +733,7 @@ kinds:
     field: name
   compare:
     token_policies: unordered
+    policies: unordered
   compareReturnedOnly: true
   envelope: data
   terraform:
@@ -845,6 +848,7 @@ kinds:
     field: role
   compare:
     token_policies: unordered
+    policies: unordered
   compareReturnedOnly: true
   envelope: data
   terraform:
@@ -1104,6 +1108,7 @@ kinds:
   - bound_labels
   compare:
     token_policies: unordered
+    policies: unordered
     bound_service_accounts: unordered
     bound_projects: unordered
     bound_zones: unordered
@@ -1117,7 +1122,7 @@ kinds:
     gcpMountPath: example-gcp-mount-path
     name: example-name
     bound_instance_group: example-bound-instance-group
-  readiness: fake
+  readiness: live
 - kind: GcpSecretBackend
   group: gcp.vault.hfl.dev
   version: v1alpha1

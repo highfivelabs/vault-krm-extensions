@@ -1,0 +1,119 @@
+{
+  "recorded": "2000-01-01T00:02:04Z",
+  "target": "krm-rest-runtime fake API (built from types.yaml; not the vendor's API)",
+  "vars": {
+    "accessor": "rehearsal-accessor",
+    "caCert": "rehearsal-caCert",
+    "csr": "rehearsal-csr",
+    "entity": "rehearsal-entity",
+    "entityA": "rehearsal-entityA",
+    "entityB": "rehearsal-entityB",
+    "group": "rehearsal-group",
+    "issuer": "rehearsal-issuer",
+    "key": "rehearsal-key",
+    "mfa": "rehearsal-mfa",
+    "signed": "rehearsal-signed",
+    "tag": "rehearsal-tag"
+  },
+  "interactions": [
+    {
+      "method": "POST",
+      "path": "/sys/auth/{{name}}-oci",
+      "body": "{\"type\":\"oci\"}",
+      "status": 201,
+      "contentType": "application/json",
+      "response": "{\"_stub\":\"rehearsal stand-in: the fake API has no such resource\",\"id\":280000083,\"type\":\"oci\"}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/auth/{{name}}-oci/config",
+      "status": 404,
+      "contentType": "text/plain; charset=utf-8",
+      "response": "{\"message\":\"Not Found\"}\n"
+    },
+    {
+      "method": "POST",
+      "path": "/auth/{{name}}-oci/config",
+      "body": "{\"home_tenancy_id\":\"ocid1.tenancy.oc1..hflliveaaaa\"}",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"data\":{\"home_tenancy_id\":\"ocid1.tenancy.oc1..hflliveaaaa\"}}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/auth/{{name}}-oci/config",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"data\":{\"home_tenancy_id\":\"ocid1.tenancy.oc1..hflliveaaaa\"}}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/auth/{{name}}-oci/config",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"data\":{\"home_tenancy_id\":\"ocid1.tenancy.oc1..hflliveaaaa\"}}\n"
+    },
+    {
+      "method": "POST",
+      "path": "/auth/{{name}}-oci/config",
+      "body": "{\"home_tenancy_id\":\"ocid1.tenancy.oc1..hfllivebbbb\"}",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"data\":{\"home_tenancy_id\":\"ocid1.tenancy.oc1..hfllivebbbb\"}}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/auth/{{name}}-oci/config",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"data\":{\"home_tenancy_id\":\"ocid1.tenancy.oc1..hfllivebbbb\"}}\n"
+    },
+    {
+      "method": "POST",
+      "path": "/auth/{{name}}-oci/config",
+      "body": "{\"home_tenancy_id\":\"ocid1.tenancy.oc1..hfllivedrift\"}",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"data\":{\"home_tenancy_id\":\"ocid1.tenancy.oc1..hfllivedrift\"}}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/auth/{{name}}-oci/config",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"data\":{\"home_tenancy_id\":\"ocid1.tenancy.oc1..hfllivedrift\"}}\n"
+    },
+    {
+      "method": "POST",
+      "path": "/auth/{{name}}-oci/config",
+      "body": "{\"home_tenancy_id\":\"ocid1.tenancy.oc1..hfllivebbbb\"}",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"data\":{\"home_tenancy_id\":\"ocid1.tenancy.oc1..hfllivebbbb\"}}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/auth/{{name}}-oci/config",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"data\":{\"home_tenancy_id\":\"ocid1.tenancy.oc1..hfllivebbbb\"}}\n"
+    },
+    {
+      "method": "DELETE",
+      "path": "/auth/{{name}}-oci/config",
+      "status": 204
+    },
+    {
+      "method": "GET",
+      "path": "/auth/{{name}}-oci/config",
+      "status": 404,
+      "contentType": "text/plain; charset=utf-8",
+      "response": "{\"message\":\"Not Found\"}\n"
+    },
+    {
+      "method": "DELETE",
+      "path": "/sys/auth/{{name}}-oci",
+      "status": 204
+    }
+  ]
+}
