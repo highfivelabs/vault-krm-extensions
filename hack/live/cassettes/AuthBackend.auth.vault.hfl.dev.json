@@ -1,0 +1,96 @@
+{
+  "recorded": "2026-12-23T14:17:40Z",
+  "target": "Vault dev server 2.2.2",
+  "interactions": [
+    {
+      "method": "POST",
+      "path": "/sys/auth/{{name}}%2Fapprole",
+      "body": "{\"config\":{\"default_lease_ttl\":\"1h\",\"passthrough_request_headers\":[\"X-B\",\"X-A\"],\"token_type\":\"batch\"},\"description\":\"hfl-live\",\"path\":\"{{name}}/approle\",\"type\":\"approle\"}",
+      "status": 204,
+      "contentType": "application/json"
+    },
+    {
+      "method": "GET",
+      "path": "/sys/auth/{{name}}%2Fapprole",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"seal_wrap\":false,\"plugin_version\":\"\",\"deprecation_status\":\"supported\",\"config\":{\"default_lease_ttl\":3600,\"force_no_cache\":false,\"max_lease_ttl\":0,\"passthrough_request_headers\":[\"X-B\",\"X-A\"],\"token_type\":\"batch\"},\"type\":\"approle\",\"description\":\"hfl-live\",\"local\":false,\"external_entropy_access\":false,\"options\":{},\"uuid\":\"97941b49-f762-2336-b6d2-9d14704e9528\",\"running_plugin_version\":\"v2.2.2+builtin.vault\",\"running_sha256\":\"\",\"accessor\":\"auth_approle_16138f11\",\"request_id\":\"131bd9fb-0615-ffc8-eeb7-aeff4e2d50a9\",\"lease_id\":\"\",\"renewable\":false,\"lease_duration\":0,\"data\":{\"accessor\":\"auth_approle_16138f11\",\"config\":{\"default_lease_ttl\":3600,\"force_no_cache\":false,\"max_lease_ttl\":0,\"passthrough_request_headers\":[\"X-B\",\"X-A\"],\"token_type\":\"batch\"},\"deprecation_status\":\"supported\",\"description\":\"hfl-live\",\"external_entropy_access\":false,\"local\":false,\"options\":{},\"plugin_version\":\"\",\"running_plugin_version\":\"v2.2.2+builtin.vault\",\"running_sha256\":\"\",\"seal_wrap\":false,\"type\":\"approle\",\"uuid\":\"97941b49-f762-2336-b6d2-9d14704e9528\"},\"wrap_info\":null,\"warnings\":null,\"auth\":null,\"mount_type\":\"system\"}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/sys/auth/{{name}}%2Fapprole",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"running_plugin_version\":\"v2.2.2+builtin.vault\",\"config\":{\"default_lease_ttl\":3600,\"force_no_cache\":false,\"max_lease_ttl\":0,\"passthrough_request_headers\":[\"X-B\",\"X-A\"],\"token_type\":\"batch\"},\"description\":\"hfl-live\",\"local\":false,\"seal_wrap\":false,\"running_sha256\":\"\",\"deprecation_status\":\"supported\",\"type\":\"approle\",\"accessor\":\"auth_approle_16138f11\",\"external_entropy_access\":false,\"options\":{},\"uuid\":\"97941b49-f762-2336-b6d2-9d14704e9528\",\"plugin_version\":\"\",\"request_id\":\"2e131ea9-6d0e-c56b-6046-dcdbf86f4e7f\",\"lease_id\":\"\",\"renewable\":false,\"lease_duration\":0,\"data\":{\"accessor\":\"auth_approle_16138f11\",\"config\":{\"default_lease_ttl\":3600,\"force_no_cache\":false,\"max_lease_ttl\":0,\"passthrough_request_headers\":[\"X-B\",\"X-A\"],\"token_type\":\"batch\"},\"deprecation_status\":\"supported\",\"description\":\"hfl-live\",\"external_entropy_access\":false,\"local\":false,\"options\":{},\"plugin_version\":\"\",\"running_plugin_version\":\"v2.2.2+builtin.vault\",\"running_sha256\":\"\",\"seal_wrap\":false,\"type\":\"approle\",\"uuid\":\"97941b49-f762-2336-b6d2-9d14704e9528\"},\"wrap_info\":null,\"warnings\":null,\"auth\":null,\"mount_type\":\"system\"}\n"
+    },
+    {
+      "method": "POST",
+      "path": "/sys/auth/{{name}}%2Fapprole/tune",
+      "body": "{\"default_lease_ttl\":\"1h\",\"description\":\"hfl-live-2\",\"passthrough_request_headers\":[\"X-B\",\"X-A\"],\"token_type\":\"batch\"}",
+      "status": 204,
+      "contentType": "application/json"
+    },
+    {
+      "method": "GET",
+      "path": "/sys/auth/{{name}}%2Fapprole",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"uuid\":\"97941b49-f762-2336-b6d2-9d14704e9528\",\"plugin_version\":\"\",\"running_sha256\":\"\",\"local\":false,\"external_entropy_access\":false,\"running_plugin_version\":\"v2.2.2+builtin.vault\",\"deprecation_status\":\"supported\",\"config\":{\"default_lease_ttl\":3600,\"force_no_cache\":false,\"max_lease_ttl\":0,\"passthrough_request_headers\":[\"X-B\",\"X-A\"],\"token_type\":\"batch\"},\"type\":\"approle\",\"description\":\"hfl-live-2\",\"accessor\":\"auth_approle_16138f11\",\"seal_wrap\":false,\"options\":{},\"request_id\":\"36612385-76a9-bf51-40b8-dd38aca7c583\",\"lease_id\":\"\",\"renewable\":false,\"lease_duration\":0,\"data\":{\"accessor\":\"auth_approle_16138f11\",\"config\":{\"default_lease_ttl\":3600,\"force_no_cache\":false,\"max_lease_ttl\":0,\"passthrough_request_headers\":[\"X-B\",\"X-A\"],\"token_type\":\"batch\"},\"deprecation_status\":\"supported\",\"description\":\"hfl-live-2\",\"external_entropy_access\":false,\"local\":false,\"options\":{},\"plugin_version\":\"\",\"running_plugin_version\":\"v2.2.2+builtin.vault\",\"running_sha256\":\"\",\"seal_wrap\":false,\"type\":\"approle\",\"uuid\":\"97941b49-f762-2336-b6d2-9d14704e9528\"},\"wrap_info\":null,\"warnings\":null,\"auth\":null,\"mount_type\":\"system\"}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/sys/auth/{{name}}%2Fapprole",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"plugin_version\":\"\",\"running_plugin_version\":\"v2.2.2+builtin.vault\",\"deprecation_status\":\"supported\",\"config\":{\"default_lease_ttl\":3600,\"force_no_cache\":false,\"max_lease_ttl\":0,\"passthrough_request_headers\":[\"X-B\",\"X-A\"],\"token_type\":\"batch\"},\"type\":\"approle\",\"local\":false,\"seal_wrap\":false,\"external_entropy_access\":false,\"running_sha256\":\"\",\"description\":\"hfl-live-2\",\"accessor\":\"auth_approle_16138f11\",\"options\":{},\"uuid\":\"97941b49-f762-2336-b6d2-9d14704e9528\",\"request_id\":\"1b59d8a8-b9c4-cefe-0bb8-ce9401d08074\",\"lease_id\":\"\",\"renewable\":false,\"lease_duration\":0,\"data\":{\"accessor\":\"auth_approle_16138f11\",\"config\":{\"default_lease_ttl\":3600,\"force_no_cache\":false,\"max_lease_ttl\":0,\"passthrough_request_headers\":[\"X-B\",\"X-A\"],\"token_type\":\"batch\"},\"deprecation_status\":\"supported\",\"description\":\"hfl-live-2\",\"external_entropy_access\":false,\"local\":false,\"options\":{},\"plugin_version\":\"\",\"running_plugin_version\":\"v2.2.2+builtin.vault\",\"running_sha256\":\"\",\"seal_wrap\":false,\"type\":\"approle\",\"uuid\":\"97941b49-f762-2336-b6d2-9d14704e9528\"},\"wrap_info\":null,\"warnings\":null,\"auth\":null,\"mount_type\":\"system\"}\n"
+    },
+    {
+      "method": "POST",
+      "path": "/sys/auth/{{name}}%2Fapprole/tune",
+      "body": "{\"description\":\"hfl-live-drift\"}",
+      "status": 204,
+      "contentType": "application/json"
+    },
+    {
+      "method": "GET",
+      "path": "/sys/auth/{{name}}%2Fapprole",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"type\":\"approle\",\"accessor\":\"auth_approle_16138f11\",\"local\":false,\"seal_wrap\":false,\"options\":{},\"running_plugin_version\":\"v2.2.2+builtin.vault\",\"running_sha256\":\"\",\"deprecation_status\":\"supported\",\"description\":\"hfl-live-drift\",\"external_entropy_access\":false,\"uuid\":\"97941b49-f762-2336-b6d2-9d14704e9528\",\"plugin_version\":\"\",\"config\":{\"default_lease_ttl\":3600,\"force_no_cache\":false,\"max_lease_ttl\":0,\"passthrough_request_headers\":[\"X-B\",\"X-A\"],\"token_type\":\"batch\"},\"request_id\":\"82da82e2-add4-b395-c4ef-708299ca0af9\",\"lease_id\":\"\",\"renewable\":false,\"lease_duration\":0,\"data\":{\"accessor\":\"auth_approle_16138f11\",\"config\":{\"default_lease_ttl\":3600,\"force_no_cache\":false,\"max_lease_ttl\":0,\"passthrough_request_headers\":[\"X-B\",\"X-A\"],\"token_type\":\"batch\"},\"deprecation_status\":\"supported\",\"description\":\"hfl-live-drift\",\"external_entropy_access\":false,\"local\":false,\"options\":{},\"plugin_version\":\"\",\"running_plugin_version\":\"v2.2.2+builtin.vault\",\"running_sha256\":\"\",\"seal_wrap\":false,\"type\":\"approle\",\"uuid\":\"97941b49-f762-2336-b6d2-9d14704e9528\"},\"wrap_info\":null,\"warnings\":null,\"auth\":null,\"mount_type\":\"system\"}\n"
+    },
+    {
+      "method": "POST",
+      "path": "/sys/auth/{{name}}%2Fapprole/tune",
+      "body": "{\"default_lease_ttl\":\"1h\",\"description\":\"hfl-live-2\",\"passthrough_request_headers\":[\"X-B\",\"X-A\"],\"token_type\":\"batch\"}",
+      "status": 204,
+      "contentType": "application/json"
+    },
+    {
+      "method": "GET",
+      "path": "/sys/auth/{{name}}%2Fapprole",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"seal_wrap\":false,\"external_entropy_access\":false,\"options\":{},\"running_plugin_version\":\"v2.2.2+builtin.vault\",\"running_sha256\":\"\",\"deprecation_status\":\"supported\",\"type\":\"approle\",\"description\":\"hfl-live-2\",\"accessor\":\"auth_approle_16138f11\",\"local\":false,\"uuid\":\"97941b49-f762-2336-b6d2-9d14704e9528\",\"plugin_version\":\"\",\"config\":{\"default_lease_ttl\":3600,\"force_no_cache\":false,\"max_lease_ttl\":0,\"passthrough_request_headers\":[\"X-B\",\"X-A\"],\"token_type\":\"batch\"},\"request_id\":\"157c8908-449d-d335-3d7c-639f35a6897d\",\"lease_id\":\"\",\"renewable\":false,\"lease_duration\":0,\"data\":{\"accessor\":\"auth_approle_16138f11\",\"config\":{\"default_lease_ttl\":3600,\"force_no_cache\":false,\"max_lease_ttl\":0,\"passthrough_request_headers\":[\"X-B\",\"X-A\"],\"token_type\":\"batch\"},\"deprecation_status\":\"supported\",\"description\":\"hfl-live-2\",\"external_entropy_access\":false,\"local\":false,\"options\":{},\"plugin_version\":\"\",\"running_plugin_version\":\"v2.2.2+builtin.vault\",\"running_sha256\":\"\",\"seal_wrap\":false,\"type\":\"approle\",\"uuid\":\"97941b49-f762-2336-b6d2-9d14704e9528\"},\"wrap_info\":null,\"warnings\":null,\"auth\":null,\"mount_type\":\"system\"}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/sys/auth/{{name}}%2Fapprole",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"seal_wrap\":false,\"options\":{},\"plugin_version\":\"\",\"running_plugin_version\":\"v2.2.2+builtin.vault\",\"running_sha256\":\"\",\"deprecation_status\":\"supported\",\"config\":{\"default_lease_ttl\":3600,\"force_no_cache\":false,\"max_lease_ttl\":0,\"passthrough_request_headers\":[\"X-B\",\"X-A\"],\"token_type\":\"batch\"},\"type\":\"approle\",\"description\":\"hfl-live-2\",\"accessor\":\"auth_approle_16138f11\",\"local\":false,\"external_entropy_access\":false,\"uuid\":\"97941b49-f762-2336-b6d2-9d14704e9528\",\"request_id\":\"e4c6c26c-e33f-617c-bcf4-82fc82378e11\",\"lease_id\":\"\",\"renewable\":false,\"lease_duration\":0,\"data\":{\"accessor\":\"auth_approle_16138f11\",\"config\":{\"default_lease_ttl\":3600,\"force_no_cache\":false,\"max_lease_ttl\":0,\"passthrough_request_headers\":[\"X-B\",\"X-A\"],\"token_type\":\"batch\"},\"deprecation_status\":\"supported\",\"description\":\"hfl-live-2\",\"external_entropy_access\":false,\"local\":false,\"options\":{},\"plugin_version\":\"\",\"running_plugin_version\":\"v2.2.2+builtin.vault\",\"running_sha256\":\"\",\"seal_wrap\":false,\"type\":\"approle\",\"uuid\":\"97941b49-f762-2336-b6d2-9d14704e9528\"},\"wrap_info\":null,\"warnings\":null,\"auth\":null,\"mount_type\":\"system\"}\n"
+    },
+    {
+      "method": "DELETE",
+      "path": "/sys/auth/{{name}}%2Fapprole",
+      "status": 204,
+      "contentType": "application/json"
+    },
+    {
+      "method": "GET",
+      "path": "/sys/auth/{{name}}%2Fapprole",
+      "status": 400,
+      "contentType": "application/json",
+      "response": "{\"errors\":[\"No auth engine at {{name}}/approle/\"]}\n"
+    }
+  ]
+}

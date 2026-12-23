@@ -59,19 +59,49 @@ rules:
   resources:
   - approleauthbackendrolecustomsecretids
   - approleauthbackendroleids
+  - approleauthbackendroles
   - approleauthbackendrolesecretids
   verbs: [get, list, watch, update, patch]
 - apiGroups: [approle.vault.hfl.dev]
   resources:
   - approleauthbackendrolecustomsecretids/status
   - approleauthbackendroleids/status
+  - approleauthbackendroles/status
   - approleauthbackendrolesecretids/status
   verbs: [get, update, patch]
 - apiGroups: [approle.vault.hfl.dev]
   resources:
   - approleauthbackendrolecustomsecretids/finalizers
   - approleauthbackendroleids/finalizers
+  - approleauthbackendroles/finalizers
   - approleauthbackendrolesecretids/finalizers
+  verbs: [update]
+- apiGroups: [audit.vault.hfl.dev]
+  resources:
+  - auditrequestheaders
+  - audits
+  verbs: [get, list, watch, update, patch]
+- apiGroups: [audit.vault.hfl.dev]
+  resources:
+  - auditrequestheaders/status
+  - audits/status
+  verbs: [get, update, patch]
+- apiGroups: [audit.vault.hfl.dev]
+  resources:
+  - auditrequestheaders/finalizers
+  - audits/finalizers
+  verbs: [update]
+- apiGroups: [auth.vault.hfl.dev]
+  resources:
+  - authbackends
+  verbs: [get, list, watch, update, patch]
+- apiGroups: [auth.vault.hfl.dev]
+  resources:
+  - authbackends/status
+  verbs: [get, update, patch]
+- apiGroups: [auth.vault.hfl.dev]
+  resources:
+  - authbackends/finalizers
   verbs: [update]
 - apiGroups: [aws.vault.hfl.dev]
   resources:
@@ -250,6 +280,21 @@ rules:
   - identitytpmgroups/finalizers
   - identitytpms/finalizers
   verbs: [update]
+- apiGroups: [jwt.vault.hfl.dev]
+  resources:
+  - jwtauthbackendroles
+  - jwtauthbackends
+  verbs: [get, list, watch, update, patch]
+- apiGroups: [jwt.vault.hfl.dev]
+  resources:
+  - jwtauthbackendroles/status
+  - jwtauthbackends/status
+  verbs: [get, update, patch]
+- apiGroups: [jwt.vault.hfl.dev]
+  resources:
+  - jwtauthbackendroles/finalizers
+  - jwtauthbackends/finalizers
+  verbs: [update]
 - apiGroups: [keymgmt.vault.hfl.dev]
   resources:
   - keymgmtdistributekeys
@@ -294,6 +339,21 @@ rules:
   - kmipsecretlisteners/finalizers
   - kmipsecretroles/finalizers
   - kmipsecretscopes/finalizers
+  verbs: [update]
+- apiGroups: [kubernetes.vault.hfl.dev]
+  resources:
+  - kubernetesauthbackendconfigs
+  - kubernetesauthbackendroles
+  verbs: [get, list, watch, update, patch]
+- apiGroups: [kubernetes.vault.hfl.dev]
+  resources:
+  - kubernetesauthbackendconfigs/status
+  - kubernetesauthbackendroles/status
+  verbs: [get, update, patch]
+- apiGroups: [kubernetes.vault.hfl.dev]
+  resources:
+  - kubernetesauthbackendconfigs/finalizers
+  - kubernetesauthbackendroles/finalizers
   verbs: [update]
 - apiGroups: [kv.vault.hfl.dev]
   resources:
@@ -361,6 +421,18 @@ rules:
   - mfapingids/finalizers
   - mfatotps/finalizers
   verbs: [update]
+- apiGroups: [mount.vault.hfl.dev]
+  resources:
+  - mounts
+  verbs: [get, list, watch, update, patch]
+- apiGroups: [mount.vault.hfl.dev]
+  resources:
+  - mounts/status
+  verbs: [get, update, patch]
+- apiGroups: [mount.vault.hfl.dev]
+  resources:
+  - mounts/finalizers
+  verbs: [update]
 - apiGroups: [nomad.vault.hfl.dev]
   resources:
   - nomadsecretbackendleaseconfigs
@@ -415,6 +487,18 @@ rules:
   - ossecretbackendhosts/finalizers
   - ossecretbackends/finalizers
   verbs: [update]
+- apiGroups: [password.vault.hfl.dev]
+  resources:
+  - passwordpolicies
+  verbs: [get, list, watch, update, patch]
+- apiGroups: [password.vault.hfl.dev]
+  resources:
+  - passwordpolicies/status
+  verbs: [get, update, patch]
+- apiGroups: [password.vault.hfl.dev]
+  resources:
+  - passwordpolicies/finalizers
+  verbs: [update]
 - apiGroups: [pki.vault.hfl.dev]
   resources:
   - pkiexternalcasecretbackendacmeaccounts
@@ -433,6 +517,7 @@ rules:
   - pkisecretbackendconfigests
   - pkisecretbackendconfigissuerses
   - pkisecretbackendconfigsceps
+  - pkisecretbackendconfigurlses
   - pkisecretbackendcrlconfigs
   - pkisecretbackendexportkeys
   - pkisecretbackendintermediatecertrequests
@@ -440,6 +525,7 @@ rules:
   - pkisecretbackendissuers
   - pkisecretbackendkeyconfigs
   - pkisecretbackendkeys
+  - pkisecretbackendroles
   - pkisecretbackendrootcerts
   - pkisecretbackendwrappedkeyimports
   verbs: [get, list, watch, update, patch]
@@ -461,6 +547,7 @@ rules:
   - pkisecretbackendconfigests/status
   - pkisecretbackendconfigissuerses/status
   - pkisecretbackendconfigsceps/status
+  - pkisecretbackendconfigurlses/status
   - pkisecretbackendcrlconfigs/status
   - pkisecretbackendexportkeys/status
   - pkisecretbackendintermediatecertrequests/status
@@ -468,6 +555,7 @@ rules:
   - pkisecretbackendissuers/status
   - pkisecretbackendkeyconfigs/status
   - pkisecretbackendkeys/status
+  - pkisecretbackendroles/status
   - pkisecretbackendrootcerts/status
   - pkisecretbackendwrappedkeyimports/status
   verbs: [get, update, patch]
@@ -489,6 +577,7 @@ rules:
   - pkisecretbackendconfigests/finalizers
   - pkisecretbackendconfigissuerses/finalizers
   - pkisecretbackendconfigsceps/finalizers
+  - pkisecretbackendconfigurlses/finalizers
   - pkisecretbackendcrlconfigs/finalizers
   - pkisecretbackendexportkeys/finalizers
   - pkisecretbackendintermediatecertrequests/finalizers
@@ -496,6 +585,7 @@ rules:
   - pkisecretbackendissuers/finalizers
   - pkisecretbackendkeyconfigs/finalizers
   - pkisecretbackendkeys/finalizers
+  - pkisecretbackendroles/finalizers
   - pkisecretbackendrootcerts/finalizers
   - pkisecretbackendwrappedkeyimports/finalizers
   verbs: [update]
@@ -516,6 +606,33 @@ rules:
   - pluginpinnedversions/finalizers
   - pluginruntimes/finalizers
   - plugins/finalizers
+  verbs: [update]
+- apiGroups: [policy.vault.hfl.dev]
+  resources:
+  - policies
+  verbs: [get, list, watch, update, patch]
+- apiGroups: [policy.vault.hfl.dev]
+  resources:
+  - policies/status
+  verbs: [get, update, patch]
+- apiGroups: [policy.vault.hfl.dev]
+  resources:
+  - policies/finalizers
+  verbs: [update]
+- apiGroups: [quota.vault.hfl.dev]
+  resources:
+  - quotaconfigs
+  - quotaratelimits
+  verbs: [get, list, watch, update, patch]
+- apiGroups: [quota.vault.hfl.dev]
+  resources:
+  - quotaconfigs/status
+  - quotaratelimits/status
+  verbs: [get, update, patch]
+- apiGroups: [quota.vault.hfl.dev]
+  resources:
+  - quotaconfigs/finalizers
+  - quotaratelimits/finalizers
   verbs: [update]
 - apiGroups: [radius.vault.hfl.dev]
   resources:
@@ -768,18 +885,21 @@ rules:
   - transitsecretbackendcacheconfigs
   - transitsecretbackendimportedkeys
   - transitsecretbackendkeyconfigs
+  - transitsecretbackendkeys
   verbs: [get, list, watch, update, patch]
 - apiGroups: [transit.vault.hfl.dev]
   resources:
   - transitsecretbackendcacheconfigs/status
   - transitsecretbackendimportedkeys/status
   - transitsecretbackendkeyconfigs/status
+  - transitsecretbackendkeys/status
   verbs: [get, update, patch]
 - apiGroups: [transit.vault.hfl.dev]
   resources:
   - transitsecretbackendcacheconfigs/finalizers
   - transitsecretbackendimportedkeys/finalizers
   - transitsecretbackendkeyconfigs/finalizers
+  - transitsecretbackendkeys/finalizers
   verbs: [update]
 - apiGroups: [userpass.vault.hfl.dev]
   resources:

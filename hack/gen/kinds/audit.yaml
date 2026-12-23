@@ -1,0 +1,28 @@
+# Sources: Vault API docs (system/audit: "List enabled audit devices",
+# "Enable audit device", "Disable audit device") and Vault 2.2.2's answers;
+# hashicorp/vault 5.14.0 for the Terraform type.
+#
+# No read of one device: the list answers an object keyed by path with a
+# trailing slash. No update either; a changed field is reported, not applied.
+terraform: [vault_audit]
+kind: Audit
+shape: upsert
+params:
+  path: {type: string}
+fields:
+  type: {type: string, enum: [file, socket, syslog]}
+  description: {type: string}
+  options:
+    type: object
+    additionalProperties: {type: string}
+  local: {type: boolean}
+required: [type, options]
+protect: Deleting this audit device stops its audit log. Vault forgets the key that hashed its entries, so past entries can no longer be matched to values.
+sample:
+  path: example-file
+  type: file
+  description: example audit log
+  options: {file_path: /vault/logs/audit.log}
+read: {method: GET, path: /sys/audit, find: {list: data, key: "{path}/"}}
+create: {method: POST, path: "/sys/audit/{path}"}
+delete: {method: DELETE, path: "/sys/audit/{path}"}

@@ -4,9 +4,11 @@
 package extensions
 
 import (
+	"os"
 	"slices"
 	"testing"
 
+	"github.com/highfivelabs/krm-rest-runtime/crdcheck"
 	"github.com/highfivelabs/krm-rest-runtime/descriptor"
 	"github.com/highfivelabs/krm-rest-runtime/kindtest"
 )
@@ -15,7 +17,9 @@ import (
 // drift repair, delete. It proves the descriptors and the controller agree;
 // it does not prove Vault's API behaves as the descriptors say.
 func TestEveryKindOnFake(t *testing.T) {
-	kindtest.EveryKind(t, Types, Vendor, nil)
+	rest, mount := fakeAPIs(t, Types)
+	kindtest.EveryKind(t, withoutProtection(t, rest, "DatabaseSecretsMount"), Vendor, nil)
+	kindtest.EveryKind(t, mount, Vendor, nil)
 }
 
 // Vault's metadata DELETE also permanently deletes all versions of the secret.
@@ -65,4 +69,49 @@ func TestAppRoleIdentifierIsASecretOutput(t *testing.T) {
 		}
 	}
 	t.Fatal("missing AppRole identifier kind")
+}
+
+// Vault keeps a policy list sorted. A kind that compared one in the spec's
+// order would find drift on every read and write it again each time.
+func TestPolicyListsCompareUnordered(t *testing.T) {
+	types, err := descriptor.Parse(Types)
+	if err != nil {
+		t.Fatal(err)
+	}
+	crds, err := crdcheck.Load(os.DirFS("config/crds"))
+	if err != nil {
+		t.Fatal(err)
+	}
+	for _, kind := range types.Kinds {
+		spec := crdcheck.Schema(crds[kind.Kind+"."+kind.Group], kind.Version).Properties["spec"]
+		for _, field := range []string{"policies", "token_policies", "allowed_policies", "disallowed_policies"} {
+			if spec.Properties[field].Type != "array" || kind.IsWriteOnly(field) || slices.Contains(kind.CreateOnly, field) {
+				continue
+			}
+			if kind.Compare[field] != descriptor.CompareUnordered {
+				t.Errorf("%s: %s must compare unordered (overrides.compare)", kind.Kind, field)
+			}
+		}
+	}
+}
+
+// A set's status is its elements as the spec has them: a connection's
+// password would be copied into it. And deleting the object deletes a mount.
+func TestDatabaseSecretsMountKeepsItsGuards(t *testing.T) {
+	types, err := descriptor.Parse(Types)
+	if err != nil {
+		t.Fatal(err)
+	}
+	for _, kind := range types.Kinds {
+		if kind.Kind == "DatabaseSecretsMount" {
+			if !kind.IsWriteOnly("connections") {
+				t.Fatal("DatabaseSecretsMount would copy its connections, passwords included, into status.atProvider")
+			}
+			if kind.Protect == "" {
+				t.Fatal("deleting a DatabaseSecretsMount must wait for the deletion policy annotation")
+			}
+			return
+		}
+	}
+	t.Fatal("missing DatabaseSecretsMount")
 }

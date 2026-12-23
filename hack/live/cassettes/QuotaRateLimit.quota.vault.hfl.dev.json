@@ -1,0 +1,117 @@
+{
+  "recorded": "2026-12-23T14:13:58Z",
+  "target": "Vault dev server 2.2.2",
+  "interactions": [
+    {
+      "method": "GET",
+      "path": "/sys/quotas/rate-limit/{{name}}",
+      "status": 404,
+      "contentType": "application/json",
+      "response": "{\"errors\":[]}\n"
+    },
+    {
+      "method": "POST",
+      "path": "/sys/quotas/rate-limit/{{name}}",
+      "body": "{\"block_interval\":\"2m\",\"interval\":\"1m\",\"path\":\"{{run}}-kv/\",\"rate\":1000.5}",
+      "status": 204,
+      "contentType": "application/json"
+    },
+    {
+      "method": "GET",
+      "path": "/sys/quotas/rate-limit/{{name}}",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"request_id\":\"bc0e7cd3-e969-5d3f-1b3c-1570cca37be0\",\"lease_id\":\"\",\"renewable\":false,\"lease_duration\":0,\"data\":{\"block_interval\":120,\"group_by\":\"ip\",\"inheritable\":false,\"interval\":60,\"name\":\"{{name}}\",\"path\":\"{{run}}-kv/\",\"rate\":1000.5,\"role\":\"\",\"secondary_rate\":0,\"type\":\"rate-limit\"},\"wrap_info\":null,\"warnings\":null,\"auth\":null,\"mount_type\":\"system\"}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/sys/quotas/rate-limit/{{name}}",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"request_id\":\"748ab9f0-4da2-28fa-53f7-0ac05c81cf1a\",\"lease_id\":\"\",\"renewable\":false,\"lease_duration\":0,\"data\":{\"block_interval\":120,\"group_by\":\"ip\",\"inheritable\":false,\"interval\":60,\"name\":\"{{name}}\",\"path\":\"{{run}}-kv/\",\"rate\":1000.5,\"role\":\"\",\"secondary_rate\":0,\"type\":\"rate-limit\"},\"wrap_info\":null,\"warnings\":null,\"auth\":null,\"mount_type\":\"system\"}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/sys/quotas/rate-limit/{{name}}",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"request_id\":\"1a4297be-eacf-7786-8672-763200cf9d6a\",\"lease_id\":\"\",\"renewable\":false,\"lease_duration\":0,\"data\":{\"block_interval\":120,\"group_by\":\"ip\",\"inheritable\":false,\"interval\":60,\"name\":\"{{name}}\",\"path\":\"{{run}}-kv/\",\"rate\":1000.5,\"role\":\"\",\"secondary_rate\":0,\"type\":\"rate-limit\"},\"wrap_info\":null,\"warnings\":null,\"auth\":null,\"mount_type\":\"system\"}\n"
+    },
+    {
+      "method": "POST",
+      "path": "/sys/quotas/rate-limit/{{name}}",
+      "body": "{\"block_interval\":\"2m\",\"interval\":\"1m\",\"path\":\"{{run}}-kv/\",\"rate\":2000}",
+      "status": 204,
+      "contentType": "application/json"
+    },
+    {
+      "method": "GET",
+      "path": "/sys/quotas/rate-limit/{{name}}",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"request_id\":\"965b7132-5a1d-71e6-effa-fa4021360396\",\"lease_id\":\"\",\"renewable\":false,\"lease_duration\":0,\"data\":{\"block_interval\":120,\"group_by\":\"ip\",\"inheritable\":false,\"interval\":60,\"name\":\"{{name}}\",\"path\":\"{{run}}-kv/\",\"rate\":2000,\"role\":\"\",\"secondary_rate\":0,\"type\":\"rate-limit\"},\"wrap_info\":null,\"warnings\":null,\"auth\":null,\"mount_type\":\"system\"}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/sys/quotas/rate-limit/{{name}}",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"request_id\":\"ece47ed0-ae6b-761f-aae7-099ee6595373\",\"lease_id\":\"\",\"renewable\":false,\"lease_duration\":0,\"data\":{\"block_interval\":120,\"group_by\":\"ip\",\"inheritable\":false,\"interval\":60,\"name\":\"{{name}}\",\"path\":\"{{run}}-kv/\",\"rate\":2000,\"role\":\"\",\"secondary_rate\":0,\"type\":\"rate-limit\"},\"wrap_info\":null,\"warnings\":null,\"auth\":null,\"mount_type\":\"system\"}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/sys/quotas/rate-limit/{{name}}",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"request_id\":\"64cbe36c-4637-92ae-f703-363a617c44cd\",\"lease_id\":\"\",\"renewable\":false,\"lease_duration\":0,\"data\":{\"block_interval\":120,\"group_by\":\"ip\",\"inheritable\":false,\"interval\":60,\"name\":\"{{name}}\",\"path\":\"{{run}}-kv/\",\"rate\":2000,\"role\":\"\",\"secondary_rate\":0,\"type\":\"rate-limit\"},\"wrap_info\":null,\"warnings\":null,\"auth\":null,\"mount_type\":\"system\"}\n"
+    },
+    {
+      "method": "POST",
+      "path": "/sys/quotas/rate-limit/{{name}}",
+      "body": "{\"block_interval\":120,\"group_by\":\"ip\",\"inheritable\":false,\"interval\":60,\"name\":\"{{name}}\",\"path\":\"{{run}}-kv/\",\"rate\":3000,\"role\":\"\",\"secondary_rate\":0,\"type\":\"rate-limit\"}",
+      "status": 204,
+      "contentType": "application/json"
+    },
+    {
+      "method": "GET",
+      "path": "/sys/quotas/rate-limit/{{name}}",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"request_id\":\"6d2944aa-10e2-f478-1610-1250cb154f4d\",\"lease_id\":\"\",\"renewable\":false,\"lease_duration\":0,\"data\":{\"block_interval\":120,\"group_by\":\"ip\",\"inheritable\":false,\"interval\":60,\"name\":\"{{name}}\",\"path\":\"{{run}}-kv/\",\"rate\":3000,\"role\":\"\",\"secondary_rate\":0,\"type\":\"rate-limit\"},\"wrap_info\":null,\"warnings\":null,\"auth\":null,\"mount_type\":\"system\"}\n"
+    },
+    {
+      "method": "POST",
+      "path": "/sys/quotas/rate-limit/{{name}}",
+      "body": "{\"block_interval\":\"2m\",\"interval\":\"1m\",\"path\":\"{{run}}-kv/\",\"rate\":2000}",
+      "status": 204,
+      "contentType": "application/json"
+    },
+    {
+      "method": "GET",
+      "path": "/sys/quotas/rate-limit/{{name}}",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"request_id\":\"de3e6ab4-28ba-220e-75c9-e5e05f2a2607\",\"lease_id\":\"\",\"renewable\":false,\"lease_duration\":0,\"data\":{\"block_interval\":120,\"group_by\":\"ip\",\"inheritable\":false,\"interval\":60,\"name\":\"{{name}}\",\"path\":\"{{run}}-kv/\",\"rate\":2000,\"role\":\"\",\"secondary_rate\":0,\"type\":\"rate-limit\"},\"wrap_info\":null,\"warnings\":null,\"auth\":null,\"mount_type\":\"system\"}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/sys/quotas/rate-limit/{{name}}",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"request_id\":\"65f4f4ff-b553-5a99-87ab-7a2c84f01f7c\",\"lease_id\":\"\",\"renewable\":false,\"lease_duration\":0,\"data\":{\"block_interval\":120,\"group_by\":\"ip\",\"inheritable\":false,\"interval\":60,\"name\":\"{{name}}\",\"path\":\"{{run}}-kv/\",\"rate\":2000,\"role\":\"\",\"secondary_rate\":0,\"type\":\"rate-limit\"},\"wrap_info\":null,\"warnings\":null,\"auth\":null,\"mount_type\":\"system\"}\n"
+    },
+    {
+      "method": "DELETE",
+      "path": "/sys/quotas/rate-limit/{{name}}",
+      "status": 204,
+      "contentType": "application/json"
+    },
+    {
+      "method": "GET",
+      "path": "/sys/quotas/rate-limit/{{name}}",
+      "status": 404,
+      "contentType": "application/json",
+      "response": "{\"errors\":[]}\n"
+    }
+  ]
+}

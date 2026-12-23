@@ -1,0 +1,126 @@
+{
+  "recorded": "2000-01-01T00:02:04Z",
+  "target": "krm-rest-runtime fake API (built from types.yaml; not the vendor's API)",
+  "vars": {
+    "caCert": "rehearsal-caCert",
+    "csr": "rehearsal-csr",
+    "entity": "rehearsal-entity",
+    "group": "rehearsal-group",
+    "issuer": "rehearsal-issuer",
+    "key": "rehearsal-key",
+    "mfa": "rehearsal-mfa",
+    "signed": "rehearsal-signed",
+    "tag": "rehearsal-tag"
+  },
+  "interactions": [
+    {
+      "method": "POST",
+      "path": "/sys/auth/{{name}}-k8s",
+      "body": "{\"type\":\"kubernetes\"}",
+      "status": 201,
+      "contentType": "application/json",
+      "response": "{\"_stub\":\"rehearsal stand-in: the fake API has no such resource\",\"id\":280000053,\"type\":\"kubernetes\"}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/auth/{{name}}-k8s/config",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"data\":{}}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/auth/{{name}}-k8s/config",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"data\":{}}\n"
+    },
+    {
+      "method": "POST",
+      "path": "/auth/{{name}}-k8s/config",
+      "body": "{\"disable_local_ca_jwt\":true,\"kubernetes_host\":\"https://hfl-live.example:6443\",\"token_reviewer_jwt\":\"hfl-live-not-a-secret\"}",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"data\":{\"disable_local_ca_jwt\":true,\"kubernetes_host\":\"https://hfl-live.example:6443\",\"token_reviewer_jwt\":\"hfl-live-not-a-secret\"}}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/auth/{{name}}-k8s/config",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"data\":{\"disable_local_ca_jwt\":true,\"kubernetes_host\":\"https://hfl-live.example:6443\",\"token_reviewer_jwt\":\"hfl-live-not-a-secret\"}}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/auth/{{name}}-k8s/config",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"data\":{\"disable_local_ca_jwt\":true,\"kubernetes_host\":\"https://hfl-live.example:6443\",\"token_reviewer_jwt\":\"hfl-live-not-a-secret\"}}\n"
+    },
+    {
+      "method": "POST",
+      "path": "/auth/{{name}}-k8s/config",
+      "body": "{\"disable_local_ca_jwt\":true,\"kubernetes_host\":\"https://hfl-live-2.example:6443\",\"token_reviewer_jwt\":\"hfl-live-not-a-secret\"}",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"data\":{\"disable_local_ca_jwt\":true,\"kubernetes_host\":\"https://hfl-live-2.example:6443\",\"token_reviewer_jwt\":\"hfl-live-not-a-secret\"}}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/auth/{{name}}-k8s/config",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"data\":{\"disable_local_ca_jwt\":true,\"kubernetes_host\":\"https://hfl-live-2.example:6443\",\"token_reviewer_jwt\":\"hfl-live-not-a-secret\"}}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/auth/{{name}}-k8s/config",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"data\":{\"disable_local_ca_jwt\":true,\"kubernetes_host\":\"https://hfl-live-2.example:6443\",\"token_reviewer_jwt\":\"hfl-live-not-a-secret\"}}\n"
+    },
+    {
+      "method": "POST",
+      "path": "/auth/{{name}}-k8s/config",
+      "body": "{\"disable_local_ca_jwt\":true,\"kubernetes_host\":\"https://drift.example:6443\",\"token_reviewer_jwt\":\"hfl-live-not-a-secret\"}",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"data\":{\"disable_local_ca_jwt\":true,\"kubernetes_host\":\"https://drift.example:6443\",\"token_reviewer_jwt\":\"hfl-live-not-a-secret\"}}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/auth/{{name}}-k8s/config",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"data\":{\"disable_local_ca_jwt\":true,\"kubernetes_host\":\"https://drift.example:6443\",\"token_reviewer_jwt\":\"hfl-live-not-a-secret\"}}\n"
+    },
+    {
+      "method": "POST",
+      "path": "/auth/{{name}}-k8s/config",
+      "body": "{\"disable_local_ca_jwt\":true,\"kubernetes_host\":\"https://hfl-live-2.example:6443\",\"token_reviewer_jwt\":\"hfl-live-not-a-secret\"}",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"data\":{\"disable_local_ca_jwt\":true,\"kubernetes_host\":\"https://hfl-live-2.example:6443\",\"token_reviewer_jwt\":\"hfl-live-not-a-secret\"}}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/auth/{{name}}-k8s/config",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"data\":{\"disable_local_ca_jwt\":true,\"kubernetes_host\":\"https://hfl-live-2.example:6443\",\"token_reviewer_jwt\":\"hfl-live-not-a-secret\"}}\n"
+    },
+    {
+      "method": "POST",
+      "path": "/auth/{{name}}-k8s/config",
+      "body": "{}",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"data\":{\"disable_local_ca_jwt\":true,\"kubernetes_host\":\"https://hfl-live-2.example:6443\",\"token_reviewer_jwt\":\"hfl-live-not-a-secret\"}}\n"
+    },
+    {
+      "method": "DELETE",
+      "path": "/sys/auth/{{name}}-k8s",
+      "status": 204
+    }
+  ]
+}

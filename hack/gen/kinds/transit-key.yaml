@@ -1,0 +1,63 @@
+# A Transit key Vault generates. Sources: Vault API docs (secret/transit,
+# "Create key", "Read key", "Update key configuration", "Delete key") and
+# Vault 2.2.2's answers; hashicorp/vault 5.14.0 for the Terraform type.
+#
+# A second POST to the key's path answers 200 and changes nothing, so changes
+# go to .../config, which takes only the fields the create does not fix.
+# transit-imported-key.yaml is the kind for a key made outside Vault.
+terraform: [vault_transit_secret_backend_key]
+kind: TransitSecretBackendKey
+shape: upsert
+params:
+  transitMountPath: {type: string, placeholder: transit_mount_path}
+  name: {type: string, placeholder: name}
+fields:
+  type:
+    type: string
+    enum: [aes128-gcm96, aes256-gcm96, chacha20-poly1305, xchacha20-poly1305, ed25519, ecdsa-p256, ecdsa-p384, ecdsa-p521, rsa-2048, rsa-3072, rsa-4096, hmac, aes128-cmac, aes192-cmac, aes256-cmac, managed_key, ml-dsa, hybrid, slh-dsa]
+  derived: {type: boolean}
+  convergent_encryption: {type: boolean}
+  context: {type: string}
+  key_size: {type: integer, minimum: 0, maximum: 512}
+  parameter_set: {type: string}
+  hybrid_key_type_ec: {type: string}
+  hybrid_key_type_pqc: {type: string}
+  managed_key_name: {type: string}
+  managed_key_id: {type: string}
+  exportable: {type: boolean}
+  allow_plaintext_backup: {type: boolean}
+  # Vault reads the period back as whole seconds.
+  auto_rotate_period: {type: integer, minimum: 0}
+  deletion_allowed: {type: boolean}
+  min_decryption_version: {type: integer, minimum: 1}
+  min_encryption_version: {type: integer, minimum: 0}
+writeOnly: [context, managed_key_name, managed_key_id, convergent_encryption, key_size, hybrid_key_type_ec, hybrid_key_type_pqc]
+envelope: data
+protect: Deleting this key destroys its material; data encrypted with it can no longer be decrypted.
+serverFields:
+  imported_key: false
+  latest_version: 1
+  min_available_version: 0
+  supports_encryption: true
+  supports_decryption: true
+  supports_derivation: true
+  supports_signing: false
+sample:
+  transitMountPath: transit
+  name: example-key
+  auto_rotate_period: 2592000
+  deletion_allowed: true
+read: {method: GET, path: "/{transit_mount_path}/keys/{name}"}
+create: {method: POST, path: "/{transit_mount_path}/keys/{name}"}
+# The rest is fixed once the key exists: a change to it stays reported as drift.
+update:
+  method: POST
+  path: "/{transit_mount_path}/keys/{name}/config"
+  request:
+    exportable: "{exportable}"
+    allow_plaintext_backup: "{allow_plaintext_backup}"
+    auto_rotate_period: "{auto_rotate_period}"
+    deletion_allowed: "{deletion_allowed}"
+    min_decryption_version: "{min_decryption_version}"
+    min_encryption_version: "{min_encryption_version}"
+delete: {method: DELETE, path: "/{transit_mount_path}/keys/{name}"}

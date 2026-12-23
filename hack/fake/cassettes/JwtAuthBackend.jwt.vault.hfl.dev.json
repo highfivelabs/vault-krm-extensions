@@ -1,0 +1,126 @@
+{
+  "recorded": "2000-01-01T00:02:04Z",
+  "target": "krm-rest-runtime fake API (built from types.yaml; not the vendor's API)",
+  "vars": {
+    "caCert": "rehearsal-caCert",
+    "csr": "rehearsal-csr",
+    "entity": "rehearsal-entity",
+    "group": "rehearsal-group",
+    "issuer": "rehearsal-issuer",
+    "key": "rehearsal-key",
+    "mfa": "rehearsal-mfa",
+    "signed": "rehearsal-signed",
+    "tag": "rehearsal-tag"
+  },
+  "interactions": [
+    {
+      "method": "POST",
+      "path": "/sys/auth/{{name}}-jwt",
+      "body": "{\"type\":\"jwt\"}",
+      "status": 201,
+      "contentType": "application/json",
+      "response": "{\"_stub\":\"rehearsal stand-in: the fake API has no such resource\",\"id\":280000055,\"type\":\"jwt\"}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/auth/{{name}}-jwt/config",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"data\":{}}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/auth/{{name}}-jwt/config",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"data\":{}}\n"
+    },
+    {
+      "method": "POST",
+      "path": "/auth/{{name}}-jwt/config",
+      "body": "{\"bound_issuer\":\"https://hfl-live.example\",\"default_role\":\"hfl-live\",\"jwt_supported_algs\":[\"RS256\",\"ES256\"],\"jwt_validation_pubkeys\":[\"-----BEGIN PUBLIC KEY-----\\nMFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAE89aT69mpjSoAknYTHcbH2YS1dxz8\\nDJkUz/BFjADKWFb+RGrHe7Ry3efX2NIv/QZ+5MAz9VpMLy3xM76sQpFF4g==\\n-----END PUBLIC KEY-----\"]}",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"data\":{\"bound_issuer\":\"https://hfl-live.example\",\"default_role\":\"hfl-live\",\"jwt_supported_algs\":[\"RS256\",\"ES256\"],\"jwt_validation_pubkeys\":[\"-----BEGIN PUBLIC KEY-----\\nMFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAE89aT69mpjSoAknYTHcbH2YS1dxz8\\nDJkUz/BFjADKWFb+RGrHe7Ry3efX2NIv/QZ+5MAz9VpMLy3xM76sQpFF4g==\\n-----END PUBLIC KEY-----\"]}}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/auth/{{name}}-jwt/config",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"data\":{\"bound_issuer\":\"https://hfl-live.example\",\"default_role\":\"hfl-live\",\"jwt_supported_algs\":[\"RS256\",\"ES256\"],\"jwt_validation_pubkeys\":[\"-----BEGIN PUBLIC KEY-----\\nMFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAE89aT69mpjSoAknYTHcbH2YS1dxz8\\nDJkUz/BFjADKWFb+RGrHe7Ry3efX2NIv/QZ+5MAz9VpMLy3xM76sQpFF4g==\\n-----END PUBLIC KEY-----\"]}}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/auth/{{name}}-jwt/config",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"data\":{\"bound_issuer\":\"https://hfl-live.example\",\"default_role\":\"hfl-live\",\"jwt_supported_algs\":[\"RS256\",\"ES256\"],\"jwt_validation_pubkeys\":[\"-----BEGIN PUBLIC KEY-----\\nMFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAE89aT69mpjSoAknYTHcbH2YS1dxz8\\nDJkUz/BFjADKWFb+RGrHe7Ry3efX2NIv/QZ+5MAz9VpMLy3xM76sQpFF4g==\\n-----END PUBLIC KEY-----\"]}}\n"
+    },
+    {
+      "method": "POST",
+      "path": "/auth/{{name}}-jwt/config",
+      "body": "{\"bound_issuer\":\"https://hfl-live-2.example\",\"default_role\":\"hfl-live\",\"jwt_supported_algs\":[\"RS256\",\"ES256\"],\"jwt_validation_pubkeys\":[\"-----BEGIN PUBLIC KEY-----\\nMFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAE89aT69mpjSoAknYTHcbH2YS1dxz8\\nDJkUz/BFjADKWFb+RGrHe7Ry3efX2NIv/QZ+5MAz9VpMLy3xM76sQpFF4g==\\n-----END PUBLIC KEY-----\"]}",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"data\":{\"bound_issuer\":\"https://hfl-live-2.example\",\"default_role\":\"hfl-live\",\"jwt_supported_algs\":[\"RS256\",\"ES256\"],\"jwt_validation_pubkeys\":[\"-----BEGIN PUBLIC KEY-----\\nMFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAE89aT69mpjSoAknYTHcbH2YS1dxz8\\nDJkUz/BFjADKWFb+RGrHe7Ry3efX2NIv/QZ+5MAz9VpMLy3xM76sQpFF4g==\\n-----END PUBLIC KEY-----\"]}}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/auth/{{name}}-jwt/config",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"data\":{\"bound_issuer\":\"https://hfl-live-2.example\",\"default_role\":\"hfl-live\",\"jwt_supported_algs\":[\"RS256\",\"ES256\"],\"jwt_validation_pubkeys\":[\"-----BEGIN PUBLIC KEY-----\\nMFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAE89aT69mpjSoAknYTHcbH2YS1dxz8\\nDJkUz/BFjADKWFb+RGrHe7Ry3efX2NIv/QZ+5MAz9VpMLy3xM76sQpFF4g==\\n-----END PUBLIC KEY-----\"]}}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/auth/{{name}}-jwt/config",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"data\":{\"bound_issuer\":\"https://hfl-live-2.example\",\"default_role\":\"hfl-live\",\"jwt_supported_algs\":[\"RS256\",\"ES256\"],\"jwt_validation_pubkeys\":[\"-----BEGIN PUBLIC KEY-----\\nMFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAE89aT69mpjSoAknYTHcbH2YS1dxz8\\nDJkUz/BFjADKWFb+RGrHe7Ry3efX2NIv/QZ+5MAz9VpMLy3xM76sQpFF4g==\\n-----END PUBLIC KEY-----\"]}}\n"
+    },
+    {
+      "method": "POST",
+      "path": "/auth/{{name}}-jwt/config",
+      "body": "{\"bound_issuer\":\"https://drift.example\",\"default_role\":\"hfl-live\",\"jwt_supported_algs\":[\"RS256\",\"ES256\"],\"jwt_validation_pubkeys\":[\"-----BEGIN PUBLIC KEY-----\\nMFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAE89aT69mpjSoAknYTHcbH2YS1dxz8\\nDJkUz/BFjADKWFb+RGrHe7Ry3efX2NIv/QZ+5MAz9VpMLy3xM76sQpFF4g==\\n-----END PUBLIC KEY-----\"]}",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"data\":{\"bound_issuer\":\"https://drift.example\",\"default_role\":\"hfl-live\",\"jwt_supported_algs\":[\"RS256\",\"ES256\"],\"jwt_validation_pubkeys\":[\"-----BEGIN PUBLIC KEY-----\\nMFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAE89aT69mpjSoAknYTHcbH2YS1dxz8\\nDJkUz/BFjADKWFb+RGrHe7Ry3efX2NIv/QZ+5MAz9VpMLy3xM76sQpFF4g==\\n-----END PUBLIC KEY-----\"]}}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/auth/{{name}}-jwt/config",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"data\":{\"bound_issuer\":\"https://drift.example\",\"default_role\":\"hfl-live\",\"jwt_supported_algs\":[\"RS256\",\"ES256\"],\"jwt_validation_pubkeys\":[\"-----BEGIN PUBLIC KEY-----\\nMFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAE89aT69mpjSoAknYTHcbH2YS1dxz8\\nDJkUz/BFjADKWFb+RGrHe7Ry3efX2NIv/QZ+5MAz9VpMLy3xM76sQpFF4g==\\n-----END PUBLIC KEY-----\"]}}\n"
+    },
+    {
+      "method": "POST",
+      "path": "/auth/{{name}}-jwt/config",
+      "body": "{\"bound_issuer\":\"https://hfl-live-2.example\",\"default_role\":\"hfl-live\",\"jwt_supported_algs\":[\"RS256\",\"ES256\"],\"jwt_validation_pubkeys\":[\"-----BEGIN PUBLIC KEY-----\\nMFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAE89aT69mpjSoAknYTHcbH2YS1dxz8\\nDJkUz/BFjADKWFb+RGrHe7Ry3efX2NIv/QZ+5MAz9VpMLy3xM76sQpFF4g==\\n-----END PUBLIC KEY-----\"]}",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"data\":{\"bound_issuer\":\"https://hfl-live-2.example\",\"default_role\":\"hfl-live\",\"jwt_supported_algs\":[\"RS256\",\"ES256\"],\"jwt_validation_pubkeys\":[\"-----BEGIN PUBLIC KEY-----\\nMFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAE89aT69mpjSoAknYTHcbH2YS1dxz8\\nDJkUz/BFjADKWFb+RGrHe7Ry3efX2NIv/QZ+5MAz9VpMLy3xM76sQpFF4g==\\n-----END PUBLIC KEY-----\"]}}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/auth/{{name}}-jwt/config",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"data\":{\"bound_issuer\":\"https://hfl-live-2.example\",\"default_role\":\"hfl-live\",\"jwt_supported_algs\":[\"RS256\",\"ES256\"],\"jwt_validation_pubkeys\":[\"-----BEGIN PUBLIC KEY-----\\nMFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAE89aT69mpjSoAknYTHcbH2YS1dxz8\\nDJkUz/BFjADKWFb+RGrHe7Ry3efX2NIv/QZ+5MAz9VpMLy3xM76sQpFF4g==\\n-----END PUBLIC KEY-----\"]}}\n"
+    },
+    {
+      "method": "POST",
+      "path": "/auth/{{name}}-jwt/config",
+      "body": "{}",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"data\":{\"bound_issuer\":\"https://hfl-live-2.example\",\"default_role\":\"hfl-live\",\"jwt_supported_algs\":[\"RS256\",\"ES256\"],\"jwt_validation_pubkeys\":[\"-----BEGIN PUBLIC KEY-----\\nMFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAE89aT69mpjSoAknYTHcbH2YS1dxz8\\nDJkUz/BFjADKWFb+RGrHe7Ry3efX2NIv/QZ+5MAz9VpMLy3xM76sQpFF4g==\\n-----END PUBLIC KEY-----\"]}}\n"
+    },
+    {
+      "method": "DELETE",
+      "path": "/sys/auth/{{name}}-jwt",
+      "status": 204
+    }
+  ]
+}

@@ -1,0 +1,110 @@
+{
+  "recorded": "2026-12-23T14:14:23Z",
+  "target": "Vault dev server 2.2.2",
+  "interactions": [
+    {
+      "method": "GET",
+      "path": "/sys/config/auditing/request-headers/X-{{name}}",
+      "status": 400,
+      "contentType": "application/json",
+      "response": "{\"errors\":[\"Could not find header in config\"]}\n"
+    },
+    {
+      "method": "POST",
+      "path": "/sys/config/auditing/request-headers/X-{{name}}",
+      "body": "{\"hmac\":true}",
+      "status": 204,
+      "contentType": "application/json"
+    },
+    {
+      "method": "GET",
+      "path": "/sys/config/auditing/request-headers/X-{{name}}",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"X-{{name}}\":{\"hmac\":true},\"request_id\":\"ad1b60cb-a720-d96c-09c6-0ce8c243a280\",\"lease_id\":\"\",\"renewable\":false,\"lease_duration\":0,\"data\":{\"X-{{name}}\":{\"hmac\":true}},\"wrap_info\":null,\"warnings\":null,\"auth\":null,\"mount_type\":\"system\"}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/sys/config/auditing/request-headers/X-{{name}}",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"X-{{name}}\":{\"hmac\":true},\"request_id\":\"9ba6b2de-8ceb-c15c-7bd0-01a5699314c5\",\"lease_id\":\"\",\"renewable\":false,\"lease_duration\":0,\"data\":{\"X-{{name}}\":{\"hmac\":true}},\"wrap_info\":null,\"warnings\":null,\"auth\":null,\"mount_type\":\"system\"}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/sys/config/auditing/request-headers/X-{{name}}",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"X-{{name}}\":{\"hmac\":true},\"request_id\":\"d3f3a070-17cb-fc33-9348-f4d32d4a040f\",\"lease_id\":\"\",\"renewable\":false,\"lease_duration\":0,\"data\":{\"X-{{name}}\":{\"hmac\":true}},\"wrap_info\":null,\"warnings\":null,\"auth\":null,\"mount_type\":\"system\"}\n"
+    },
+    {
+      "method": "POST",
+      "path": "/sys/config/auditing/request-headers/X-{{name}}",
+      "body": "{\"hmac\":false}",
+      "status": 204,
+      "contentType": "application/json"
+    },
+    {
+      "method": "GET",
+      "path": "/sys/config/auditing/request-headers/X-{{name}}",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"X-{{name}}\":{\"hmac\":false},\"request_id\":\"0351ce99-bceb-2018-738e-f5e7e7556093\",\"lease_id\":\"\",\"renewable\":false,\"lease_duration\":0,\"data\":{\"X-{{name}}\":{\"hmac\":false}},\"wrap_info\":null,\"warnings\":null,\"auth\":null,\"mount_type\":\"system\"}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/sys/config/auditing/request-headers/X-{{name}}",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"X-{{name}}\":{\"hmac\":false},\"request_id\":\"befffbfd-52e6-99e9-12fd-bf52877af4b4\",\"lease_id\":\"\",\"renewable\":false,\"lease_duration\":0,\"data\":{\"X-{{name}}\":{\"hmac\":false}},\"wrap_info\":null,\"warnings\":null,\"auth\":null,\"mount_type\":\"system\"}\n"
+    },
+    {
+      "method": "POST",
+      "path": "/sys/config/auditing/request-headers/X-{{name}}",
+      "body": "{\"hmac\":true}",
+      "status": 204,
+      "contentType": "application/json"
+    },
+    {
+      "method": "GET",
+      "path": "/sys/config/auditing/request-headers/X-{{name}}",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"X-{{name}}\":{\"hmac\":true},\"request_id\":\"8b40fe2b-f5a5-f07e-83ad-4b8364db8c38\",\"lease_id\":\"\",\"renewable\":false,\"lease_duration\":0,\"data\":{\"X-{{name}}\":{\"hmac\":true}},\"wrap_info\":null,\"warnings\":null,\"auth\":null,\"mount_type\":\"system\"}\n"
+    },
+    {
+      "method": "POST",
+      "path": "/sys/config/auditing/request-headers/X-{{name}}",
+      "body": "{\"hmac\":false}",
+      "status": 204,
+      "contentType": "application/json"
+    },
+    {
+      "method": "GET",
+      "path": "/sys/config/auditing/request-headers/X-{{name}}",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"X-{{name}}\":{\"hmac\":false},\"request_id\":\"9eb0afdf-50fa-f1f5-caf3-f2548a1fc005\",\"lease_id\":\"\",\"renewable\":false,\"lease_duration\":0,\"data\":{\"X-{{name}}\":{\"hmac\":false}},\"wrap_info\":null,\"warnings\":null,\"auth\":null,\"mount_type\":\"system\"}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/sys/config/auditing/request-headers/X-{{name}}",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"X-{{name}}\":{\"hmac\":false},\"request_id\":\"e4e3ea62-f1e0-7d3e-5dd3-b00492243209\",\"lease_id\":\"\",\"renewable\":false,\"lease_duration\":0,\"data\":{\"X-{{name}}\":{\"hmac\":false}},\"wrap_info\":null,\"warnings\":null,\"auth\":null,\"mount_type\":\"system\"}\n"
+    },
+    {
+      "method": "DELETE",
+      "path": "/sys/config/auditing/request-headers/X-{{name}}",
+      "status": 204,
+      "contentType": "application/json"
+    },
+    {
+      "method": "GET",
+      "path": "/sys/config/auditing/request-headers/X-{{name}}",
+      "status": 400,
+      "contentType": "application/json",
+      "response": "{\"errors\":[\"Could not find header in config\"]}\n"
+    }
+  ]
+}

@@ -6,6 +6,7 @@ package extensions
 import (
 	"encoding/json"
 	"net/http"
+	"net/url"
 	"strings"
 
 	"github.com/highfivelabs/krm-rest-runtime/rest"
@@ -24,7 +25,9 @@ var Vendor = &rest.Vendor{
 			r.Header.Set("X-Vault-Namespace", ns)
 		}
 	},
-	NotFoundReq: isMissingCertCRL,
+	NotFoundReq: func(method, path string, status int, body []byte) bool {
+		return isMissingCertCRL(method, path, status, body) || isMissingSysEntry(method, path, status, body)
+	},
 	// A read of a PKI issuer or key that does not exist (deleted, or never
 	// made) is an HTTP 500 naming the reference, not a 404. A Google Cloud
 	// KMS engine's read or delete of a key it does not hold is an HTTP 400
@@ -61,4 +64,38 @@ func isMissingCertCRL(method, path string, status int, body []byte) bool {
 	}
 	return name != "" && json.Unmarshal(body, &failure) == nil &&
 		len(failure.Errors) == 1 && failure.Errors[0] == "no such CRL "+strings.ToLower(name)
+}
+
+// A read of a secrets engine or auth method that is not enabled, or of an
+// audited request header that is not set, returns 400, not 404. Match the
+// read's own path and Vault's exact message for it: taking another refusal
+// for an absent resource would try to make it again.
+func isMissingSysEntry(method, path string, status int, body []byte) bool {
+	if method != http.MethodGet || status != http.StatusBadRequest {
+		return false
+	}
+	var want string
+	if name, ok := strings.CutPrefix(path, "/sys/mounts/"); ok {
+		want = "No secret engine mount at " + unescaped(name) + "/"
+	} else if name, ok := strings.CutPrefix(path, "/sys/auth/"); ok {
+		want = "No auth engine at " + unescaped(name) + "/"
+	} else if strings.HasPrefix(path, "/sys/config/auditing/request-headers/") {
+		want = "Could not find header in config"
+	} else {
+		return false
+	}
+	var failure struct {
+		Errors []string `json:"errors"`
+	}
+	return json.Unmarshal(body, &failure) == nil &&
+		len(failure.Errors) == 1 && failure.Errors[0] == want
+}
+
+// unescaped is a request path's segments as Vault names them in a message.
+func unescaped(segments string) string {
+	name, err := url.PathUnescape(strings.Trim(segments, "/"))
+	if err != nil {
+		return segments
+	}
+	return name
 }
