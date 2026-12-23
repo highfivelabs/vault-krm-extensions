@@ -1,0 +1,98 @@
+{
+  "recorded": "2000-01-01T00:01:02Z",
+  "target": "krm-rest-runtime fake API (built from types.yaml; not the vendor's API)",
+  "vars": {
+    "mfa": "rehearsal-mfa"
+  },
+  "interactions": [
+    {
+      "method": "GET",
+      "path": "/sys/rotate/config",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"data\":{}}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/sys/rotate/config",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"data\":{}}\n"
+    },
+    {
+      "method": "POST",
+      "path": "/sys/rotate/config",
+      "body": "{\"enabled\":true,\"interval\":\"1000h0m0s\",\"max_operations\":2000000000}",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"data\":{\"enabled\":true,\"interval\":\"1000h0m0s\",\"max_operations\":2000000000}}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/sys/rotate/config",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"data\":{\"enabled\":true,\"interval\":\"1000h0m0s\",\"max_operations\":2000000000}}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/sys/rotate/config",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"data\":{\"enabled\":true,\"interval\":\"1000h0m0s\",\"max_operations\":2000000000}}\n"
+    },
+    {
+      "method": "POST",
+      "path": "/sys/rotate/config",
+      "body": "{\"enabled\":true,\"interval\":\"2000h0m0s\",\"max_operations\":2000000000}",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"data\":{\"enabled\":true,\"interval\":\"2000h0m0s\",\"max_operations\":2000000000}}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/sys/rotate/config",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"data\":{\"enabled\":true,\"interval\":\"2000h0m0s\",\"max_operations\":2000000000}}\n"
+    },
+    {
+      "method": "POST",
+      "path": "/sys/rotate/config",
+      "body": "{\"interval\":\"3000h0m0s\"}",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"data\":{\"enabled\":true,\"interval\":\"3000h0m0s\",\"max_operations\":2000000000}}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/sys/rotate/config",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"data\":{\"enabled\":true,\"interval\":\"3000h0m0s\",\"max_operations\":2000000000}}\n"
+    },
+    {
+      "method": "POST",
+      "path": "/sys/rotate/config",
+      "body": "{\"enabled\":true,\"interval\":\"2000h0m0s\",\"max_operations\":2000000000}",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"data\":{\"enabled\":true,\"interval\":\"2000h0m0s\",\"max_operations\":2000000000}}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/sys/rotate/config",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"data\":{\"enabled\":true,\"interval\":\"2000h0m0s\",\"max_operations\":2000000000}}\n"
+    },
+    {
+      "method": "POST",
+      "path": "/sys/rotate/config",
+      "body": "{}",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"data\":{\"enabled\":true,\"interval\":\"2000h0m0s\",\"max_operations\":2000000000}}\n"
+    }
+  ]
+}

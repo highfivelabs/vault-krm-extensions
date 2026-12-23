@@ -4,7 +4,7 @@ kind: CustomResourceDefinition
 metadata:
   name: configuicustommessages.config.vault.hfl.dev
   annotations:
-    hfl.dev/terraform: vault_config_ui_custom_messages
+    hfl.dev/terraform: vault_config_ui_custom_message
     hfl.dev/api-path: /sys/config/ui/custom-messages/{id}
     hfl.dev/readiness: fake
 spec:
@@ -37,7 +37,7 @@ spec:
     schema:
       openAPIV3Schema:
         type: object
-        description: "ConfigUiCustomMessage: crud resource at /sys/config/ui/custom-messages/{id}. Terraform equivalent: vault_config_ui_custom_messages. Fields keep the API's own names."
+        description: "ConfigUiCustomMessage: crud resource at /sys/config/ui/custom-messages/{id}. Terraform equivalent: vault_config_ui_custom_message. Fields keep the API's own names."
         properties:
           apiVersion:
             type: string

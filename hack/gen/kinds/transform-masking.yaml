@@ -1,0 +1,35 @@
+# Sources: Vault API docs (secret/transform, "Create/Update masking
+# transformation", "Read transformation", "Delete transformation");
+# hashicorp/vault 5.14.0 for the Terraform type.
+#
+# One path makes and updates it; the path all types share
+# reads and deletes it. Only a transformation of this type answers
+# masking_character, so one of another type with this name reads as absent.
+terraform: [vault_transform_transformation_masking]
+kind: TransformTransformationMasking
+shape: upsert
+params:
+  transformMountPath: {type: string, placeholder: transform_mount_path}
+  name: {type: string, placeholder: name}
+fields:
+  template: {type: string}
+  # Vault uses the first character only.
+  masking_character: {type: string, minLength: 1, maxLength: 1}
+  allowed_roles:
+    type: array
+    items: {type: string}
+required: [template]
+# A read answers templates, a list, for the one template written.
+writeOnly: [template]
+envelope: data
+serverFields: {type: masking, masking_character: "*", templates: [builtin/creditcardnumber]}
+sample:
+  transformMountPath: transform
+  name: example-masking
+  template: builtin/creditcardnumber
+  masking_character: X
+  allowed_roles: [example-role]
+read: {method: GET, path: "/{transform_mount_path}/transformation/{name}", absent: {masking_character: null}}
+create: {method: POST, path: "/{transform_mount_path}/transformations/masking/{name}"}
+update: {method: POST, path: "/{transform_mount_path}/transformations/masking/{name}"}
+delete: {method: DELETE, path: "/{transform_mount_path}/transformation/{name}"}

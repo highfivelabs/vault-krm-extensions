@@ -1,0 +1,96 @@
+{
+  "recorded": "2000-01-01T00:02:04Z",
+  "target": "krm-rest-runtime fake API (built from types.yaml; not the vendor's API)",
+  "vars": {
+    "caCert": "rehearsal-caCert",
+    "csr": "rehearsal-csr",
+    "entity": "rehearsal-entity",
+    "group": "rehearsal-group",
+    "issuer": "rehearsal-issuer",
+    "key": "rehearsal-key",
+    "mfa": "rehearsal-mfa",
+    "signed": "rehearsal-signed",
+    "tag": "rehearsal-tag"
+  },
+  "interactions": [
+    {
+      "method": "POST",
+      "path": "/transform/transformations/fpe/example-fpe-imported/import",
+      "body": "{\"allowed_roles\":[\"example-role\"],\"ciphertext\":\"ZXhhbXBsZQ==\",\"deletion_allowed\":true,\"hash_function\":\"SHA256\",\"name\":\"example-fpe-imported\",\"template\":\"builtin/creditcardnumber\",\"tweak_source\":\"internal\"}",
+      "status": 201,
+      "contentType": "application/json",
+      "response": "{\"data\":{\"allowed_roles\":[\"example-role\"],\"deletion_allowed\":true,\"fpe_algorithm\":\"ff1\",\"templates\":[\"builtin/creditcardnumber\"],\"tweak_source\":\"internal\",\"type\":\"fpe\"}}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/transform/transformation/example-fpe-imported",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"data\":{\"allowed_roles\":[\"example-role\"],\"ciphertext\":\"ZXhhbXBsZQ==\",\"deletion_allowed\":true,\"hash_function\":\"SHA256\",\"name\":\"example-fpe-imported\",\"tweak_source\":\"internal\"}}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/transform/transformation/example-fpe-imported",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"data\":{\"allowed_roles\":[\"example-role\"],\"ciphertext\":\"ZXhhbXBsZQ==\",\"deletion_allowed\":true,\"hash_function\":\"SHA256\",\"name\":\"example-fpe-imported\",\"tweak_source\":\"internal\"}}\n"
+    },
+    {
+      "method": "POST",
+      "path": "/transform/transformations/fpe/example-fpe-imported",
+      "body": "{\"allowed_roles\":[\"example-role\"],\"deletion_allowed\":true,\"template\":\"builtin/creditcardnumber\",\"tweak_source\":\"changed-tweak_source\"}",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"data\":{\"allowed_roles\":[\"example-role\"],\"ciphertext\":\"ZXhhbXBsZQ==\",\"deletion_allowed\":true,\"fpe_algorithm\":\"ff1\",\"hash_function\":\"SHA256\",\"name\":\"example-fpe-imported\",\"templates\":[\"builtin/creditcardnumber\"],\"tweak_source\":\"changed-tweak_source\",\"type\":\"fpe\"}}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/transform/transformation/example-fpe-imported",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"data\":{\"allowed_roles\":[\"example-role\"],\"ciphertext\":\"ZXhhbXBsZQ==\",\"deletion_allowed\":true,\"hash_function\":\"SHA256\",\"name\":\"example-fpe-imported\",\"tweak_source\":\"changed-tweak_source\"}}\n"
+    },
+    {
+      "method": "POST",
+      "path": "/transform/transformations/fpe/example-fpe-imported",
+      "body": "{\"tweak_source\":\"hfl-live-drift\"}",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"data\":{\"allowed_roles\":[\"example-role\"],\"ciphertext\":\"ZXhhbXBsZQ==\",\"deletion_allowed\":true,\"fpe_algorithm\":\"ff1\",\"hash_function\":\"SHA256\",\"name\":\"example-fpe-imported\",\"templates\":[\"builtin/creditcardnumber\"],\"tweak_source\":\"hfl-live-drift\",\"type\":\"fpe\"}}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/transform/transformation/example-fpe-imported",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"data\":{\"allowed_roles\":[\"example-role\"],\"ciphertext\":\"ZXhhbXBsZQ==\",\"deletion_allowed\":true,\"hash_function\":\"SHA256\",\"name\":\"example-fpe-imported\",\"tweak_source\":\"hfl-live-drift\"}}\n"
+    },
+    {
+      "method": "POST",
+      "path": "/transform/transformations/fpe/example-fpe-imported",
+      "body": "{\"allowed_roles\":[\"example-role\"],\"deletion_allowed\":true,\"template\":\"builtin/creditcardnumber\",\"tweak_source\":\"changed-tweak_source\"}",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"data\":{\"allowed_roles\":[\"example-role\"],\"ciphertext\":\"ZXhhbXBsZQ==\",\"deletion_allowed\":true,\"fpe_algorithm\":\"ff1\",\"hash_function\":\"SHA256\",\"name\":\"example-fpe-imported\",\"templates\":[\"builtin/creditcardnumber\"],\"tweak_source\":\"changed-tweak_source\",\"type\":\"fpe\"}}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/transform/transformation/example-fpe-imported",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"data\":{\"allowed_roles\":[\"example-role\"],\"ciphertext\":\"ZXhhbXBsZQ==\",\"deletion_allowed\":true,\"hash_function\":\"SHA256\",\"name\":\"example-fpe-imported\",\"tweak_source\":\"changed-tweak_source\"}}\n"
+    },
+    {
+      "method": "DELETE",
+      "path": "/transform/transformation/example-fpe-imported",
+      "status": 204
+    },
+    {
+      "method": "GET",
+      "path": "/transform/transformation/example-fpe-imported",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"data\":{}}\n"
+    }
+  ]
+}

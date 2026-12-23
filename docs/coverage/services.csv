@@ -5,7 +5,7 @@ alphabet,1,0,1,100.0
 auth,68,0,18,26.5
 ca,3,0,3,100.0
 cache-config,1,0,1,100.0
-config,37,0,22,59.5
+config,37,0,24,64.9
 cubbyhole,1,0,0,0.0
 data,1,0,0,0.0
 eab,1,0,1,100.0
@@ -14,7 +14,7 @@ identity,27,0,13,48.1
 impersonated-account,2,0,1,50.0
 issuer,4,0,4,100.0
 key,3,0,3,100.0
-keys,3,0,1,33.3
+keys,3,0,3,100.0
 kms,2,0,2,100.0
 library,1,0,1,100.0
 listener,1,0,1,100.0
@@ -27,7 +27,7 @@ static-account,3,0,0,0.0
 static-role,1,0,0,0.0
 static-roles,3,0,2,66.7
 stores,1,0,1,100.0
-sys,48,0,27,56.2
+sys,48,0,28,58.3
 template,1,0,1,100.0
 tokenization,1,0,1,100.0
 transformation,1,0,1,100.0

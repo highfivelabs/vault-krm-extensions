@@ -1,0 +1,96 @@
+{
+  "recorded": "2000-01-01T00:02:04Z",
+  "target": "krm-rest-runtime fake API (built from types.yaml; not the vendor's API)",
+  "vars": {
+    "caCert": "rehearsal-caCert",
+    "csr": "rehearsal-csr",
+    "entity": "rehearsal-entity",
+    "group": "rehearsal-group",
+    "issuer": "rehearsal-issuer",
+    "key": "rehearsal-key",
+    "mfa": "rehearsal-mfa",
+    "signed": "rehearsal-signed",
+    "tag": "rehearsal-tag"
+  },
+  "interactions": [
+    {
+      "method": "POST",
+      "path": "/transform/transformations/tokenization/example-tokenization-imported/import",
+      "body": "{\"allowed_roles\":[\"example-role\"],\"ciphertext\":\"ZXhhbXBsZQ==\",\"deletion_allowed\":true,\"hash_function\":\"SHA256\",\"mapping_mode\":\"default\",\"max_ttl\":86400,\"name\":\"example-tokenization-imported\"}",
+      "status": 201,
+      "contentType": "application/json",
+      "response": "{\"data\":{\"allowed_roles\":[\"example-role\"],\"deletion_allowed\":true,\"mapping_mode\":\"default\",\"max_ttl\":86400,\"stores\":[\"builtin/internal\"],\"type\":\"tokenization\"}}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/transform/transformations/tokenization/example-tokenization-imported",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"data\":{\"allowed_roles\":[\"example-role\"],\"ciphertext\":\"ZXhhbXBsZQ==\",\"deletion_allowed\":true,\"hash_function\":\"SHA256\",\"mapping_mode\":\"default\",\"max_ttl\":86400,\"name\":\"example-tokenization-imported\"}}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/transform/transformations/tokenization/example-tokenization-imported",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"data\":{\"allowed_roles\":[\"example-role\"],\"ciphertext\":\"ZXhhbXBsZQ==\",\"deletion_allowed\":true,\"hash_function\":\"SHA256\",\"mapping_mode\":\"default\",\"max_ttl\":86400,\"name\":\"example-tokenization-imported\"}}\n"
+    },
+    {
+      "method": "POST",
+      "path": "/transform/transformations/tokenization/example-tokenization-imported",
+      "body": "{\"allowed_roles\":[\"example-role\"],\"deletion_allowed\":true,\"mapping_mode\":\"changed-mapping_mode\",\"max_ttl\":86400}",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"data\":{\"allowed_roles\":[\"example-role\"],\"ciphertext\":\"ZXhhbXBsZQ==\",\"deletion_allowed\":true,\"hash_function\":\"SHA256\",\"mapping_mode\":\"changed-mapping_mode\",\"max_ttl\":86400,\"name\":\"example-tokenization-imported\"}}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/transform/transformations/tokenization/example-tokenization-imported",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"data\":{\"allowed_roles\":[\"example-role\"],\"ciphertext\":\"ZXhhbXBsZQ==\",\"deletion_allowed\":true,\"hash_function\":\"SHA256\",\"mapping_mode\":\"changed-mapping_mode\",\"max_ttl\":86400,\"name\":\"example-tokenization-imported\"}}\n"
+    },
+    {
+      "method": "POST",
+      "path": "/transform/transformations/tokenization/example-tokenization-imported",
+      "body": "{\"mapping_mode\":\"hfl-live-drift\"}",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"data\":{\"allowed_roles\":[\"example-role\"],\"ciphertext\":\"ZXhhbXBsZQ==\",\"deletion_allowed\":true,\"hash_function\":\"SHA256\",\"mapping_mode\":\"hfl-live-drift\",\"max_ttl\":86400,\"name\":\"example-tokenization-imported\"}}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/transform/transformations/tokenization/example-tokenization-imported",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"data\":{\"allowed_roles\":[\"example-role\"],\"ciphertext\":\"ZXhhbXBsZQ==\",\"deletion_allowed\":true,\"hash_function\":\"SHA256\",\"mapping_mode\":\"hfl-live-drift\",\"max_ttl\":86400,\"name\":\"example-tokenization-imported\"}}\n"
+    },
+    {
+      "method": "POST",
+      "path": "/transform/transformations/tokenization/example-tokenization-imported",
+      "body": "{\"allowed_roles\":[\"example-role\"],\"deletion_allowed\":true,\"mapping_mode\":\"changed-mapping_mode\",\"max_ttl\":86400}",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"data\":{\"allowed_roles\":[\"example-role\"],\"ciphertext\":\"ZXhhbXBsZQ==\",\"deletion_allowed\":true,\"hash_function\":\"SHA256\",\"mapping_mode\":\"changed-mapping_mode\",\"max_ttl\":86400,\"name\":\"example-tokenization-imported\"}}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/transform/transformations/tokenization/example-tokenization-imported",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"data\":{\"allowed_roles\":[\"example-role\"],\"ciphertext\":\"ZXhhbXBsZQ==\",\"deletion_allowed\":true,\"hash_function\":\"SHA256\",\"mapping_mode\":\"changed-mapping_mode\",\"max_ttl\":86400,\"name\":\"example-tokenization-imported\"}}\n"
+    },
+    {
+      "method": "DELETE",
+      "path": "/transform/transformations/tokenization/example-tokenization-imported",
+      "status": 204
+    },
+    {
+      "method": "GET",
+      "path": "/transform/transformations/tokenization/example-tokenization-imported",
+      "status": 404,
+      "contentType": "text/plain; charset=utf-8",
+      "response": "{\"message\":\"Not Found\"}\n"
+    }
+  ]
+}

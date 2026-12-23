@@ -163,6 +163,61 @@ kinds:
   change: {disable_upsert: false}
   drift: true
 
+# A public key alone, which needs no wrapping; the private half was never kept.
+- kind: TransitSecretBackendImportedKey
+  replaceSample: true
+  spec:
+    transitMountPath: "{{run}}-transit"
+    name: "{{name}}"
+    type: ecdsa-p256
+    public_key: |
+      -----BEGIN PUBLIC KEY-----
+      MFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAE89aT69mpjSoAknYTHcbH2YS1dxz8
+      DJkUz/BFjADKWFb+RGrHe7Ry3efX2NIv/QZ+5MAz9VpMLy3xM76sQpFF4g==
+      -----END PUBLIC KEY-----
+  # Not an import field: a create with it is followed by an update.
+  change: {deletion_allowed: true}
+  drift: false
+
+- kind: TotpSecretBackendKey
+  before:
+  - {method: POST, path: "/sys/mounts/{{run}}-totp", body: {type: totp}}
+  after:
+  - {method: DELETE, path: "/sys/mounts/{{run}}-totp", ok: [404]}
+  replaceSample: true
+  spec: {totpMountPath: "{{run}}-totp", name: "{{name}}", key: JBSWY3DPEHPK3PXP, issuer: example, account_name: "{{name}}", period: 30, digits: 6}
+  change: {issuer: example-2}
+  noDrift: a write needs the key, which a read never answers
+
+- kind: SshSecretBackendZeroAddressConfig
+  before:
+  - {method: POST, path: "/sys/mounts/{{run}}-ssh-zero", body: {type: ssh}}
+  - {method: POST, path: "/{{run}}-ssh-zero/roles/a", body: {key_type: otp, default_user: u, cidr_list: 10.0.0.0/8}}
+  - {method: POST, path: "/{{run}}-ssh-zero/roles/b", body: {key_type: otp, default_user: u, cidr_list: 10.0.0.0/8}}
+  after:
+  - {method: DELETE, path: "/sys/mounts/{{run}}-ssh-zero", ok: [404]}
+  replaceSample: true
+  spec: {sshMountPath: "{{run}}-ssh-zero", roles: [a]}
+  change: {roles: [a, b]}
+  drift: [b]
+
+- kind: AwsSecretBackendLeaseConfig
+  before:
+  - {method: POST, path: "/sys/mounts/{{run}}-aws-lease", body: {type: aws}}
+  after:
+  - {method: DELETE, path: "/sys/mounts/{{run}}-aws-lease", ok: [404]}
+  replaceSample: true
+  spec: {awsMountPath: "{{run}}-aws-lease", lease: 1h0m0s, lease_max: 24h0m0s}
+  change: {lease: 2h0m0s}
+  driftFull: true
+  drift: 3h0m0s
+
+- kind: SysKeyRotationConfig
+  replaceSample: true
+  spec: {enabled: true, max_operations: 2000000000, interval: 1000h0m0s}
+  change: {interval: 2000h0m0s}
+  drift: 3000h0m0s
+
 - kind: PkiSecretBackendConfigCluster
   replaceSample: true
   spec: {pkiMountPath: "{{run}}-pki", path: "https://vault.example/v1/{{run}}-pki", aia_path: "https://vault.example/v1/{{run}}-pki"}
@@ -575,6 +630,10 @@ kinds:
 - {kind: TransformTransformation, skip: *transform}
 - {kind: TransformTransformationTokenization, skip: *transform}
 - {kind: TransformKeyConfiguration, skip: *transform}
+- {kind: TransformTransformationFpe, skip: *transform}
+- {kind: TransformTransformationMasking, skip: *transform}
+- {kind: TransformTransformationFpeImportedKey, skip: *transform}
+- {kind: TransformTransformationTokenizationImportedKey, skip: *transform}
 - {kind: TransformTransformationTokenizationStore, skip: "Vault Enterprise only (Transform secrets engine, Advanced Data Protection): needs a Vault Enterprise license (KLIVE3), and an external SQL database for the store; mounting transform on the open-source dev server answers plugin not found in the catalog"}
 - {kind: AwsSecretBackendStaticRole, skip: "needs real AWS credentials: creating a static role asks AWS IAM about the user it adopts and rotates its access key (on the dev server with none: 500 unable to get client to validate username)"}
 - {kind: AzureSecretBackendStaticRole, skip: "needs real Azure credentials: a static role manages an existing Azure application's password credentials; also, the azure plugin built into open-source Vault 2.2.2 (v0.25.1) has no static-roles path (404 unsupported path)"}

@@ -1,0 +1,47 @@
+# Sources: Vault API docs (secret/transform, "Create/Update FPE
+# transformation", "Read transformation", "Delete transformation");
+# hashicorp/vault 5.14.0 for the Terraform type.
+#
+# One path makes and updates it; the path all types share
+# reads and deletes it. Only a transformation of this type answers
+# tweak_source, so one of another type with this name reads as absent.
+terraform: [vault_transform_transformation_fpe]
+kind: TransformTransformationFpe
+shape: upsert
+params:
+  transformMountPath: {type: string, placeholder: transform_mount_path}
+  name: {type: string, placeholder: name}
+fields:
+  template: {type: string}
+  tweak_source: {type: string, enum: [supplied, generated, internal]}
+  allowed_roles:
+    type: array
+    items: {type: string}
+  deletion_allowed: {type: boolean}
+  max_tweak_len: {type: integer, minimum: 0, maximum: 32}
+required: [template]
+# A read answers templates, a list, for the one template written.
+writeOnly: [template]
+envelope: data
+protect: Deleting this transformation destroys its key; values encoded with it can no longer be decoded.
+serverFields: {type: fpe, fpe_algorithm: ff1, tweak_source: supplied, templates: [builtin/creditcardnumber]}
+sample:
+  transformMountPath: transform
+  name: example-fpe
+  template: builtin/creditcardnumber
+  tweak_source: internal
+  allowed_roles: [example-role]
+  deletion_allowed: true
+read: {method: GET, path: "/{transform_mount_path}/transformation/{name}", absent: {tweak_source: null}}
+create: {method: POST, path: "/{transform_mount_path}/transformations/fpe/{name}"}
+# All but max_tweak_len, which Vault takes only when it makes the
+# transformation: a change to it stays reported as drift.
+update:
+  method: POST
+  path: "/{transform_mount_path}/transformations/fpe/{name}"
+  request:
+    template: "{template}"
+    tweak_source: "{tweak_source}"
+    allowed_roles: "{allowed_roles}"
+    deletion_allowed: "{deletion_allowed}"
+delete: {method: DELETE, path: "/{transform_mount_path}/transformation/{name}"}
