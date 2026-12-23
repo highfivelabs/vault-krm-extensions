@@ -55,26 +55,20 @@ spec:
                 type: string
                 description: Fills {name} in /sys/plugins/catalog/{type}/{name}.
               args:
-                description: The args passed to plugin command.
                 type: array
                 items:
                   type: string
               command:
-                description: The command used to start the plugin. The executable defined in this command must exist in vault's plugin directory.
                 type: string
               env:
-                description: The environment variables passed to plugin command. Each entry is of the form "key=value".
                 type: array
                 items:
                   type: string
               oci_image:
-                description: The name of the OCI image to be run, without the tag or SHA256. Must already be present on the machine.
                 type: string
               sha256:
-                description: The SHA256 sum of the executable or container to be run. This should be HEX encoded.
                 type: string
               version:
-                description: The semantic version of the plugin to use, or image tag if oci_image is provided.
                 type: string
               connectionRef:
                 type: object

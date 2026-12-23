@@ -52,10 +52,8 @@ spec:
                 type: string
                 description: Fills {header} in /sys/config/ui/headers/{header}.
               multivalue:
-                description: Returns multiple values if true
                 type: boolean
               values:
-                description: The values to set the header.
                 type: array
                 items:
                   type: string
