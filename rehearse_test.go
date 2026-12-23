@@ -22,14 +22,14 @@ func TestEveryKindRehearsal(t *testing.T) {
 		return
 	}
 	// Recorded in two passes (fakeAPIs), replayed in one. Each pass empties
-	// the directory it writes, so the second's is kept beside and moved in.
+	// the directory it writes, so the second's is kept beside and its kinds moved in.
 	types, ownTypes := fakeAPIs(t, Types)
 	live, ownLive := fakeAPIs(t, liveYAML)
 	kindtest.Rehearse(t, types, Vendor, Hooks, live)
 	dir := t.TempDir()
 	t.Setenv(kindtest.EnvLiveCassettes, dir)
 	kindtest.Rehearse(t, ownTypes, Vendor, Hooks, ownLive)
-	recorded, err := filepath.Glob(filepath.Join(dir, "*.json"))
+	recorded, err := filepath.Glob(filepath.Join(dir, "[^_]*.json"))
 	if err != nil || len(recorded) != len(ownFake) {
 		t.Fatalf("recorded %d kinds on their own fake, want %d (%v)", len(recorded), len(ownFake), err)
 	}

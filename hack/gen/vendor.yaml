@@ -316,6 +316,8 @@ overrides:
   keepSlashes:
     /{kv_v2_mount_path}/metadata/{path}: [path]
   extraFields:
+    /auth/{oci_mount_path}/config:
+      home_tenancy_id: {type: string, required: true, example: ocid1.tenancy.oc1..example}
     # In Vault's API docs, not its OpenAPI document. Workload identity needs
     # Vault Enterprise.
     /{aws_mount_path}/config/root:
@@ -629,7 +631,7 @@ describe:
     spec.rotation_period: Rotates the bind password on a schedule. Vault Enterprise only, as are rotation_schedule and rotation_window.
   LdapSecretBackendStaticRole:
     spec.username: The account whose password Vault takes over. Creating the role changes that password at once, unless skip_import_rotation is true. Fixed once the role exists.
-    spec.skip_import_rotation: Leaves the account's password as it is until the first scheduled rotation. Never read back.
+    spec.skip_import_rotation: Leaves the account's password as it is until the first scheduled rotation. Counts only when the role is made. Never read back.
   OktaAuthBackend:
     spec.api_token: Supply it through spec.secretRefs.api_token. Vault never returns it.
     spec.base_url: The Okta domain, such as okta.com or okta-emea.com.
@@ -664,12 +666,12 @@ describe:
     spec.bound_labels: Labels as key:value. Vault reads them back in another form, so a change made elsewhere is not seen.
   KubernetesAuthBackendRole:
     spec.audience: The audience a service account's token must name. Without it Vault accepts any.
-    spec.policies: The old name of token_policies. Set only one of the two.
-    spec.bound_cidrs: The old name of token_bound_cidrs. Set only one of the two.
-    spec.ttl: The old name of token_ttl, under which a change made elsewhere is seen.
-    spec.max_ttl: The old name of token_max_ttl, under which a change made elsewhere is seen.
-    spec.period: The old name of token_period, under which a change made elsewhere is seen.
-    spec.num_uses: The old name of token_num_uses, under which a change made elsewhere is seen.
+    spec.policies: The old name of token_policies, which wins where both are set.
+    spec.bound_cidrs: The old name of token_bound_cidrs, which wins where both are set.
+    spec.ttl: The old name of token_ttl, which wins where both are set.
+    spec.max_ttl: The old name of token_max_ttl, which wins where both are set.
+    spec.period: The old name of token_period, which wins where both are set.
+    spec.num_uses: The old name of token_num_uses, which wins where both are set.
   GcpSecretRoleset:
     spec.bindings: IAM bindings in HCL or JSON. Vault reads them back in another form, so a change made elsewhere is not seen. A changed list makes a new service account.
   GcpSecretStaticAccount:

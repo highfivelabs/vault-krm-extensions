@@ -2582,6 +2582,7 @@ kinds:
   - vault_oci_auth_backend
   sample:
     ociMountPath: example-oci-mount-path
+    home_tenancy_id: ocid1.tenancy.oc1..example
   readiness: live
 - kind: OciAuthBackendRole
   group: oci.vault.hfl.dev
@@ -5165,38 +5166,26 @@ kinds:
   group: database.vault.hfl.dev
   version: v1alpha1
   plural: databasesecretbackendstaticroles
-  shape: crud
-  create:
-    method: POST
-    path: /{database_mount_path}/static-roles/{name}
+  shape: upsert
   read:
     method: GET
-    path: /{database_mount_path}/static-roles/{id}
+    path: /{database_mount_path}/static-roles/{name}
   update:
     method: POST
-    path: /{database_mount_path}/static-roles/{id}
+    path: /{database_mount_path}/static-roles/{name}
   delete:
     method: DELETE
-    path: /{database_mount_path}/static-roles/{id}
+    path: /{database_mount_path}/static-roles/{name}
   params:
   - name: database_mount_path
     field: databaseMountPath
   - name: name
     field: name
-    inBody: true
-  id:
-    param: id
-    from: name
   envelope: data
   compareReturnedOnly: true
   protect: Deleting this role leaves the database user with a password that only Vault knew.
   writeOnly:
-  - name
   - skip_import_rotation
-  createOnly:
-  - name
-  - skip_import_rotation
-  - username
   terraform:
   - vault_database_secret_backend_static_role
   sample:
@@ -5421,11 +5410,6 @@ kinds:
   - name: name
     field: name
   envelope: data
-  writeOnly:
-  - max_ttl
-  - num_uses
-  - period
-  - ttl
   compare:
     token_policies: unordered
     policies: unordered
@@ -5478,38 +5462,26 @@ kinds:
   group: ldap.vault.hfl.dev
   version: v1alpha1
   plural: ldapsecretbackendstaticroles
-  shape: crud
-  create:
-    method: POST
-    path: /{ldap_mount_path}/static-role/{name}
+  shape: upsert
   read:
     method: GET
-    path: /{ldap_mount_path}/static-role/{id}
+    path: /{ldap_mount_path}/static-role/{name}
   update:
     method: POST
-    path: /{ldap_mount_path}/static-role/{id}
+    path: /{ldap_mount_path}/static-role/{name}
   delete:
     method: DELETE
-    path: /{ldap_mount_path}/static-role/{id}
+    path: /{ldap_mount_path}/static-role/{name}
   params:
   - name: ldap_mount_path
     field: ldapMountPath
   - name: name
     field: name
-    inBody: true
-  id:
-    param: id
-    from: name
   envelope: data
   compareReturnedOnly: true
   protect: Deleting this role leaves the directory account with a password that only Vault knew.
   writeOnly:
-  - name
   - skip_import_rotation
-  createOnly:
-  - name
-  - skip_import_rotation
-  - username
   terraform:
   - vault_ldap_secret_backend_static_role
   sample:
@@ -5518,7 +5490,7 @@ kinds:
     username: app
     dn: cn=app,ou=people,dc=example,dc=com
     rotation_period: 24h
-  readiness: fake
+  readiness: live
 - kind: Mount
   group: mount.vault.hfl.dev
   version: v1alpha1

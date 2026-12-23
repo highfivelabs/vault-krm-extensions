@@ -13,7 +13,17 @@ import (
 // the runtime's fake answers a path from the first kind that has it. Vault has
 // one object there, whichever kind made it, so only the fake needs this: the
 // live run and its replay test the kinds together.
-var ownFake = map[string]bool{"Mount": true, "DatabaseSecretBackendConnection": true}
+//
+// The others keep a login method's settings at /auth/{mount}/config, where
+// most methods' settings cannot be deleted. Theirs can, but the fake does not
+// know a mount's type, and another method's settings answer once they are gone.
+var ownFake = map[string]bool{
+	"Mount":                           true,
+	"DatabaseSecretBackendConnection": true,
+	"AzureAuthBackendConfig":          true,
+	"CfAuthBackendConfig":             true,
+	"OciAuthBackend":                  true,
+}
 
 // fakeAPIs splits a list of kinds (types.yaml, live.yaml) in two, every kind
 // in exactly one: all but ownFake's, then those.

@@ -749,7 +749,8 @@ kinds:
     bound_service_account_namespaces: [prod, dev]
     audience: hfl-live
     token_policies: [hfl-live-b, hfl-live-a]
-    token_ttl: 1h
+    ttl: 1h                        # the old name: read back as token_ttl
+    num_uses: 5
   change: {audience: hfl-live-2}
   drift: ""                        # a lifted limit: Vault then leaves the field out of its read
   driftFull: true                  # a write without the bound names is refused
@@ -1180,7 +1181,8 @@ kinds:
   change: {token_ttl: 2h}
   drift: 3h
 
-- {kind: CfAuthBackendConfig, skip: "needs a Cloud Foundry API: Vault calls it when the settings are written (on the dev server: 400, no such host)"}
+- kind: CfAuthBackendConfig
+  skip: "needs a Cloud Foundry API: Vault calls it when the settings are written (on the dev server: 400, no such host)"
 - {kind: AzureSecretBackendRole, skip: "needs real Azure credentials: Vault looks the application or roles up when a role is written"}
 - {kind: GcpSecretRoleset, skip: "needs real GCP credentials: writing a roleset creates a service account"}
 - {kind: GcpSecretStaticAccount, skip: "needs real GCP credentials: Vault looks the service account up and changes its IAM bindings"}
@@ -1242,11 +1244,13 @@ kinds:
   after:
   - {method: DELETE, path: "/sys/mounts/{{name}}-ldap", ok: [404]}
   replaceSample: true
-  # skip_import_rotation keeps Vault from calling the directory.
+  # skip_import_rotation keeps Vault from calling the directory; Vault refuses
+  # it once the role is there.
   spec: {ldapMountPath: "{{name}}-ldap", name: "{{name}}", username: hfl-live, dn: "cn=hfl-live,dc=example", rotation_period: 24h, skip_import_rotation: true}
   change: {rotation_period: 48h}
   drift: 72h
   driftFull: true
+  driftOmit: [skip_import_rotation]
 
 - kind: OktaAuthBackend
   before:

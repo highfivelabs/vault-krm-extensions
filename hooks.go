@@ -7,6 +7,7 @@ import (
 	"bytes"
 	"context"
 	"encoding/json"
+	"errors"
 
 	"github.com/highfivelabs/krm-rest-runtime/descriptor"
 	"github.com/highfivelabs/krm-rest-runtime/reconciler"
@@ -15,7 +16,60 @@ import (
 
 // Hooks change a kind's request body before it is compared and sent.
 var Hooks = map[string][]reconciler.Hook{
-	"AwsSecretBackendRole": {compactJSON("policy_document")},
+	"AwsSecretBackendRole":            {compactJSON("policy_document")},
+	"DatabaseSecretBackendStaticRole": {onlyWhenMade("skip_import_rotation")},
+	"LdapSecretBackendStaticRole":     {onlyWhenMade("skip_import_rotation")},
+	"KubernetesAuthBackendRole": {renamed(map[string]string{
+		"policies":    "token_policies",
+		"bound_cidrs": "token_bound_cidrs",
+		"ttl":         "token_ttl",
+		"max_ttl":     "token_max_ttl",
+		"period":      "token_period",
+		"num_uses":    "token_num_uses",
+	})},
+}
+
+// onlyWhenMade leaves a field out when what the object names is there already:
+// Vault takes it from the write that makes the resource and refuses it from
+// any other.
+func onlyWhenMade(field string) reconciler.Hook {
+	return func(ctx context.Context, c *rest.Client, k *descriptor.Kind, params map[string]string, body map[string]any) error {
+		if _, ok := body[field]; !ok {
+			return nil
+		}
+		path, err := rest.Expand(k.Read.Path, params)
+		if err != nil {
+			return err
+		}
+		_, err = c.Do(ctx, k.Read.Method, path, nil)
+		if errors.Is(err, rest.ErrNotFound) {
+			return nil
+		}
+		if err != nil {
+			return err
+		}
+		delete(body, field)
+		return nil
+	}
+}
+
+// renamed sends each field under the name Vault gave it since (old to new).
+// Vault takes both, but a read has the old one only when it is set to
+// something. Where an object sets both, the new one is kept.
+func renamed(names map[string]string) reconciler.Hook {
+	return func(_ context.Context, _ *rest.Client, _ *descriptor.Kind, _ map[string]string, body map[string]any) error {
+		for old, name := range names {
+			v, ok := body[old]
+			if !ok {
+				continue
+			}
+			if _, set := body[name]; !set {
+				body[name] = v
+			}
+			delete(body, old)
+		}
+		return nil
+	}
 }
 
 // compactJSON takes the white space out of a field that holds a JSON

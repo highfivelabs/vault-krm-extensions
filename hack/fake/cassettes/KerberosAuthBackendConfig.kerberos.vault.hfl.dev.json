@@ -1,0 +1,129 @@
+{
+  "recorded": "2000-01-01T00:02:04Z",
+  "target": "krm-rest-runtime fake API (built from types.yaml; not the vendor's API)",
+  "vars": {
+    "accessor": "rehearsal-accessor",
+    "caCert": "rehearsal-caCert",
+    "csr": "rehearsal-csr",
+    "entity": "rehearsal-entity",
+    "entityA": "rehearsal-entityA",
+    "entityB": "rehearsal-entityB",
+    "group": "rehearsal-group",
+    "issuer": "rehearsal-issuer",
+    "key": "rehearsal-key",
+    "mfa": "rehearsal-mfa",
+    "signed": "rehearsal-signed",
+    "tag": "rehearsal-tag"
+  },
+  "interactions": [
+    {
+      "method": "POST",
+      "path": "/sys/auth/{{name}}-kerberos",
+      "body": "{\"type\":\"kerberos\"}",
+      "status": 201,
+      "contentType": "application/json",
+      "response": "{\"_stub\":\"rehearsal stand-in: the fake API has no such resource\",\"id\":280000094,\"type\":\"kerberos\"}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/auth/{{name}}-kerberos/config",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"data\":{}}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/auth/{{name}}-kerberos/config",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"data\":{}}\n"
+    },
+    {
+      "method": "POST",
+      "path": "/auth/{{name}}-kerberos/config",
+      "body": "{\"add_group_aliases\":true,\"keytab\":\"BQIAAABDAAEAC0VYQU1QTEUuQ09NAAV2YXVsdAAAAAEAAAAAAQASACBra2tra2tra2tra2tra2tra2tra2tra2tra2tra2traw==\",\"service_account\":\"vault\"}",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"data\":{\"add_group_aliases\":true,\"keytab\":\"BQIAAABDAAEAC0VYQU1QTEUuQ09NAAV2YXVsdAAAAAEAAAAAAQASACBra2tra2tra2tra2tra2tra2tra2tra2tra2tra2traw==\",\"service_account\":\"vault\"}}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/auth/{{name}}-kerberos/config",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"data\":{\"add_group_aliases\":true,\"keytab\":\"BQIAAABDAAEAC0VYQU1QTEUuQ09NAAV2YXVsdAAAAAEAAAAAAQASACBra2tra2tra2tra2tra2tra2tra2tra2tra2tra2traw==\",\"service_account\":\"vault\"}}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/auth/{{name}}-kerberos/config",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"data\":{\"add_group_aliases\":true,\"keytab\":\"BQIAAABDAAEAC0VYQU1QTEUuQ09NAAV2YXVsdAAAAAEAAAAAAQASACBra2tra2tra2tra2tra2tra2tra2tra2tra2tra2traw==\",\"service_account\":\"vault\"}}\n"
+    },
+    {
+      "method": "POST",
+      "path": "/auth/{{name}}-kerberos/config",
+      "body": "{\"add_group_aliases\":true,\"keytab\":\"BQIAAABDAAEAC0VYQU1QTEUuQ09NAAV2YXVsdAAAAAEAAAAAAQASACBra2tra2tra2tra2tra2tra2tra2tra2tra2tra2traw==\",\"service_account\":\"vault-2\"}",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"data\":{\"add_group_aliases\":true,\"keytab\":\"BQIAAABDAAEAC0VYQU1QTEUuQ09NAAV2YXVsdAAAAAEAAAAAAQASACBra2tra2tra2tra2tra2tra2tra2tra2tra2tra2traw==\",\"service_account\":\"vault-2\"}}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/auth/{{name}}-kerberos/config",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"data\":{\"add_group_aliases\":true,\"keytab\":\"BQIAAABDAAEAC0VYQU1QTEUuQ09NAAV2YXVsdAAAAAEAAAAAAQASACBra2tra2tra2tra2tra2tra2tra2tra2tra2tra2traw==\",\"service_account\":\"vault-2\"}}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/auth/{{name}}-kerberos/config",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"data\":{\"add_group_aliases\":true,\"keytab\":\"BQIAAABDAAEAC0VYQU1QTEUuQ09NAAV2YXVsdAAAAAEAAAAAAQASACBra2tra2tra2tra2tra2tra2tra2tra2tra2tra2traw==\",\"service_account\":\"vault-2\"}}\n"
+    },
+    {
+      "method": "POST",
+      "path": "/auth/{{name}}-kerberos/config",
+      "body": "{\"add_group_aliases\":true,\"keytab\":\"BQIAAABDAAEAC0VYQU1QTEUuQ09NAAV2YXVsdAAAAAEAAAAAAQASACBra2tra2tra2tra2tra2tra2tra2tra2tra2tra2traw==\",\"service_account\":\"vault-drift\"}",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"data\":{\"add_group_aliases\":true,\"keytab\":\"BQIAAABDAAEAC0VYQU1QTEUuQ09NAAV2YXVsdAAAAAEAAAAAAQASACBra2tra2tra2tra2tra2tra2tra2tra2tra2tra2traw==\",\"service_account\":\"vault-drift\"}}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/auth/{{name}}-kerberos/config",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"data\":{\"add_group_aliases\":true,\"keytab\":\"BQIAAABDAAEAC0VYQU1QTEUuQ09NAAV2YXVsdAAAAAEAAAAAAQASACBra2tra2tra2tra2tra2tra2tra2tra2tra2tra2traw==\",\"service_account\":\"vault-drift\"}}\n"
+    },
+    {
+      "method": "POST",
+      "path": "/auth/{{name}}-kerberos/config",
+      "body": "{\"add_group_aliases\":true,\"keytab\":\"BQIAAABDAAEAC0VYQU1QTEUuQ09NAAV2YXVsdAAAAAEAAAAAAQASACBra2tra2tra2tra2tra2tra2tra2tra2tra2tra2traw==\",\"service_account\":\"vault-2\"}",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"data\":{\"add_group_aliases\":true,\"keytab\":\"BQIAAABDAAEAC0VYQU1QTEUuQ09NAAV2YXVsdAAAAAEAAAAAAQASACBra2tra2tra2tra2tra2tra2tra2tra2tra2tra2traw==\",\"service_account\":\"vault-2\"}}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/auth/{{name}}-kerberos/config",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"data\":{\"add_group_aliases\":true,\"keytab\":\"BQIAAABDAAEAC0VYQU1QTEUuQ09NAAV2YXVsdAAAAAEAAAAAAQASACBra2tra2tra2tra2tra2tra2tra2tra2tra2tra2traw==\",\"service_account\":\"vault-2\"}}\n"
+    },
+    {
+      "method": "POST",
+      "path": "/auth/{{name}}-kerberos/config",
+      "body": "{}",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"data\":{\"add_group_aliases\":true,\"keytab\":\"BQIAAABDAAEAC0VYQU1QTEUuQ09NAAV2YXVsdAAAAAEAAAAAAQASACBra2tra2tra2tra2tra2tra2tra2tra2tra2tra2traw==\",\"service_account\":\"vault-2\"}}\n"
+    },
+    {
+      "method": "DELETE",
+      "path": "/sys/auth/{{name}}-kerberos",
+      "status": 204
+    }
+  ]
+}

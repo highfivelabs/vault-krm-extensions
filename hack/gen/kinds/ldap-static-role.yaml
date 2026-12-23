@@ -3,18 +3,16 @@
 #
 # Protected: Vault changes this password itself, and then holds the only copy.
 #
-# crud, not upsert, for the sake of createOnly: Vault takes
-# skip_import_rotation when it makes the role and refuses it later. An object
-# for a role that exists and sets it needs krm.hfl.dev/adopt-id.
+# Vault takes skip_import_rotation when it makes the role and refuses it later:
+# a hook (hooks.go) leaves it out for a role that exists.
 terraform: [vault_ldap_secret_backend_static_role]
 kind: LdapSecretBackendStaticRole
-shape: crud
+shape: upsert
 params:
   ldapMountPath: {type: string, placeholder: ldap_mount_path}
-  name: {field: name}
-required: [name, username]
+  name: {type: string, placeholder: name}
+required: [username]
 fields:
-  name: {type: string, minLength: 1}
   username: {type: string}
   dn: {type: string}
   rotation_period: {type: string}
@@ -22,9 +20,7 @@ fields:
   rotation_window: {type: string}
   skip_import_rotation: {type: boolean}
 compareReturnedOnly: true
-writeOnly: [name, skip_import_rotation]
-createOnly: [name, username, skip_import_rotation]
-id: name
+writeOnly: [skip_import_rotation]
 envelope: data
 protect: Deleting this role leaves the directory account with a password that only Vault knew.
 sample:
@@ -33,7 +29,6 @@ sample:
   username: app
   dn: "cn=app,ou=people,dc=example,dc=com"
   rotation_period: 24h
-read: {method: GET, path: "/{ldap_mount_path}/static-role/{id}"}
-create: {method: POST, path: "/{ldap_mount_path}/static-role/{name}"}
-update: {method: POST, path: "/{ldap_mount_path}/static-role/{id}"}
-delete: {method: DELETE, path: "/{ldap_mount_path}/static-role/{id}"}
+read: {method: GET, path: "/{ldap_mount_path}/static-role/{name}"}
+update: {method: POST, path: "/{ldap_mount_path}/static-role/{name}"}
+delete: {method: DELETE, path: "/{ldap_mount_path}/static-role/{name}"}

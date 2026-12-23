@@ -94,26 +94,24 @@ spec:
                 type: array
                 items:
                   type: string
-                minItems: 1
-                description: The old name of token_policies. Set only one of the two.
+                description: The old name of token_policies, which wins where both are set.
               bound_cidrs:
                 type: array
                 items:
                   type: string
-                minItems: 1
-                description: The old name of token_bound_cidrs. Set only one of the two.
+                description: The old name of token_bound_cidrs, which wins where both are set.
               ttl:
                 type: string
-                description: The old name of token_ttl, under which a change made elsewhere is seen.
+                description: The old name of token_ttl, which wins where both are set.
               max_ttl:
                 type: string
-                description: The old name of token_max_ttl, under which a change made elsewhere is seen.
+                description: The old name of token_max_ttl, which wins where both are set.
               period:
                 type: string
-                description: The old name of token_period, under which a change made elsewhere is seen.
+                description: The old name of token_period, which wins where both are set.
               num_uses:
                 type: integer
-                description: The old name of token_num_uses, under which a change made elsewhere is seen.
+                description: The old name of token_num_uses, which wins where both are set.
               connectionRef:
                 type: object
                 description: The Connection to use; default "default" in the same namespace.
