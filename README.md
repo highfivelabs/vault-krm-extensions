@@ -196,6 +196,10 @@ in that somebody lifted in Vault, and put it back. The one exception is
 Vault's old names for the token fields (`ttl`, `policies` and others) and send
 them as the `token_*` names, so a change to one is put back too.
 
+An object that only observes (`krm.hfl.dev/reconcile-policy: observe`) compares
+its spec as written. An AWS `policy_document` over several lines is reported as
+different there, because Vault keeps it on one.
+
 `QuotaRateLimit` with no `path` limits every request to Vault, this
 manager's included.
 

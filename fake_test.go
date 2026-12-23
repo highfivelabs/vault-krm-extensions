@@ -5,6 +5,7 @@ package extensions
 
 import (
 	"bytes"
+	"context"
 	"testing"
 )
 
@@ -70,4 +71,28 @@ func withoutProtection(t *testing.T, types []byte, kind string) []byte {
 	from += at
 	to := bytes.IndexByte(types[from+1:], '\n')
 	return append(bytes.Clone(types[:from]), types[from+1+to:]...)
+}
+
+// sampledByNewNames moves a sample's old token fields (tokenNames) to the
+// names that replaced them, in the kinds whose hook does the same. Vault
+// answers a field under both names; the fake keeps only what it was sent.
+func sampledByNewNames(types []byte) []byte {
+	out := bytes.Split(types, []byte("\n- kind: "))
+	for i, kind := range out {
+		name, _, _ := bytes.Cut(kind, []byte("\n"))
+		body := map[string]any{"ttl": ""}
+		for _, h := range Hooks[string(name)] {
+			_ = h(context.Background(), nil, nil, nil, body)
+		}
+		at := bytes.Index(kind, []byte("\n  sample:\n"))
+		if _, renames := body["token_ttl"]; !renames || at < 0 {
+			continue
+		}
+		sample := bytes.Clone(kind[at:])
+		for old, now := range tokenNames {
+			sample = bytes.Replace(sample, []byte("\n    "+old+": "), []byte("\n    "+now+": "), 1)
+		}
+		out[i] = append(bytes.Clone(kind[:at]), sample...)
+	}
+	return bytes.Join(out, []byte("\n- kind: "))
 }
