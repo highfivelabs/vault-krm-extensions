@@ -1,0 +1,116 @@
+{
+  "recorded": "2000-01-01T00:02:04Z",
+  "target": "krm-rest-runtime fake API (built from types.yaml; not the vendor's API)",
+  "vars": {
+    "caCert": "rehearsal-caCert",
+    "csr": "rehearsal-csr",
+    "entity": "rehearsal-entity",
+    "group": "rehearsal-group",
+    "issuer": "rehearsal-issuer",
+    "key": "rehearsal-key",
+    "mfa": "rehearsal-mfa",
+    "signed": "rehearsal-signed",
+    "tag": "rehearsal-tag"
+  },
+  "interactions": [
+    {
+      "method": "POST",
+      "path": "/sys/auth/{{name}}-approle",
+      "body": "{\"type\":\"approle\"}",
+      "status": 201,
+      "contentType": "application/json",
+      "response": "{\"_stub\":\"rehearsal stand-in: the fake API has no such resource\",\"id\":280000052,\"type\":\"approle\"}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/auth/{{name}}-approle/role/{{name}}",
+      "status": 404,
+      "contentType": "text/plain; charset=utf-8",
+      "response": "{\"message\":\"Not Found\"}\n"
+    },
+    {
+      "method": "POST",
+      "path": "/auth/{{name}}-approle/role/{{name}}",
+      "body": "{\"secret_id_num_uses\":5,\"secret_id_ttl\":\"{{redacted}}\",\"token_max_ttl\":\"24h\",\"token_policies\":[\"hfl-live-b\",\"hfl-live-a\"],\"token_ttl\":\"1h\"}",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"data\":{\"secret_id_num_uses\":5,\"secret_id_ttl\":\"{{redacted}}\",\"token_max_ttl\":\"24h\",\"token_policies\":[\"hfl-live-a\",\"hfl-live-b\"],\"token_ttl\":\"1h\"}}"
+    },
+    {
+      "method": "GET",
+      "path": "/auth/{{name}}-approle/role/{{name}}",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"data\":{\"secret_id_num_uses\":5,\"secret_id_ttl\":\"{{redacted}}\",\"token_max_ttl\":\"24h\",\"token_policies\":[\"hfl-live-a\",\"hfl-live-b\"],\"token_ttl\":\"1h\"}}"
+    },
+    {
+      "method": "GET",
+      "path": "/auth/{{name}}-approle/role/{{name}}",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"data\":{\"secret_id_num_uses\":5,\"secret_id_ttl\":\"{{redacted}}\",\"token_max_ttl\":\"24h\",\"token_policies\":[\"hfl-live-a\",\"hfl-live-b\"],\"token_ttl\":\"1h\"}}"
+    },
+    {
+      "method": "POST",
+      "path": "/auth/{{name}}-approle/role/{{name}}",
+      "body": "{\"secret_id_num_uses\":5,\"secret_id_ttl\":\"{{redacted}}\",\"token_max_ttl\":\"24h\",\"token_policies\":[\"hfl-live-b\",\"hfl-live-a\"],\"token_ttl\":\"2h\"}",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"data\":{\"secret_id_num_uses\":5,\"secret_id_ttl\":\"{{redacted}}\",\"token_max_ttl\":\"24h\",\"token_policies\":[\"hfl-live-a\",\"hfl-live-b\"],\"token_ttl\":\"2h\"}}"
+    },
+    {
+      "method": "GET",
+      "path": "/auth/{{name}}-approle/role/{{name}}",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"data\":{\"secret_id_num_uses\":5,\"secret_id_ttl\":\"{{redacted}}\",\"token_max_ttl\":\"24h\",\"token_policies\":[\"hfl-live-a\",\"hfl-live-b\"],\"token_ttl\":\"2h\"}}"
+    },
+    {
+      "method": "POST",
+      "path": "/auth/{{name}}-approle/role/{{name}}",
+      "body": "{\"token_ttl\":\"3h\"}",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"data\":{\"secret_id_num_uses\":5,\"secret_id_ttl\":\"{{redacted}}\",\"token_max_ttl\":\"24h\",\"token_policies\":[\"hfl-live-a\",\"hfl-live-b\"],\"token_ttl\":\"3h\"}}"
+    },
+    {
+      "method": "GET",
+      "path": "/auth/{{name}}-approle/role/{{name}}",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"data\":{\"secret_id_num_uses\":5,\"secret_id_ttl\":\"{{redacted}}\",\"token_max_ttl\":\"24h\",\"token_policies\":[\"hfl-live-a\",\"hfl-live-b\"],\"token_ttl\":\"3h\"}}"
+    },
+    {
+      "method": "POST",
+      "path": "/auth/{{name}}-approle/role/{{name}}",
+      "body": "{\"secret_id_num_uses\":5,\"secret_id_ttl\":\"{{redacted}}\",\"token_max_ttl\":\"24h\",\"token_policies\":[\"hfl-live-b\",\"hfl-live-a\"],\"token_ttl\":\"2h\"}",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"data\":{\"secret_id_num_uses\":5,\"secret_id_ttl\":\"{{redacted}}\",\"token_max_ttl\":\"24h\",\"token_policies\":[\"hfl-live-a\",\"hfl-live-b\"],\"token_ttl\":\"2h\"}}"
+    },
+    {
+      "method": "GET",
+      "path": "/auth/{{name}}-approle/role/{{name}}",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"data\":{\"secret_id_num_uses\":5,\"secret_id_ttl\":\"{{redacted}}\",\"token_max_ttl\":\"24h\",\"token_policies\":[\"hfl-live-a\",\"hfl-live-b\"],\"token_ttl\":\"2h\"}}"
+    },
+    {
+      "method": "DELETE",
+      "path": "/auth/{{name}}-approle/role/{{name}}",
+      "status": 204
+    },
+    {
+      "method": "GET",
+      "path": "/auth/{{name}}-approle/role/{{name}}",
+      "status": 404,
+      "contentType": "text/plain; charset=utf-8",
+      "response": "{\"message\":\"Not Found\"}\n"
+    },
+    {
+      "method": "DELETE",
+      "path": "/sys/auth/{{name}}-approle",
+      "status": 204
+    }
+  ]
+}

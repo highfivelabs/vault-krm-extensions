@@ -1,0 +1,96 @@
+{
+  "recorded": "2000-01-01T00:02:04Z",
+  "target": "krm-rest-runtime fake API (built from types.yaml; not the vendor's API)",
+  "vars": {
+    "caCert": "rehearsal-caCert",
+    "csr": "rehearsal-csr",
+    "entity": "rehearsal-entity",
+    "group": "rehearsal-group",
+    "issuer": "rehearsal-issuer",
+    "key": "rehearsal-key",
+    "mfa": "rehearsal-mfa",
+    "signed": "rehearsal-signed",
+    "tag": "rehearsal-tag"
+  },
+  "interactions": [
+    {
+      "method": "POST",
+      "path": "/sys/auth/{{name}}%2Fapprole",
+      "body": "{\"config\":{\"default_lease_ttl\":\"1h\",\"passthrough_request_headers\":[\"X-B\",\"X-A\"],\"token_type\":\"batch\"},\"description\":\"hfl-live\",\"path\":\"{{name}}/approle\",\"type\":\"approle\"}",
+      "status": 201,
+      "contentType": "application/json",
+      "response": "{\"data\":{\"accessor\":\"auth_approle_0a1b2c3d\",\"config\":{\"default_lease_ttl\":\"1h\",\"passthrough_request_headers\":[\"X-B\",\"X-A\"],\"token_type\":\"batch\"},\"description\":\"hfl-live\",\"type\":\"approle\",\"uuid\":\"bf1adc46-9fb4-2b79-e4a5-17a0c902a35d\"}}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/sys/auth/{{name}}%2Fapprole",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"data\":{\"accessor\":\"auth_approle_0a1b2c3d\",\"config\":{\"default_lease_ttl\":\"1h\",\"passthrough_request_headers\":[\"X-B\",\"X-A\"],\"token_type\":\"batch\"},\"description\":\"hfl-live\",\"type\":\"approle\",\"uuid\":\"bf1adc46-9fb4-2b79-e4a5-17a0c902a35d\"}}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/sys/auth/{{name}}%2Fapprole",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"data\":{\"accessor\":\"auth_approle_0a1b2c3d\",\"config\":{\"default_lease_ttl\":\"1h\",\"passthrough_request_headers\":[\"X-B\",\"X-A\"],\"token_type\":\"batch\"},\"description\":\"hfl-live\",\"type\":\"approle\",\"uuid\":\"bf1adc46-9fb4-2b79-e4a5-17a0c902a35d\"}}\n"
+    },
+    {
+      "method": "POST",
+      "path": "/sys/auth/{{name}}%2Fapprole/tune",
+      "body": "{\"default_lease_ttl\":\"1h\",\"description\":\"hfl-live-2\",\"passthrough_request_headers\":[\"X-B\",\"X-A\"],\"token_type\":\"batch\"}",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"data\":{\"accessor\":\"auth_approle_0a1b2c3d\",\"config\":{\"default_lease_ttl\":\"1h\",\"passthrough_request_headers\":[\"X-B\",\"X-A\"],\"token_type\":\"batch\"},\"description\":\"hfl-live-2\",\"type\":\"approle\",\"uuid\":\"bf1adc46-9fb4-2b79-e4a5-17a0c902a35d\"}}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/sys/auth/{{name}}%2Fapprole",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"data\":{\"accessor\":\"auth_approle_0a1b2c3d\",\"config\":{\"default_lease_ttl\":\"1h\",\"passthrough_request_headers\":[\"X-B\",\"X-A\"],\"token_type\":\"batch\"},\"description\":\"hfl-live-2\",\"type\":\"approle\",\"uuid\":\"bf1adc46-9fb4-2b79-e4a5-17a0c902a35d\"}}\n"
+    },
+    {
+      "method": "POST",
+      "path": "/sys/auth/{{name}}%2Fapprole/tune",
+      "body": "{\"description\":\"hfl-live-drift\"}",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"data\":{\"accessor\":\"auth_approle_0a1b2c3d\",\"config\":{\"default_lease_ttl\":\"1h\",\"passthrough_request_headers\":[\"X-B\",\"X-A\"],\"token_type\":\"batch\"},\"description\":\"hfl-live-drift\",\"type\":\"approle\",\"uuid\":\"bf1adc46-9fb4-2b79-e4a5-17a0c902a35d\"}}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/sys/auth/{{name}}%2Fapprole",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"data\":{\"accessor\":\"auth_approle_0a1b2c3d\",\"config\":{\"default_lease_ttl\":\"1h\",\"passthrough_request_headers\":[\"X-B\",\"X-A\"],\"token_type\":\"batch\"},\"description\":\"hfl-live-drift\",\"type\":\"approle\",\"uuid\":\"bf1adc46-9fb4-2b79-e4a5-17a0c902a35d\"}}\n"
+    },
+    {
+      "method": "POST",
+      "path": "/sys/auth/{{name}}%2Fapprole/tune",
+      "body": "{\"default_lease_ttl\":\"1h\",\"description\":\"hfl-live-2\",\"passthrough_request_headers\":[\"X-B\",\"X-A\"],\"token_type\":\"batch\"}",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"data\":{\"accessor\":\"auth_approle_0a1b2c3d\",\"config\":{\"default_lease_ttl\":\"1h\",\"passthrough_request_headers\":[\"X-B\",\"X-A\"],\"token_type\":\"batch\"},\"description\":\"hfl-live-2\",\"type\":\"approle\",\"uuid\":\"bf1adc46-9fb4-2b79-e4a5-17a0c902a35d\"}}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/sys/auth/{{name}}%2Fapprole",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"data\":{\"accessor\":\"auth_approle_0a1b2c3d\",\"config\":{\"default_lease_ttl\":\"1h\",\"passthrough_request_headers\":[\"X-B\",\"X-A\"],\"token_type\":\"batch\"},\"description\":\"hfl-live-2\",\"type\":\"approle\",\"uuid\":\"bf1adc46-9fb4-2b79-e4a5-17a0c902a35d\"}}\n"
+    },
+    {
+      "method": "DELETE",
+      "path": "/sys/auth/{{name}}%2Fapprole",
+      "status": 204
+    },
+    {
+      "method": "GET",
+      "path": "/sys/auth/{{name}}%2Fapprole",
+      "status": 404,
+      "contentType": "text/plain; charset=utf-8",
+      "response": "{\"message\":\"Not Found\"}\n"
+    }
+  ]
+}

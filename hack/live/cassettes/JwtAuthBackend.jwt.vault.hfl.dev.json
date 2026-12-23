@@ -1,0 +1,124 @@
+{
+  "recorded": "2026-12-23T14:13:58Z",
+  "target": "Vault dev server 2.2.2",
+  "interactions": [
+    {
+      "method": "POST",
+      "path": "/sys/auth/{{name}}-jwt",
+      "body": "{\"type\":\"jwt\"}",
+      "status": 204,
+      "contentType": "application/json"
+    },
+    {
+      "method": "GET",
+      "path": "/auth/{{name}}-jwt/config",
+      "status": 404,
+      "contentType": "application/json",
+      "response": "{\"errors\":[]}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/auth/{{name}}-jwt/config",
+      "status": 404,
+      "contentType": "application/json",
+      "response": "{\"errors\":[]}\n"
+    },
+    {
+      "method": "POST",
+      "path": "/auth/{{name}}-jwt/config",
+      "body": "{\"bound_issuer\":\"https://hfl-live.example\",\"default_role\":\"hfl-live\",\"jwt_supported_algs\":[\"RS256\",\"ES256\"],\"jwt_validation_pubkeys\":[\"-----BEGIN PUBLIC KEY-----\\nMFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAE89aT69mpjSoAknYTHcbH2YS1dxz8\\nDJkUz/BFjADKWFb+RGrHe7Ry3efX2NIv/QZ+5MAz9VpMLy3xM76sQpFF4g==\\n-----END PUBLIC KEY-----\"]}",
+      "status": 204,
+      "contentType": "application/json"
+    },
+    {
+      "method": "GET",
+      "path": "/auth/{{name}}-jwt/config",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"request_id\":\"240bfecb-5753-520d-44af-aadebf0e17c7\",\"lease_id\":\"\",\"renewable\":false,\"lease_duration\":0,\"data\":{\"bound_issuer\":\"https://hfl-live.example\",\"default_role\":\"hfl-live\",\"jwks_ca_pem\":\"\",\"jwks_pairs\":[],\"jwks_url\":\"\",\"jwt_supported_algs\":[\"RS256\",\"ES256\"],\"jwt_validation_pubkeys\":[\"-----BEGIN PUBLIC KEY-----\\nMFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAE89aT69mpjSoAknYTHcbH2YS1dxz8\\nDJkUz/BFjADKWFb+RGrHe7Ry3efX2NIv/QZ+5MAz9VpMLy3xM76sQpFF4g==\\n-----END PUBLIC KEY-----\"],\"namespace_in_state\":true,\"oidc_client_id\":\"\",\"oidc_discovery_ca_pem\":\"\",\"oidc_discovery_url\":\"\",\"oidc_response_mode\":\"\",\"oidc_response_types\":[],\"provider_config\":{},\"unsupported_critical_cert_extensions\":[]},\"wrap_info\":null,\"warnings\":null,\"auth\":null,\"mount_type\":\"jwt\"}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/auth/{{name}}-jwt/config",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"request_id\":\"5f519687-76c6-effb-3bf6-a3cccaa2f272\",\"lease_id\":\"\",\"renewable\":false,\"lease_duration\":0,\"data\":{\"bound_issuer\":\"https://hfl-live.example\",\"default_role\":\"hfl-live\",\"jwks_ca_pem\":\"\",\"jwks_pairs\":[],\"jwks_url\":\"\",\"jwt_supported_algs\":[\"RS256\",\"ES256\"],\"jwt_validation_pubkeys\":[\"-----BEGIN PUBLIC KEY-----\\nMFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAE89aT69mpjSoAknYTHcbH2YS1dxz8\\nDJkUz/BFjADKWFb+RGrHe7Ry3efX2NIv/QZ+5MAz9VpMLy3xM76sQpFF4g==\\n-----END PUBLIC KEY-----\"],\"namespace_in_state\":true,\"oidc_client_id\":\"\",\"oidc_discovery_ca_pem\":\"\",\"oidc_discovery_url\":\"\",\"oidc_response_mode\":\"\",\"oidc_response_types\":[],\"provider_config\":{},\"unsupported_critical_cert_extensions\":[]},\"wrap_info\":null,\"warnings\":null,\"auth\":null,\"mount_type\":\"jwt\"}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/auth/{{name}}-jwt/config",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"request_id\":\"282da081-661d-520f-6a87-dbe145af8399\",\"lease_id\":\"\",\"renewable\":false,\"lease_duration\":0,\"data\":{\"bound_issuer\":\"https://hfl-live.example\",\"default_role\":\"hfl-live\",\"jwks_ca_pem\":\"\",\"jwks_pairs\":[],\"jwks_url\":\"\",\"jwt_supported_algs\":[\"RS256\",\"ES256\"],\"jwt_validation_pubkeys\":[\"-----BEGIN PUBLIC KEY-----\\nMFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAE89aT69mpjSoAknYTHcbH2YS1dxz8\\nDJkUz/BFjADKWFb+RGrHe7Ry3efX2NIv/QZ+5MAz9VpMLy3xM76sQpFF4g==\\n-----END PUBLIC KEY-----\"],\"namespace_in_state\":true,\"oidc_client_id\":\"\",\"oidc_discovery_ca_pem\":\"\",\"oidc_discovery_url\":\"\",\"oidc_response_mode\":\"\",\"oidc_response_types\":[],\"provider_config\":{},\"unsupported_critical_cert_extensions\":[]},\"wrap_info\":null,\"warnings\":null,\"auth\":null,\"mount_type\":\"jwt\"}\n"
+    },
+    {
+      "method": "POST",
+      "path": "/auth/{{name}}-jwt/config",
+      "body": "{\"bound_issuer\":\"https://hfl-live-2.example\",\"default_role\":\"hfl-live\",\"jwt_supported_algs\":[\"RS256\",\"ES256\"],\"jwt_validation_pubkeys\":[\"-----BEGIN PUBLIC KEY-----\\nMFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAE89aT69mpjSoAknYTHcbH2YS1dxz8\\nDJkUz/BFjADKWFb+RGrHe7Ry3efX2NIv/QZ+5MAz9VpMLy3xM76sQpFF4g==\\n-----END PUBLIC KEY-----\"]}",
+      "status": 204,
+      "contentType": "application/json"
+    },
+    {
+      "method": "GET",
+      "path": "/auth/{{name}}-jwt/config",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"request_id\":\"514802a9-61a5-8674-0db8-0b7f01353cc1\",\"lease_id\":\"\",\"renewable\":false,\"lease_duration\":0,\"data\":{\"bound_issuer\":\"https://hfl-live-2.example\",\"default_role\":\"hfl-live\",\"jwks_ca_pem\":\"\",\"jwks_pairs\":[],\"jwks_url\":\"\",\"jwt_supported_algs\":[\"RS256\",\"ES256\"],\"jwt_validation_pubkeys\":[\"-----BEGIN PUBLIC KEY-----\\nMFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAE89aT69mpjSoAknYTHcbH2YS1dxz8\\nDJkUz/BFjADKWFb+RGrHe7Ry3efX2NIv/QZ+5MAz9VpMLy3xM76sQpFF4g==\\n-----END PUBLIC KEY-----\"],\"namespace_in_state\":true,\"oidc_client_id\":\"\",\"oidc_discovery_ca_pem\":\"\",\"oidc_discovery_url\":\"\",\"oidc_response_mode\":\"\",\"oidc_response_types\":[],\"provider_config\":{},\"unsupported_critical_cert_extensions\":[]},\"wrap_info\":null,\"warnings\":null,\"auth\":null,\"mount_type\":\"jwt\"}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/auth/{{name}}-jwt/config",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"request_id\":\"5af2c9d5-84a4-c48d-055c-2dbb031ce77e\",\"lease_id\":\"\",\"renewable\":false,\"lease_duration\":0,\"data\":{\"bound_issuer\":\"https://hfl-live-2.example\",\"default_role\":\"hfl-live\",\"jwks_ca_pem\":\"\",\"jwks_pairs\":[],\"jwks_url\":\"\",\"jwt_supported_algs\":[\"RS256\",\"ES256\"],\"jwt_validation_pubkeys\":[\"-----BEGIN PUBLIC KEY-----\\nMFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAE89aT69mpjSoAknYTHcbH2YS1dxz8\\nDJkUz/BFjADKWFb+RGrHe7Ry3efX2NIv/QZ+5MAz9VpMLy3xM76sQpFF4g==\\n-----END PUBLIC KEY-----\"],\"namespace_in_state\":true,\"oidc_client_id\":\"\",\"oidc_discovery_ca_pem\":\"\",\"oidc_discovery_url\":\"\",\"oidc_response_mode\":\"\",\"oidc_response_types\":[],\"provider_config\":{},\"unsupported_critical_cert_extensions\":[]},\"wrap_info\":null,\"warnings\":null,\"auth\":null,\"mount_type\":\"jwt\"}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/auth/{{name}}-jwt/config",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"request_id\":\"867f4d44-ca97-c444-fddf-9514d25b5fda\",\"lease_id\":\"\",\"renewable\":false,\"lease_duration\":0,\"data\":{\"bound_issuer\":\"https://hfl-live-2.example\",\"default_role\":\"hfl-live\",\"jwks_ca_pem\":\"\",\"jwks_pairs\":[],\"jwks_url\":\"\",\"jwt_supported_algs\":[\"RS256\",\"ES256\"],\"jwt_validation_pubkeys\":[\"-----BEGIN PUBLIC KEY-----\\nMFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAE89aT69mpjSoAknYTHcbH2YS1dxz8\\nDJkUz/BFjADKWFb+RGrHe7Ry3efX2NIv/QZ+5MAz9VpMLy3xM76sQpFF4g==\\n-----END PUBLIC KEY-----\"],\"namespace_in_state\":true,\"oidc_client_id\":\"\",\"oidc_discovery_ca_pem\":\"\",\"oidc_discovery_url\":\"\",\"oidc_response_mode\":\"\",\"oidc_response_types\":[],\"provider_config\":{},\"unsupported_critical_cert_extensions\":[]},\"wrap_info\":null,\"warnings\":null,\"auth\":null,\"mount_type\":\"jwt\"}\n"
+    },
+    {
+      "method": "POST",
+      "path": "/auth/{{name}}-jwt/config",
+      "body": "{\"bound_issuer\":\"https://drift.example\",\"default_role\":\"hfl-live\",\"jwks_ca_pem\":\"\",\"jwks_pairs\":[],\"jwks_url\":\"\",\"jwt_supported_algs\":[\"RS256\",\"ES256\"],\"jwt_validation_pubkeys\":[\"-----BEGIN PUBLIC KEY-----\\nMFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAE89aT69mpjSoAknYTHcbH2YS1dxz8\\nDJkUz/BFjADKWFb+RGrHe7Ry3efX2NIv/QZ+5MAz9VpMLy3xM76sQpFF4g==\\n-----END PUBLIC KEY-----\"],\"namespace_in_state\":true,\"oidc_client_id\":\"\",\"oidc_discovery_ca_pem\":\"\",\"oidc_discovery_url\":\"\",\"oidc_response_mode\":\"\",\"oidc_response_types\":[],\"provider_config\":{},\"unsupported_critical_cert_extensions\":[]}",
+      "status": 204,
+      "contentType": "application/json"
+    },
+    {
+      "method": "GET",
+      "path": "/auth/{{name}}-jwt/config",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"request_id\":\"8b4e25ee-d02e-b85c-cc89-dd9f7685d159\",\"lease_id\":\"\",\"renewable\":false,\"lease_duration\":0,\"data\":{\"bound_issuer\":\"https://drift.example\",\"default_role\":\"hfl-live\",\"jwks_ca_pem\":\"\",\"jwks_pairs\":[],\"jwks_url\":\"\",\"jwt_supported_algs\":[\"RS256\",\"ES256\"],\"jwt_validation_pubkeys\":[\"-----BEGIN PUBLIC KEY-----\\nMFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAE89aT69mpjSoAknYTHcbH2YS1dxz8\\nDJkUz/BFjADKWFb+RGrHe7Ry3efX2NIv/QZ+5MAz9VpMLy3xM76sQpFF4g==\\n-----END PUBLIC KEY-----\"],\"namespace_in_state\":true,\"oidc_client_id\":\"\",\"oidc_discovery_ca_pem\":\"\",\"oidc_discovery_url\":\"\",\"oidc_response_mode\":\"\",\"oidc_response_types\":[],\"provider_config\":{},\"unsupported_critical_cert_extensions\":[]},\"wrap_info\":null,\"warnings\":null,\"auth\":null,\"mount_type\":\"jwt\"}\n"
+    },
+    {
+      "method": "POST",
+      "path": "/auth/{{name}}-jwt/config",
+      "body": "{\"bound_issuer\":\"https://hfl-live-2.example\",\"default_role\":\"hfl-live\",\"jwt_supported_algs\":[\"RS256\",\"ES256\"],\"jwt_validation_pubkeys\":[\"-----BEGIN PUBLIC KEY-----\\nMFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAE89aT69mpjSoAknYTHcbH2YS1dxz8\\nDJkUz/BFjADKWFb+RGrHe7Ry3efX2NIv/QZ+5MAz9VpMLy3xM76sQpFF4g==\\n-----END PUBLIC KEY-----\"]}",
+      "status": 204,
+      "contentType": "application/json"
+    },
+    {
+      "method": "GET",
+      "path": "/auth/{{name}}-jwt/config",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"request_id\":\"6609741d-d95b-4256-d213-c655671632da\",\"lease_id\":\"\",\"renewable\":false,\"lease_duration\":0,\"data\":{\"bound_issuer\":\"https://hfl-live-2.example\",\"default_role\":\"hfl-live\",\"jwks_ca_pem\":\"\",\"jwks_pairs\":[],\"jwks_url\":\"\",\"jwt_supported_algs\":[\"RS256\",\"ES256\"],\"jwt_validation_pubkeys\":[\"-----BEGIN PUBLIC KEY-----\\nMFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAE89aT69mpjSoAknYTHcbH2YS1dxz8\\nDJkUz/BFjADKWFb+RGrHe7Ry3efX2NIv/QZ+5MAz9VpMLy3xM76sQpFF4g==\\n-----END PUBLIC KEY-----\"],\"namespace_in_state\":true,\"oidc_client_id\":\"\",\"oidc_discovery_ca_pem\":\"\",\"oidc_discovery_url\":\"\",\"oidc_response_mode\":\"\",\"oidc_response_types\":[],\"provider_config\":{},\"unsupported_critical_cert_extensions\":[]},\"wrap_info\":null,\"warnings\":null,\"auth\":null,\"mount_type\":\"jwt\"}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/auth/{{name}}-jwt/config",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"request_id\":\"22617a40-f68b-cdf2-8696-56660429a3bb\",\"lease_id\":\"\",\"renewable\":false,\"lease_duration\":0,\"data\":{\"bound_issuer\":\"https://hfl-live-2.example\",\"default_role\":\"hfl-live\",\"jwks_ca_pem\":\"\",\"jwks_pairs\":[],\"jwks_url\":\"\",\"jwt_supported_algs\":[\"RS256\",\"ES256\"],\"jwt_validation_pubkeys\":[\"-----BEGIN PUBLIC KEY-----\\nMFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAE89aT69mpjSoAknYTHcbH2YS1dxz8\\nDJkUz/BFjADKWFb+RGrHe7Ry3efX2NIv/QZ+5MAz9VpMLy3xM76sQpFF4g==\\n-----END PUBLIC KEY-----\"],\"namespace_in_state\":true,\"oidc_client_id\":\"\",\"oidc_discovery_ca_pem\":\"\",\"oidc_discovery_url\":\"\",\"oidc_response_mode\":\"\",\"oidc_response_types\":[],\"provider_config\":{},\"unsupported_critical_cert_extensions\":[]},\"wrap_info\":null,\"warnings\":null,\"auth\":null,\"mount_type\":\"jwt\"}\n"
+    },
+    {
+      "method": "DELETE",
+      "path": "/sys/auth/{{name}}-jwt",
+      "status": 204,
+      "contentType": "application/json"
+    }
+  ]
+}

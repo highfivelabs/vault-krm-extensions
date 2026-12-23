@@ -1,0 +1,110 @@
+{
+  "recorded": "2026-12-23T14:13:58Z",
+  "target": "Vault dev server 2.2.2",
+  "interactions": [
+    {
+      "method": "GET",
+      "path": "/sys/policies/acl/{{name}}",
+      "status": 404,
+      "contentType": "application/json",
+      "response": "{\"errors\":[]}\n"
+    },
+    {
+      "method": "POST",
+      "path": "/sys/policies/acl/{{name}}",
+      "body": "{\"policy\":\"path \\\"secret/*\\\" {\\n  capabilities = [\\\"read\\\"]\\n}\\n\"}",
+      "status": 204,
+      "contentType": "application/json"
+    },
+    {
+      "method": "GET",
+      "path": "/sys/policies/acl/{{name}}",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"request_id\":\"e8461c75-724f-8b39-99bb-dfa895e3d881\",\"lease_id\":\"\",\"renewable\":false,\"lease_duration\":0,\"data\":{\"name\":\"{{name}}\",\"policy\":\"path \\\"secret/*\\\" {\\n  capabilities = [\\\"read\\\"]\\n}\\n\"},\"wrap_info\":null,\"warnings\":null,\"auth\":null,\"mount_type\":\"system\"}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/sys/policies/acl/{{name}}",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"request_id\":\"e7b20dc9-4431-3732-b875-969dae172be0\",\"lease_id\":\"\",\"renewable\":false,\"lease_duration\":0,\"data\":{\"name\":\"{{name}}\",\"policy\":\"path \\\"secret/*\\\" {\\n  capabilities = [\\\"read\\\"]\\n}\\n\"},\"wrap_info\":null,\"warnings\":null,\"auth\":null,\"mount_type\":\"system\"}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/sys/policies/acl/{{name}}",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"request_id\":\"66b95989-b01c-1c69-dd00-104da46559a2\",\"lease_id\":\"\",\"renewable\":false,\"lease_duration\":0,\"data\":{\"name\":\"{{name}}\",\"policy\":\"path \\\"secret/*\\\" {\\n  capabilities = [\\\"read\\\"]\\n}\\n\"},\"wrap_info\":null,\"warnings\":null,\"auth\":null,\"mount_type\":\"system\"}\n"
+    },
+    {
+      "method": "POST",
+      "path": "/sys/policies/acl/{{name}}",
+      "body": "{\"policy\":\"path \\\"secret/*\\\" {\\n  capabilities = [\\\"read\\\", \\\"list\\\"]\\n}\\n\"}",
+      "status": 204,
+      "contentType": "application/json"
+    },
+    {
+      "method": "GET",
+      "path": "/sys/policies/acl/{{name}}",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"request_id\":\"b0d652af-70b6-0797-9d0d-860a8408181a\",\"lease_id\":\"\",\"renewable\":false,\"lease_duration\":0,\"data\":{\"name\":\"{{name}}\",\"policy\":\"path \\\"secret/*\\\" {\\n  capabilities = [\\\"read\\\", \\\"list\\\"]\\n}\\n\"},\"wrap_info\":null,\"warnings\":null,\"auth\":null,\"mount_type\":\"system\"}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/sys/policies/acl/{{name}}",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"request_id\":\"5ad0d222-adce-79c6-6d41-23a9885b47fb\",\"lease_id\":\"\",\"renewable\":false,\"lease_duration\":0,\"data\":{\"name\":\"{{name}}\",\"policy\":\"path \\\"secret/*\\\" {\\n  capabilities = [\\\"read\\\", \\\"list\\\"]\\n}\\n\"},\"wrap_info\":null,\"warnings\":null,\"auth\":null,\"mount_type\":\"system\"}\n"
+    },
+    {
+      "method": "POST",
+      "path": "/sys/policies/acl/{{name}}",
+      "body": "{\"policy\":\"path \\\"drift/*\\\" { capabilities = [\\\"read\\\"] }\"}",
+      "status": 204,
+      "contentType": "application/json"
+    },
+    {
+      "method": "GET",
+      "path": "/sys/policies/acl/{{name}}",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"request_id\":\"96365e21-b5e8-3622-1db8-81efbc686dbb\",\"lease_id\":\"\",\"renewable\":false,\"lease_duration\":0,\"data\":{\"name\":\"{{name}}\",\"policy\":\"path \\\"drift/*\\\" { capabilities = [\\\"read\\\"] }\"},\"wrap_info\":null,\"warnings\":null,\"auth\":null,\"mount_type\":\"system\"}\n"
+    },
+    {
+      "method": "POST",
+      "path": "/sys/policies/acl/{{name}}",
+      "body": "{\"policy\":\"path \\\"secret/*\\\" {\\n  capabilities = [\\\"read\\\", \\\"list\\\"]\\n}\\n\"}",
+      "status": 204,
+      "contentType": "application/json"
+    },
+    {
+      "method": "GET",
+      "path": "/sys/policies/acl/{{name}}",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"request_id\":\"9f593ea3-86ef-4dbc-b9ee-6328ef2e55bf\",\"lease_id\":\"\",\"renewable\":false,\"lease_duration\":0,\"data\":{\"name\":\"{{name}}\",\"policy\":\"path \\\"secret/*\\\" {\\n  capabilities = [\\\"read\\\", \\\"list\\\"]\\n}\\n\"},\"wrap_info\":null,\"warnings\":null,\"auth\":null,\"mount_type\":\"system\"}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/sys/policies/acl/{{name}}",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"request_id\":\"45c5e5a9-fbb8-f277-73e2-49369d07b1ef\",\"lease_id\":\"\",\"renewable\":false,\"lease_duration\":0,\"data\":{\"name\":\"{{name}}\",\"policy\":\"path \\\"secret/*\\\" {\\n  capabilities = [\\\"read\\\", \\\"list\\\"]\\n}\\n\"},\"wrap_info\":null,\"warnings\":null,\"auth\":null,\"mount_type\":\"system\"}\n"
+    },
+    {
+      "method": "DELETE",
+      "path": "/sys/policies/acl/{{name}}",
+      "status": 204,
+      "contentType": "application/json"
+    },
+    {
+      "method": "GET",
+      "path": "/sys/policies/acl/{{name}}",
+      "status": 404,
+      "contentType": "application/json",
+      "response": "{\"errors\":[]}\n"
+    }
+  ]
+}

@@ -96,6 +96,8 @@ overrides:
     # A KV version 1 secret at any path (the same calls as vault_kv_secret).
     vault_generic_secret: /{kv_v1_mount_path}/{path}
     vault_kv_secret: /{kv_v1_mount_path}/{path}
+    # /sys/policy/{name} is the older path to the same policies.
+    vault_policy: /sys/policies/acl/{name}
     # supplement/sys.yaml
     vault_config_control_group: /sys/config/control-group
     vault_config_group_policy_application: /sys/config/group-policy-application
@@ -240,6 +242,23 @@ overrides:
     /agent-registry/registration/id/{id}: /agent-registry/register
     # An ACME account: POST makes it, PUT updates it, on its own path.
     /{pki_external_ca_mount_path}/config/acme-account/{name}: /{pki_external_ca_mount_path}/config/acme-account/{name}
+  # Vault keeps policies as a sorted set, so a list in any other order would
+  # differ on every read.
+  compare:
+    /auth/token/roles/{role_name}: {allowed_policies: unordered, disallowed_policies: unordered, allowed_policies_glob: unordered, disallowed_policies_glob: unordered}
+    /auth/{approle_mount_path}/role/{role_name}: &policies {token_policies: unordered, policies: unordered}
+    /auth/{jwt_mount_path}/role/{name}: *policies
+    /auth/{kubernetes_mount_path}/role/{name}: *policies
+    /auth/{userpass_mount_path}/users/{username}: *policies
+    /auth/{ldap_mount_path}/users/{name}: &user {policies: unordered}
+    /auth/{okta_mount_path}/users/{name}: *user
+    /auth/{radius_mount_path}/users/{name}: *user
+    /auth/{saml_mount_path}/role/{name}: &role {token_policies: unordered}
+    /auth/{scep_mount_path}/role/{name}: *role
+    /auth/{spiffe_mount_path}/role/{name}: *role
+    /auth/{tpm_mount_path}/role/{name}: *role
+    /identity/entity/id/{entity_id}: *user
+    /identity/group/id/{group_id}: *user
   # Fields a read does not give back as written (not compared; written once
   # each time the spec changes). Checked against each plugin's read handler.
   writeOnly:
@@ -446,6 +465,43 @@ hardBlocks:
 # CRD descriptions in our own words, for behaviour a schema can't say
 # (krm-rest-runtime's describe:). Never a vendor's text (HFL-1167).
 describe:
+  Mount:
+    spec.path: Where the engine is mounted, with no slash at either end; it may hold several segments (team/kv). A later change to this field does nothing; make a new object for another path.
+    spec.type: The secrets engine (kv, pki, transit, database). Fixed once the mount exists.
+    spec.options: The engine's own options, such as version "2" for kv. Vault can move a kv mount from version 1 to 2, not back.
+    spec.config.default_lease_ttl: Default lease of what the mount issues, such as 1h.
+    spec.config.force_no_cache: Fixed once the mount exists.
+    spec.local: Fixed once the mount exists.
+    spec.seal_wrap: Fixed once the mount exists.
+    spec.external_entropy_access: Fixed once the mount exists.
+  AuthBackend:
+    spec.path: Where the auth method is mounted, without auth/ and with no slash at either end. A later change to this field does nothing; make a new object for another path.
+    spec.type: The auth method (approle, kubernetes, jwt, oidc). Fixed once it exists.
+    spec.config.default_lease_ttl: Default lifetime of the tokens the method issues, such as 1h.
+    spec.config.force_no_cache: Fixed once the auth method exists.
+    spec.local: Fixed once the auth method exists.
+    spec.seal_wrap: Fixed once the auth method exists.
+    spec.external_entropy_access: Fixed once the auth method exists.
+  Audit:
+    spec.options: The device's own options, such as file_path. Vault cannot change an audit device; a changed field is reported as drift. Make a new object with another path instead.
+  Policy:
+    spec.name: Vault keeps the name in lowercase. The policies root and default are Vault's own.
+    spec.policy: The policy document, in HCL or JSON. Vault reads it back exactly as written.
+  QuotaRateLimit:
+    spec.path: The mount or path the quota limits. Empty limits every request to Vault, this controller's included.
+  JwtAuthBackend:
+    spec.oidc_client_secret: Supply it through spec.secretRefs.oidc_client_secret. Vault never returns it.
+  KubernetesAuthBackendConfig:
+    spec.token_reviewer_jwt: Supply it through spec.secretRefs.token_reviewer_jwt. Vault never returns it.
+    spec.disable_local_ca_jwt: Set true where Vault runs outside the cluster it checks tokens with; otherwise Vault reads its own pod's certificate and token.
+  ApproleAuthBackendRole:
+    spec.role_id: Vault does not return it with the role, so a change made elsewhere is not seen here. ApproleAuthBackendRoleId manages it with drift repair.
+  TransitSecretBackendKey:
+    spec.type: aes256-gcm96 if unset. Fixed once the key exists.
+    spec.exportable: Vault never turns this off again once it is true.
+    spec.allow_plaintext_backup: Vault never turns this off again once it is true.
+    spec.auto_rotate_period: Seconds between rotations; 0 for none, else at least 3600.
+    spec.deletion_allowed: Vault refuses to delete the key until this is true. Set by the update that follows the create.
   AwsSecretBackendLeaseConfig:
     spec.lease: Default lifetime of the credentials this mount issues, written as Vault reads it back (1h0m0s, not 1h). Vault has no way to clear it; deleting the object leaves it set.
     spec.lease_max: Longest lifetime of the credentials this mount issues, written as Vault reads it back (24h0m0s, not 24h).

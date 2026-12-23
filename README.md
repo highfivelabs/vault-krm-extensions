@@ -1,18 +1,27 @@
 # vault-krm-extensions
 
 Kubernetes kinds for the Vault configuration that Terraform's
-`hashicorp/vault` provider manages and Vault's operators do not. HashiCorp's Vault Secrets Operator syncs secrets into Kubernetes; it does not configure Vault. Red Hat CoP's vault-config-operator (96 CRDs) configures auth methods, secret engines, policies and identity; Bank-Vaults' operator runs Vault and applies a config file.
+`hashicorp/vault` provider manages. HashiCorp's Vault Secrets Operator syncs
+secrets into Kubernetes; it does not configure Vault. Red Hat CoP's
+vault-config-operator configures auth methods, secret engines, policies and
+identity, and Bank-Vaults' operator runs Vault and applies a config file.
 
 By the numbers: `hashicorp/vault` is the #13 Terraform provider by downloads
-(1,004,945,885); version 5.14.0 has 222 resources. Operators
-cover 82. This repository adds **122 kinds** standing in for
-**127 more** of the 140 left. Eleven additional kinds manage settings directly
-from the Vault API. Each gap kind is listed below, with its Terraform
-equivalent when one exists.
+(1,004,945,885); version 5.14.0 has 222 resources. The **149 kinds** here
+stand in for **143** of them. Eleven of the kinds manage settings directly
+from the Vault API.
 
-**Limits.** Actions Terraform models as resources (issuing or signing a certificate, logging in, rotating a key) are not desired state and are left out. A kind writes under a mount; create the mount first (vault-config-operator's SecretEngineMount or AuthEngineMount). Where a Terraform "backend" resource also enables the mount (`vault_kmip_secret_backend`, `vault_saml_auth_backend`, `vault_os_secret_backend`, `vault_alicloud_secret_backend`, `vault_gcpkms_secret_backend`, `vault_kv_secret_backend_v2`), its kind is the engine's or method's configuration only. Many kinds are for Vault Enterprise (Sentinel policies, control groups, managed keys, the legacy sys/mfa methods, Transform, KMIP, Key Management, secrets sync, SAML, SPIFFE, TPM, SCEP, EST/CMPv2, OS, PKI External CA, Agent Registry): they are fake-tested only, since the live tests run the open-source server.
+**Next to vault-config-operator.** 16 of the 143 are types that operator
+covers too: mounts, auth methods, audit devices, policies, AppRole,
+Kubernetes and JWT roles, PKI roles and URLs, Transit keys and quotas. These
+kinds reach Vault through a Connection in the object's own namespace, so one
+manager can serve several Vaults; that operator takes its Vault address from
+its deployment. Manage each Vault object with one of the two, never both:
+each would undo the other's changes.
 
-**Readiness: 51 of 133 kinds also proven against the real API** (Vault 2.2.2,
+**Limits.** Actions Terraform models as resources (issuing or signing a certificate, logging in, rotating a key) are not desired state and are left out. A kind writes under a mount; create the mount first with a `Mount` or an `AuthBackend`. Where a Terraform "backend" resource also enables the mount (`vault_kmip_secret_backend`, `vault_saml_auth_backend`, `vault_os_secret_backend`, `vault_alicloud_secret_backend`, `vault_gcpkms_secret_backend`, `vault_kv_secret_backend_v2`), its kind is the engine's or method's configuration only. Many kinds are for Vault Enterprise (Sentinel policies, control groups, managed keys, the legacy sys/mfa methods, Transform, KMIP, Key Management, secrets sync, SAML, SPIFFE, TPM, SCEP, EST/CMPv2, OS, PKI External CA, Agent Registry): they are fake-tested only, since the live tests run the open-source server.
+
+**Readiness: 68 of 149 kinds also proven against the real API** (Vault 2.2.2,
 open source, dev mode); the others are `fake`. Every kind passes create, update, drift repair and
 delete against a fake built from the same descriptors (`TestEveryKindOnFake`).
 The kinds in `hack/live/live.yaml` run the same steps against a real Vault
@@ -22,7 +31,7 @@ passed `live`. The sandbox also runs OpenLDAP
 and a second Vault on Raft storage for the kinds that need them. The skips in
 `live.yaml` give the reason for each unavailable case. Nearly all are Vault Enterprise; the rest need a real
 cloud account (GcpSecretImpersonatedAccount, GcpkmsSecretBackendKey and the AWS and Azure
-static roles), a wrapped key no live step can compute, or a runtime fix (DatabaseSecretsMount). IdentityMfaPingid skips the drift step: a read returns
+static roles) or a wrapped key no live step can compute. IdentityMfaPingid skips the drift step: a read returns
 nothing its spec sets.
 
 ```sh
@@ -137,15 +146,34 @@ deleted. Deleting the object waits for the annotation
 `krm.hfl.dev/deletion-policy: delete` (or `abandon`, which leaves the key),
 and Vault refuses until `deletion_allowed` is true.
 
+`Mount` and `AuthBackend` enable a secrets engine and an auth method at a
+path. An object never takes over a path already in use: Vault refuses the
+create and the object reports it. To manage an existing mount, name its path
+in the annotation `krm.hfl.dev/adopt-id`. `type`, `local`, `seal_wrap` and
+`external_entropy_access` are fixed once the mount exists. Deleting a mount
+destroys what it holds, so deleting the object waits for the annotation
+`krm.hfl.dev/deletion-policy: delete` (or `abandon`, which leaves the mount).
+`Audit` and `TransitSecretBackendKey` wait for it too, but they do take over
+a device or key that already has their path or name. User lockout settings
+are not fields of `AuthBackend`: Vault takes them in one form and answers
+them in another.
+
+`QuotaRateLimit` with no `path` limits every request to Vault, this
+manager's included.
+
 | Kind | Terraform equivalent | Shape | Read |
 | --- | --- | --- | --- |
 | `activation.vault.hfl.dev/v1alpha1` `ActivationFlag` | `vault_activation_flags` | settings | `GET /sys/activation-flags` (finds `feature`) |
 | `agent.vault.hfl.dev/v1alpha1` `AgentRegistration` | `vault_agent_registration` | crud | `GET /agent-registry/registration/id/{id}` |
 | `alicloud.vault.hfl.dev/v1alpha1` `AlicloudSecretBackend` | `vault_alicloud_secret_backend` | upsert | `GET /{alicloud_mount_path}/config` |
 | `alicloud.vault.hfl.dev/v1alpha1` `AlicloudSecretBackendRole` | `vault_alicloud_secret_backend_role` | upsert | `GET /{alicloud_mount_path}/role/{name}` |
+| `approle.vault.hfl.dev/v1alpha1` `ApproleAuthBackendRole` | `vault_approle_auth_backend_role` | upsert | `GET /auth/{approle_mount_path}/role/{role_name}` |
 | `approle.vault.hfl.dev/v1alpha1` `ApproleAuthBackendRoleCustomSecretId` | `vault_approle_auth_backend_role_secret_id` | crud | `POST /auth/{approle_mount_path}/role/{role_name}/secret-id-accessor/lookup` |
 | `approle.vault.hfl.dev/v1alpha1` `ApproleAuthBackendRoleId` | | settings | `GET /auth/{approle_mount_path}/role/{role_name}/role-id` |
 | `approle.vault.hfl.dev/v1alpha1` `ApproleAuthBackendRoleSecretId` | `vault_approle_auth_backend_role_secret_id` | crud | `POST /auth/{approle_mount_path}/role/{role_name}/secret-id-accessor/lookup` |
+| `audit.vault.hfl.dev/v1alpha1` `Audit` | `vault_audit` | upsert | `GET /sys/audit` (finds `{path}/`) |
+| `audit.vault.hfl.dev/v1alpha1` `AuditRequestHeader` | `vault_audit_request_header` | upsert | `GET /sys/config/auditing/request-headers/{header}` (finds `{header}`) |
+| `auth.vault.hfl.dev/v1alpha1` `AuthBackend` | `vault_auth_backend` | upsert | `GET /sys/auth/{path}` |
 | `aws.vault.hfl.dev/v1alpha1` `AwsAuthBackendCert` | `vault_aws_auth_backend_cert` | upsert | `GET /auth/{aws_mount_path}/config/certificate/{cert_name}` |
 | `aws.vault.hfl.dev/v1alpha1` `AwsAuthBackendIdentityWhitelist` | `vault_aws_auth_backend_identity_whitelist` | upsert | `GET /auth/{aws_mount_path}/config/tidy/identity-whitelist` |
 | `aws.vault.hfl.dev/v1alpha1` `AwsAuthBackendRoletagBlacklist` | `vault_aws_auth_backend_roletag_blacklist` | upsert | `GET /auth/{aws_mount_path}/roletag-blacklist/{role_tag}` |
@@ -175,6 +203,8 @@ and Vault refuses until `deletion_allowed` is true.
 | `identity.vault.hfl.dev/v1alpha1` `IdentityOidcKeyAllowedClientId` | `vault_identity_oidc_key_allowed_client_id` | upsert | `GET /identity/oidc/key/{name}` |
 | `identity.vault.hfl.dev/v1alpha1` `IdentityTpm` | `vault_identity_tpm` | upsert | `GET /identity/tpm/name/{name}` |
 | `identity.vault.hfl.dev/v1alpha1` `IdentityTpmGroup` | `vault_identity_tpm_group` | crud | `GET /identity/tpmgroup/id/{id}` |
+| `jwt.vault.hfl.dev/v1alpha1` `JwtAuthBackend` | `vault_jwt_auth_backend` | settings | `GET /auth/{jwt_mount_path}/config` |
+| `jwt.vault.hfl.dev/v1alpha1` `JwtAuthBackendRole` | `vault_jwt_auth_backend_role` | upsert | `GET /auth/{jwt_mount_path}/role/{name}` |
 | `keymgmt.vault.hfl.dev/v1alpha1` `KeymgmtDistributeKey` | `vault_keymgmt_distribute_key` | upsert | `GET /{keymgmt_mount_path}/kms/{name}/key/{key_name}` |
 | `keymgmt.vault.hfl.dev/v1alpha1` `KeymgmtKey` | `vault_keymgmt_key` | upsert | `GET /{keymgmt_mount_path}/key/{name}` |
 | `keymgmt.vault.hfl.dev/v1alpha1` `KeymgmtKmsProvider` | `vault_keymgmt_aws_kms`, `vault_keymgmt_azure_kms`, `vault_keymgmt_gcp_kms` | upsert | `GET /{keymgmt_mount_path}/kms/{name}` |
@@ -184,6 +214,8 @@ and Vault refuses until `deletion_allowed` is true.
 | `kmip.vault.hfl.dev/v1alpha1` `KmipSecretListener` | `vault_kmip_secret_listener` | upsert | `GET /{kmip_mount_path}/listener/{name}` |
 | `kmip.vault.hfl.dev/v1alpha1` `KmipSecretRole` | `vault_kmip_secret_role` | upsert | `GET /{kmip_mount_path}/scope/{scope}/role/{role}` |
 | `kmip.vault.hfl.dev/v1alpha1` `KmipSecretScope` | `vault_kmip_secret_scope` | upsert | `GET /{kmip_mount_path}/scope` |
+| `kubernetes.vault.hfl.dev/v1alpha1` `KubernetesAuthBackendConfig` | `vault_kubernetes_auth_backend_config` | settings | `GET /auth/{kubernetes_mount_path}/config` |
+| `kubernetes.vault.hfl.dev/v1alpha1` `KubernetesAuthBackendRole` | `vault_kubernetes_auth_backend_role` | upsert | `GET /auth/{kubernetes_mount_path}/role/{name}` |
 | `kv.vault.hfl.dev/v1alpha1` `KvSecret` | `vault_generic_secret`, `vault_kv_secret` | upsert | `GET /{kv_v1_mount_path}/{path}` |
 | `kv.vault.hfl.dev/v1alpha1` `KvSecretBackendV2` | `vault_kv_secret_backend_v2` | settings | `GET /{kv_v2_mount_path}/config` |
 | `kv.vault.hfl.dev/v1alpha1` `KvSecretV2Metadata` | | settings | `GET /{kv_v2_mount_path}/metadata/{path}` |
@@ -194,12 +226,14 @@ and Vault refuses until `deletion_allowed` is true.
 | `mfa.vault.hfl.dev/v1alpha1` `MfaOkta` | `vault_mfa_okta` | upsert | `GET /sys/mfa/method/okta/{name}` |
 | `mfa.vault.hfl.dev/v1alpha1` `MfaPingid` | `vault_mfa_pingid` | upsert | `GET /sys/mfa/method/pingid/{name}` |
 | `mfa.vault.hfl.dev/v1alpha1` `MfaTotp` | `vault_mfa_totp` | upsert | `GET /sys/mfa/method/totp/{name}` |
+| `mount.vault.hfl.dev/v1alpha1` `Mount` | `vault_mount` | upsert | `GET /sys/mounts/{path}` |
 | `nomad.vault.hfl.dev/v1alpha1` `NomadSecretBackendLeaseConfig` | | upsert | `GET /{nomad_mount_path}/config/lease` |
 | `oauth.vault.hfl.dev/v1alpha1` `OauthResourceServerConfigProfile` | `vault_oauth_resource_server_config_profile` | upsert | `GET /sys/config/oauth-resource-server/{name}` |
 | `okta.vault.hfl.dev/v1alpha1` `OktaAuthBackendUser` | `vault_okta_auth_backend_user` | upsert | `GET /auth/{okta_mount_path}/users/{name}` |
 | `os.vault.hfl.dev/v1alpha1` `OsSecretBackend` | `vault_os_secret_backend` | settings | `GET /{os_mount_path}/config` |
 | `os.vault.hfl.dev/v1alpha1` `OsSecretBackendAccount` | `vault_os_secret_backend_account` | upsert | `GET /{os_mount_path}/hosts/{host_ref}/accounts/{name}` |
 | `os.vault.hfl.dev/v1alpha1` `OsSecretBackendHost` | `vault_os_secret_backend_host` | upsert | `GET /{os_mount_path}/hosts/{name}` |
+| `password.vault.hfl.dev/v1alpha1` `PasswordPolicy` | `vault_password_policy` | upsert | `GET /sys/policies/password/{name}` |
 | `pki.vault.hfl.dev/v1alpha1` `PkiExternalCaSecretBackendAcmeAccount` | `vault_pki_external_ca_secret_backend_acme_account` | upsert | `GET /{pki_external_ca_mount_path}/config/acme-account/{name}` |
 | `pki.vault.hfl.dev/v1alpha1` `PkiExternalCaSecretBackendDnsProviderAwsRoute53` | `vault_pki_external_ca_secret_backend_dns_provider_aws_route53` | upsert | `GET /{pki_external_ca_mount_path}/config/dns/aws-route53/{name}` |
 | `pki.vault.hfl.dev/v1alpha1` `PkiExternalCaSecretBackendDnsProviderAzure` | `vault_pki_external_ca_secret_backend_dns_provider_azure` | upsert | `GET /{pki_external_ca_mount_path}/config/dns/azure-dns/{name}` |
@@ -216,6 +250,7 @@ and Vault refuses until `deletion_allowed` is true.
 | `pki.vault.hfl.dev/v1alpha1` `PkiSecretBackendConfigEst` | `vault_pki_secret_backend_config_est` | settings | `GET /{pki_mount_path}/config/est` |
 | `pki.vault.hfl.dev/v1alpha1` `PkiSecretBackendConfigIssuers` | `vault_pki_secret_backend_config_issuers` | settings | `GET /{pki_mount_path}/config/issuers` |
 | `pki.vault.hfl.dev/v1alpha1` `PkiSecretBackendConfigScep` | `vault_pki_secret_backend_config_scep` | settings | `GET /{pki_mount_path}/config/scep` |
+| `pki.vault.hfl.dev/v1alpha1` `PkiSecretBackendConfigUrls` | `vault_pki_secret_backend_config_urls` | settings | `GET /{pki_mount_path}/config/urls` |
 | `pki.vault.hfl.dev/v1alpha1` `PkiSecretBackendCrlConfig` | `vault_pki_secret_backend_crl_config` | settings | `GET /{pki_mount_path}/config/crl` |
 | `pki.vault.hfl.dev/v1alpha1` `PkiSecretBackendExportKey` | `vault_pki_secret_backend_export_key` | crud | `GET /{pki_mount_path}/export/{id}` |
 | `pki.vault.hfl.dev/v1alpha1` `PkiSecretBackendIntermediateCertRequest` | `vault_pki_secret_backend_intermediate_cert_request` | crud | `GET /{pki_mount_path}/key/{key_ref}` |
@@ -223,11 +258,15 @@ and Vault refuses until `deletion_allowed` is true.
 | `pki.vault.hfl.dev/v1alpha1` `PkiSecretBackendIssuer` | `vault_pki_secret_backend_issuer` | upsert | `GET /{pki_mount_path}/issuer/{issuer_ref}` |
 | `pki.vault.hfl.dev/v1alpha1` `PkiSecretBackendKey` | `vault_pki_secret_backend_key` | upsert | `GET /{pki_mount_path}/key/{key_ref}` |
 | `pki.vault.hfl.dev/v1alpha1` `PkiSecretBackendKeyConfig` | | settings | `GET /{pki_mount_path}/config/keys` |
+| `pki.vault.hfl.dev/v1alpha1` `PkiSecretBackendRole` | `vault_pki_secret_backend_role` | upsert | `GET /{pki_mount_path}/roles/{name}` |
 | `pki.vault.hfl.dev/v1alpha1` `PkiSecretBackendRootCert` | `vault_pki_secret_backend_root_cert` | crud | `GET /{pki_mount_path}/issuer/{issuer_ref}` |
 | `pki.vault.hfl.dev/v1alpha1` `PkiSecretBackendWrappedKeyImport` | `vault_pki_secret_backend_wrapped_key_import` | crud | `GET /{pki_mount_path}/key/{id}` |
 | `plugin.vault.hfl.dev/v1alpha1` `Plugin` | `vault_plugin` | upsert | `GET /sys/plugins/catalog/{type}/{name}` |
 | `plugin.vault.hfl.dev/v1alpha1` `PluginPinnedVersion` | `vault_plugin_pinned_version` | upsert | `GET /sys/plugins/pins/{type}/{name}` |
 | `plugin.vault.hfl.dev/v1alpha1` `PluginRuntime` | `vault_plugin_runtime` | upsert | `GET /sys/plugins/runtimes/catalog/{type}/{name}` |
+| `policy.vault.hfl.dev/v1alpha1` `Policy` | `vault_policy` | upsert | `GET /sys/policies/acl/{name}` |
+| `quota.vault.hfl.dev/v1alpha1` `QuotaConfig` | `vault_quota_config` | settings | `GET /sys/quotas/config` |
+| `quota.vault.hfl.dev/v1alpha1` `QuotaRateLimit` | `vault_quota_rate_limit` | upsert | `GET /sys/quotas/rate-limit/{name}` |
 | `radius.vault.hfl.dev/v1alpha1` `RadiusAuthBackendUser` | `vault_radius_auth_backend_user` | upsert | `GET /auth/{radius_mount_path}/users/{name}` |
 | `raft.vault.hfl.dev/v1alpha1` `RaftAutopilot` | `vault_raft_autopilot` | settings | `GET /sys/storage/raft/autopilot/configuration` |
 | `raft.vault.hfl.dev/v1alpha1` `RaftSnapshotAgentConfig` | `vault_raft_snapshot_agent_config` | upsert | `GET /sys/storage/raft/snapshot-auto/config/{name}` |
@@ -270,13 +309,14 @@ and Vault refuses until `deletion_allowed` is true.
 | `transform.vault.hfl.dev/v1alpha1` `TransformTransformationTokenizationStore` | `vault_transform_transformation_tokenization_store` | upsert | `GET /{transform_mount_path}/stores/{name}` |
 | `transit.vault.hfl.dev/v1alpha1` `TransitSecretBackendCacheConfig` | `vault_transit_secret_cache_config` | settings | `GET /{transit_mount_path}/cache-config` |
 | `transit.vault.hfl.dev/v1alpha1` `TransitSecretBackendImportedKey` | `vault_transit_secret_backend_imported_key` | crud | `GET /{transit_mount_path}/keys/{id}` |
+| `transit.vault.hfl.dev/v1alpha1` `TransitSecretBackendKey` | `vault_transit_secret_backend_key` | upsert | `GET /{transit_mount_path}/keys/{name}` |
 | `transit.vault.hfl.dev/v1alpha1` `TransitSecretBackendKeyConfig` | | settings | `GET /{transit_mount_path}/config/keys` |
 | `userpass.vault.hfl.dev/v1alpha1` `UserpassAuthBackendUser` | `vault_userpass_auth_backend_user` | upsert | `GET /auth/{userpass_mount_path}/users/{username}` |
 
 ## Not covered
 
 <!-- BEGIN generated: not covered (krmgen.py, from vendor.yaml hardBlocks and draftNotes) -->
-13 of the 140 Terraform gap types have no kind: 13 are not built (`hardBlocks` in `hack/gen/vendor.yaml`).
+13 of the 156 Terraform gap types have no kind: 13 are not built (`hardBlocks` in `hack/gen/vendor.yaml`).
 
 | Terraform | Status | Why |
 | --- | --- | --- |

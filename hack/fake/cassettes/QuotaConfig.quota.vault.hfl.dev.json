@@ -1,0 +1,106 @@
+{
+  "recorded": "2000-01-01T00:02:04Z",
+  "target": "krm-rest-runtime fake API (built from types.yaml; not the vendor's API)",
+  "vars": {
+    "caCert": "rehearsal-caCert",
+    "csr": "rehearsal-csr",
+    "entity": "rehearsal-entity",
+    "group": "rehearsal-group",
+    "issuer": "rehearsal-issuer",
+    "key": "rehearsal-key",
+    "mfa": "rehearsal-mfa",
+    "signed": "rehearsal-signed",
+    "tag": "rehearsal-tag"
+  },
+  "interactions": [
+    {
+      "method": "GET",
+      "path": "/sys/quotas/config",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"data\":{}}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/sys/quotas/config",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"data\":{}}\n"
+    },
+    {
+      "method": "POST",
+      "path": "/sys/quotas/config",
+      "body": "{\"enable_rate_limit_response_headers\":true,\"rate_limit_exempt_paths\":[\"sys/health\",\"sys/generate-root/attempt\"]}",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"data\":{\"enable_rate_limit_response_headers\":true,\"rate_limit_exempt_paths\":[\"sys/health\",\"sys/generate-root/attempt\"]}}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/sys/quotas/config",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"data\":{\"enable_rate_limit_response_headers\":true,\"rate_limit_exempt_paths\":[\"sys/health\",\"sys/generate-root/attempt\"]}}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/sys/quotas/config",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"data\":{\"enable_rate_limit_response_headers\":true,\"rate_limit_exempt_paths\":[\"sys/health\",\"sys/generate-root/attempt\"]}}\n"
+    },
+    {
+      "method": "POST",
+      "path": "/sys/quotas/config",
+      "body": "{\"enable_rate_limit_response_headers\":false,\"rate_limit_exempt_paths\":[\"sys/health\",\"sys/generate-root/attempt\"]}",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"data\":{\"enable_rate_limit_response_headers\":false,\"rate_limit_exempt_paths\":[\"sys/health\",\"sys/generate-root/attempt\"]}}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/sys/quotas/config",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"data\":{\"enable_rate_limit_response_headers\":false,\"rate_limit_exempt_paths\":[\"sys/health\",\"sys/generate-root/attempt\"]}}\n"
+    },
+    {
+      "method": "POST",
+      "path": "/sys/quotas/config",
+      "body": "{\"enable_rate_limit_response_headers\":true}",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"data\":{\"enable_rate_limit_response_headers\":true,\"rate_limit_exempt_paths\":[\"sys/health\",\"sys/generate-root/attempt\"]}}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/sys/quotas/config",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"data\":{\"enable_rate_limit_response_headers\":true,\"rate_limit_exempt_paths\":[\"sys/health\",\"sys/generate-root/attempt\"]}}\n"
+    },
+    {
+      "method": "POST",
+      "path": "/sys/quotas/config",
+      "body": "{\"enable_rate_limit_response_headers\":false,\"rate_limit_exempt_paths\":[\"sys/health\",\"sys/generate-root/attempt\"]}",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"data\":{\"enable_rate_limit_response_headers\":false,\"rate_limit_exempt_paths\":[\"sys/health\",\"sys/generate-root/attempt\"]}}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/sys/quotas/config",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"data\":{\"enable_rate_limit_response_headers\":false,\"rate_limit_exempt_paths\":[\"sys/health\",\"sys/generate-root/attempt\"]}}\n"
+    },
+    {
+      "method": "POST",
+      "path": "/sys/quotas/config",
+      "body": "{}",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"data\":{\"enable_rate_limit_response_headers\":false,\"rate_limit_exempt_paths\":[\"sys/health\",\"sys/generate-root/attempt\"]}}\n"
+    }
+  ]
+}

@@ -8,7 +8,11 @@ resources:
 - alicloud.vault.hfl.dev_alicloudsecretbackends.yaml
 - approle.vault.hfl.dev_approleauthbackendrolecustomsecretids.yaml
 - approle.vault.hfl.dev_approleauthbackendroleids.yaml
+- approle.vault.hfl.dev_approleauthbackendroles.yaml
 - approle.vault.hfl.dev_approleauthbackendrolesecretids.yaml
+- audit.vault.hfl.dev_auditrequestheaders.yaml
+- audit.vault.hfl.dev_audits.yaml
+- auth.vault.hfl.dev_authbackends.yaml
 - aws.vault.hfl.dev_awsauthbackendcerts.yaml
 - aws.vault.hfl.dev_awsauthbackendidentitywhitelists.yaml
 - aws.vault.hfl.dev_awsauthbackendroletagblacklists.yaml
@@ -39,6 +43,8 @@ resources:
 - identity.vault.hfl.dev_identityoidckeyallowedclientids.yaml
 - identity.vault.hfl.dev_identitytpmgroups.yaml
 - identity.vault.hfl.dev_identitytpms.yaml
+- jwt.vault.hfl.dev_jwtauthbackendroles.yaml
+- jwt.vault.hfl.dev_jwtauthbackends.yaml
 - keymgmt.vault.hfl.dev_keymgmtdistributekeys.yaml
 - keymgmt.vault.hfl.dev_keymgmtkeys.yaml
 - keymgmt.vault.hfl.dev_keymgmtkmsproviders.yaml
@@ -48,6 +54,8 @@ resources:
 - kmip.vault.hfl.dev_kmipsecretlisteners.yaml
 - kmip.vault.hfl.dev_kmipsecretroles.yaml
 - kmip.vault.hfl.dev_kmipsecretscopes.yaml
+- kubernetes.vault.hfl.dev_kubernetesauthbackendconfigs.yaml
+- kubernetes.vault.hfl.dev_kubernetesauthbackendroles.yaml
 - kv.vault.hfl.dev_kvsecretbackendv2s.yaml
 - kv.vault.hfl.dev_kvsecrets.yaml
 - kv.vault.hfl.dev_kvsecretv2metadatas.yaml
@@ -58,12 +66,14 @@ resources:
 - mfa.vault.hfl.dev_mfaoktas.yaml
 - mfa.vault.hfl.dev_mfapingids.yaml
 - mfa.vault.hfl.dev_mfatotps.yaml
+- mount.vault.hfl.dev_mounts.yaml
 - nomad.vault.hfl.dev_nomadsecretbackendleaseconfigs.yaml
 - oauth.vault.hfl.dev_oauthresourceserverconfigprofiles.yaml
 - okta.vault.hfl.dev_oktaauthbackendusers.yaml
 - os.vault.hfl.dev_ossecretbackendaccounts.yaml
 - os.vault.hfl.dev_ossecretbackendhosts.yaml
 - os.vault.hfl.dev_ossecretbackends.yaml
+- password.vault.hfl.dev_passwordpolicies.yaml
 - pki.vault.hfl.dev_pkiexternalcasecretbackendacmeaccounts.yaml
 - pki.vault.hfl.dev_pkiexternalcasecretbackenddnsproviderawsroute53s.yaml
 - pki.vault.hfl.dev_pkiexternalcasecretbackenddnsproviderazures.yaml
@@ -80,6 +90,7 @@ resources:
 - pki.vault.hfl.dev_pkisecretbackendconfigests.yaml
 - pki.vault.hfl.dev_pkisecretbackendconfigissuerses.yaml
 - pki.vault.hfl.dev_pkisecretbackendconfigsceps.yaml
+- pki.vault.hfl.dev_pkisecretbackendconfigurlses.yaml
 - pki.vault.hfl.dev_pkisecretbackendcrlconfigs.yaml
 - pki.vault.hfl.dev_pkisecretbackendexportkeys.yaml
 - pki.vault.hfl.dev_pkisecretbackendintermediatecertrequests.yaml
@@ -87,11 +98,15 @@ resources:
 - pki.vault.hfl.dev_pkisecretbackendissuers.yaml
 - pki.vault.hfl.dev_pkisecretbackendkeyconfigs.yaml
 - pki.vault.hfl.dev_pkisecretbackendkeys.yaml
+- pki.vault.hfl.dev_pkisecretbackendroles.yaml
 - pki.vault.hfl.dev_pkisecretbackendrootcerts.yaml
 - pki.vault.hfl.dev_pkisecretbackendwrappedkeyimports.yaml
 - plugin.vault.hfl.dev_pluginpinnedversions.yaml
 - plugin.vault.hfl.dev_pluginruntimes.yaml
 - plugin.vault.hfl.dev_plugins.yaml
+- policy.vault.hfl.dev_policies.yaml
+- quota.vault.hfl.dev_quotaconfigs.yaml
+- quota.vault.hfl.dev_quotaratelimits.yaml
 - radius.vault.hfl.dev_radiusauthbackendusers.yaml
 - raft.vault.hfl.dev_raftautopilots.yaml
 - raft.vault.hfl.dev_raftsnapshotagentconfigs.yaml
@@ -135,4 +150,5 @@ resources:
 - transit.vault.hfl.dev_transitsecretbackendcacheconfigs.yaml
 - transit.vault.hfl.dev_transitsecretbackendimportedkeys.yaml
 - transit.vault.hfl.dev_transitsecretbackendkeyconfigs.yaml
+- transit.vault.hfl.dev_transitsecretbackendkeys.yaml
 - userpass.vault.hfl.dev_userpassauthbackendusers.yaml

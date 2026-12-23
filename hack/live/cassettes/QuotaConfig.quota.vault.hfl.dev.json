@@ -1,0 +1,111 @@
+{
+  "recorded": "2026-12-23T14:13:58Z",
+  "target": "Vault dev server 2.2.2",
+  "interactions": [
+    {
+      "method": "GET",
+      "path": "/sys/quotas/config",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"request_id\":\"83f8bc2a-549e-f48b-4735-86df54ebdea1\",\"lease_id\":\"\",\"renewable\":false,\"lease_duration\":0,\"data\":{\"absolute_rate_limit_exempt_paths\":null,\"enable_rate_limit_audit_logging\":false,\"enable_rate_limit_response_headers\":false,\"rate_limit_exempt_paths\":[\"sys/generate-recovery-token/attempt\",\"sys/generate-recovery-token/update\",\"sys/generate-root/attempt\",\"sys/generate-root/update\",\"sys/health\",\"sys/seal-status\",\"sys/unseal\"]},\"wrap_info\":null,\"warnings\":null,\"auth\":null,\"mount_type\":\"system\"}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/sys/quotas/config",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"request_id\":\"45040dee-7c01-d1c3-f611-7c60fb641e34\",\"lease_id\":\"\",\"renewable\":false,\"lease_duration\":0,\"data\":{\"absolute_rate_limit_exempt_paths\":null,\"enable_rate_limit_audit_logging\":false,\"enable_rate_limit_response_headers\":false,\"rate_limit_exempt_paths\":[\"sys/generate-recovery-token/attempt\",\"sys/generate-recovery-token/update\",\"sys/generate-root/attempt\",\"sys/generate-root/update\",\"sys/health\",\"sys/seal-status\",\"sys/unseal\"]},\"wrap_info\":null,\"warnings\":null,\"auth\":null,\"mount_type\":\"system\"}\n"
+    },
+    {
+      "method": "POST",
+      "path": "/sys/quotas/config",
+      "body": "{\"enable_rate_limit_response_headers\":true,\"rate_limit_exempt_paths\":[\"sys/health\",\"sys/generate-root/attempt\"]}",
+      "status": 204,
+      "contentType": "application/json"
+    },
+    {
+      "method": "GET",
+      "path": "/sys/quotas/config",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"request_id\":\"e917873f-48a6-757f-3a39-e7f33307ac7a\",\"lease_id\":\"\",\"renewable\":false,\"lease_duration\":0,\"data\":{\"absolute_rate_limit_exempt_paths\":[],\"enable_rate_limit_audit_logging\":false,\"enable_rate_limit_response_headers\":true,\"rate_limit_exempt_paths\":[\"sys/health\",\"sys/generate-root/attempt\"]},\"wrap_info\":null,\"warnings\":null,\"auth\":null,\"mount_type\":\"system\"}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/sys/quotas/config",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"request_id\":\"b57a533f-b869-fa59-032a-1cc3accec1b7\",\"lease_id\":\"\",\"renewable\":false,\"lease_duration\":0,\"data\":{\"absolute_rate_limit_exempt_paths\":[],\"enable_rate_limit_audit_logging\":false,\"enable_rate_limit_response_headers\":true,\"rate_limit_exempt_paths\":[\"sys/health\",\"sys/generate-root/attempt\"]},\"wrap_info\":null,\"warnings\":null,\"auth\":null,\"mount_type\":\"system\"}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/sys/quotas/config",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"request_id\":\"357ed63c-526d-9b09-c803-b1085b0e697d\",\"lease_id\":\"\",\"renewable\":false,\"lease_duration\":0,\"data\":{\"absolute_rate_limit_exempt_paths\":[],\"enable_rate_limit_audit_logging\":false,\"enable_rate_limit_response_headers\":true,\"rate_limit_exempt_paths\":[\"sys/health\",\"sys/generate-root/attempt\"]},\"wrap_info\":null,\"warnings\":null,\"auth\":null,\"mount_type\":\"system\"}\n"
+    },
+    {
+      "method": "POST",
+      "path": "/sys/quotas/config",
+      "body": "{\"enable_rate_limit_response_headers\":false,\"rate_limit_exempt_paths\":[\"sys/health\",\"sys/generate-root/attempt\"]}",
+      "status": 204,
+      "contentType": "application/json"
+    },
+    {
+      "method": "GET",
+      "path": "/sys/quotas/config",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"request_id\":\"fdd6eb52-7893-511c-86df-29a3e4b5a0a3\",\"lease_id\":\"\",\"renewable\":false,\"lease_duration\":0,\"data\":{\"absolute_rate_limit_exempt_paths\":[],\"enable_rate_limit_audit_logging\":false,\"enable_rate_limit_response_headers\":false,\"rate_limit_exempt_paths\":[\"sys/health\",\"sys/generate-root/attempt\"]},\"wrap_info\":null,\"warnings\":null,\"auth\":null,\"mount_type\":\"system\"}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/sys/quotas/config",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"request_id\":\"8f6f262d-adad-7b0b-e02c-820da9a76007\",\"lease_id\":\"\",\"renewable\":false,\"lease_duration\":0,\"data\":{\"absolute_rate_limit_exempt_paths\":[],\"enable_rate_limit_audit_logging\":false,\"enable_rate_limit_response_headers\":false,\"rate_limit_exempt_paths\":[\"sys/health\",\"sys/generate-root/attempt\"]},\"wrap_info\":null,\"warnings\":null,\"auth\":null,\"mount_type\":\"system\"}\n"
+    },
+    {
+      "method": "POST",
+      "path": "/sys/quotas/config",
+      "body": "{\"enable_rate_limit_response_headers\":true}",
+      "status": 204,
+      "contentType": "application/json"
+    },
+    {
+      "method": "GET",
+      "path": "/sys/quotas/config",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"request_id\":\"d9e86b23-7bc5-320c-c8f5-56fd2c0bdd04\",\"lease_id\":\"\",\"renewable\":false,\"lease_duration\":0,\"data\":{\"absolute_rate_limit_exempt_paths\":[],\"enable_rate_limit_audit_logging\":false,\"enable_rate_limit_response_headers\":true,\"rate_limit_exempt_paths\":[]},\"wrap_info\":null,\"warnings\":null,\"auth\":null,\"mount_type\":\"system\"}\n"
+    },
+    {
+      "method": "POST",
+      "path": "/sys/quotas/config",
+      "body": "{\"enable_rate_limit_response_headers\":false,\"rate_limit_exempt_paths\":[\"sys/health\",\"sys/generate-root/attempt\"]}",
+      "status": 204,
+      "contentType": "application/json"
+    },
+    {
+      "method": "GET",
+      "path": "/sys/quotas/config",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"request_id\":\"e437dde7-bc75-3986-94e5-f7a3216fc204\",\"lease_id\":\"\",\"renewable\":false,\"lease_duration\":0,\"data\":{\"absolute_rate_limit_exempt_paths\":[],\"enable_rate_limit_audit_logging\":false,\"enable_rate_limit_response_headers\":false,\"rate_limit_exempt_paths\":[\"sys/health\",\"sys/generate-root/attempt\"]},\"wrap_info\":null,\"warnings\":null,\"auth\":null,\"mount_type\":\"system\"}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/sys/quotas/config",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"request_id\":\"ee92c879-1671-d7a9-52f9-d209fe1e4205\",\"lease_id\":\"\",\"renewable\":false,\"lease_duration\":0,\"data\":{\"absolute_rate_limit_exempt_paths\":[],\"enable_rate_limit_audit_logging\":false,\"enable_rate_limit_response_headers\":false,\"rate_limit_exempt_paths\":[\"sys/health\",\"sys/generate-root/attempt\"]},\"wrap_info\":null,\"warnings\":null,\"auth\":null,\"mount_type\":\"system\"}\n"
+    },
+    {
+      "method": "POST",
+      "path": "/sys/quotas/config",
+      "body": "{\"enable_rate_limit_response_headers\":false,\"rate_limit_exempt_paths\":[\"sys/generate-recovery-token/attempt\",\"sys/generate-recovery-token/update\",\"sys/generate-root/attempt\",\"sys/generate-root/update\",\"sys/health\",\"sys/seal-status\",\"sys/unseal\"]}",
+      "status": 204,
+      "contentType": "application/json"
+    }
+  ]
+}

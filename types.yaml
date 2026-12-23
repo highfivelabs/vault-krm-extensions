@@ -403,6 +403,39 @@ kinds:
     name: example-name
     max_ttl: example-max-ttl
   readiness: live
+- kind: ApproleAuthBackendRole
+  group: approle.vault.hfl.dev
+  version: v1alpha1
+  plural: approleauthbackendroles
+  shape: upsert
+  read:
+    method: GET
+    path: /auth/{approle_mount_path}/role/{role_name}
+  update:
+    method: POST
+    path: /auth/{approle_mount_path}/role/{role_name}
+  delete:
+    method: DELETE
+    path: /auth/{approle_mount_path}/role/{role_name}
+  params:
+  - name: approle_mount_path
+    field: approleMountPath
+  - name: role_name
+    field: roleName
+  writeOnly:
+  - bound_cidr_list
+  - role_id
+  compare:
+    token_policies: unordered
+    policies: unordered
+  envelope: data
+  terraform:
+  - vault_approle_auth_backend_role
+  sample:
+    approleMountPath: example-approle-mount-path
+    roleName: example-role-name
+    period: example-period
+  readiness: live
 - kind: AwsAuthBackendCert
   group: aws.vault.hfl.dev
   version: v1alpha1
@@ -838,6 +871,8 @@ kinds:
   params:
   - name: entity_id
     field: entityID
+  compare:
+    policies: unordered
   envelope: data
   terraform:
   - vault_identity_entity_policies
@@ -859,6 +894,8 @@ kinds:
   params:
   - name: group_id
     field: groupID
+  compare:
+    policies: unordered
   envelope: data
   terraform:
   - vault_identity_group_member_entity_ids
@@ -1078,6 +1115,59 @@ kinds:
   sample:
     name: example-name
   readiness: fake
+- kind: JwtAuthBackend
+  group: jwt.vault.hfl.dev
+  version: v1alpha1
+  plural: jwtauthbackends
+  shape: settings
+  read:
+    method: GET
+    path: /auth/{jwt_mount_path}/config
+  update:
+    method: POST
+    path: /auth/{jwt_mount_path}/config
+  params:
+  - name: jwt_mount_path
+    field: jwtMountPath
+  compareReturnedOnly: true
+  envelope: data
+  terraform:
+  - vault_jwt_auth_backend
+  sample:
+    jwtMountPath: example-jwt-mount-path
+    bound_issuer: example-bound-issuer
+  readiness: live
+- kind: JwtAuthBackendRole
+  group: jwt.vault.hfl.dev
+  version: v1alpha1
+  plural: jwtauthbackendroles
+  shape: upsert
+  read:
+    method: GET
+    path: /auth/{jwt_mount_path}/role/{name}
+  update:
+    method: POST
+    path: /auth/{jwt_mount_path}/role/{name}
+  delete:
+    method: DELETE
+    path: /auth/{jwt_mount_path}/role/{name}
+  params:
+  - name: jwt_mount_path
+    field: jwtMountPath
+  - name: name
+    field: name
+  compare:
+    token_policies: unordered
+    policies: unordered
+  compareReturnedOnly: true
+  envelope: data
+  terraform:
+  - vault_jwt_auth_backend_role
+  sample:
+    jwtMountPath: example-jwt-mount-path
+    name: example-name
+    bound_claims_type: example-bound-claims-type
+  readiness: live
 - kind: KeymgmtKmsProvider
   group: keymgmt.vault.hfl.dev
   version: v1alpha1
@@ -1359,6 +1449,59 @@ kinds:
     kmipMountPath: example-kmip-mount-path
     scope: example-scope
   readiness: fake
+- kind: KubernetesAuthBackendConfig
+  group: kubernetes.vault.hfl.dev
+  version: v1alpha1
+  plural: kubernetesauthbackendconfigs
+  shape: settings
+  read:
+    method: GET
+    path: /auth/{kubernetes_mount_path}/config
+  update:
+    method: POST
+    path: /auth/{kubernetes_mount_path}/config
+  params:
+  - name: kubernetes_mount_path
+    field: kubernetesMountPath
+  compareReturnedOnly: true
+  envelope: data
+  terraform:
+  - vault_kubernetes_auth_backend_config
+  sample:
+    kubernetesMountPath: example-kubernetes-mount-path
+    issuer: example-issuer
+  readiness: live
+- kind: KubernetesAuthBackendRole
+  group: kubernetes.vault.hfl.dev
+  version: v1alpha1
+  plural: kubernetesauthbackendroles
+  shape: upsert
+  read:
+    method: GET
+    path: /auth/{kubernetes_mount_path}/role/{name}
+  update:
+    method: POST
+    path: /auth/{kubernetes_mount_path}/role/{name}
+  delete:
+    method: DELETE
+    path: /auth/{kubernetes_mount_path}/role/{name}
+  params:
+  - name: kubernetes_mount_path
+    field: kubernetesMountPath
+  - name: name
+    field: name
+  compare:
+    token_policies: unordered
+    policies: unordered
+  compareReturnedOnly: true
+  envelope: data
+  terraform:
+  - vault_kubernetes_auth_backend_role
+  sample:
+    kubernetesMountPath: example-kubernetes-mount-path
+    name: example-name
+    alias_name_source: example-alias-name-source
+  readiness: live
 - kind: KvSecretBackendV2
   group: kv.vault.hfl.dev
   version: v1alpha1
@@ -1401,6 +1544,8 @@ kinds:
     field: name
   writeOnly:
   - groups
+  compare:
+    policies: unordered
   compareReturnedOnly: true
   envelope: data
   terraform:
@@ -1590,6 +1735,8 @@ kinds:
     field: oktaMountPath
   - name: name
     field: name
+  compare:
+    policies: unordered
   compareReturnedOnly: true
   envelope: data
   terraform:
@@ -1686,6 +1833,31 @@ kinds:
     name: example-name
     address: example-address
   readiness: fake
+- kind: PasswordPolicy
+  group: password.vault.hfl.dev
+  version: v1alpha1
+  plural: passwordpolicies
+  shape: upsert
+  read:
+    method: GET
+    path: /sys/policies/password/{name}
+  update:
+    method: POST
+    path: /sys/policies/password/{name}
+  delete:
+    method: DELETE
+    path: /sys/policies/password/{name}
+  params:
+  - name: name
+    field: name
+  compareReturnedOnly: true
+  envelope: data
+  terraform:
+  - vault_password_policy
+  sample:
+    name: example-name
+    policy: example-policy
+  readiness: live
 - kind: PkiExternalCaSecretBackendAcmeAccount
   group: pki.vault.hfl.dev
   version: v1alpha1
@@ -2114,6 +2286,26 @@ kinds:
     pkiMountPath: example-pki-mount-path
     default_path_policy: example-default-path-policy
   readiness: fake
+- kind: PkiSecretBackendConfigUrls
+  group: pki.vault.hfl.dev
+  version: v1alpha1
+  plural: pkisecretbackendconfigurlses
+  shape: settings
+  read:
+    method: GET
+    path: /{pki_mount_path}/config/urls
+  update:
+    method: POST
+    path: /{pki_mount_path}/config/urls
+  params:
+  - name: pki_mount_path
+    field: pkiMountPath
+  envelope: data
+  terraform:
+  - vault_pki_secret_backend_config_urls
+  sample:
+    pkiMountPath: example-pki-mount-path
+  readiness: live
 - kind: PkiSecretBackendCrlConfig
   group: pki.vault.hfl.dev
   version: v1alpha1
@@ -2302,6 +2494,37 @@ kinds:
     managed_key_name: example-managed-key-name
     subject_key_id: example-subject-key-id
   readiness: live
+- kind: PkiSecretBackendRole
+  group: pki.vault.hfl.dev
+  version: v1alpha1
+  plural: pkisecretbackendroles
+  shape: upsert
+  read:
+    method: GET
+    path: /{pki_mount_path}/roles/{name}
+  update:
+    method: POST
+    path: /{pki_mount_path}/roles/{name}
+  delete:
+    method: DELETE
+    path: /{pki_mount_path}/roles/{name}
+  params:
+  - name: pki_mount_path
+    field: pkiMountPath
+  - name: name
+    field: name
+  writeOnly:
+  - backend
+  envelope: data
+  terraform:
+  - vault_pki_secret_backend_role
+  sample:
+    pkiMountPath: example-pki-mount-path
+    name: example-name
+    issuer_ref: example-issuer-ref
+  serverFields:
+    allow_token_displayname: true
+  readiness: live
 - kind: PkiSecretBackendRootCert
   group: pki.vault.hfl.dev
   version: v1alpha1
@@ -2465,6 +2688,72 @@ kinds:
     name: example-name
     cgroup_parent: example-cgroup-parent
   readiness: live
+- kind: Policy
+  group: policy.vault.hfl.dev
+  version: v1alpha1
+  plural: policies
+  shape: upsert
+  read:
+    method: GET
+    path: /sys/policies/acl/{name}
+  update:
+    method: POST
+    path: /sys/policies/acl/{name}
+  delete:
+    method: DELETE
+    path: /sys/policies/acl/{name}
+  params:
+  - name: name
+    field: name
+  envelope: data
+  terraform:
+  - vault_policy
+  sample:
+    name: example-name
+    policy: example-policy
+  serverFields:
+    rules: example-rules
+  readiness: live
+- kind: QuotaConfig
+  group: quota.vault.hfl.dev
+  version: v1alpha1
+  plural: quotaconfigs
+  shape: settings
+  read:
+    method: GET
+    path: /sys/quotas/config
+  update:
+    method: POST
+    path: /sys/quotas/config
+  envelope: data
+  terraform:
+  - vault_quota_config
+  sample: {}
+  readiness: live
+- kind: QuotaRateLimit
+  group: quota.vault.hfl.dev
+  version: v1alpha1
+  plural: quotaratelimits
+  shape: upsert
+  read:
+    method: GET
+    path: /sys/quotas/rate-limit/{name}
+  update:
+    method: POST
+    path: /sys/quotas/rate-limit/{name}
+  delete:
+    method: DELETE
+    path: /sys/quotas/rate-limit/{name}
+  params:
+  - name: name
+    field: name
+  envelope: data
+  terraform:
+  - vault_quota_rate_limit
+  sample:
+    name: example-name
+    block_interval: example-block-interval
+  readiness: live
 - kind: RadiusAuthBackendUser
   group: radius.vault.hfl.dev
   version: v1alpha1
@@ -2484,6 +2773,8 @@ kinds:
     field: radiusMountPath
   - name: name
     field: name
+  compare:
+    policies: unordered
   compareReturnedOnly: true
   envelope: data
   terraform:
@@ -2608,6 +2899,8 @@ kinds:
     field: samlMountPath
   - name: name
     field: name
+  compare:
+    token_policies: unordered
   compareReturnedOnly: true
   envelope: data
   terraform:
@@ -2636,6 +2929,8 @@ kinds:
     field: scepMountPath
   - name: name
     field: name
+  compare:
+    token_policies: unordered
   compareReturnedOnly: true
   envelope: data
   terraform:
@@ -2975,6 +3270,8 @@ kinds:
     field: spiffeMountPath
   - name: name
     field: name
+  compare:
+    token_policies: unordered
   compareReturnedOnly: true
   envelope: data
   terraform:
@@ -3075,6 +3372,11 @@ kinds:
   params:
   - name: role_name
     field: roleName
+  compare:
+    allowed_policies: unordered
+    disallowed_policies: unordered
+    allowed_policies_glob: unordered
+    disallowed_policies_glob: unordered
   compareReturnedOnly: true
   envelope: data
   terraform:
@@ -3124,6 +3426,8 @@ kinds:
     field: tpmMountPath
   - name: name
     field: name
+  compare:
+    token_policies: unordered
   compareReturnedOnly: true
   envelope: data
   terraform:
@@ -3377,6 +3681,9 @@ kinds:
     field: userpassMountPath
   - name: username
     field: username
+  compare:
+    token_policies: unordered
+    policies: unordered
   compareReturnedOnly: true
   envelope: data
   terraform:
@@ -3502,6 +3809,122 @@ kinds:
   secretOutputs:
   - secret_id
   readiness: live
+- kind: AuditRequestHeader
+  group: audit.vault.hfl.dev
+  version: v1alpha1
+  plural: auditrequestheaders
+  shape: upsert
+  read:
+    method: GET
+    path: /sys/config/auditing/request-headers/{header}
+    find:
+      list: data
+      key: "{header}"
+  update:
+    method: POST
+    path: /sys/config/auditing/request-headers/{header}
+  delete:
+    method: DELETE
+    path: /sys/config/auditing/request-headers/{header}
+  params:
+  - name: header
+    field: header
+  terraform:
+  - vault_audit_request_header
+  sample:
+    header: X-Example
+    hmac: true
+  readiness: live
+- kind: Audit
+  group: audit.vault.hfl.dev
+  version: v1alpha1
+  plural: audits
+  shape: upsert
+  create:
+    method: POST
+    path: /sys/audit/{path}
+  read:
+    method: GET
+    path: /sys/audit
+    find:
+      list: data
+      key: "{path}/"
+  delete:
+    method: DELETE
+    path: /sys/audit/{path}
+  params:
+  - name: path
+    field: path
+  protect: Deleting this audit device stops its audit log. Vault forgets the key that hashed its entries, so past entries can no longer be matched to values.
+  terraform:
+  - vault_audit
+  sample:
+    path: example-file
+    type: file
+    description: example audit log
+    options:
+      file_path: /vault/logs/audit.log
+  readiness: live
+- kind: AuthBackend
+  group: auth.vault.hfl.dev
+  version: v1alpha1
+  plural: authbackends
+  shape: crud
+  create:
+    method: POST
+    path: /sys/auth/{path}
+  read:
+    method: GET
+    path: /sys/auth/{id}
+  update:
+    method: POST
+    path: /sys/auth/{id}/tune
+    request:
+      description: "{description}"
+      options: "{options}"
+      plugin_version: "{plugin_version}"
+      default_lease_ttl: "{config.default_lease_ttl}"
+      max_lease_ttl: "{config.max_lease_ttl}"
+      listing_visibility: "{config.listing_visibility}"
+      token_type: "{config.token_type}"
+      audit_non_hmac_request_keys: "{config.audit_non_hmac_request_keys}"
+      audit_non_hmac_response_keys: "{config.audit_non_hmac_response_keys}"
+      passthrough_request_headers: "{config.passthrough_request_headers}"
+      allowed_response_headers: "{config.allowed_response_headers}"
+  delete:
+    method: DELETE
+    path: /sys/auth/{id}
+  params:
+  - name: path
+    field: path
+    inBody: true
+  id:
+    param: id
+    from: path
+  envelope: data
+  protect: Deleting this auth method deletes its roles, users and settings and revokes every token it issued.
+  writeOnly:
+  - path
+  createOnly:
+  - config.force_no_cache
+  - external_entropy_access
+  - local
+  - path
+  - seal_wrap
+  - type
+  terraform:
+  - vault_auth_backend
+  sample:
+    path: example-approle
+    type: approle
+    description: example logins
+    config:
+      default_lease_ttl: 1h
+      max_lease_ttl: 24h
+  serverFields:
+    accessor: auth_approle_0a1b2c3d
+    uuid: bf1adc46-9fb4-2b79-e4a5-17a0c902a35d
+  readiness: live
 - kind: DatabaseSecretsMount
   group: database.vault.hfl.dev
   version: v1alpha1
@@ -3570,7 +3993,7 @@ kinds:
       username: vault
       allowed_roles:
       - app
-  readiness: fake
+  readiness: live
 - kind: GenericEndpoint
   group: generic.vault.hfl.dev
   version: v1alpha1
@@ -3597,6 +4020,68 @@ kinds:
     token_ttl: 1h
     token_policies:
     - default
+  readiness: live
+- kind: Mount
+  group: mount.vault.hfl.dev
+  version: v1alpha1
+  plural: mounts
+  shape: crud
+  create:
+    method: POST
+    path: /sys/mounts/{path}
+  read:
+    method: GET
+    path: /sys/mounts/{id}
+  update:
+    method: POST
+    path: /sys/mounts/{id}/tune
+    request:
+      description: "{description}"
+      options: "{options}"
+      plugin_version: "{plugin_version}"
+      default_lease_ttl: "{config.default_lease_ttl}"
+      max_lease_ttl: "{config.max_lease_ttl}"
+      listing_visibility: "{config.listing_visibility}"
+      audit_non_hmac_request_keys: "{config.audit_non_hmac_request_keys}"
+      audit_non_hmac_response_keys: "{config.audit_non_hmac_response_keys}"
+      passthrough_request_headers: "{config.passthrough_request_headers}"
+      allowed_response_headers: "{config.allowed_response_headers}"
+      allowed_managed_keys: "{config.allowed_managed_keys}"
+  delete:
+    method: DELETE
+    path: /sys/mounts/{id}
+  params:
+  - name: path
+    field: path
+    inBody: true
+  id:
+    param: id
+    from: path
+  envelope: data
+  protect: Deleting this mount deletes everything stored under it, secrets and keys included, and revokes its leases. Vault keeps no copy.
+  writeOnly:
+  - path
+  createOnly:
+  - config.force_no_cache
+  - external_entropy_access
+  - local
+  - path
+  - seal_wrap
+  - type
+  terraform:
+  - vault_mount
+  sample:
+    path: example-mount
+    type: kv
+    description: example secrets
+    config:
+      default_lease_ttl: 1h
+      max_lease_ttl: 24h
+    options:
+      version: '2'
+  serverFields:
+    accessor: kv_0a1b2c3d
+    uuid: 9771d573-39f3-5414-7af6-212ce2f64b4b
   readiness: live
 - kind: PkiSecretBackendExportKey
   group: pki.vault.hfl.dev
@@ -4074,6 +4559,61 @@ kinds:
     deletion_allowed: true
   serverFields:
     imported_key: true
+    latest_version: 1
+    min_available_version: 0
+    supports_encryption: true
+    supports_decryption: true
+    supports_derivation: true
+    supports_signing: false
+  readiness: live
+- kind: TransitSecretBackendKey
+  group: transit.vault.hfl.dev
+  version: v1alpha1
+  plural: transitsecretbackendkeys
+  shape: upsert
+  create:
+    method: POST
+    path: /{transit_mount_path}/keys/{name}
+  read:
+    method: GET
+    path: /{transit_mount_path}/keys/{name}
+  update:
+    method: POST
+    path: /{transit_mount_path}/keys/{name}/config
+    request:
+      exportable: "{exportable}"
+      allow_plaintext_backup: "{allow_plaintext_backup}"
+      auto_rotate_period: "{auto_rotate_period}"
+      deletion_allowed: "{deletion_allowed}"
+      min_decryption_version: "{min_decryption_version}"
+      min_encryption_version: "{min_encryption_version}"
+  delete:
+    method: DELETE
+    path: /{transit_mount_path}/keys/{name}
+  params:
+  - name: transit_mount_path
+    field: transitMountPath
+  - name: name
+    field: name
+  envelope: data
+  protect: Deleting this key destroys its material; data encrypted with it can no longer be decrypted.
+  writeOnly:
+  - context
+  - convergent_encryption
+  - hybrid_key_type_ec
+  - hybrid_key_type_pqc
+  - key_size
+  - managed_key_id
+  - managed_key_name
+  terraform:
+  - vault_transit_secret_backend_key
+  sample:
+    transitMountPath: transit
+    name: example-key
+    auto_rotate_period: 2592000
+    deletion_allowed: true
+  serverFields:
+    imported_key: false
     latest_version: 1
     min_available_version: 0
     supports_encryption: true

@@ -645,5 +645,199 @@ kinds:
 - {kind: KmipSecretCaImported, skip: *kmip}
 - {kind: PkiExternalCaSecretBackendOrder, skip: *pkiext}
 - {kind: SecretsSyncAssociation, skip: *sync}
-- {kind: DatabaseSecretsMount, skip: "runtime bug (HFL-1145): Vault answers 400, not 404, for a mount that is not there, so the kind never creates its mount and its create fails"}
 - {kind: PkiSecretBackendWrappedKeyImport, skip: "not yet tried: needs a key wrapped (RSA-OAEP and AES-KWP) with the mount's wrapping key, which no live.yaml call can compute"}
+
+# Mounts, policies and the roles and settings of common engines and methods.
+- kind: Mount
+  replaceSample: true
+  # A path of two segments: Vault takes slashes in a mount's path.
+  spec:
+    path: "{{name}}/kv"
+    type: kv
+    description: hfl-live
+    options: {version: "2"}
+    config: {default_lease_ttl: 1h, max_lease_ttl: 24h, listing_visibility: hidden, audit_non_hmac_request_keys: [b, a]}
+  change: {description: hfl-live-2}
+  drift: hfl-live-drift
+
+- kind: AuthBackend
+  replaceSample: true
+  spec:
+    path: "{{name}}/approle"
+    type: approle
+    description: hfl-live
+    config: {default_lease_ttl: 1h, token_type: batch, passthrough_request_headers: [X-B, X-A]}
+  change: {description: hfl-live-2}
+  drift: hfl-live-drift
+
+- kind: Audit
+  replaceSample: true
+  spec: {path: "{{name}}", type: file, description: hfl-live, options: {file_path: /dev/null}}
+
+- kind: DatabaseSecretsMount
+  replaceSample: true
+  # verify_connection: false stores a connection without opening it.
+  spec:
+    path: "{{name}}-db"
+    description: hfl-live
+    connections:
+    - {name: a, plugin_name: postgresql-database-plugin, connection_url: "host=db-a.example dbname=app user={{username}} password={{password}}", username: hfl-live, password: hfl-live-not-a-secret, allowed_roles: [app], verify_connection: false}
+    - {name: b, plugin_name: mysql-database-plugin, connection_url: "{{username}}:{{password}}@tcp(db-b.example:3306)/", username: hfl-live, password: hfl-live-not-a-secret, allowed_roles: [app], verify_connection: false}
+  change:
+    connections:
+    - {name: a, plugin_name: postgresql-database-plugin, connection_url: "host=db-a.example dbname=app user={{username}} password={{password}}", username: hfl-live, password: hfl-live-not-a-secret, allowed_roles: [app, web], verify_connection: false}
+
+- kind: AuditRequestHeader
+  replaceSample: true
+  spec: {header: "X-{{name}}", hmac: true}
+  change: {hmac: false}
+  drift: true
+
+- kind: Policy
+  replaceSample: true
+  spec: {name: "{{name}}", policy: "path \"secret/*\" {\n  capabilities = [\"read\"]\n}\n"}
+  change: {policy: "path \"secret/*\" {\n  capabilities = [\"read\", \"list\"]\n}\n"}
+  drift: "path \"drift/*\" { capabilities = [\"read\"] }"
+
+- kind: PasswordPolicy
+  replaceSample: true
+  spec: {name: "{{name}}", policy: "length = 20\nrule \"charset\" {\n  charset = \"abcdefghij\"\n}\n"}
+  change: {policy: "length = 24\nrule \"charset\" {\n  charset = \"abcdefghij\"\n}\n"}
+  drift: "length = 30\nrule \"charset\" {\n  charset = \"abcdefghij\"\n}\n"
+
+# Policies out of order: Vault answers them sorted.
+- kind: ApproleAuthBackendRole
+  before:
+  - {method: POST, path: "/sys/auth/{{name}}-approle", body: {type: approle}}
+  after:
+  - {method: DELETE, path: "/sys/auth/{{name}}-approle", ok: [404]}
+  replaceSample: true
+  spec:
+    approleMountPath: "{{name}}-approle"
+    roleName: "{{name}}"
+    token_policies: [hfl-live-b, hfl-live-a]
+    token_ttl: 1h
+    token_max_ttl: 24h
+    secret_id_ttl: 10m
+    secret_id_num_uses: 5
+  change: {token_ttl: 2h}
+  drift: 3h
+
+- kind: KubernetesAuthBackendConfig
+  before:
+  - {method: POST, path: "/sys/auth/{{name}}-k8s", body: {type: kubernetes}}
+  after:
+  - {method: DELETE, path: "/sys/auth/{{name}}-k8s", ok: [404]}
+  replaceSample: true
+  # Vault stores the settings; only a login calls the cluster.
+  spec: {kubernetesMountPath: "{{name}}-k8s", kubernetes_host: "https://hfl-live.example:6443", disable_local_ca_jwt: true, token_reviewer_jwt: hfl-live-not-a-secret}
+  change: {kubernetes_host: "https://hfl-live-2.example:6443"}
+  drift: "https://drift.example:6443"
+  driftFull: true                  # a write without disable_local_ca_jwt reads a pod's own files
+
+- kind: KubernetesAuthBackendRole
+  before:
+  - {method: POST, path: "/sys/auth/{{name}}-k8s", body: {type: kubernetes}}
+  after:
+  - {method: DELETE, path: "/sys/auth/{{name}}-k8s", ok: [404]}
+  replaceSample: true
+  spec:
+    kubernetesMountPath: "{{name}}-k8s"
+    name: "{{name}}"
+    bound_service_account_names: [web, api]
+    bound_service_account_namespaces: [prod, dev]
+    audience: hfl-live
+    token_policies: [hfl-live-b, hfl-live-a]
+    token_ttl: 1h
+  change: {token_ttl: 2h}
+  drift: 3h
+  driftFull: true                  # a write without the bound names is refused
+
+- kind: JwtAuthBackend
+  before:
+  - {method: POST, path: "/sys/auth/{{name}}-jwt", body: {type: jwt}}
+  after:
+  - {method: DELETE, path: "/sys/auth/{{name}}-jwt", ok: [404]}
+  replaceSample: true
+  # A key alone: with a URL Vault fetches it when the setting is written.
+  spec:
+    jwtMountPath: "{{name}}-jwt"
+    bound_issuer: https://hfl-live.example
+    default_role: hfl-live
+    jwt_supported_algs: [RS256, ES256]
+    jwt_validation_pubkeys:
+    - |-
+      -----BEGIN PUBLIC KEY-----
+      MFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAE89aT69mpjSoAknYTHcbH2YS1dxz8
+      DJkUz/BFjADKWFb+RGrHe7Ry3efX2NIv/QZ+5MAz9VpMLy3xM76sQpFF4g==
+      -----END PUBLIC KEY-----
+  change: {bound_issuer: https://hfl-live-2.example}
+  drift: https://drift.example
+  driftFull: true                  # a write replaces every setting
+
+- kind: JwtAuthBackendRole
+  before:
+  - {method: POST, path: "/sys/auth/{{name}}-jwt", body: {type: jwt}}
+  after:
+  - {method: DELETE, path: "/sys/auth/{{name}}-jwt", ok: [404]}
+  replaceSample: true
+  spec:
+    jwtMountPath: "{{name}}-jwt"
+    name: "{{name}}"
+    role_type: jwt
+    user_claim: sub
+    bound_audiences: [hfl-live-b, hfl-live-a]
+    bound_claims: {repository: highfivelabs/example}
+    claim_mappings: {actor: actor}
+    clock_skew_leeway: 1m
+    token_policies: [hfl-live-b, hfl-live-a]
+    token_ttl: 1h
+  change: {token_ttl: 2h}
+  drift: 3h
+  driftFull: true                  # a write without user_claim is refused
+
+- kind: PkiSecretBackendRole
+  replaceSample: true
+  spec:
+    pkiMountPath: "{{run}}-pki"
+    name: "{{name}}"
+    allowed_domains: [b.example, a.example]
+    allow_subdomains: true
+    key_type: ec
+    key_bits: 256
+    key_usage: [KeyAgreement, DigitalSignature]
+    ext_key_usage_oids: [1.3.6.1.5.5.7.3.2, 1.3.6.1.5.5.7.3.1]
+    organization: [Example B, Example A]
+    ttl: 1h
+    max_ttl: 72h
+  change: {max_ttl: 48h}
+  drift: 24h
+  driftFull: true                  # a write replaces the whole role
+
+- kind: PkiSecretBackendConfigUrls
+  replaceSample: true
+  spec: {pkiMountPath: "{{run}}-pki", issuing_certificates: ["https://b.example/ca", "https://a.example/ca"], ocsp_servers: ["https://ocsp.example"]}
+  change: {ocsp_servers: ["https://ocsp-2.example"]}
+  drift: ["https://drift.example"]
+
+- kind: TransitSecretBackendKey
+  replaceSample: true
+  # Vault refuses to delete a key until deletion_allowed is true, which only
+  # the update sets.
+  spec: {transitMountPath: "{{run}}-transit", name: "{{name}}", type: aes256-gcm96, auto_rotate_period: 86400}
+  change: {deletion_allowed: true}
+  drift: false
+
+- kind: QuotaConfig
+  replaceSample: true
+  spec: {enable_rate_limit_response_headers: true, rate_limit_exempt_paths: [sys/health, sys/generate-root/attempt]}
+  change: {enable_rate_limit_response_headers: false}
+  drift: true
+
+- kind: QuotaRateLimit
+  replaceSample: true
+  # On one mount, or the quota would throttle the run itself.
+  spec: {name: "{{name}}", path: "{{run}}-kv/", rate: 1000.5, interval: 1m, block_interval: 2m}
+  change: {rate: 2000}
+  drift: 3000
+  driftFull: true                  # a write without the path moves the quota to every path

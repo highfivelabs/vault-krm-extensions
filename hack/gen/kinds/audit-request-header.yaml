@@ -1,0 +1,14 @@
+# Sources: Vault API docs (system/config-auditing) and Vault 2.2.2's answers;
+# hashicorp/vault 5.14.0 for the Terraform type. A read answers an object
+# keyed by the header's name.
+terraform: [vault_audit_request_header]
+kind: AuditRequestHeader
+shape: upsert
+params:
+  header: {type: string}
+fields:
+  hmac: {type: boolean}
+sample: {header: X-Example, hmac: true}
+read: {method: GET, path: "/sys/config/auditing/request-headers/{header}", find: {list: data, key: "{header}"}}
+update: {method: POST, path: "/sys/config/auditing/request-headers/{header}"}
+delete: {method: DELETE, path: "/sys/config/auditing/request-headers/{header}"}

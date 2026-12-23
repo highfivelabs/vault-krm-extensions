@@ -1,0 +1,73 @@
+# Sources: Vault API docs (system/mounts: "Enable secrets engine", "Get the
+# configuration of a specific secrets engine", "Tune mount configuration",
+# "Disable secrets engine") and Vault 2.2.2's answers; hashicorp/vault 5.14.0
+# for the Terraform type.
+#
+# A second POST to the mount's path is refused ("path is already in use"), so
+# changes go to .../tune, which takes config's fields at the top level and
+# ignores any field it does not know.
+#
+# crud, not upsert: an object never takes over a mount it did not make, unless
+# krm.hfl.dev/adopt-id names it, and deletes only its own.
+terraform: [vault_mount]
+kind: Mount
+shape: crud
+params:
+  path: {field: path}
+fields:
+  path:
+    type: string
+    pattern: '^[^/]+(/[^/]+)*$'
+  type: {type: string, minLength: 1}
+  description: {type: string}
+  config:
+    type: object
+    properties: &config
+      default_lease_ttl: {type: string}
+      max_lease_ttl: {type: string}
+      force_no_cache: {type: boolean}
+      listing_visibility: {type: string, enum: [hidden, unauth]}
+      audit_non_hmac_request_keys: &strings {type: array, items: {type: string}}
+      audit_non_hmac_response_keys: *strings
+      passthrough_request_headers: *strings
+      allowed_response_headers: *strings
+      allowed_managed_keys: *strings
+  options:
+    type: object
+    additionalProperties: {type: string}
+  local: {type: boolean}
+  seal_wrap: {type: boolean}
+  external_entropy_access: {type: boolean}
+  plugin_version: {type: string}
+required: [path, type]
+# Fixed once it exists: the tune call takes none of them.
+writeOnly: [path]
+createOnly: [path, type, local, seal_wrap, external_entropy_access, config.force_no_cache]
+id: path
+envelope: data
+protect: Deleting this mount deletes everything stored under it, secrets and keys included, and revokes its leases. Vault keeps no copy.
+serverFields: {accessor: kv_0a1b2c3d, uuid: 9771d573-39f3-5414-7af6-212ce2f64b4b}
+sample:
+  path: example-mount
+  type: kv
+  description: example secrets
+  config: {default_lease_ttl: 1h, max_lease_ttl: 24h}
+  options: {version: "2"}
+read: {method: GET, path: "/sys/mounts/{id}"}
+create: {method: POST, path: "/sys/mounts/{path}"}
+update:
+  method: POST
+  path: "/sys/mounts/{id}/tune"
+  request:
+    description: "{description}"
+    options: "{options}"
+    plugin_version: "{plugin_version}"
+    default_lease_ttl: "{config.default_lease_ttl}"
+    max_lease_ttl: "{config.max_lease_ttl}"
+    listing_visibility: "{config.listing_visibility}"
+    audit_non_hmac_request_keys: "{config.audit_non_hmac_request_keys}"
+    audit_non_hmac_response_keys: "{config.audit_non_hmac_response_keys}"
+    passthrough_request_headers: "{config.passthrough_request_headers}"
+    allowed_response_headers: "{config.allowed_response_headers}"
+    allowed_managed_keys: "{config.allowed_managed_keys}"
+delete: {method: DELETE, path: "/sys/mounts/{id}"}

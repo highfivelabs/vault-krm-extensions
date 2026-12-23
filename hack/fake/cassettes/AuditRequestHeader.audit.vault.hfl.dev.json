@@ -1,0 +1,103 @@
+{
+  "recorded": "2000-01-01T00:02:04Z",
+  "target": "krm-rest-runtime fake API (built from types.yaml; not the vendor's API)",
+  "vars": {
+    "caCert": "rehearsal-caCert",
+    "csr": "rehearsal-csr",
+    "entity": "rehearsal-entity",
+    "group": "rehearsal-group",
+    "issuer": "rehearsal-issuer",
+    "key": "rehearsal-key",
+    "mfa": "rehearsal-mfa",
+    "signed": "rehearsal-signed",
+    "tag": "rehearsal-tag"
+  },
+  "interactions": [
+    {
+      "method": "GET",
+      "path": "/sys/config/auditing/request-headers/X-{{name}}",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"data\":{}}\n"
+    },
+    {
+      "method": "POST",
+      "path": "/sys/config/auditing/request-headers/X-{{name}}",
+      "body": "{\"hmac\":true}",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"hmac\":true}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/sys/config/auditing/request-headers/X-{{name}}",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"data\":{\"X-{{name}}\":{\"hmac\":true}}}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/sys/config/auditing/request-headers/X-{{name}}",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"data\":{\"X-{{name}}\":{\"hmac\":true}}}\n"
+    },
+    {
+      "method": "POST",
+      "path": "/sys/config/auditing/request-headers/X-{{name}}",
+      "body": "{\"hmac\":false}",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"hmac\":false}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/sys/config/auditing/request-headers/X-{{name}}",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"data\":{\"X-{{name}}\":{\"hmac\":false}}}\n"
+    },
+    {
+      "method": "POST",
+      "path": "/sys/config/auditing/request-headers/X-{{name}}",
+      "body": "{\"hmac\":true}",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"hmac\":true}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/sys/config/auditing/request-headers/X-{{name}}",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"data\":{\"X-{{name}}\":{\"hmac\":true}}}\n"
+    },
+    {
+      "method": "POST",
+      "path": "/sys/config/auditing/request-headers/X-{{name}}",
+      "body": "{\"hmac\":false}",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"hmac\":false}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/sys/config/auditing/request-headers/X-{{name}}",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"data\":{\"X-{{name}}\":{\"hmac\":false}}}\n"
+    },
+    {
+      "method": "DELETE",
+      "path": "/sys/config/auditing/request-headers/X-{{name}}",
+      "status": 204
+    },
+    {
+      "method": "GET",
+      "path": "/sys/config/auditing/request-headers/X-{{name}}",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"data\":{}}\n"
+    }
+  ]
+}

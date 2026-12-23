@@ -1,0 +1,110 @@
+{
+  "recorded": "2000-01-01T00:02:04Z",
+  "target": "krm-rest-runtime fake API (built from types.yaml; not the vendor's API)",
+  "vars": {
+    "caCert": "rehearsal-caCert",
+    "csr": "rehearsal-csr",
+    "entity": "rehearsal-entity",
+    "group": "rehearsal-group",
+    "issuer": "rehearsal-issuer",
+    "key": "rehearsal-key",
+    "mfa": "rehearsal-mfa",
+    "signed": "rehearsal-signed",
+    "tag": "rehearsal-tag"
+  },
+  "interactions": [
+    {
+      "method": "GET",
+      "path": "/sys/quotas/rate-limit/{{name}}",
+      "status": 404,
+      "contentType": "text/plain; charset=utf-8",
+      "response": "{\"message\":\"Not Found\"}\n"
+    },
+    {
+      "method": "POST",
+      "path": "/sys/quotas/rate-limit/{{name}}",
+      "body": "{\"block_interval\":\"2m\",\"interval\":\"1m\",\"path\":\"{{run}}-kv/\",\"rate\":1000.5}",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"data\":{\"block_interval\":\"2m\",\"interval\":\"1m\",\"path\":\"{{run}}-kv/\",\"rate\":1000.5}}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/sys/quotas/rate-limit/{{name}}",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"data\":{\"block_interval\":\"2m\",\"interval\":\"1m\",\"path\":\"{{run}}-kv/\",\"rate\":1000.5}}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/sys/quotas/rate-limit/{{name}}",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"data\":{\"block_interval\":\"2m\",\"interval\":\"1m\",\"path\":\"{{run}}-kv/\",\"rate\":1000.5}}\n"
+    },
+    {
+      "method": "POST",
+      "path": "/sys/quotas/rate-limit/{{name}}",
+      "body": "{\"block_interval\":\"2m\",\"interval\":\"1m\",\"path\":\"{{run}}-kv/\",\"rate\":2000}",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"data\":{\"block_interval\":\"2m\",\"interval\":\"1m\",\"path\":\"{{run}}-kv/\",\"rate\":2000}}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/sys/quotas/rate-limit/{{name}}",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"data\":{\"block_interval\":\"2m\",\"interval\":\"1m\",\"path\":\"{{run}}-kv/\",\"rate\":2000}}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/sys/quotas/rate-limit/{{name}}",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"data\":{\"block_interval\":\"2m\",\"interval\":\"1m\",\"path\":\"{{run}}-kv/\",\"rate\":2000}}\n"
+    },
+    {
+      "method": "POST",
+      "path": "/sys/quotas/rate-limit/{{name}}",
+      "body": "{\"block_interval\":\"2m\",\"interval\":\"1m\",\"path\":\"{{run}}-kv/\",\"rate\":3000}",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"data\":{\"block_interval\":\"2m\",\"interval\":\"1m\",\"path\":\"{{run}}-kv/\",\"rate\":3000}}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/sys/quotas/rate-limit/{{name}}",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"data\":{\"block_interval\":\"2m\",\"interval\":\"1m\",\"path\":\"{{run}}-kv/\",\"rate\":3000}}\n"
+    },
+    {
+      "method": "POST",
+      "path": "/sys/quotas/rate-limit/{{name}}",
+      "body": "{\"block_interval\":\"2m\",\"interval\":\"1m\",\"path\":\"{{run}}-kv/\",\"rate\":2000}",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"data\":{\"block_interval\":\"2m\",\"interval\":\"1m\",\"path\":\"{{run}}-kv/\",\"rate\":2000}}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/sys/quotas/rate-limit/{{name}}",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"data\":{\"block_interval\":\"2m\",\"interval\":\"1m\",\"path\":\"{{run}}-kv/\",\"rate\":2000}}\n"
+    },
+    {
+      "method": "DELETE",
+      "path": "/sys/quotas/rate-limit/{{name}}",
+      "status": 204
+    },
+    {
+      "method": "GET",
+      "path": "/sys/quotas/rate-limit/{{name}}",
+      "status": 404,
+      "contentType": "text/plain; charset=utf-8",
+      "response": "{\"message\":\"Not Found\"}\n"
+    }
+  ]
+}

@@ -1,0 +1,47 @@
+{
+  "recorded": "2026-12-23T14:17:18Z",
+  "target": "Vault dev server 2.2.2",
+  "interactions": [
+    {
+      "method": "GET",
+      "path": "/sys/audit",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"request_id\":\"a791e7e0-14d7-3601-5a9e-dd9cb4392443\",\"lease_id\":\"\",\"renewable\":false,\"lease_duration\":0,\"data\":{},\"wrap_info\":null,\"warnings\":null,\"auth\":null,\"mount_type\":\"system\"}\n"
+    },
+    {
+      "method": "POST",
+      "path": "/sys/audit/{{name}}",
+      "body": "{\"description\":\"hfl-live\",\"options\":{\"file_path\":\"/dev/null\"},\"type\":\"file\"}",
+      "status": 204,
+      "contentType": "application/json"
+    },
+    {
+      "method": "GET",
+      "path": "/sys/audit",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"{{name}}/\":{\"description\":\"hfl-live\",\"local\":false,\"options\":{\"file_path\":\"/dev/null\"},\"path\":\"{{name}}/\",\"type\":\"file\"},\"request_id\":\"2377eb12-2fbf-1f07-677a-8f59ed280a44\",\"lease_id\":\"\",\"renewable\":false,\"lease_duration\":0,\"data\":{\"{{name}}/\":{\"description\":\"hfl-live\",\"local\":false,\"options\":{\"file_path\":\"/dev/null\"},\"path\":\"{{name}}/\",\"type\":\"file\"}},\"wrap_info\":null,\"warnings\":null,\"auth\":null,\"mount_type\":\"system\"}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/sys/audit",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"{{name}}/\":{\"description\":\"hfl-live\",\"local\":false,\"options\":{\"file_path\":\"/dev/null\"},\"path\":\"{{name}}/\",\"type\":\"file\"},\"request_id\":\"acf395fe-5954-49a3-239f-16397c4710ea\",\"lease_id\":\"\",\"renewable\":false,\"lease_duration\":0,\"data\":{\"{{name}}/\":{\"description\":\"hfl-live\",\"local\":false,\"options\":{\"file_path\":\"/dev/null\"},\"path\":\"{{name}}/\",\"type\":\"file\"}},\"wrap_info\":null,\"warnings\":null,\"auth\":null,\"mount_type\":\"system\"}\n"
+    },
+    {
+      "method": "DELETE",
+      "path": "/sys/audit/{{name}}",
+      "status": 204,
+      "contentType": "application/json"
+    },
+    {
+      "method": "GET",
+      "path": "/sys/audit",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"request_id\":\"3900f155-7cfb-ca03-9dd2-dca5b8e67533\",\"lease_id\":\"\",\"renewable\":false,\"lease_duration\":0,\"data\":{},\"wrap_info\":null,\"warnings\":null,\"auth\":null,\"mount_type\":\"system\"}\n"
+    }
+  ]
+}

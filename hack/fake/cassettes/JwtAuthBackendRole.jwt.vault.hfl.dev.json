@@ -1,0 +1,123 @@
+{
+  "recorded": "2000-01-01T00:02:04Z",
+  "target": "krm-rest-runtime fake API (built from types.yaml; not the vendor's API)",
+  "vars": {
+    "caCert": "rehearsal-caCert",
+    "csr": "rehearsal-csr",
+    "entity": "rehearsal-entity",
+    "group": "rehearsal-group",
+    "issuer": "rehearsal-issuer",
+    "key": "rehearsal-key",
+    "mfa": "rehearsal-mfa",
+    "signed": "rehearsal-signed",
+    "tag": "rehearsal-tag"
+  },
+  "interactions": [
+    {
+      "method": "POST",
+      "path": "/sys/auth/{{name}}-jwt",
+      "body": "{\"type\":\"jwt\"}",
+      "status": 201,
+      "contentType": "application/json",
+      "response": "{\"_stub\":\"rehearsal stand-in: the fake API has no such resource\",\"id\":280000056,\"type\":\"jwt\"}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/auth/{{name}}-jwt/role/{{name}}",
+      "status": 404,
+      "contentType": "text/plain; charset=utf-8",
+      "response": "{\"message\":\"Not Found\"}\n"
+    },
+    {
+      "method": "POST",
+      "path": "/auth/{{name}}-jwt/role/{{name}}",
+      "body": "{\"bound_audiences\":[\"hfl-live-b\",\"hfl-live-a\"],\"bound_claims\":{\"repository\":\"highfivelabs/example\"},\"claim_mappings\":{\"actor\":\"actor\"},\"clock_skew_leeway\":\"1m\",\"role_type\":\"jwt\",\"token_policies\":[\"hfl-live-b\",\"hfl-live-a\"],\"token_ttl\":\"1h\",\"user_claim\":\"sub\"}",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"data\":{\"bound_audiences\":[\"hfl-live-b\",\"hfl-live-a\"],\"bound_claims\":{\"repository\":\"highfivelabs/example\"},\"claim_mappings\":{\"actor\":\"actor\"},\"clock_skew_leeway\":\"1m\",\"role_type\":\"jwt\",\"token_policies\":[\"hfl-live-a\",\"hfl-live-b\"],\"token_ttl\":\"1h\",\"user_claim\":\"sub\"}}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/auth/{{name}}-jwt/role/{{name}}",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"data\":{\"bound_audiences\":[\"hfl-live-b\",\"hfl-live-a\"],\"bound_claims\":{\"repository\":\"highfivelabs/example\"},\"claim_mappings\":{\"actor\":\"actor\"},\"clock_skew_leeway\":\"1m\",\"role_type\":\"jwt\",\"token_policies\":[\"hfl-live-a\",\"hfl-live-b\"],\"token_ttl\":\"1h\",\"user_claim\":\"sub\"}}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/auth/{{name}}-jwt/role/{{name}}",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"data\":{\"bound_audiences\":[\"hfl-live-b\",\"hfl-live-a\"],\"bound_claims\":{\"repository\":\"highfivelabs/example\"},\"claim_mappings\":{\"actor\":\"actor\"},\"clock_skew_leeway\":\"1m\",\"role_type\":\"jwt\",\"token_policies\":[\"hfl-live-a\",\"hfl-live-b\"],\"token_ttl\":\"1h\",\"user_claim\":\"sub\"}}\n"
+    },
+    {
+      "method": "POST",
+      "path": "/auth/{{name}}-jwt/role/{{name}}",
+      "body": "{\"bound_audiences\":[\"hfl-live-b\",\"hfl-live-a\"],\"bound_claims\":{\"repository\":\"highfivelabs/example\"},\"claim_mappings\":{\"actor\":\"actor\"},\"clock_skew_leeway\":\"1m\",\"role_type\":\"jwt\",\"token_policies\":[\"hfl-live-b\",\"hfl-live-a\"],\"token_ttl\":\"2h\",\"user_claim\":\"sub\"}",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"data\":{\"bound_audiences\":[\"hfl-live-b\",\"hfl-live-a\"],\"bound_claims\":{\"repository\":\"highfivelabs/example\"},\"claim_mappings\":{\"actor\":\"actor\"},\"clock_skew_leeway\":\"1m\",\"role_type\":\"jwt\",\"token_policies\":[\"hfl-live-a\",\"hfl-live-b\"],\"token_ttl\":\"2h\",\"user_claim\":\"sub\"}}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/auth/{{name}}-jwt/role/{{name}}",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"data\":{\"bound_audiences\":[\"hfl-live-b\",\"hfl-live-a\"],\"bound_claims\":{\"repository\":\"highfivelabs/example\"},\"claim_mappings\":{\"actor\":\"actor\"},\"clock_skew_leeway\":\"1m\",\"role_type\":\"jwt\",\"token_policies\":[\"hfl-live-a\",\"hfl-live-b\"],\"token_ttl\":\"2h\",\"user_claim\":\"sub\"}}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/auth/{{name}}-jwt/role/{{name}}",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"data\":{\"bound_audiences\":[\"hfl-live-b\",\"hfl-live-a\"],\"bound_claims\":{\"repository\":\"highfivelabs/example\"},\"claim_mappings\":{\"actor\":\"actor\"},\"clock_skew_leeway\":\"1m\",\"role_type\":\"jwt\",\"token_policies\":[\"hfl-live-a\",\"hfl-live-b\"],\"token_ttl\":\"2h\",\"user_claim\":\"sub\"}}\n"
+    },
+    {
+      "method": "POST",
+      "path": "/auth/{{name}}-jwt/role/{{name}}",
+      "body": "{\"bound_audiences\":[\"hfl-live-b\",\"hfl-live-a\"],\"bound_claims\":{\"repository\":\"highfivelabs/example\"},\"claim_mappings\":{\"actor\":\"actor\"},\"clock_skew_leeway\":\"1m\",\"role_type\":\"jwt\",\"token_policies\":[\"hfl-live-a\",\"hfl-live-b\"],\"token_ttl\":\"3h\",\"user_claim\":\"sub\"}",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"data\":{\"bound_audiences\":[\"hfl-live-b\",\"hfl-live-a\"],\"bound_claims\":{\"repository\":\"highfivelabs/example\"},\"claim_mappings\":{\"actor\":\"actor\"},\"clock_skew_leeway\":\"1m\",\"role_type\":\"jwt\",\"token_policies\":[\"hfl-live-b\",\"hfl-live-a\"],\"token_ttl\":\"3h\",\"user_claim\":\"sub\"}}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/auth/{{name}}-jwt/role/{{name}}",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"data\":{\"bound_audiences\":[\"hfl-live-b\",\"hfl-live-a\"],\"bound_claims\":{\"repository\":\"highfivelabs/example\"},\"claim_mappings\":{\"actor\":\"actor\"},\"clock_skew_leeway\":\"1m\",\"role_type\":\"jwt\",\"token_policies\":[\"hfl-live-b\",\"hfl-live-a\"],\"token_ttl\":\"3h\",\"user_claim\":\"sub\"}}\n"
+    },
+    {
+      "method": "POST",
+      "path": "/auth/{{name}}-jwt/role/{{name}}",
+      "body": "{\"bound_audiences\":[\"hfl-live-b\",\"hfl-live-a\"],\"bound_claims\":{\"repository\":\"highfivelabs/example\"},\"claim_mappings\":{\"actor\":\"actor\"},\"clock_skew_leeway\":\"1m\",\"role_type\":\"jwt\",\"token_policies\":[\"hfl-live-b\",\"hfl-live-a\"],\"token_ttl\":\"2h\",\"user_claim\":\"sub\"}",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"data\":{\"bound_audiences\":[\"hfl-live-b\",\"hfl-live-a\"],\"bound_claims\":{\"repository\":\"highfivelabs/example\"},\"claim_mappings\":{\"actor\":\"actor\"},\"clock_skew_leeway\":\"1m\",\"role_type\":\"jwt\",\"token_policies\":[\"hfl-live-a\",\"hfl-live-b\"],\"token_ttl\":\"2h\",\"user_claim\":\"sub\"}}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/auth/{{name}}-jwt/role/{{name}}",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"data\":{\"bound_audiences\":[\"hfl-live-b\",\"hfl-live-a\"],\"bound_claims\":{\"repository\":\"highfivelabs/example\"},\"claim_mappings\":{\"actor\":\"actor\"},\"clock_skew_leeway\":\"1m\",\"role_type\":\"jwt\",\"token_policies\":[\"hfl-live-a\",\"hfl-live-b\"],\"token_ttl\":\"2h\",\"user_claim\":\"sub\"}}\n"
+    },
+    {
+      "method": "DELETE",
+      "path": "/auth/{{name}}-jwt/role/{{name}}",
+      "status": 204
+    },
+    {
+      "method": "GET",
+      "path": "/auth/{{name}}-jwt/role/{{name}}",
+      "status": 404,
+      "contentType": "text/plain; charset=utf-8",
+      "response": "{\"message\":\"Not Found\"}\n"
+    },
+    {
+      "method": "DELETE",
+      "path": "/sys/auth/{{name}}-jwt",
+      "status": 204
+    }
+  ]
+}
