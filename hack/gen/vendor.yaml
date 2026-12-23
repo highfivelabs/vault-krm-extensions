@@ -276,6 +276,11 @@ overrides:
           SUvOogSJUqYTsQIhAOdGpG4RUoY3WuIpRBjDFDiZDkGuAMyNAeb6NfJAQoiM
           -----END X509 CRL-----
     /{kv_v2_mount_path}/metadata/{path}:
+      # Vault reads a duration back in Go's long form, so any other spelling
+      # would differ on every read.
+      delete_version_after:
+        type: string
+        pattern: '^(0s|([1-9]|[1-5][0-9])s|([1-9]|[1-5][0-9])m([0-9]|[1-5][0-9])s|[1-9][0-9]*h([0-9]|[1-5][0-9])m([0-9]|[1-5][0-9])s)$'
       custom_metadata:
         type: object
         maxProperties: 64
@@ -401,7 +406,9 @@ describe:
   KvSecretV2Metadata:
     spec.path: Path relative to the KV v2 mount, including any nested segments.
     spec.max_versions: Number of secret versions kept at this path. Zero inherits the mount setting. Older versions may be permanently removed on subsequent secret writes.
-    spec.delete_version_after: Duration applied to new versions at this path. Use 0s to inherit the mount setting.
+    spec.delete_version_after: >-
+      Duration applied to new versions at this path, written as Vault reads it back: 30s,
+      5m0s or 24h0m0s, not 24h. Use 0s to inherit the mount setting.
     spec.custom_metadata: String labels for this key. Vault includes them in responses that read a secret version.
   NomadSecretBackendLeaseConfig:
     spec.ttl: Default lifetime in seconds for credentials issued by this mount.

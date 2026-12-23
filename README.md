@@ -101,7 +101,8 @@ Deleting the Kubernetes object leaves the list in effect in Vault.
 
 `KvSecretV2Metadata` writes metadata for one KV v2 path and leaves that
 metadata and its secret versions in Vault when the Kubernetes object is
-deleted. Lowering `max_versions` can remove older versions on later writes
+deleted. Write `delete_version_after` as Vault reads it back (`24h0m0s`, not
+`24h`). Lowering `max_versions` can remove older versions on later writes
 to the secret. Vault includes custom metadata in its secret read responses.
 
 `NomadSecretBackendLeaseConfig` sets both lease durations in seconds on a

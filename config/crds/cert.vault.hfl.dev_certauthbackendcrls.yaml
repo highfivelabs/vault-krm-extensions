@@ -100,6 +100,8 @@ spec:
             x-kubernetes-validations:
             - rule: has(self.certMountPath) || (has(self.fieldRefs) && 'certMountPath' in self.fieldRefs)
               message: spec.certMountPath is required (or set it from spec.fieldRefs.certMountPath)
+            - rule: has(self.crl) || (has(self.fieldRefs) && 'crl' in self.fieldRefs) || (has(self.secretRefs) && 'crl' in self.secretRefs)
+              message: spec.crl is required (or set it from spec.fieldRefs.crl or spec.secretRefs.crl)
             - rule: has(self.name) || (has(self.fieldRefs) && 'name' in self.fieldRefs)
               message: spec.name is required (or set it from spec.fieldRefs.name)
           status:

@@ -8,6 +8,7 @@ here=$(cd "$(dirname "$0")" && pwd) root=$(cd "$here/../.." && pwd)
 runtime=${RUNTIME:-$root/../krm-rest-runtime}
 work=$(mktemp -d)
 trap 'rm -rf "$work"' EXIT
+# Local patches until krm-rest-runtime selects API-only kinds itself (HFL-1640).
 cp -R "$runtime/gen" "$work/gen"
 patch -s -F 0 -d "$work" -p1 < "$here/krmgen-api-kinds.patch"
 patch -s -F 0 -d "$work" -p1 < "$here/krmgen-api-constraints.patch"
