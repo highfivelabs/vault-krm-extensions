@@ -1,0 +1,103 @@
+{
+  "recorded": "2000-01-01T00:02:04Z",
+  "target": "krm-rest-runtime fake API (built from types.yaml; not the vendor's API)",
+  "vars": {
+    "caCert": "rehearsal-caCert",
+    "csr": "rehearsal-csr",
+    "entity": "rehearsal-entity",
+    "group": "rehearsal-group",
+    "issuer": "rehearsal-issuer",
+    "key": "rehearsal-key",
+    "mfa": "rehearsal-mfa",
+    "signed": "rehearsal-signed",
+    "tag": "rehearsal-tag"
+  },
+  "interactions": [
+    {
+      "method": "GET",
+      "path": "/transform/transformation/example-masking",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"data\":{}}\n"
+    },
+    {
+      "method": "POST",
+      "path": "/transform/transformations/masking/example-masking",
+      "body": "{\"allowed_roles\":[\"example-role\"],\"masking_character\":\"X\",\"template\":\"builtin/creditcardnumber\"}",
+      "status": 201,
+      "contentType": "application/json",
+      "response": "{\"data\":{\"allowed_roles\":[\"example-role\"],\"masking_character\":\"X\",\"templates\":[\"builtin/creditcardnumber\"],\"type\":\"masking\"}}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/transform/transformation/example-masking",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"data\":{\"allowed_roles\":[\"example-role\"],\"masking_character\":\"X\",\"templates\":[\"builtin/creditcardnumber\"],\"type\":\"masking\"}}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/transform/transformation/example-masking",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"data\":{\"allowed_roles\":[\"example-role\"],\"masking_character\":\"X\",\"templates\":[\"builtin/creditcardnumber\"],\"type\":\"masking\"}}\n"
+    },
+    {
+      "method": "POST",
+      "path": "/transform/transformations/masking/example-masking",
+      "body": "{\"allowed_roles\":[\"example-role\"],\"masking_character\":\"changed-masking_character\",\"template\":\"builtin/creditcardnumber\"}",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"data\":{\"allowed_roles\":[\"example-role\"],\"masking_character\":\"changed-masking_character\",\"templates\":[\"builtin/creditcardnumber\"],\"type\":\"masking\"}}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/transform/transformation/example-masking",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"data\":{\"allowed_roles\":[\"example-role\"],\"masking_character\":\"changed-masking_character\",\"templates\":[\"builtin/creditcardnumber\"],\"type\":\"masking\"}}\n"
+    },
+    {
+      "method": "POST",
+      "path": "/transform/transformations/masking/example-masking",
+      "body": "{\"masking_character\":\"hfl-live-drift\"}",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"data\":{\"allowed_roles\":[\"example-role\"],\"masking_character\":\"hfl-live-drift\",\"templates\":[\"builtin/creditcardnumber\"],\"type\":\"masking\"}}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/transform/transformation/example-masking",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"data\":{\"allowed_roles\":[\"example-role\"],\"masking_character\":\"hfl-live-drift\",\"templates\":[\"builtin/creditcardnumber\"],\"type\":\"masking\"}}\n"
+    },
+    {
+      "method": "POST",
+      "path": "/transform/transformations/masking/example-masking",
+      "body": "{\"allowed_roles\":[\"example-role\"],\"masking_character\":\"changed-masking_character\",\"template\":\"builtin/creditcardnumber\"}",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"data\":{\"allowed_roles\":[\"example-role\"],\"masking_character\":\"changed-masking_character\",\"templates\":[\"builtin/creditcardnumber\"],\"type\":\"masking\"}}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/transform/transformation/example-masking",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"data\":{\"allowed_roles\":[\"example-role\"],\"masking_character\":\"changed-masking_character\",\"templates\":[\"builtin/creditcardnumber\"],\"type\":\"masking\"}}\n"
+    },
+    {
+      "method": "DELETE",
+      "path": "/transform/transformation/example-masking",
+      "status": 204
+    },
+    {
+      "method": "GET",
+      "path": "/transform/transformation/example-masking",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"data\":{}}\n"
+    }
+  ]
+}

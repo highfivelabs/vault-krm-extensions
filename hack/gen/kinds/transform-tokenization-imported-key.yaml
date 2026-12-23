@@ -1,0 +1,54 @@
+# Sources: Vault API docs (secret/transform, "Import key for
+# tokenization transformation", "Create/Update tokenization transformation",
+# "Read transformation", "Delete transformation"); hashicorp/vault 5.14.0 for
+# the Terraform type.
+#
+# crud, not upsert: the import makes a new transformation and cannot import
+# into one that is there, so the object deletes only the one it made.
+# deletion_allowed is not an import field; the update that follows sets it.
+# Read and deleted on the typed path, as TransformTransformationTokenization is.
+# A key version is imported by an action (.../import_version), and the key's
+# minimum version and rotation are TransformKeyConfiguration's.
+terraform: [vault_transform_transformation_tokenization_imported_key]
+kind: TransformTransformationTokenizationImportedKey
+shape: crud
+params:
+  transformMountPath: {type: string, placeholder: transform_mount_path}
+  name: {field: name}
+fields:
+  name:
+    type: string
+    minLength: 1
+  ciphertext: {type: string}
+  hash_function: {type: string, enum: [SHA1, SHA224, SHA256, SHA384, SHA512]}
+  allow_rotation: {type: boolean}
+  mapping_mode: {type: string, enum: [default, exportable]}
+  # Vault reads it back as whole seconds.
+  max_ttl: {type: integer, minimum: 0}
+  stores:
+    type: array
+    items: {type: string}
+  allowed_roles:
+    type: array
+    items: {type: string}
+  deletion_allowed: {type: boolean}
+required: [name, ciphertext]
+writeOnly: [name, ciphertext, hash_function, allow_rotation]
+createOnly: [name, ciphertext, hash_function, allow_rotation]
+id: name
+envelope: data
+protect: Deleting this transformation destroys its key in Vault; values encoded with it can only be decoded by importing the key again.
+serverFields: {type: tokenization, mapping_mode: default, max_ttl: 0, stores: [builtin/internal]}
+sample:
+  transformMountPath: transform
+  name: example-tokenization-imported
+  ciphertext: ZXhhbXBsZQ==
+  hash_function: SHA256
+  mapping_mode: default
+  max_ttl: 86400
+  allowed_roles: [example-role]
+  deletion_allowed: true
+create: {method: POST, path: "/{transform_mount_path}/transformations/tokenization/{name}/import"}
+read: {method: GET, path: "/{transform_mount_path}/transformations/tokenization/{id}"}
+update: {method: POST, path: "/{transform_mount_path}/transformations/tokenization/{id}"}
+delete: {method: DELETE, path: "/{transform_mount_path}/transformations/tokenization/{id}"}

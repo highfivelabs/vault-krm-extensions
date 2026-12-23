@@ -1,0 +1,47 @@
+# Sources: Vault API docs (secret/transform, "Import key for FPE
+# transformation", "Create/Update FPE transformation", "Read
+# transformation", "Delete transformation"); hashicorp/vault 5.14.0 for the
+# Terraform type.
+#
+# crud, not upsert: the import makes a new transformation and cannot import
+# into one that is there, so the object deletes only the one it made.
+# deletion_allowed is not an import field; the update that follows sets it.
+terraform: [vault_transform_transformation_fpe_imported_key]
+kind: TransformTransformationFpeImportedKey
+shape: crud
+params:
+  transformMountPath: {type: string, placeholder: transform_mount_path}
+  name: {field: name}
+fields:
+  name:
+    type: string
+    minLength: 1
+  ciphertext: {type: string}
+  hash_function: {type: string, enum: [SHA1, SHA224, SHA256, SHA384, SHA512]}
+  template: {type: string}
+  tweak_source: {type: string, enum: [supplied, generated, internal]}
+  max_tweak_len: {type: integer, minimum: 0, maximum: 32}
+  allowed_roles:
+    type: array
+    items: {type: string}
+  deletion_allowed: {type: boolean}
+required: [name, ciphertext, template]
+writeOnly: [name, ciphertext, hash_function, template]
+createOnly: [name, ciphertext, hash_function, max_tweak_len]
+id: name
+envelope: data
+protect: Deleting this transformation destroys its key in Vault; values encoded with it can only be decoded by importing the key again.
+serverFields: {type: fpe, fpe_algorithm: ff1, tweak_source: supplied, templates: [builtin/creditcardnumber]}
+sample:
+  transformMountPath: transform
+  name: example-fpe-imported
+  ciphertext: ZXhhbXBsZQ==
+  hash_function: SHA256
+  template: builtin/creditcardnumber
+  tweak_source: internal
+  allowed_roles: [example-role]
+  deletion_allowed: true
+create: {method: POST, path: "/{transform_mount_path}/transformations/fpe/{name}/import"}
+read: {method: GET, path: "/{transform_mount_path}/transformation/{id}", absent: {tweak_source: null}}
+update: {method: POST, path: "/{transform_mount_path}/transformations/fpe/{id}"}
+delete: {method: DELETE, path: "/{transform_mount_path}/transformation/{id}"}

@@ -61,6 +61,16 @@ overrides:
     /{nomad_mount_path}/config/lease: NomadSecretBackendLeaseConfig
     /{pki_mount_path}/config/keys: PkiSecretBackendKeyConfig
     /{transit_mount_path}/config/keys: TransitSecretBackendKeyConfig
+    /{aws_mount_path}/config/lease: AwsSecretBackendLeaseConfig
+    /{ssh_mount_path}/config/zeroaddress:
+      kind: SshSecretBackendZeroAddressConfig
+      sample: {roles: [example-role]}
+    /sys/rotate/config:
+      kind: SysKeyRotationConfig
+      sample: {enabled: true, max_operations: 2000000000, interval: 2160h0m0s}
+    /{totp_mount_path}/keys/{name}:
+      kind: TotpSecretBackendKey
+      sample: {key: JBSWY3DPEHPK3PXP, issuer: example, account_name: user, period: 30, algorithm: SHA1, digits: 6}
   placeholderWords: \{([a-z0-9]+(?:_[a-z0-9]+)*?)_mount_path\}
   wordSynonyms:
     backend: ''
@@ -82,7 +92,7 @@ overrides:
     vault_ldap_secret_backend_library_set: /{ldap_mount_path}/library/{name}
     # Deprecated in favor of the LDAP library set: the Active Directory engine's
     # library takes the same path under its mount and the same fields.
-    vault_ad_secret_backend_library: /{ldap_mount_path}/library/{name}
+    vault_ad_secret_library: /{ldap_mount_path}/library/{name}
     # A KV version 1 secret at any path (the same calls as vault_kv_secret).
     vault_generic_secret: /{kv_v1_mount_path}/{path}
     vault_kv_secret: /{kv_v1_mount_path}/{path}
@@ -100,7 +110,7 @@ overrides:
     vault_raft_autopilot: /sys/storage/raft/autopilot/configuration
     vault_raft_snapshot_agent_config: /sys/storage/raft/snapshot-auto/config/{name}
     vault_plugin_pinned_version: /sys/plugins/pins/{type}/{name}
-    vault_config_ui_custom_messages: /sys/config/ui/custom-messages/{id}
+    vault_config_ui_custom_message: /sys/config/ui/custom-messages/{id}
     vault_config_ui_default_auth: /sys/config/ui/login/default-auth/{name}
     vault_oauth_resource_server_config_profile: /sys/config/oauth-resource-server/{name}
     # supplement/transform.yaml
@@ -176,6 +186,7 @@ overrides:
     # One message or key per object (plural Terraform names).
     /sys/config/ui/custom-messages/{id}: ConfigUiCustomMessage
     /sys/managed-keys/{type}/{name}: ManagedKey
+    /{transit_mount_path}/cache-config: TransitSecretBackendCacheConfig
   createOnly:
     /{gcpkms_mount_path}/keys/{key}: [algorithm, crypto_key, protection_level, purpose]
     # An account's password is taken on create only (os_secret_backend_account_resource.go).
@@ -319,6 +330,45 @@ overrides:
       disable_upsert:
         type: boolean
         required: true
+    # Vault reads both back in Go's long form (1h0m0s), so take that form:
+    # another spelling would never match.
+    /{aws_mount_path}/config/lease:
+      lease: &duration
+        type: string
+        pattern: '^(([1-9]|[1-5][0-9])s|([1-9]|[1-5][0-9])m([0-9]|[1-5][0-9])s|[1-9][0-9]*h([0-9]|[1-5][0-9])m([0-9]|[1-5][0-9])s)$'
+        required: true
+        example: 1h0m0s
+      lease_max:
+        <<: *duration
+        example: 24h0m0s
+    /{ssh_mount_path}/config/zeroaddress:
+      roles:
+        type: array
+        items: {type: string, minLength: 1}
+        minItems: 1
+        required: true
+        example: [example-role]
+    # Vault reads the period back as integer seconds. Only a supplied key: one
+    # Vault generates is answered once, and each later write would make another.
+    /{totp_mount_path}/keys/{name}:
+      key: {type: string, required: true}
+      period: {type: integer, minimum: 1}
+      algorithm: {type: string, enum: [SHA1, SHA256, SHA512]}
+      digits: {type: integer, enum: [6, 8]}
+      skew: {type: integer, enum: [0, 1]}
+    # Vault takes at least a million operations and, unless it is 0, an
+    # interval of at least a day (vault/logical_system.go).
+    /sys/rotate/config:
+      enabled:
+        type: boolean
+      max_operations:
+        type: integer
+        minimum: 1000000
+        maximum: 3865470566
+      interval:
+        type: string
+        pattern: '^[1-9][0-9]*h([0-9]|[1-5][0-9])m([0-9]|[1-5][0-9])s$'
+        example: 2160h0m0s
     /{aws_mount_path}/static-roles/{name}:
       assume_role_arn:
         type: string
@@ -396,6 +446,24 @@ hardBlocks:
 # CRD descriptions in our own words, for behaviour a schema can't say
 # (krm-rest-runtime's describe:). Never a vendor's text (HFL-1167).
 describe:
+  AwsSecretBackendLeaseConfig:
+    spec.lease: Default lifetime of the credentials this mount issues, written as Vault reads it back (1h0m0s, not 1h). Vault has no way to clear it; deleting the object leaves it set.
+    spec.lease_max: Longest lifetime of the credentials this mount issues, written as Vault reads it back (24h0m0s, not 24h).
+  SshSecretBackendZeroAddressConfig:
+    spec.roles: Names of existing roles on this mount that may issue credentials for any address. Vault refuses a role that does not exist.
+  SysKeyRotationConfig:
+    spec.enabled: Whether Vault rotates its storage encryption key by itself.
+    spec.max_operations: Number of encryptions after which Vault rotates the key.
+    spec.interval: Time after which Vault rotates the key, written as Vault reads it back (2160h0m0s). At least 24h0m0s.
+  TotpSecretBackendKey:
+    spec.key: Base32 key from the issuer. Supply it through spec.secretRefs.key.
+    spec.period: Seconds each code is valid.
+    spec.generate: Leave unset; spec.key supplies the key, and Vault refuses both.
+    spec.exported: Has no effect with a supplied key.
+    spec.key_size: Has no effect with a supplied key.
+    spec.qr_size: Has no effect with a supplied key.
+    spec.url: An otpauth URL whose settings and secret replace the other fields. Prefer the separate fields, which are checked for drift.
+    spec.skew: Number of periods before or after the current one whose codes Vault accepts.
   ApproleAuthBackendRoleId:
     spec.role_id: Identifier of the existing AppRole. Supply it through spec.secretRefs.role_id. Clients need the new identifier to authenticate after a change.
   SysClientCountRetention:
@@ -415,6 +483,28 @@ describe:
     spec.max_ttl: Maximum lease lifetime in seconds for credentials issued by this mount.
   PkiSecretBackendKeyConfig:
     spec.default: UUID of an existing key on the same PKI mount. Vault reads the setting back as a UUID.
+  TransformTransformationFpeImportedKey:
+    spec.name: Name in the mount. The import must be the first use of it. A later change to this field does nothing; make a new object for another name.
+    spec.ciphertext: Base64 of the wrapped ephemeral AES key followed by the key wrapped with it. Supply it through spec.secretRefs.ciphertext. A later change is not sent.
+    spec.deletion_allowed: Vault refuses to delete the transformation until this is true. Set by the update that follows the import.
+  TransformTransformationTokenizationImportedKey:
+    spec.name: Name in the mount. The import must be the first use of it. A later change to this field does nothing; make a new object for another name.
+    spec.ciphertext: Base64 of the wrapped ephemeral AES key followed by the key wrapped with it. Supply it through spec.secretRefs.ciphertext. A later change is not sent.
+    spec.deletion_allowed: Vault refuses to delete the transformation until this is true. Set by the update that follows the import.
+  TransformTransformation:
+    spec.name: Name in the mount. Use one kind per name; TransformTransformationFpe and TransformTransformationMasking are the ones to prefer.
+  TransformTransformationMasking:
+    spec.masking_character: The one character that replaces each masked one.
+  TransformTransformationFpe:
+    spec.deletion_allowed: Vault refuses to delete the transformation until this is true.
+    spec.max_tweak_len: Longest tweak in bytes; 0 sets no limit. Fixed once the transformation exists.
+  TransitSecretBackendImportedKey:
+    spec.name: Name in the mount. The import fails if a key has it already. It cannot be changed.
+    spec.ciphertext: Base64 of the wrapped ephemeral AES key followed by the key wrapped with it. Supply it through spec.secretRefs.ciphertext. A later change is not sent.
+    spec.public_key: PEM public key, to import a key that can only verify or encrypt. A later change is not sent.
+    spec.exportable: Vault never turns this off again once it is true.
+    spec.allow_plaintext_backup: Vault never turns this off again once it is true.
+    spec.deletion_allowed: Vault refuses to delete the key until this is true. Set by the update that follows the import.
   TransitSecretBackendKeyConfig:
     spec.disable_upsert: Set true to require explicit creation of Transit keys before their first use.
   PkiSecretBackendConfigAutoTidy:

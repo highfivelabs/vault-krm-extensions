@@ -87,6 +87,46 @@ kinds:
   sample:
     retention_months: 54
   readiness: fake
+- kind: SysKeyRotationConfig
+  group: sys.vault.hfl.dev
+  version: v1alpha1
+  plural: syskeyrotationconfigs
+  shape: settings
+  read:
+    method: GET
+    path: /sys/rotate/config
+  update:
+    method: POST
+    path: /sys/rotate/config
+  envelope: data
+  terraform: []
+  sample:
+    interval: 2160h0m0s
+    enabled: true
+    max_operations: 2000000000
+  readiness: live
+- kind: AwsSecretBackendLeaseConfig
+  group: aws.vault.hfl.dev
+  version: v1alpha1
+  plural: awssecretbackendleaseconfigs
+  shape: settings
+  read:
+    method: GET
+    path: /{aws_mount_path}/config/lease
+  update:
+    method: POST
+    path: /{aws_mount_path}/config/lease
+  params:
+  - name: aws_mount_path
+    field: awsMountPath
+  compareReturnedOnly: true
+  envelope: data
+  terraform: []
+  sample:
+    awsMountPath: example-aws-mount-path
+    lease: 1h0m0s
+    lease_max: 24h0m0s
+  readiness: live
 - kind: KvSecretV2Metadata
   group: kv.vault.hfl.dev
   version: v1alpha1
@@ -164,6 +204,63 @@ kinds:
     pkiMountPath: example-pki-mount-path
     default: 4bcf2466-17e7-4cd9-9d48-6a068fa1f380
   readiness: fake
+- kind: SshSecretBackendZeroAddressConfig
+  group: ssh.vault.hfl.dev
+  version: v1alpha1
+  plural: sshsecretbackendzeroaddressconfigs
+  shape: upsert
+  read:
+    method: GET
+    path: /{ssh_mount_path}/config/zeroaddress
+  update:
+    method: POST
+    path: /{ssh_mount_path}/config/zeroaddress
+  delete:
+    method: DELETE
+    path: /{ssh_mount_path}/config/zeroaddress
+  params:
+  - name: ssh_mount_path
+    field: sshMountPath
+  compareReturnedOnly: true
+  envelope: data
+  terraform: []
+  sample:
+    sshMountPath: example-ssh-mount-path
+    roles:
+    - example-role
+  readiness: live
+- kind: TotpSecretBackendKey
+  group: totp.vault.hfl.dev
+  version: v1alpha1
+  plural: totpsecretbackendkeys
+  shape: upsert
+  read:
+    method: GET
+    path: /{totp_mount_path}/keys/{name}
+  update:
+    method: POST
+    path: /{totp_mount_path}/keys/{name}
+  delete:
+    method: DELETE
+    path: /{totp_mount_path}/keys/{name}
+  params:
+  - name: totp_mount_path
+    field: totpMountPath
+  - name: name
+    field: name
+  compareReturnedOnly: true
+  envelope: data
+  terraform: []
+  sample:
+    totpMountPath: example-totp-mount-path
+    name: example-name
+    key: JBSWY3DPEHPK3PXP
+    issuer: example
+    account_name: user
+    period: 30
+    algorithm: SHA1
+    digits: 6
+  readiness: live
 - kind: TransitSecretBackendKeyConfig
   group: transit.vault.hfl.dev
   version: v1alpha1
@@ -207,7 +304,7 @@ kinds:
   compareReturnedOnly: true
   envelope: data
   terraform:
-  - vault_ad_secret_backend_library
+  - vault_ad_secret_library
   - vault_ldap_secret_backend_library_set
   sample:
     ldapMountPath: example-ldap-mount-path
@@ -527,7 +624,7 @@ kinds:
     from: id
   envelope: data
   terraform:
-  - vault_config_ui_custom_messages
+  - vault_config_ui_custom_message
   sample:
     title: example-title
     message: example-message
@@ -3257,7 +3354,7 @@ kinds:
   compareReturnedOnly: true
   envelope: data
   terraform:
-  - vault_transit_secret_backend_cache_config
+  - vault_transit_secret_cache_config
   sample:
     transitMountPath: example-transit-mount-path
   readiness: live
@@ -3712,4 +3809,275 @@ kinds:
   - client_token
   redact:
   - accessor
+  readiness: live
+- kind: TransformTransformationFpeImportedKey
+  group: transform.vault.hfl.dev
+  version: v1alpha1
+  plural: transformtransformationfpeimportedkeys
+  shape: crud
+  create:
+    method: POST
+    path: /{transform_mount_path}/transformations/fpe/{name}/import
+  read:
+    method: GET
+    path: /{transform_mount_path}/transformation/{id}
+    absent:
+      tweak_source: null
+  update:
+    method: POST
+    path: /{transform_mount_path}/transformations/fpe/{id}
+  delete:
+    method: DELETE
+    path: /{transform_mount_path}/transformation/{id}
+  params:
+  - name: transform_mount_path
+    field: transformMountPath
+  - name: name
+    field: name
+    inBody: true
+  id:
+    param: id
+    from: name
+  envelope: data
+  protect: Deleting this transformation destroys its key in Vault; values encoded with it can only be decoded by importing the key again.
+  writeOnly:
+  - ciphertext
+  - hash_function
+  - name
+  - template
+  createOnly:
+  - ciphertext
+  - hash_function
+  - max_tweak_len
+  - name
+  terraform:
+  - vault_transform_transformation_fpe_imported_key
+  sample:
+    transformMountPath: transform
+    name: example-fpe-imported
+    ciphertext: ZXhhbXBsZQ==
+    hash_function: SHA256
+    template: builtin/creditcardnumber
+    tweak_source: internal
+    allowed_roles:
+    - example-role
+    deletion_allowed: true
+  serverFields:
+    type: fpe
+    fpe_algorithm: ff1
+    tweak_source: supplied
+    templates:
+    - builtin/creditcardnumber
+  readiness: fake
+- kind: TransformTransformationFpe
+  group: transform.vault.hfl.dev
+  version: v1alpha1
+  plural: transformtransformationfpes
+  shape: upsert
+  create:
+    method: POST
+    path: /{transform_mount_path}/transformations/fpe/{name}
+  read:
+    method: GET
+    path: /{transform_mount_path}/transformation/{name}
+    absent:
+      tweak_source: null
+  update:
+    method: POST
+    path: /{transform_mount_path}/transformations/fpe/{name}
+    request:
+      template: "{template}"
+      tweak_source: "{tweak_source}"
+      allowed_roles: "{allowed_roles}"
+      deletion_allowed: "{deletion_allowed}"
+  delete:
+    method: DELETE
+    path: /{transform_mount_path}/transformation/{name}
+  params:
+  - name: transform_mount_path
+    field: transformMountPath
+  - name: name
+    field: name
+  envelope: data
+  protect: Deleting this transformation destroys its key; values encoded with it can no longer be decoded.
+  writeOnly:
+  - template
+  terraform:
+  - vault_transform_transformation_fpe
+  sample:
+    transformMountPath: transform
+    name: example-fpe
+    template: builtin/creditcardnumber
+    tweak_source: internal
+    allowed_roles:
+    - example-role
+    deletion_allowed: true
+  serverFields:
+    type: fpe
+    fpe_algorithm: ff1
+    tweak_source: supplied
+    templates:
+    - builtin/creditcardnumber
+  readiness: fake
+- kind: TransformTransformationMasking
+  group: transform.vault.hfl.dev
+  version: v1alpha1
+  plural: transformtransformationmaskings
+  shape: upsert
+  create:
+    method: POST
+    path: /{transform_mount_path}/transformations/masking/{name}
+  read:
+    method: GET
+    path: /{transform_mount_path}/transformation/{name}
+    absent:
+      masking_character: null
+  update:
+    method: POST
+    path: /{transform_mount_path}/transformations/masking/{name}
+  delete:
+    method: DELETE
+    path: /{transform_mount_path}/transformation/{name}
+  params:
+  - name: transform_mount_path
+    field: transformMountPath
+  - name: name
+    field: name
+  envelope: data
+  writeOnly:
+  - template
+  terraform:
+  - vault_transform_transformation_masking
+  sample:
+    transformMountPath: transform
+    name: example-masking
+    template: builtin/creditcardnumber
+    masking_character: X
+    allowed_roles:
+    - example-role
+  serverFields:
+    type: masking
+    masking_character: "*"
+    templates:
+    - builtin/creditcardnumber
+  readiness: fake
+- kind: TransformTransformationTokenizationImportedKey
+  group: transform.vault.hfl.dev
+  version: v1alpha1
+  plural: transformtransformationtokenizationimportedkeys
+  shape: crud
+  create:
+    method: POST
+    path: /{transform_mount_path}/transformations/tokenization/{name}/import
+  read:
+    method: GET
+    path: /{transform_mount_path}/transformations/tokenization/{id}
+  update:
+    method: POST
+    path: /{transform_mount_path}/transformations/tokenization/{id}
+  delete:
+    method: DELETE
+    path: /{transform_mount_path}/transformations/tokenization/{id}
+  params:
+  - name: transform_mount_path
+    field: transformMountPath
+  - name: name
+    field: name
+    inBody: true
+  id:
+    param: id
+    from: name
+  envelope: data
+  protect: Deleting this transformation destroys its key in Vault; values encoded with it can only be decoded by importing the key again.
+  writeOnly:
+  - allow_rotation
+  - ciphertext
+  - hash_function
+  - name
+  createOnly:
+  - allow_rotation
+  - ciphertext
+  - hash_function
+  - name
+  terraform:
+  - vault_transform_transformation_tokenization_imported_key
+  sample:
+    transformMountPath: transform
+    name: example-tokenization-imported
+    ciphertext: ZXhhbXBsZQ==
+    hash_function: SHA256
+    mapping_mode: default
+    max_ttl: 86400
+    allowed_roles:
+    - example-role
+    deletion_allowed: true
+  serverFields:
+    type: tokenization
+    mapping_mode: default
+    max_ttl: 0
+    stores:
+    - builtin/internal
+  readiness: fake
+- kind: TransitSecretBackendImportedKey
+  group: transit.vault.hfl.dev
+  version: v1alpha1
+  plural: transitsecretbackendimportedkeys
+  shape: crud
+  create:
+    method: POST
+    path: /{transit_mount_path}/keys/{name}/import
+  read:
+    method: GET
+    path: /{transit_mount_path}/keys/{id}
+    absent:
+      imported_key: false
+  update:
+    method: POST
+    path: /{transit_mount_path}/keys/{id}/config
+  delete:
+    method: DELETE
+    path: /{transit_mount_path}/keys/{id}
+  params:
+  - name: transit_mount_path
+    field: transitMountPath
+  - name: name
+    field: name
+    inBody: true
+  id:
+    param: id
+    from: name
+  envelope: data
+  protect: Deleting this key destroys its material in Vault; data encrypted with it can only be decrypted by importing the key again.
+  writeOnly:
+  - allow_rotation
+  - ciphertext
+  - context
+  - hash_function
+  - public_key
+  createOnly:
+  - allow_rotation
+  - ciphertext
+  - context
+  - derived
+  - hash_function
+  - name
+  - public_key
+  - type
+  terraform:
+  - vault_transit_secret_backend_imported_key
+  sample:
+    transitMountPath: transit
+    name: example-imported-key
+    type: aes256-gcm96
+    ciphertext: ZXhhbXBsZQ==
+    hash_function: SHA256
+    deletion_allowed: true
+  serverFields:
+    imported_key: true
+    latest_version: 1
+    min_available_version: 0
+    supports_encryption: true
+    supports_decryption: true
+    supports_derivation: true
+    supports_signing: false
   readiness: live

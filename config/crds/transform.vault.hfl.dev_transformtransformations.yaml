@@ -53,7 +53,7 @@ spec:
                 description: Fills {transform_mount_path} in /{transform_mount_path}/transformation/{name}.
               name:
                 type: string
-                description: Fills {name} in /{transform_mount_path}/transformation/{name}.
+                description: Name in the mount. Use one kind per name; TransformTransformationFpe and TransformTransformationMasking are the ones to prefer.
               type:
                 type: string
                 enum:

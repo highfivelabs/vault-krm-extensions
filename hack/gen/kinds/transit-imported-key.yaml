@@ -1,0 +1,59 @@
+# A Transit key whose material is made outside Vault. Sources: Vault API docs
+# (secret/transit, "Import key", "Read key", "Update key configuration") and
+# Vault's builtin/logical/transit/path_import.go, path_keys.go and
+# path_keys_config.go; hashicorp/vault 5.14.0 for the Terraform type.
+#
+# crud, not upsert: the import path refuses a name in use, so the object never
+# takes over a key it did not import, and deletes only the one it made.
+# A new version of the material (.../import_version) is an action, not a field.
+terraform: [vault_transit_secret_backend_imported_key]
+kind: TransitSecretBackendImportedKey
+shape: crud
+params:
+  transitMountPath: {type: string, placeholder: transit_mount_path}
+  name: {field: name}
+fields:
+  name:
+    type: string
+    minLength: 1
+  type:
+    type: string
+    enum: [aes128-gcm96, aes256-gcm96, chacha20-poly1305, ed25519, ecdsa-p256, ecdsa-p384, ecdsa-p521, rsa-2048, rsa-3072, rsa-4096, hmac, aes128-cmac, aes192-cmac, aes256-cmac]
+  ciphertext: {type: string}
+  public_key: {type: string}
+  hash_function: {type: string, enum: [SHA1, SHA224, SHA256, SHA384, SHA512]}
+  allow_rotation: {type: boolean}
+  derived: {type: boolean}
+  context: {type: string}
+  exportable: {type: boolean}
+  allow_plaintext_backup: {type: boolean}
+  # Vault reads the period back as whole seconds.
+  auto_rotate_period: {type: integer, minimum: 0}
+  deletion_allowed: {type: boolean}
+  min_decryption_version: {type: integer, minimum: 1}
+  min_encryption_version: {type: integer, minimum: 0}
+required: [name, type]
+writeOnly: [ciphertext, public_key, hash_function, allow_rotation, context]
+createOnly: [name, type, ciphertext, public_key, hash_function, allow_rotation, derived, context]
+id: name
+envelope: data
+protect: Deleting this key destroys its material in Vault; data encrypted with it can only be decrypted by importing the key again.
+serverFields:
+  imported_key: true
+  latest_version: 1
+  min_available_version: 0
+  supports_encryption: true
+  supports_decryption: true
+  supports_derivation: true
+  supports_signing: false
+sample:
+  transitMountPath: transit
+  name: example-imported-key
+  type: aes256-gcm96
+  ciphertext: ZXhhbXBsZQ==
+  hash_function: SHA256
+  deletion_allowed: true
+create: {method: POST, path: "/{transit_mount_path}/keys/{name}/import"}
+read: {method: GET, path: "/{transit_mount_path}/keys/{id}", absent: {imported_key: false}}
+update: {method: POST, path: "/{transit_mount_path}/keys/{id}/config"}
+delete: {method: DELETE, path: "/{transit_mount_path}/keys/{id}"}

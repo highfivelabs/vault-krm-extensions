@@ -76,3 +76,23 @@ func specRejected(t *testing.T, kind, group string, spec map[string]any, field s
 	}
 	return false
 }
+
+// Limits written by hand for a field reach its CRD, in API-only and
+// handwritten kinds alike.
+func TestHandWrittenLimitsReachCRDs(t *testing.T) {
+	for _, c := range []struct {
+		kind, group, field string
+		spec               map[string]any
+	}{
+		{"SshSecretBackendZeroAddressConfig", "ssh.vault.hfl.dev", "spec.roles", map[string]any{"sshMountPath": "ssh", "roles": []any{}}},
+		{"TotpSecretBackendKey", "totp.vault.hfl.dev", "spec.digits", map[string]any{"totpMountPath": "totp", "name": "k", "key": "JBSWY3DPEHPK3PXP", "digits": int64(7)}},
+		{"AwsSecretBackendLeaseConfig", "aws.vault.hfl.dev", "spec.lease", map[string]any{"awsMountPath": "aws", "lease": "1h", "lease_max": "24h0m0s"}},
+		{"SysKeyRotationConfig", "sys.vault.hfl.dev", "spec.max_operations", map[string]any{"max_operations": int64(10)}},
+		{"TransformTransformationMasking", "transform.vault.hfl.dev", "spec.masking_character", map[string]any{"transformMountPath": "transform", "name": "m", "template": "t", "masking_character": "XX"}},
+		{"TransformTransformationFpe", "transform.vault.hfl.dev", "spec.max_tweak_len", map[string]any{"transformMountPath": "transform", "name": "f", "template": "t", "max_tweak_len": int64(100)}},
+	} {
+		if !specRejected(t, c.kind, c.group, c.spec, c.field) {
+			t.Errorf("%s: %v must be rejected at %s", c.kind, c.spec, c.field)
+		}
+	}
+}

@@ -113,6 +113,20 @@
     "target": "Vault dev server 2.2.2",
     "lastPass": "2026-12-09T19:54:50Z"
   },
+  "AwsSecretBackendLeaseConfig.aws.vault.hfl.dev": {
+    "result": "pass",
+    "steps": [
+      "create",
+      "read",
+      "update",
+      "drift",
+      "delete"
+    ],
+    "run": "hfl-live-2612230738-eed2",
+    "date": "2026-12-23T07:38:27Z",
+    "target": "Vault dev server 2.2.2",
+    "lastPass": "2026-12-23T07:38:27Z"
+  },
   "ConfigUiHeader.config.vault.hfl.dev": {
     "result": "pass",
     "steps": [
@@ -582,6 +596,21 @@
     "target": "Vault dev server 2.2.2",
     "lastPass": "2026-12-09T19:54:51Z"
   },
+  "SshSecretBackendZeroAddressConfig.ssh.vault.hfl.dev": {
+    "result": "pass",
+    "steps": [
+      "create",
+      "read",
+      "update",
+      "drift",
+      "delete",
+      "gone"
+    ],
+    "run": "hfl-live-2612230738-eed2",
+    "date": "2026-12-23T07:38:27Z",
+    "target": "Vault dev server 2.2.2",
+    "lastPass": "2026-12-23T07:38:27Z"
+  },
   "SysConfigCors.sys.vault.hfl.dev": {
     "result": "pass",
     "steps": [
@@ -595,6 +624,20 @@
     "date": "2026-12-09T19:54:50Z",
     "target": "Vault dev server 2.2.2",
     "lastPass": "2026-12-09T19:54:50Z"
+  },
+  "SysKeyRotationConfig.sys.vault.hfl.dev": {
+    "result": "pass",
+    "steps": [
+      "create",
+      "read",
+      "update",
+      "drift",
+      "delete"
+    ],
+    "run": "hfl-live-2612230738-eed2",
+    "date": "2026-12-23T07:38:27Z",
+    "target": "Vault dev server 2.2.2",
+    "lastPass": "2026-12-23T07:38:27Z"
   },
   "Token.token.vault.hfl.dev": {
     "result": "pass",
@@ -624,6 +667,20 @@
     "target": "Vault dev server 2.2.2",
     "lastPass": "2026-12-09T19:54:50Z"
   },
+  "TotpSecretBackendKey.totp.vault.hfl.dev": {
+    "result": "pass",
+    "steps": [
+      "create",
+      "read",
+      "update",
+      "delete",
+      "gone"
+    ],
+    "run": "hfl-live-2612230738-eed2",
+    "date": "2026-12-23T07:38:27Z",
+    "target": "Vault dev server 2.2.2",
+    "lastPass": "2026-12-23T07:38:27Z"
+  },
   "TransitSecretBackendCacheConfig.transit.vault.hfl.dev": {
     "result": "pass",
     "steps": [
@@ -637,6 +694,21 @@
     "date": "2026-12-09T19:54:50Z",
     "target": "Vault dev server 2.2.2",
     "lastPass": "2026-12-09T19:54:50Z"
+  },
+  "TransitSecretBackendImportedKey.transit.vault.hfl.dev": {
+    "result": "pass",
+    "steps": [
+      "create",
+      "read",
+      "update",
+      "drift",
+      "delete",
+      "gone"
+    ],
+    "run": "hfl-live-2612230738-eed2",
+    "date": "2026-12-23T07:38:27Z",
+    "target": "Vault dev server 2.2.2",
+    "lastPass": "2026-12-23T07:38:27Z"
   },
   "UserpassAuthBackendUser.userpass.vault.hfl.dev": {
     "result": "pass",

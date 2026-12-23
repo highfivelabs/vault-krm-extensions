@@ -1,9 +1,9 @@
 {
  "hashicorp/vault": {
-  "tf_version": "5.13.0",
+  "tf_version": "5.14.0",
   "downloads": 1004945885,
   "rank": 13,
-  "total": 217,
+  "total": 222,
   "covered_by_operators": [
    "vault_alicloud_auth_backend_role",
    "vault_approle_auth_backend_role",
@@ -91,7 +91,7 @@
   "gaps": [
    "vault_activation_flags",
    "vault_ad_secret_backend",
-   "vault_ad_secret_backend_library",
+   "vault_ad_secret_library",
    "vault_ad_secret_role",
    "vault_agent_registration",
    "vault_alicloud_secret_backend",
@@ -108,7 +108,7 @@
    "vault_azure_secret_backend_static_role",
    "vault_config_control_group",
    "vault_config_group_policy_application",
-   "vault_config_ui_custom_messages",
+   "vault_config_ui_custom_message",
    "vault_config_ui_default_auth",
    "vault_config_ui_header",
    "vault_database_secrets_mount",
@@ -220,9 +220,14 @@
    "vault_transform_role",
    "vault_transform_template",
    "vault_transform_transformation",
+   "vault_transform_transformation_fpe",
+   "vault_transform_transformation_fpe_imported_key",
+   "vault_transform_transformation_masking",
    "vault_transform_transformation_tokenization",
+   "vault_transform_transformation_tokenization_imported_key",
    "vault_transform_transformation_tokenization_store",
-   "vault_transit_secret_backend_cache_config",
+   "vault_transit_secret_backend_imported_key",
+   "vault_transit_secret_cache_config",
    "vault_userpass_auth_backend_user"
   ]
  }
