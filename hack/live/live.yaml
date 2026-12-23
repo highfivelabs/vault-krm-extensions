@@ -1184,3 +1184,175 @@ kinds:
 - {kind: AzureSecretBackendRole, skip: "needs real Azure credentials: Vault looks the application or roles up when a role is written"}
 - {kind: GcpSecretRoleset, skip: "needs real GCP credentials: writing a roleset creates a service account"}
 - {kind: GcpSecretStaticAccount, skip: "needs real GCP credentials: Vault looks the service account up and changes its IAM bindings"}
+
+# Directory logins and the LDAP engine. Vault stores these settings without
+# calling the directory; only a login or a rotation would.
+- kind: LdapAuthBackend
+  before:
+  - {method: POST, path: "/sys/auth/{{name}}-ldap", body: {type: ldap}}
+  after:
+  - {method: DELETE, path: "/sys/auth/{{name}}-ldap", ok: [404]}
+  replaceSample: true
+  spec: {ldapMountPath: "{{name}}-ldap", url: "ldap://b.example,ldap://a.example", binddn: "cn=vault,dc=example", bindpass: hfl-live-not-a-secret, userdn: "ou=people,dc=example", userattr: uid, groupdn: "ou=groups,dc=example", request_timeout: 45s, token_policies: [hfl-live-b, hfl-live-a], token_ttl: 1h}
+  change: {userdn: "ou=people-2,dc=example"}
+  drift: "ou=drift,dc=example"
+
+- kind: LdapAuthBackendGroup
+  before:
+  - {method: POST, path: "/sys/auth/{{name}}-ldap", body: {type: ldap}}
+  after:
+  - {method: DELETE, path: "/sys/auth/{{name}}-ldap", ok: [404]}
+  replaceSample: true
+  spec: {ldapMountPath: "{{name}}-ldap", name: "{{name}}", policies: [hfl-live-b, hfl-live-a]}
+  change: {policies: [hfl-live-c, hfl-live-a]}
+  drift: [hfl-live-drift]
+
+- kind: LdapSecretBackend
+  before:
+  - {method: POST, path: "/sys/mounts/{{name}}-ldap", body: {type: ldap}}
+  after:
+  - {method: DELETE, path: "/sys/mounts/{{name}}-ldap", ok: [404]}
+  replaceSample: true
+  spec: {ldapMountPath: "{{name}}-ldap", url: "ldap://a.example", binddn: "cn=vault,dc=example", bindpass: hfl-live-not-a-secret, userdn: "ou=people,dc=example", schema: openldap, skip_static_role_import_rotation: true}
+  change: {userdn: "ou=people-2,dc=example"}
+  drift: "ou=drift,dc=example"
+  driftFull: true
+
+- kind: LdapSecretBackendDynamicRole
+  before:
+  - {method: POST, path: "/sys/mounts/{{name}}-ldap", body: {type: ldap}}
+  - {method: POST, path: "/{{name}}-ldap/config", body: {url: "ldap://a.example", binddn: "cn=vault,dc=example", bindpass: hfl-live-not-a-secret}}
+  after:
+  - {method: DELETE, path: "/sys/mounts/{{name}}-ldap", ok: [404]}
+  replaceSample: true
+  spec:
+    ldapMountPath: "{{name}}-ldap"
+    name: "{{name}}"
+    creation_ldif: "dn: cn={{.Username}},ou=people,dc=example\nobjectClass: person\n"
+    deletion_ldif: "dn: cn={{.Username}},ou=people,dc=example\nchangetype: delete\n"
+    default_ttl: 1h
+  change: {default_ttl: 2h}
+  drift: 3h
+  driftFull: true
+
+- kind: LdapSecretBackendStaticRole
+  before:
+  - {method: POST, path: "/sys/mounts/{{name}}-ldap", body: {type: ldap}}
+  - {method: POST, path: "/{{name}}-ldap/config", body: {url: "ldap://a.example", binddn: "cn=vault,dc=example", bindpass: hfl-live-not-a-secret}}
+  after:
+  - {method: DELETE, path: "/sys/mounts/{{name}}-ldap", ok: [404]}
+  replaceSample: true
+  # skip_import_rotation keeps Vault from calling the directory.
+  spec: {ldapMountPath: "{{name}}-ldap", name: "{{name}}", username: hfl-live, dn: "cn=hfl-live,dc=example", rotation_period: 24h, skip_import_rotation: true}
+  change: {rotation_period: 48h}
+  drift: 72h
+  driftFull: true
+
+- kind: OktaAuthBackend
+  before:
+  - {method: POST, path: "/sys/auth/{{name}}-okta", body: {type: okta}}
+  after:
+  - {method: DELETE, path: "/sys/auth/{{name}}-okta", ok: [404]}
+  replaceSample: true
+  spec: {oktaMountPath: "{{name}}-okta", org_name: hfl-live, api_token: hfl-live-not-a-secret, base_url: okta.example, token_policies: [hfl-live-b, hfl-live-a], token_ttl: 1h}
+  change: {base_url: okta-2.example}
+  drift: okta-drift.example
+
+- kind: OktaAuthBackendGroup
+  before:
+  - {method: POST, path: "/sys/auth/{{name}}-okta", body: {type: okta}}
+  after:
+  - {method: DELETE, path: "/sys/auth/{{name}}-okta", ok: [404]}
+  replaceSample: true
+  spec: {oktaMountPath: "{{name}}-okta", name: "{{name}}", policies: [hfl-live-b, hfl-live-a]}
+  change: {policies: [hfl-live-c, hfl-live-a]}
+  drift: [hfl-live-drift]
+
+- kind: RadiusAuthBackend
+  before:
+  - {method: POST, path: "/sys/auth/{{name}}-radius", body: {type: radius}}
+  after:
+  - {method: DELETE, path: "/sys/auth/{{name}}-radius", ok: [404]}
+  replaceSample: true
+  spec: {radiusMountPath: "{{name}}-radius", host: a.example, secret: hfl-live-not-a-secret, unregistered_user_policies: "hfl-live-b,hfl-live-a", token_ttl: 1h}
+  change: {host: b.example}
+  drift: drift.example
+
+- kind: KerberosAuthBackendConfig
+  before:
+  - {method: POST, path: "/sys/auth/{{name}}-kerberos", body: {type: kerberos}}
+  after:
+  - {method: DELETE, path: "/sys/auth/{{name}}-kerberos", ok: [404]}
+  replaceSample: true
+  # A keytab made for this test: its key is the letter k 32 times.
+  spec: {kerberosMountPath: "{{name}}-kerberos", keytab: "BQIAAABDAAEAC0VYQU1QTEUuQ09NAAV2YXVsdAAAAAEAAAAAAQASACBra2tra2tra2tra2tra2tra2tra2tra2tra2tra2traw==", service_account: vault, add_group_aliases: true}
+  change: {service_account: vault-2}
+  drift: vault-drift
+  driftFull: true
+
+- kind: KerberosAuthBackendLdapConfig
+  before:
+  - {method: POST, path: "/sys/auth/{{name}}-kerberos", body: {type: kerberos}}
+  after:
+  - {method: DELETE, path: "/sys/auth/{{name}}-kerberos", ok: [404]}
+  replaceSample: true
+  spec: {kerberosMountPath: "{{name}}-kerberos", url: "ldap://a.example", binddn: "cn=vault,dc=example", bindpass: hfl-live-not-a-secret, userdn: "ou=people,dc=example", token_ttl: 1h}
+  change: {userdn: "ou=people-2,dc=example"}
+  drift: "ou=drift,dc=example"
+
+- kind: KerberosAuthBackendGroup
+  before:
+  - {method: POST, path: "/sys/auth/{{name}}-kerberos", body: {type: kerberos}}
+  after:
+  - {method: DELETE, path: "/sys/auth/{{name}}-kerberos", ok: [404]}
+  replaceSample: true
+  spec: {kerberosMountPath: "{{name}}-kerberos", name: "{{name}}", policies: [hfl-live-b, hfl-live-a]}
+  change: {policies: [hfl-live-c, hfl-live-a]}
+  drift: [hfl-live-drift]
+
+- kind: CertAuthBackendConfig
+  before:
+  - {method: POST, path: "/sys/auth/{{name}}-cert", body: {type: cert}}
+  after:
+  - {method: DELETE, path: "/sys/auth/{{name}}-cert", ok: [404]}
+  replaceSample: true
+  spec: {certMountPath: "{{name}}-cert", ocsp_cache_size: 50, role_cache_size: 100}
+  change: {ocsp_cache_size: 60}
+  drift: 70
+
+- kind: CertAuthBackendRole
+  before:
+  - {method: POST, path: "/sys/auth/{{name}}-cert", body: {type: cert}}
+  after:
+  - {method: DELETE, path: "/sys/auth/{{name}}-cert", ok: [404]}
+  replaceSample: true
+  # A certificate made for this test; its key was thrown away.
+  spec:
+    certMountPath: "{{name}}-cert"
+    name: "{{name}}"
+    display_name: hfl-live
+    allowed_common_names: [b.example, a.example]
+    token_policies: [hfl-live-b, hfl-live-a]
+    token_ttl: 1h
+    certificate: |
+      -----BEGIN CERTIFICATE-----
+      MIIC5jCCAc6gAwIBAgIUb+E6o65OpAUK+8H7eNAVmfHs5xUwDQYJKoZIhvcNAQEL
+      BQAwEzERMA8GA1UEAwwIaGZsLWxpdmUwHhcNMjYxMjIzMTQzOTE3WhcNMzYxMjIw
+      MTQzOTE3WjATMREwDwYDVQQDDAhoZmwtbGl2ZTCCASIwDQYJKoZIhvcNAQEBBQAD
+      ggEPADCCAQoCggEBAMRXhhp6yVBQ5pTaNyv/ZbdbBubmufDOFfSrsmB0iNS64QIX
+      CWgykthuNiaQzjNuc/GYhZs3FhghCnsQgvdghxIJR5AWMo+DE3fkofNmUv0ZHGOt
+      iKeqJvtW4U1zu6W4IYycoyxYAYMBix10n0l8xtqxNO5wZ9MhxUZihkwlegoUvMo9
+      Nlv5O/gABfntloV35xWqsAr3KXIWTkJTIO/ddz4ZTFaQqxGzS0eNJIABkob2r4VO
+      A31yerbahZG6fDV4YCsG0CwZ0Cmr6bef3Z7C+o3FudniQWME7yBcE3ZhTOU5R4Bx
+      ZyEA/0c2LlkseVoljWbs8RupgKphgRsLPNX5BwECAwEAAaMyMDAwHQYDVR0OBBYE
+      FE82mZqdEIWnU7E41/Uqr7Vq3XaWMA8GA1UdEwEB/wQFMAMBAf8wDQYJKoZIhvcN
+      AQELBQADggEBAHmcNIvCCKIt6W69S3AG+j2IlVqFleTT5Qinl7Q02FjPMFuFmIwW
+      EWlUTKVyVdHcSDbCYXTsdgUkAWD0H9RHUawK8b5jtHlUjsotzztUSPs5jW6cIXEd
+      1N9i7FZ0tb03VHdY7QYE02HnyT8RNQU+yQ3Aw6kKOEr45mSYoGd3WMI2/7zdeuGb
+      mBGhrJmHaxgbun/1MbrXUO5A6Pr0KQuExrOGuHWB30O2aqWp5V+6MYaKPs4njXYT
+      0V+D/tvPI58qGU73xEGBY7sSgGZn7F5HUgMKZcc2m29dWN/4N1JAQFGLJ2QftBv1
+      5gJtXTwciTS04qkfmKR8lECszbEDTh7kU1U=
+      -----END CERTIFICATE-----
+  change: {allowed_common_names: [c.example]}
+  drift: []                        # a lifted limit
+  driftFull: true

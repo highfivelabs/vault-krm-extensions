@@ -381,7 +381,7 @@ manager's included.
 ## Not covered
 
 <!-- BEGIN generated: not covered (krmgen.py, from vendor.yaml hardBlocks and draftNotes) -->
-13 of the 192 Terraform gap types have no kind: 13 are not built (`hardBlocks` in `hack/gen/vendor.yaml`).
+13 of the 204 Terraform gap types have no kind: 13 are not built (`hardBlocks` in `hack/gen/vendor.yaml`).
 
 | Terraform | Status | Why |
 | --- | --- | --- |

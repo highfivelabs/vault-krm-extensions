@@ -1,0 +1,123 @@
+{
+  "recorded": "2026-12-23T14:43:34Z",
+  "target": "Vault dev server 2.2.2",
+  "interactions": [
+    {
+      "method": "POST",
+      "path": "/sys/auth/{{name}}-kerberos",
+      "body": "{\"type\":\"kerberos\"}",
+      "status": 204,
+      "contentType": "application/json"
+    },
+    {
+      "method": "GET",
+      "path": "/auth/{{name}}-kerberos/groups/{{name}}",
+      "status": 404,
+      "contentType": "application/json",
+      "response": "{\"errors\":[]}\n"
+    },
+    {
+      "method": "POST",
+      "path": "/auth/{{name}}-kerberos/groups/{{name}}",
+      "body": "{\"policies\":[\"hfl-live-b\",\"hfl-live-a\"]}",
+      "status": 204,
+      "contentType": "application/json"
+    },
+    {
+      "method": "GET",
+      "path": "/auth/{{name}}-kerberos/groups/{{name}}",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"request_id\":\"3677a24b-a9c7-7a02-705b-5ef57c25cf4b\",\"lease_id\":\"\",\"renewable\":false,\"lease_duration\":0,\"data\":{\"policies\":[\"hfl-live-a\",\"hfl-live-b\"]},\"wrap_info\":null,\"warnings\":null,\"auth\":null,\"mount_type\":\"kerberos\"}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/auth/{{name}}-kerberos/groups/{{name}}",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"request_id\":\"a151cf4e-d236-4b8e-1e1b-2e1059f3663b\",\"lease_id\":\"\",\"renewable\":false,\"lease_duration\":0,\"data\":{\"policies\":[\"hfl-live-a\",\"hfl-live-b\"]},\"wrap_info\":null,\"warnings\":null,\"auth\":null,\"mount_type\":\"kerberos\"}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/auth/{{name}}-kerberos/groups/{{name}}",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"request_id\":\"3d50db16-c859-d97b-9854-2b5eac6c3ef0\",\"lease_id\":\"\",\"renewable\":false,\"lease_duration\":0,\"data\":{\"policies\":[\"hfl-live-a\",\"hfl-live-b\"]},\"wrap_info\":null,\"warnings\":null,\"auth\":null,\"mount_type\":\"kerberos\"}\n"
+    },
+    {
+      "method": "POST",
+      "path": "/auth/{{name}}-kerberos/groups/{{name}}",
+      "body": "{\"policies\":[\"hfl-live-c\",\"hfl-live-a\"]}",
+      "status": 204,
+      "contentType": "application/json"
+    },
+    {
+      "method": "GET",
+      "path": "/auth/{{name}}-kerberos/groups/{{name}}",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"request_id\":\"0c92a7da-0268-f759-8483-9b0f1cdd4c22\",\"lease_id\":\"\",\"renewable\":false,\"lease_duration\":0,\"data\":{\"policies\":[\"hfl-live-a\",\"hfl-live-c\"]},\"wrap_info\":null,\"warnings\":null,\"auth\":null,\"mount_type\":\"kerberos\"}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/auth/{{name}}-kerberos/groups/{{name}}",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"request_id\":\"ed2aabe8-630a-49a3-ff71-62ade760ad4b\",\"lease_id\":\"\",\"renewable\":false,\"lease_duration\":0,\"data\":{\"policies\":[\"hfl-live-a\",\"hfl-live-c\"]},\"wrap_info\":null,\"warnings\":null,\"auth\":null,\"mount_type\":\"kerberos\"}\n"
+    },
+    {
+      "method": "POST",
+      "path": "/auth/{{name}}-kerberos/groups/{{name}}",
+      "body": "{\"policies\":[\"hfl-live-drift\"]}",
+      "status": 204,
+      "contentType": "application/json"
+    },
+    {
+      "method": "GET",
+      "path": "/auth/{{name}}-kerberos/groups/{{name}}",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"request_id\":\"abcf16ae-2251-01fc-684a-639656190f20\",\"lease_id\":\"\",\"renewable\":false,\"lease_duration\":0,\"data\":{\"policies\":[\"hfl-live-drift\"]},\"wrap_info\":null,\"warnings\":null,\"auth\":null,\"mount_type\":\"kerberos\"}\n"
+    },
+    {
+      "method": "POST",
+      "path": "/auth/{{name}}-kerberos/groups/{{name}}",
+      "body": "{\"policies\":[\"hfl-live-c\",\"hfl-live-a\"]}",
+      "status": 204,
+      "contentType": "application/json"
+    },
+    {
+      "method": "GET",
+      "path": "/auth/{{name}}-kerberos/groups/{{name}}",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"request_id\":\"bd160ce1-0523-e53c-7974-2e31b2e90dfb\",\"lease_id\":\"\",\"renewable\":false,\"lease_duration\":0,\"data\":{\"policies\":[\"hfl-live-a\",\"hfl-live-c\"]},\"wrap_info\":null,\"warnings\":null,\"auth\":null,\"mount_type\":\"kerberos\"}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/auth/{{name}}-kerberos/groups/{{name}}",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"request_id\":\"8b4a7481-687f-d5f7-1a16-a02af6e7ba8e\",\"lease_id\":\"\",\"renewable\":false,\"lease_duration\":0,\"data\":{\"policies\":[\"hfl-live-a\",\"hfl-live-c\"]},\"wrap_info\":null,\"warnings\":null,\"auth\":null,\"mount_type\":\"kerberos\"}\n"
+    },
+    {
+      "method": "DELETE",
+      "path": "/auth/{{name}}-kerberos/groups/{{name}}",
+      "status": 204,
+      "contentType": "application/json"
+    },
+    {
+      "method": "GET",
+      "path": "/auth/{{name}}-kerberos/groups/{{name}}",
+      "status": 404,
+      "contentType": "application/json",
+      "response": "{\"errors\":[]}\n"
+    },
+    {
+      "method": "DELETE",
+      "path": "/sys/auth/{{name}}-kerberos",
+      "status": 204,
+      "contentType": "application/json"
+    }
+  ]
+}

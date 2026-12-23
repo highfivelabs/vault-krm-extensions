@@ -1,0 +1,42 @@
+# Sources: Vault API docs (secret/databases, "Create static role") and Vault 2.2.2's answers;
+# hashicorp/vault 5.14.0 for the Terraform type.
+#
+# Protected: Vault changes this password itself, and then holds the only copy.
+#
+# crud, not upsert, for the sake of createOnly: Vault takes
+# skip_import_rotation when it makes the role and refuses it later. An object
+# for a role that exists and sets it needs krm.hfl.dev/adopt-id.
+terraform: [vault_database_secret_backend_static_role]
+kind: DatabaseSecretBackendStaticRole
+shape: crud
+params:
+  databaseMountPath: {type: string, placeholder: database_mount_path}
+  name: {field: name}
+required: [name, username, db_name]
+fields:
+  name: {type: string, minLength: 1}
+  db_name: {type: string}
+  username: {type: string}
+  rotation_period: {type: string}
+  rotation_schedule: {type: string}
+  rotation_window: {type: string}
+  rotation_statements: {type: array, items: {type: string}}
+  credential_type: {type: string}
+  credential_config: {type: object, additionalProperties: {type: string}}
+  skip_import_rotation: {type: boolean}
+compareReturnedOnly: true
+writeOnly: [name, skip_import_rotation]
+createOnly: [name, username, skip_import_rotation]
+id: name
+envelope: data
+protect: Deleting this role leaves the database user with a password that only Vault knew.
+sample:
+  databaseMountPath: database
+  name: example
+  db_name: app
+  username: app
+  rotation_period: 24h
+read: {method: GET, path: "/{database_mount_path}/static-roles/{id}"}
+create: {method: POST, path: "/{database_mount_path}/static-roles/{name}"}
+update: {method: POST, path: "/{database_mount_path}/static-roles/{id}"}
+delete: {method: DELETE, path: "/{database_mount_path}/static-roles/{id}"}

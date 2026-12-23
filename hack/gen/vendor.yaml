@@ -46,6 +46,7 @@ postUpdates: true
 versionedMediaTypes: true
 overrides:
   apiKinds:
+    /auth/{cert_mount_path}/config: CertAuthBackendConfig
     /auth/{approle_mount_path}/role/{role_name}/role-id: ApproleAuthBackendRoleId
     /sys/internal/counters/config: SysClientCountRetention
     /auth/{cert_mount_path}/crls/{name}:
@@ -101,6 +102,8 @@ overrides:
     vault_identity_oidc: /identity/oidc/config
     vault_identity_oidc_client: /identity/oidc/client/{name}
     vault_aws_secret_backend: /{aws_mount_path}/config/root
+    vault_ldap_secret_backend_dynamic_role: /{ldap_mount_path}/role/{name}
+    vault_cert_auth_backend_role: /auth/{cert_mount_path}/certs/{name}
     # supplement/sys.yaml
     vault_config_control_group: /sys/config/control-group
     vault_config_group_policy_application: /sys/config/group-policy-application
@@ -272,6 +275,14 @@ overrides:
     /auth/{aws_mount_path}/role/{role}: *policies
     /auth/{azure_mount_path}/role/{name}: *policies
     /auth/{cf_mount_path}/roles/{role}: *policies
+    /auth/{cert_mount_path}/certs/{name}: *policies
+    /auth/{ldap_mount_path}/config: *role
+    /auth/{okta_mount_path}/config: *role
+    /auth/{radius_mount_path}/config: *role
+    /auth/{kerberos_mount_path}/config/ldap: *role
+    /auth/{ldap_mount_path}/groups/{name}: *policies
+    /auth/{okta_mount_path}/groups/{name}: *policies
+    /auth/{kerberos_mount_path}/groups/{name}: *policies
     /auth/{oci_mount_path}/role/{role}: *role
     /auth/{gcp_mount_path}/config: &aliases {iam_metadata: unordered, gce_metadata: unordered}
     /auth/{aws_mount_path}/config/identity: {iam_metadata: unordered, ec2_metadata: unordered}
@@ -288,7 +299,8 @@ overrides:
     /{azure_mount_path}/roles/{name}: [azure_roles, azure_groups]
     # Read back with the provider's path added.
     /identity/oidc/provider/{name}: [issuer]
-    /{database_mount_path}/static-roles/{name}: [skip_import_rotation]
+    # Written as text, read back as a list.
+    /auth/{radius_mount_path}/config: [unregistered_user_policies]
     /auth/{cert_mount_path}/crls/{name}: [crl]
     # Never returned (Terraform's secret_key_wo / credentials_wo).
     /{alicloud_mount_path}/config: [secret_key]
@@ -321,8 +333,19 @@ overrides:
       service_account_email: {type: string}
     /{gcp_mount_path}/config: *gcpIdentity
     # In Vault's API docs, not its OpenAPI document.
-    /{database_mount_path}/static-roles/{name}:
-      skip_import_rotation: {type: boolean}
+    /auth/{ldap_mount_path}/config:
+      enable_samaccountname_login: {type: boolean}
+      password_policy: {type: string}
+      schema: {type: string}
+    /auth/{radius_mount_path}/config:
+      case_insensitive_names: {type: boolean}
+    /auth/{cert_mount_path}/config:
+      role_cache_size: {type: integer}
+      enable_metadata_on_failures: {type: boolean}
+    /auth/{cert_mount_path}/certs/{name}:
+      allowed_organizations: {type: array, items: {type: string}}
+      ocsp_max_retries: {type: integer}
+      ocsp_this_update_max_age: {type: string}
     /auth/{approle_mount_path}/role/{role_name}/role-id:
       role_id: {type: string, minLength: 1, required: true, example: example-role-id}
     # Target retention only. The client counting policy is set separately.
@@ -589,6 +612,30 @@ describe:
     spec.skip_import_rotation: Leaves the user's password as it is until the first scheduled rotation. Vault Enterprise only; an open-source Vault ignores it and changes the password. Never read back.
   IdentityOidcProvider:
     spec.issuer: Scheme, host and port only (https://vault.example.com:8200). Vault reads it back with the provider's path added, so a change made elsewhere is not seen.
+  CertAuthBackendRole:
+    spec.certificate: The certificate, in PEM, that signed the clients' certificates, or the client's own.
+  KerberosAuthBackendConfig:
+    spec.keytab: The service account's keytab, in base64. Supply it through spec.secretRefs.keytab. Vault never returns it.
+  KerberosAuthBackendLdapConfig: &ldapBind
+    spec.bindpass: Supply it through spec.secretRefs.bindpass. Vault never returns it. Remove the reference before Vault rotates it; any later write, a drift repair included, would put the old password back.
+    spec.client_tls_key: Supply it through spec.secretRefs.client_tls_key. Vault never returns it.
+    spec.userattr: In lower case, as Vault keeps it.
+  LdapAuthBackend: *ldapBind
+  LdapSecretBackend:
+    spec.bindpass: Supply it through spec.secretRefs.bindpass. Vault never returns it. Remove the reference before Vault rotates it; any later write, a drift repair included, would put the old password back.
+    spec.client_tls_key: Supply it through spec.secretRefs.client_tls_key. Vault never returns it.
+    spec.userattr: In lower case, as Vault keeps it.
+    spec.skip_static_role_import_rotation: Leaves an account's password as it is when a static role takes it over.
+    spec.rotation_period: Rotates the bind password on a schedule. Vault Enterprise only, as are rotation_schedule and rotation_window.
+  LdapSecretBackendStaticRole:
+    spec.username: The account whose password Vault takes over. Creating the role changes that password at once, unless skip_import_rotation is true. Fixed once the role exists.
+    spec.skip_import_rotation: Leaves the account's password as it is until the first scheduled rotation. Never read back.
+  OktaAuthBackend:
+    spec.api_token: Supply it through spec.secretRefs.api_token. Vault never returns it.
+    spec.base_url: The Okta domain, such as okta.com or okta-emea.com.
+  RadiusAuthBackend:
+    spec.secret: The shared secret. Supply it through spec.secretRefs.secret. Vault never returns it.
+    spec.unregistered_user_policies: Policies for users with no entry of their own, separated by commas. Vault reads it back in another form, so a change made elsewhere is not seen.
   AwsAuthBackendClient: &awsKeys
     spec.access_key: Not compared with Vault, because a root rotation changes it there. Before Vault rotates it, remove this field and the secret_key reference; any later write, a drift repair included, would put the old key back.
     spec.secret_key: Supply it through spec.secretRefs.secret_key. Vault never returns it.

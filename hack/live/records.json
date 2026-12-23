@@ -318,6 +318,35 @@
     "target": "Vault dev server 2.2.2",
     "lastPass": "2026-12-23T14:36:37Z"
   },
+  "CertAuthBackendConfig.cert.vault.hfl.dev": {
+    "result": "pass",
+    "steps": [
+      "create",
+      "read",
+      "update",
+      "drift",
+      "delete"
+    ],
+    "run": "hfl-live-2612231443-85c9",
+    "date": "2026-12-23T14:43:34Z",
+    "target": "Vault dev server 2.2.2",
+    "lastPass": "2026-12-23T14:43:34Z"
+  },
+  "CertAuthBackendRole.cert.vault.hfl.dev": {
+    "result": "pass",
+    "steps": [
+      "create",
+      "read",
+      "update",
+      "drift",
+      "delete",
+      "gone"
+    ],
+    "run": "hfl-live-2612231443-85c9",
+    "date": "2026-12-23T14:43:34Z",
+    "target": "Vault dev server 2.2.2",
+    "lastPass": "2026-12-23T14:43:34Z"
+  },
   "CfAuthBackendRole.cf.vault.hfl.dev": {
     "result": "pass",
     "steps": [
@@ -815,6 +844,49 @@
     "target": "Vault dev server 2.2.2",
     "lastPass": "2026-12-23T14:13:58Z"
   },
+  "KerberosAuthBackendConfig.kerberos.vault.hfl.dev": {
+    "result": "pass",
+    "steps": [
+      "create",
+      "read",
+      "update",
+      "drift",
+      "delete"
+    ],
+    "run": "hfl-live-2612231443-85c9",
+    "date": "2026-12-23T14:43:34Z",
+    "target": "Vault dev server 2.2.2",
+    "lastPass": "2026-12-23T14:43:34Z"
+  },
+  "KerberosAuthBackendGroup.kerberos.vault.hfl.dev": {
+    "result": "pass",
+    "steps": [
+      "create",
+      "read",
+      "update",
+      "drift",
+      "delete",
+      "gone"
+    ],
+    "run": "hfl-live-2612231443-85c9",
+    "date": "2026-12-23T14:43:34Z",
+    "target": "Vault dev server 2.2.2",
+    "lastPass": "2026-12-23T14:43:34Z"
+  },
+  "KerberosAuthBackendLdapConfig.kerberos.vault.hfl.dev": {
+    "result": "pass",
+    "steps": [
+      "create",
+      "read",
+      "update",
+      "drift",
+      "delete"
+    ],
+    "run": "hfl-live-2612231443-85c9",
+    "date": "2026-12-23T14:43:34Z",
+    "target": "Vault dev server 2.2.2",
+    "lastPass": "2026-12-23T14:43:34Z"
+  },
   "KubernetesAuthBackendConfig.kubernetes.vault.hfl.dev": {
     "result": "pass",
     "steps": [
@@ -873,6 +945,35 @@
     "target": "Vault dev server 2.2.2",
     "lastPass": "2026-12-09T19:54:51Z"
   },
+  "LdapAuthBackend.ldap.vault.hfl.dev": {
+    "result": "pass",
+    "steps": [
+      "create",
+      "read",
+      "update",
+      "drift",
+      "delete"
+    ],
+    "run": "hfl-live-2612231443-85c9",
+    "date": "2026-12-23T14:43:34Z",
+    "target": "Vault dev server 2.2.2",
+    "lastPass": "2026-12-23T14:43:34Z"
+  },
+  "LdapAuthBackendGroup.ldap.vault.hfl.dev": {
+    "result": "pass",
+    "steps": [
+      "create",
+      "read",
+      "update",
+      "drift",
+      "delete",
+      "gone"
+    ],
+    "run": "hfl-live-2612231443-85c9",
+    "date": "2026-12-23T14:43:34Z",
+    "target": "Vault dev server 2.2.2",
+    "lastPass": "2026-12-23T14:43:34Z"
+  },
   "LdapAuthBackendUser.ldap.vault.hfl.dev": {
     "result": "pass",
     "steps": [
@@ -888,6 +989,36 @@
     "target": "Vault dev server 2.2.2",
     "lastPass": "2026-12-09T19:54:51Z"
   },
+  "LdapSecretBackend.ldap.vault.hfl.dev": {
+    "result": "pass",
+    "steps": [
+      "create",
+      "read",
+      "update",
+      "drift",
+      "delete",
+      "gone"
+    ],
+    "run": "hfl-live-2612231443-85c9",
+    "date": "2026-12-23T14:43:34Z",
+    "target": "Vault dev server 2.2.2",
+    "lastPass": "2026-12-23T14:43:34Z"
+  },
+  "LdapSecretBackendDynamicRole.ldap.vault.hfl.dev": {
+    "result": "pass",
+    "steps": [
+      "create",
+      "read",
+      "update",
+      "drift",
+      "delete",
+      "gone"
+    ],
+    "run": "hfl-live-2612231443-85c9",
+    "date": "2026-12-23T14:43:34Z",
+    "target": "Vault dev server 2.2.2",
+    "lastPass": "2026-12-23T14:43:34Z"
+  },
   "LdapSecretBackendLibrarySet.ldap.vault.hfl.dev": {
     "result": "pass",
     "steps": [
@@ -902,6 +1033,21 @@
     "date": "2026-12-09T20:22:39Z",
     "target": "Vault dev server 2.2.2",
     "lastPass": "2026-12-09T20:22:39Z"
+  },
+  "LdapSecretBackendStaticRole.ldap.vault.hfl.dev": {
+    "result": "pass",
+    "steps": [
+      "create",
+      "read",
+      "update",
+      "drift",
+      "delete",
+      "gone"
+    ],
+    "run": "hfl-live-2612231503-7aba",
+    "date": "2026-12-23T15:03:00Z",
+    "target": "Vault dev server 2.2.2",
+    "lastPass": "2026-12-23T15:03:00Z"
   },
   "Mount.mount.vault.hfl.dev": {
     "result": "pass",
@@ -947,6 +1093,35 @@
     "date": "2026-12-23T14:36:37Z",
     "target": "Vault dev server 2.2.2",
     "lastPass": "2026-12-23T14:36:37Z"
+  },
+  "OktaAuthBackend.okta.vault.hfl.dev": {
+    "result": "pass",
+    "steps": [
+      "create",
+      "read",
+      "update",
+      "drift",
+      "delete"
+    ],
+    "run": "hfl-live-2612231443-85c9",
+    "date": "2026-12-23T14:43:34Z",
+    "target": "Vault dev server 2.2.2",
+    "lastPass": "2026-12-23T14:43:34Z"
+  },
+  "OktaAuthBackendGroup.okta.vault.hfl.dev": {
+    "result": "pass",
+    "steps": [
+      "create",
+      "read",
+      "update",
+      "drift",
+      "delete",
+      "gone"
+    ],
+    "run": "hfl-live-2612231443-85c9",
+    "date": "2026-12-23T14:43:34Z",
+    "target": "Vault dev server 2.2.2",
+    "lastPass": "2026-12-23T14:43:34Z"
   },
   "OktaAuthBackendUser.okta.vault.hfl.dev": {
     "result": "pass",
@@ -1257,6 +1432,20 @@
     "date": "2026-12-23T14:13:58Z",
     "target": "Vault dev server 2.2.2",
     "lastPass": "2026-12-23T14:13:58Z"
+  },
+  "RadiusAuthBackend.radius.vault.hfl.dev": {
+    "result": "pass",
+    "steps": [
+      "create",
+      "read",
+      "update",
+      "drift",
+      "delete"
+    ],
+    "run": "hfl-live-2612231443-85c9",
+    "date": "2026-12-23T14:43:34Z",
+    "target": "Vault dev server 2.2.2",
+    "lastPass": "2026-12-23T14:43:34Z"
   },
   "RadiusAuthBackendUser.radius.vault.hfl.dev": {
     "result": "pass",

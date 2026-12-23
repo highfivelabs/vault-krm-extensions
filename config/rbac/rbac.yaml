@@ -174,15 +174,21 @@ rules:
   verbs: [update]
 - apiGroups: [cert.vault.hfl.dev]
   resources:
+  - certauthbackendconfigs
   - certauthbackendcrls
+  - certauthbackendroles
   verbs: [get, list, watch, update, patch]
 - apiGroups: [cert.vault.hfl.dev]
   resources:
+  - certauthbackendconfigs/status
   - certauthbackendcrls/status
+  - certauthbackendroles/status
   verbs: [get, update, patch]
 - apiGroups: [cert.vault.hfl.dev]
   resources:
+  - certauthbackendconfigs/finalizers
   - certauthbackendcrls/finalizers
+  - certauthbackendroles/finalizers
   verbs: [update]
 - apiGroups: [cf.vault.hfl.dev]
   resources:
@@ -415,6 +421,24 @@ rules:
   - jwtauthbackendroles/finalizers
   - jwtauthbackends/finalizers
   verbs: [update]
+- apiGroups: [kerberos.vault.hfl.dev]
+  resources:
+  - kerberosauthbackendconfigs
+  - kerberosauthbackendgroups
+  - kerberosauthbackendldapconfigs
+  verbs: [get, list, watch, update, patch]
+- apiGroups: [kerberos.vault.hfl.dev]
+  resources:
+  - kerberosauthbackendconfigs/status
+  - kerberosauthbackendgroups/status
+  - kerberosauthbackendldapconfigs/status
+  verbs: [get, update, patch]
+- apiGroups: [kerberos.vault.hfl.dev]
+  resources:
+  - kerberosauthbackendconfigs/finalizers
+  - kerberosauthbackendgroups/finalizers
+  - kerberosauthbackendldapconfigs/finalizers
+  verbs: [update]
 - apiGroups: [keymgmt.vault.hfl.dev]
   resources:
   - keymgmtdistributekeys
@@ -495,18 +519,33 @@ rules:
   verbs: [update]
 - apiGroups: [ldap.vault.hfl.dev]
   resources:
+  - ldapauthbackendgroups
+  - ldapauthbackends
   - ldapauthbackendusers
+  - ldapsecretbackenddynamicroles
   - ldapsecretbackendlibrarysets
+  - ldapsecretbackends
+  - ldapsecretbackendstaticroles
   verbs: [get, list, watch, update, patch]
 - apiGroups: [ldap.vault.hfl.dev]
   resources:
+  - ldapauthbackendgroups/status
+  - ldapauthbackends/status
   - ldapauthbackendusers/status
+  - ldapsecretbackenddynamicroles/status
   - ldapsecretbackendlibrarysets/status
+  - ldapsecretbackends/status
+  - ldapsecretbackendstaticroles/status
   verbs: [get, update, patch]
 - apiGroups: [ldap.vault.hfl.dev]
   resources:
+  - ldapauthbackendgroups/finalizers
+  - ldapauthbackends/finalizers
   - ldapauthbackendusers/finalizers
+  - ldapsecretbackenddynamicroles/finalizers
   - ldapsecretbackendlibrarysets/finalizers
+  - ldapsecretbackends/finalizers
+  - ldapsecretbackendstaticroles/finalizers
   verbs: [update]
 - apiGroups: [managed.vault.hfl.dev]
   resources:
@@ -594,14 +633,20 @@ rules:
   verbs: [update]
 - apiGroups: [okta.vault.hfl.dev]
   resources:
+  - oktaauthbackendgroups
+  - oktaauthbackends
   - oktaauthbackendusers
   verbs: [get, list, watch, update, patch]
 - apiGroups: [okta.vault.hfl.dev]
   resources:
+  - oktaauthbackendgroups/status
+  - oktaauthbackends/status
   - oktaauthbackendusers/status
   verbs: [get, update, patch]
 - apiGroups: [okta.vault.hfl.dev]
   resources:
+  - oktaauthbackendgroups/finalizers
+  - oktaauthbackends/finalizers
   - oktaauthbackendusers/finalizers
   verbs: [update]
 - apiGroups: [os.vault.hfl.dev]
@@ -771,14 +816,17 @@ rules:
   verbs: [update]
 - apiGroups: [radius.vault.hfl.dev]
   resources:
+  - radiusauthbackends
   - radiusauthbackendusers
   verbs: [get, list, watch, update, patch]
 - apiGroups: [radius.vault.hfl.dev]
   resources:
+  - radiusauthbackends/status
   - radiusauthbackendusers/status
   verbs: [get, update, patch]
 - apiGroups: [radius.vault.hfl.dev]
   resources:
+  - radiusauthbackends/finalizers
   - radiusauthbackendusers/finalizers
   verbs: [update]
 - apiGroups: [raft.vault.hfl.dev]

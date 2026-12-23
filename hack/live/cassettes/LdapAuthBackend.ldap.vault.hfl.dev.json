@@ -1,0 +1,124 @@
+{
+  "recorded": "2026-12-23T14:43:34Z",
+  "target": "Vault dev server 2.2.2",
+  "interactions": [
+    {
+      "method": "POST",
+      "path": "/sys/auth/{{name}}-ldap",
+      "body": "{\"type\":\"ldap\"}",
+      "status": 204,
+      "contentType": "application/json"
+    },
+    {
+      "method": "GET",
+      "path": "/auth/{{name}}-ldap/config",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"request_id\":\"bfcd48d6-6a46-ec41-91c9-cbf05ae268b4\",\"lease_id\":\"\",\"renewable\":false,\"lease_duration\":0,\"data\":{\"alias_metadata\":{},\"anonymous_group_search\":false,\"binddn\":\"\",\"case_sensitive_names\":false,\"certificate\":\"\",\"connection_timeout\":30,\"deny_null_bind\":true,\"dereference_aliases\":\"never\",\"disable_automated_rotation\":false,\"discoverdn\":false,\"enable_samaccountname_login\":false,\"groupattr\":\"cn\",\"groupdn\":\"\",\"groupfilter\":\"(|(memberUid={{.Username}})(member={{.UserDN}})(uniqueMember={{.UserDN}}))\",\"insecure_tls\":false,\"max_page_size\":0,\"password_policy\":\"\",\"request_timeout\":90,\"rotation_period\":0,\"rotation_policy\":\"\",\"rotation_schedule\":\"\",\"rotation_url\":\"\",\"rotation_window\":0,\"schema\":\"openldap\",\"starttls\":false,\"tls_max_version\":\"tls12\",\"tls_min_version\":\"tls12\",\"token_bound_cidrs\":[],\"token_explicit_max_ttl\":0,\"token_max_ttl\":0,\"token_no_default_policy\":false,\"token_num_uses\":0,\"token_period\":0,\"token_policies\":[],\"token_ttl\":0,\"token_type\":\"default\",\"upndomain\":\"\",\"url\":\"ldap://127.0.0.1\",\"use_pre111_group_cn_behavior\":false,\"use_token_groups\":false,\"userattr\":\"cn\",\"userdn\":\"\",\"userfilter\":\"({{.UserAttr}}={{.Username}})\",\"username_as_alias\":false},\"wrap_info\":null,\"warnings\":null,\"auth\":null,\"mount_type\":\"ldap\"}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/auth/{{name}}-ldap/config",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"request_id\":\"ce53d305-173c-1dde-332f-7c9cbd4b8313\",\"lease_id\":\"\",\"renewable\":false,\"lease_duration\":0,\"data\":{\"alias_metadata\":{},\"anonymous_group_search\":false,\"binddn\":\"\",\"case_sensitive_names\":false,\"certificate\":\"\",\"connection_timeout\":30,\"deny_null_bind\":true,\"dereference_aliases\":\"never\",\"disable_automated_rotation\":false,\"discoverdn\":false,\"enable_samaccountname_login\":false,\"groupattr\":\"cn\",\"groupdn\":\"\",\"groupfilter\":\"(|(memberUid={{.Username}})(member={{.UserDN}})(uniqueMember={{.UserDN}}))\",\"insecure_tls\":false,\"max_page_size\":0,\"password_policy\":\"\",\"request_timeout\":90,\"rotation_period\":0,\"rotation_policy\":\"\",\"rotation_schedule\":\"\",\"rotation_url\":\"\",\"rotation_window\":0,\"schema\":\"openldap\",\"starttls\":false,\"tls_max_version\":\"tls12\",\"tls_min_version\":\"tls12\",\"token_bound_cidrs\":[],\"token_explicit_max_ttl\":0,\"token_max_ttl\":0,\"token_no_default_policy\":false,\"token_num_uses\":0,\"token_period\":0,\"token_policies\":[],\"token_ttl\":0,\"token_type\":\"default\",\"upndomain\":\"\",\"url\":\"ldap://127.0.0.1\",\"use_pre111_group_cn_behavior\":false,\"use_token_groups\":false,\"userattr\":\"cn\",\"userdn\":\"\",\"userfilter\":\"({{.UserAttr}}={{.Username}})\",\"username_as_alias\":false},\"wrap_info\":null,\"warnings\":null,\"auth\":null,\"mount_type\":\"ldap\"}\n"
+    },
+    {
+      "method": "POST",
+      "path": "/auth/{{name}}-ldap/config",
+      "body": "{\"binddn\":\"cn=vault,dc=example\",\"bindpass\":\"hfl-live-not-a-secret\",\"groupdn\":\"ou=groups,dc=example\",\"request_timeout\":\"45s\",\"token_policies\":[\"hfl-live-b\",\"hfl-live-a\"],\"token_ttl\":\"1h\",\"url\":\"ldap://b.example,ldap://a.example\",\"userattr\":\"uid\",\"userdn\":\"ou=people,dc=example\"}",
+      "status": 204,
+      "contentType": "application/json"
+    },
+    {
+      "method": "GET",
+      "path": "/auth/{{name}}-ldap/config",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"request_id\":\"3b6d6c82-cdd6-f5fa-db3b-1f41606686af\",\"lease_id\":\"\",\"renewable\":false,\"lease_duration\":0,\"data\":{\"alias_metadata\":{},\"anonymous_group_search\":false,\"binddn\":\"cn=vault,dc=example\",\"case_sensitive_names\":false,\"certificate\":\"\",\"connection_timeout\":30,\"deny_null_bind\":true,\"dereference_aliases\":\"never\",\"disable_automated_rotation\":false,\"discoverdn\":false,\"enable_samaccountname_login\":false,\"groupattr\":\"cn\",\"groupdn\":\"ou=groups,dc=example\",\"groupfilter\":\"(|(memberUid={{.Username}})(member={{.UserDN}})(uniqueMember={{.UserDN}}))\",\"insecure_tls\":false,\"max_page_size\":0,\"password_policy\":\"\",\"request_timeout\":45,\"rotation_period\":0,\"rotation_policy\":\"\",\"rotation_schedule\":\"\",\"rotation_url\":\"\",\"rotation_window\":0,\"schema\":\"openldap\",\"starttls\":false,\"tls_max_version\":\"tls12\",\"tls_min_version\":\"tls12\",\"token_bound_cidrs\":[],\"token_explicit_max_ttl\":0,\"token_max_ttl\":0,\"token_no_default_policy\":false,\"token_num_uses\":0,\"token_period\":0,\"token_policies\":[\"hfl-live-a\",\"hfl-live-b\"],\"token_ttl\":3600,\"token_type\":\"default\",\"upndomain\":\"\",\"url\":\"ldap://b.example,ldap://a.example\",\"use_pre111_group_cn_behavior\":false,\"use_token_groups\":false,\"userattr\":\"uid\",\"userdn\":\"ou=people,dc=example\",\"userfilter\":\"({{.UserAttr}}={{.Username}})\",\"username_as_alias\":false},\"wrap_info\":null,\"warnings\":null,\"auth\":null,\"mount_type\":\"ldap\"}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/auth/{{name}}-ldap/config",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"request_id\":\"c036ce0f-ac70-257c-045e-a64e74bfeaaa\",\"lease_id\":\"\",\"renewable\":false,\"lease_duration\":0,\"data\":{\"alias_metadata\":{},\"anonymous_group_search\":false,\"binddn\":\"cn=vault,dc=example\",\"case_sensitive_names\":false,\"certificate\":\"\",\"connection_timeout\":30,\"deny_null_bind\":true,\"dereference_aliases\":\"never\",\"disable_automated_rotation\":false,\"discoverdn\":false,\"enable_samaccountname_login\":false,\"groupattr\":\"cn\",\"groupdn\":\"ou=groups,dc=example\",\"groupfilter\":\"(|(memberUid={{.Username}})(member={{.UserDN}})(uniqueMember={{.UserDN}}))\",\"insecure_tls\":false,\"max_page_size\":0,\"password_policy\":\"\",\"request_timeout\":45,\"rotation_period\":0,\"rotation_policy\":\"\",\"rotation_schedule\":\"\",\"rotation_url\":\"\",\"rotation_window\":0,\"schema\":\"openldap\",\"starttls\":false,\"tls_max_version\":\"tls12\",\"tls_min_version\":\"tls12\",\"token_bound_cidrs\":[],\"token_explicit_max_ttl\":0,\"token_max_ttl\":0,\"token_no_default_policy\":false,\"token_num_uses\":0,\"token_period\":0,\"token_policies\":[\"hfl-live-a\",\"hfl-live-b\"],\"token_ttl\":3600,\"token_type\":\"default\",\"upndomain\":\"\",\"url\":\"ldap://b.example,ldap://a.example\",\"use_pre111_group_cn_behavior\":false,\"use_token_groups\":false,\"userattr\":\"uid\",\"userdn\":\"ou=people,dc=example\",\"userfilter\":\"({{.UserAttr}}={{.Username}})\",\"username_as_alias\":false},\"wrap_info\":null,\"warnings\":null,\"auth\":null,\"mount_type\":\"ldap\"}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/auth/{{name}}-ldap/config",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"request_id\":\"82f2a439-3c71-a9b5-f60e-aca636719718\",\"lease_id\":\"\",\"renewable\":false,\"lease_duration\":0,\"data\":{\"alias_metadata\":{},\"anonymous_group_search\":false,\"binddn\":\"cn=vault,dc=example\",\"case_sensitive_names\":false,\"certificate\":\"\",\"connection_timeout\":30,\"deny_null_bind\":true,\"dereference_aliases\":\"never\",\"disable_automated_rotation\":false,\"discoverdn\":false,\"enable_samaccountname_login\":false,\"groupattr\":\"cn\",\"groupdn\":\"ou=groups,dc=example\",\"groupfilter\":\"(|(memberUid={{.Username}})(member={{.UserDN}})(uniqueMember={{.UserDN}}))\",\"insecure_tls\":false,\"max_page_size\":0,\"password_policy\":\"\",\"request_timeout\":45,\"rotation_period\":0,\"rotation_policy\":\"\",\"rotation_schedule\":\"\",\"rotation_url\":\"\",\"rotation_window\":0,\"schema\":\"openldap\",\"starttls\":false,\"tls_max_version\":\"tls12\",\"tls_min_version\":\"tls12\",\"token_bound_cidrs\":[],\"token_explicit_max_ttl\":0,\"token_max_ttl\":0,\"token_no_default_policy\":false,\"token_num_uses\":0,\"token_period\":0,\"token_policies\":[\"hfl-live-a\",\"hfl-live-b\"],\"token_ttl\":3600,\"token_type\":\"default\",\"upndomain\":\"\",\"url\":\"ldap://b.example,ldap://a.example\",\"use_pre111_group_cn_behavior\":false,\"use_token_groups\":false,\"userattr\":\"uid\",\"userdn\":\"ou=people,dc=example\",\"userfilter\":\"({{.UserAttr}}={{.Username}})\",\"username_as_alias\":false},\"wrap_info\":null,\"warnings\":null,\"auth\":null,\"mount_type\":\"ldap\"}\n"
+    },
+    {
+      "method": "POST",
+      "path": "/auth/{{name}}-ldap/config",
+      "body": "{\"binddn\":\"cn=vault,dc=example\",\"bindpass\":\"hfl-live-not-a-secret\",\"groupdn\":\"ou=groups,dc=example\",\"request_timeout\":\"45s\",\"token_policies\":[\"hfl-live-b\",\"hfl-live-a\"],\"token_ttl\":\"1h\",\"url\":\"ldap://b.example,ldap://a.example\",\"userattr\":\"uid\",\"userdn\":\"ou=people-2,dc=example\"}",
+      "status": 204,
+      "contentType": "application/json"
+    },
+    {
+      "method": "GET",
+      "path": "/auth/{{name}}-ldap/config",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"request_id\":\"523214a6-d43e-9718-9c6e-e5b3d30a012d\",\"lease_id\":\"\",\"renewable\":false,\"lease_duration\":0,\"data\":{\"alias_metadata\":{},\"anonymous_group_search\":false,\"binddn\":\"cn=vault,dc=example\",\"case_sensitive_names\":false,\"certificate\":\"\",\"connection_timeout\":30,\"deny_null_bind\":true,\"dereference_aliases\":\"never\",\"disable_automated_rotation\":false,\"discoverdn\":false,\"enable_samaccountname_login\":false,\"groupattr\":\"cn\",\"groupdn\":\"ou=groups,dc=example\",\"groupfilter\":\"(|(memberUid={{.Username}})(member={{.UserDN}})(uniqueMember={{.UserDN}}))\",\"insecure_tls\":false,\"max_page_size\":0,\"password_policy\":\"\",\"request_timeout\":45,\"rotation_period\":0,\"rotation_policy\":\"\",\"rotation_schedule\":\"\",\"rotation_url\":\"\",\"rotation_window\":0,\"schema\":\"openldap\",\"starttls\":false,\"tls_max_version\":\"tls12\",\"tls_min_version\":\"tls12\",\"token_bound_cidrs\":[],\"token_explicit_max_ttl\":0,\"token_max_ttl\":0,\"token_no_default_policy\":false,\"token_num_uses\":0,\"token_period\":0,\"token_policies\":[\"hfl-live-a\",\"hfl-live-b\"],\"token_ttl\":3600,\"token_type\":\"default\",\"upndomain\":\"\",\"url\":\"ldap://b.example,ldap://a.example\",\"use_pre111_group_cn_behavior\":false,\"use_token_groups\":false,\"userattr\":\"uid\",\"userdn\":\"ou=people-2,dc=example\",\"userfilter\":\"({{.UserAttr}}={{.Username}})\",\"username_as_alias\":false},\"wrap_info\":null,\"warnings\":null,\"auth\":null,\"mount_type\":\"ldap\"}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/auth/{{name}}-ldap/config",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"request_id\":\"2f67adcb-7787-7fb7-c085-27e4d8495d82\",\"lease_id\":\"\",\"renewable\":false,\"lease_duration\":0,\"data\":{\"alias_metadata\":{},\"anonymous_group_search\":false,\"binddn\":\"cn=vault,dc=example\",\"case_sensitive_names\":false,\"certificate\":\"\",\"connection_timeout\":30,\"deny_null_bind\":true,\"dereference_aliases\":\"never\",\"disable_automated_rotation\":false,\"discoverdn\":false,\"enable_samaccountname_login\":false,\"groupattr\":\"cn\",\"groupdn\":\"ou=groups,dc=example\",\"groupfilter\":\"(|(memberUid={{.Username}})(member={{.UserDN}})(uniqueMember={{.UserDN}}))\",\"insecure_tls\":false,\"max_page_size\":0,\"password_policy\":\"\",\"request_timeout\":45,\"rotation_period\":0,\"rotation_policy\":\"\",\"rotation_schedule\":\"\",\"rotation_url\":\"\",\"rotation_window\":0,\"schema\":\"openldap\",\"starttls\":false,\"tls_max_version\":\"tls12\",\"tls_min_version\":\"tls12\",\"token_bound_cidrs\":[],\"token_explicit_max_ttl\":0,\"token_max_ttl\":0,\"token_no_default_policy\":false,\"token_num_uses\":0,\"token_period\":0,\"token_policies\":[\"hfl-live-a\",\"hfl-live-b\"],\"token_ttl\":3600,\"token_type\":\"default\",\"upndomain\":\"\",\"url\":\"ldap://b.example,ldap://a.example\",\"use_pre111_group_cn_behavior\":false,\"use_token_groups\":false,\"userattr\":\"uid\",\"userdn\":\"ou=people-2,dc=example\",\"userfilter\":\"({{.UserAttr}}={{.Username}})\",\"username_as_alias\":false},\"wrap_info\":null,\"warnings\":null,\"auth\":null,\"mount_type\":\"ldap\"}\n"
+    },
+    {
+      "method": "POST",
+      "path": "/auth/{{name}}-ldap/config",
+      "body": "{\"userdn\":\"ou=drift,dc=example\"}",
+      "status": 204,
+      "contentType": "application/json"
+    },
+    {
+      "method": "GET",
+      "path": "/auth/{{name}}-ldap/config",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"request_id\":\"3f0f3b9f-3be0-cdd8-d343-745afe2d86db\",\"lease_id\":\"\",\"renewable\":false,\"lease_duration\":0,\"data\":{\"alias_metadata\":{},\"anonymous_group_search\":false,\"binddn\":\"cn=vault,dc=example\",\"case_sensitive_names\":false,\"certificate\":\"\",\"connection_timeout\":30,\"deny_null_bind\":true,\"dereference_aliases\":\"never\",\"disable_automated_rotation\":false,\"discoverdn\":false,\"enable_samaccountname_login\":false,\"groupattr\":\"cn\",\"groupdn\":\"ou=groups,dc=example\",\"groupfilter\":\"(|(memberUid={{.Username}})(member={{.UserDN}})(uniqueMember={{.UserDN}}))\",\"insecure_tls\":false,\"max_page_size\":0,\"password_policy\":\"\",\"request_timeout\":45,\"rotation_period\":0,\"rotation_policy\":\"\",\"rotation_schedule\":\"\",\"rotation_url\":\"\",\"rotation_window\":0,\"schema\":\"openldap\",\"starttls\":false,\"tls_max_version\":\"tls12\",\"tls_min_version\":\"tls12\",\"token_bound_cidrs\":[],\"token_explicit_max_ttl\":0,\"token_max_ttl\":0,\"token_no_default_policy\":false,\"token_num_uses\":0,\"token_period\":0,\"token_policies\":[\"hfl-live-a\",\"hfl-live-b\"],\"token_ttl\":3600,\"token_type\":\"default\",\"upndomain\":\"\",\"url\":\"ldap://b.example,ldap://a.example\",\"use_pre111_group_cn_behavior\":false,\"use_token_groups\":false,\"userattr\":\"uid\",\"userdn\":\"ou=drift,dc=example\",\"userfilter\":\"({{.UserAttr}}={{.Username}})\",\"username_as_alias\":false},\"wrap_info\":null,\"warnings\":null,\"auth\":null,\"mount_type\":\"ldap\"}\n"
+    },
+    {
+      "method": "POST",
+      "path": "/auth/{{name}}-ldap/config",
+      "body": "{\"binddn\":\"cn=vault,dc=example\",\"bindpass\":\"hfl-live-not-a-secret\",\"groupdn\":\"ou=groups,dc=example\",\"request_timeout\":\"45s\",\"token_policies\":[\"hfl-live-b\",\"hfl-live-a\"],\"token_ttl\":\"1h\",\"url\":\"ldap://b.example,ldap://a.example\",\"userattr\":\"uid\",\"userdn\":\"ou=people-2,dc=example\"}",
+      "status": 204,
+      "contentType": "application/json"
+    },
+    {
+      "method": "GET",
+      "path": "/auth/{{name}}-ldap/config",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"request_id\":\"899e92f0-0e0f-3483-b806-d8b9c3e6de9a\",\"lease_id\":\"\",\"renewable\":false,\"lease_duration\":0,\"data\":{\"alias_metadata\":{},\"anonymous_group_search\":false,\"binddn\":\"cn=vault,dc=example\",\"case_sensitive_names\":false,\"certificate\":\"\",\"connection_timeout\":30,\"deny_null_bind\":true,\"dereference_aliases\":\"never\",\"disable_automated_rotation\":false,\"discoverdn\":false,\"enable_samaccountname_login\":false,\"groupattr\":\"cn\",\"groupdn\":\"ou=groups,dc=example\",\"groupfilter\":\"(|(memberUid={{.Username}})(member={{.UserDN}})(uniqueMember={{.UserDN}}))\",\"insecure_tls\":false,\"max_page_size\":0,\"password_policy\":\"\",\"request_timeout\":45,\"rotation_period\":0,\"rotation_policy\":\"\",\"rotation_schedule\":\"\",\"rotation_url\":\"\",\"rotation_window\":0,\"schema\":\"openldap\",\"starttls\":false,\"tls_max_version\":\"tls12\",\"tls_min_version\":\"tls12\",\"token_bound_cidrs\":[],\"token_explicit_max_ttl\":0,\"token_max_ttl\":0,\"token_no_default_policy\":false,\"token_num_uses\":0,\"token_period\":0,\"token_policies\":[\"hfl-live-a\",\"hfl-live-b\"],\"token_ttl\":3600,\"token_type\":\"default\",\"upndomain\":\"\",\"url\":\"ldap://b.example,ldap://a.example\",\"use_pre111_group_cn_behavior\":false,\"use_token_groups\":false,\"userattr\":\"uid\",\"userdn\":\"ou=people-2,dc=example\",\"userfilter\":\"({{.UserAttr}}={{.Username}})\",\"username_as_alias\":false},\"wrap_info\":null,\"warnings\":null,\"auth\":null,\"mount_type\":\"ldap\"}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/auth/{{name}}-ldap/config",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"request_id\":\"aca57b9d-ed74-ad03-a023-4f26c57e9678\",\"lease_id\":\"\",\"renewable\":false,\"lease_duration\":0,\"data\":{\"alias_metadata\":{},\"anonymous_group_search\":false,\"binddn\":\"cn=vault,dc=example\",\"case_sensitive_names\":false,\"certificate\":\"\",\"connection_timeout\":30,\"deny_null_bind\":true,\"dereference_aliases\":\"never\",\"disable_automated_rotation\":false,\"discoverdn\":false,\"enable_samaccountname_login\":false,\"groupattr\":\"cn\",\"groupdn\":\"ou=groups,dc=example\",\"groupfilter\":\"(|(memberUid={{.Username}})(member={{.UserDN}})(uniqueMember={{.UserDN}}))\",\"insecure_tls\":false,\"max_page_size\":0,\"password_policy\":\"\",\"request_timeout\":45,\"rotation_period\":0,\"rotation_policy\":\"\",\"rotation_schedule\":\"\",\"rotation_url\":\"\",\"rotation_window\":0,\"schema\":\"openldap\",\"starttls\":false,\"tls_max_version\":\"tls12\",\"tls_min_version\":\"tls12\",\"token_bound_cidrs\":[],\"token_explicit_max_ttl\":0,\"token_max_ttl\":0,\"token_no_default_policy\":false,\"token_num_uses\":0,\"token_period\":0,\"token_policies\":[\"hfl-live-a\",\"hfl-live-b\"],\"token_ttl\":3600,\"token_type\":\"default\",\"upndomain\":\"\",\"url\":\"ldap://b.example,ldap://a.example\",\"use_pre111_group_cn_behavior\":false,\"use_token_groups\":false,\"userattr\":\"uid\",\"userdn\":\"ou=people-2,dc=example\",\"userfilter\":\"({{.UserAttr}}={{.Username}})\",\"username_as_alias\":false},\"wrap_info\":null,\"warnings\":null,\"auth\":null,\"mount_type\":\"ldap\"}\n"
+    },
+    {
+      "method": "POST",
+      "path": "/auth/{{name}}-ldap/config",
+      "body": "{\"binddn\":\"\",\"groupdn\":\"\",\"request_timeout\":90,\"token_policies\":[],\"token_ttl\":0,\"url\":\"ldap://127.0.0.1\",\"userattr\":\"cn\",\"userdn\":\"\"}",
+      "status": 204,
+      "contentType": "application/json"
+    },
+    {
+      "method": "DELETE",
+      "path": "/sys/auth/{{name}}-ldap",
+      "status": 204,
+      "contentType": "application/json"
+    }
+  ]
+}

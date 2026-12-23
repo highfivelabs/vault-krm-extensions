@@ -1,0 +1,124 @@
+{
+  "recorded": "2026-12-23T14:43:34Z",
+  "target": "Vault dev server 2.2.2",
+  "interactions": [
+    {
+      "method": "POST",
+      "path": "/sys/auth/{{name}}-kerberos",
+      "body": "{\"type\":\"kerberos\"}",
+      "status": 204,
+      "contentType": "application/json"
+    },
+    {
+      "method": "GET",
+      "path": "/auth/{{name}}-kerberos/config",
+      "status": 404,
+      "contentType": "application/json",
+      "response": "{\"errors\":[]}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/auth/{{name}}-kerberos/config",
+      "status": 404,
+      "contentType": "application/json",
+      "response": "{\"errors\":[]}\n"
+    },
+    {
+      "method": "POST",
+      "path": "/auth/{{name}}-kerberos/config",
+      "body": "{\"add_group_aliases\":true,\"keytab\":\"BQIAAABDAAEAC0VYQU1QTEUuQ09NAAV2YXVsdAAAAAEAAAAAAQASACBra2tra2tra2tra2tra2tra2tra2tra2tra2tra2traw==\",\"service_account\":\"vault\"}",
+      "status": 204,
+      "contentType": "application/json"
+    },
+    {
+      "method": "GET",
+      "path": "/auth/{{name}}-kerberos/config",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"request_id\":\"ca763c34-8b80-82f5-454f-c2feaf64c5b4\",\"lease_id\":\"\",\"renewable\":false,\"lease_duration\":0,\"data\":{\"add_group_aliases\":true,\"remove_instance_name\":false,\"service_account\":\"vault\"},\"wrap_info\":null,\"warnings\":null,\"auth\":null,\"mount_type\":\"kerberos\"}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/auth/{{name}}-kerberos/config",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"request_id\":\"2f6adee7-9e2b-acaa-49eb-b8502d3367c1\",\"lease_id\":\"\",\"renewable\":false,\"lease_duration\":0,\"data\":{\"add_group_aliases\":true,\"remove_instance_name\":false,\"service_account\":\"vault\"},\"wrap_info\":null,\"warnings\":null,\"auth\":null,\"mount_type\":\"kerberos\"}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/auth/{{name}}-kerberos/config",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"request_id\":\"e668fd4c-32a1-7bfc-05d7-6b3ec8e39adb\",\"lease_id\":\"\",\"renewable\":false,\"lease_duration\":0,\"data\":{\"add_group_aliases\":true,\"remove_instance_name\":false,\"service_account\":\"vault\"},\"wrap_info\":null,\"warnings\":null,\"auth\":null,\"mount_type\":\"kerberos\"}\n"
+    },
+    {
+      "method": "POST",
+      "path": "/auth/{{name}}-kerberos/config",
+      "body": "{\"add_group_aliases\":true,\"keytab\":\"BQIAAABDAAEAC0VYQU1QTEUuQ09NAAV2YXVsdAAAAAEAAAAAAQASACBra2tra2tra2tra2tra2tra2tra2tra2tra2tra2traw==\",\"service_account\":\"vault-2\"}",
+      "status": 204,
+      "contentType": "application/json"
+    },
+    {
+      "method": "GET",
+      "path": "/auth/{{name}}-kerberos/config",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"request_id\":\"927f0055-42a2-b36f-1df9-f980470bc036\",\"lease_id\":\"\",\"renewable\":false,\"lease_duration\":0,\"data\":{\"add_group_aliases\":true,\"remove_instance_name\":false,\"service_account\":\"vault-2\"},\"wrap_info\":null,\"warnings\":null,\"auth\":null,\"mount_type\":\"kerberos\"}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/auth/{{name}}-kerberos/config",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"request_id\":\"55c79658-f8b8-2263-ec28-bf3b1eae597a\",\"lease_id\":\"\",\"renewable\":false,\"lease_duration\":0,\"data\":{\"add_group_aliases\":true,\"remove_instance_name\":false,\"service_account\":\"vault-2\"},\"wrap_info\":null,\"warnings\":null,\"auth\":null,\"mount_type\":\"kerberos\"}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/auth/{{name}}-kerberos/config",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"request_id\":\"0ab76016-9a46-0a73-a4bb-15f0e7aa061d\",\"lease_id\":\"\",\"renewable\":false,\"lease_duration\":0,\"data\":{\"add_group_aliases\":true,\"remove_instance_name\":false,\"service_account\":\"vault-2\"},\"wrap_info\":null,\"warnings\":null,\"auth\":null,\"mount_type\":\"kerberos\"}\n"
+    },
+    {
+      "method": "POST",
+      "path": "/auth/{{name}}-kerberos/config",
+      "body": "{\"add_group_aliases\":true,\"keytab\":\"BQIAAABDAAEAC0VYQU1QTEUuQ09NAAV2YXVsdAAAAAEAAAAAAQASACBra2tra2tra2tra2tra2tra2tra2tra2tra2tra2traw==\",\"remove_instance_name\":false,\"service_account\":\"vault-drift\"}",
+      "status": 204,
+      "contentType": "application/json"
+    },
+    {
+      "method": "GET",
+      "path": "/auth/{{name}}-kerberos/config",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"request_id\":\"9a9ae602-a5ca-d0f5-7815-264bb7661904\",\"lease_id\":\"\",\"renewable\":false,\"lease_duration\":0,\"data\":{\"add_group_aliases\":true,\"remove_instance_name\":false,\"service_account\":\"vault-drift\"},\"wrap_info\":null,\"warnings\":null,\"auth\":null,\"mount_type\":\"kerberos\"}\n"
+    },
+    {
+      "method": "POST",
+      "path": "/auth/{{name}}-kerberos/config",
+      "body": "{\"add_group_aliases\":true,\"keytab\":\"BQIAAABDAAEAC0VYQU1QTEUuQ09NAAV2YXVsdAAAAAEAAAAAAQASACBra2tra2tra2tra2tra2tra2tra2tra2tra2tra2traw==\",\"service_account\":\"vault-2\"}",
+      "status": 204,
+      "contentType": "application/json"
+    },
+    {
+      "method": "GET",
+      "path": "/auth/{{name}}-kerberos/config",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"request_id\":\"9cf9cbb0-db3e-afbd-5a39-e47877e230f9\",\"lease_id\":\"\",\"renewable\":false,\"lease_duration\":0,\"data\":{\"add_group_aliases\":true,\"remove_instance_name\":false,\"service_account\":\"vault-2\"},\"wrap_info\":null,\"warnings\":null,\"auth\":null,\"mount_type\":\"kerberos\"}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/auth/{{name}}-kerberos/config",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"request_id\":\"52443fdf-d209-1dd3-4c0b-a65929ef7698\",\"lease_id\":\"\",\"renewable\":false,\"lease_duration\":0,\"data\":{\"add_group_aliases\":true,\"remove_instance_name\":false,\"service_account\":\"vault-2\"},\"wrap_info\":null,\"warnings\":null,\"auth\":null,\"mount_type\":\"kerberos\"}\n"
+    },
+    {
+      "method": "DELETE",
+      "path": "/sys/auth/{{name}}-kerberos",
+      "status": 204,
+      "contentType": "application/json"
+    }
+  ]
+}
