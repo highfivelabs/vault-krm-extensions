@@ -49,7 +49,6 @@ Terraform gap types: 208 of 221 covered by these kinds; 13 not built (vendor.yam
 | ConfigUiDefaultAuth | `config.vault.hfl.dev` | upsert | `/sys/config/ui/login/default-auth/{name}` | `vault_config_ui_default_auth` | fake |
 | ConfigUiHeader | `config.vault.hfl.dev` | upsert | `/sys/config/ui/headers/{header}` | `vault_config_ui_header` | live |
 | ConsulSecretBackend | `consul.vault.hfl.dev` | settings | `/{consul_mount_path}/config/access` | `vault_consul_secret_backend` | live |
-| ConsulSecretBackendRole | `consul.vault.hfl.dev` | upsert | `/{consul_mount_path}/roles/{name}` | `vault_consul_secret_backend_role` | live |
 | DatabaseSecretBackendRole | `database.vault.hfl.dev` | upsert | `/{database_mount_path}/roles/{name}` | `vault_database_secret_backend_role` | live |
 | EgpPolicy | `egp.vault.hfl.dev` | upsert | `/sys/policies/egp/{name}` | `vault_egp_policy` | fake |
 | GcpAuthBackend | `gcp.vault.hfl.dev` | settings | `/auth/{gcp_mount_path}/config` | `vault_gcp_auth_backend` | live |
@@ -194,6 +193,7 @@ Terraform gap types: 208 of 221 covered by these kinds; 13 not built (vendor.yam
 | AwsAuthBackendClient | `aws.vault.hfl.dev` | upsert | `/auth/{aws_mount_path}/config/client` | `vault_aws_auth_backend_client` | live |
 | AzureAuthBackendConfig | `azure.vault.hfl.dev` | upsert | `/auth/{azure_mount_path}/config` | `vault_azure_auth_backend_config` | live |
 | AzureSecretBackend | `azure.vault.hfl.dev` | upsert | `/{azure_mount_path}/config` | `vault_azure_secret_backend` | live |
+| ConsulSecretBackendRole | `consul.vault.hfl.dev` | upsert | `/{consul_mount_path}/roles/{name}` | `vault_consul_secret_backend_role` | live |
 | DatabaseSecretBackendConnection | `database.vault.hfl.dev` | upsert | `/{database_mount_path}/config/{name}` | `vault_database_secret_backend_connection` | live |
 | DatabaseSecretsMount | `database.vault.hfl.dev` | set | `/{path}/config` | `vault_database_secrets_mount` | live |
 | DatabaseSecretBackendStaticRole | `database.vault.hfl.dev` | upsert | `/{database_mount_path}/static-roles/{name}` | `vault_database_secret_backend_static_role` | fake |

@@ -1107,37 +1107,6 @@ kinds:
     consulMountPath: example-consul-mount-path
     address: example-address
   readiness: live
-- kind: ConsulSecretBackendRole
-  group: consul.vault.hfl.dev
-  version: v1alpha1
-  plural: consulsecretbackendroles
-  shape: upsert
-  read:
-    method: GET
-    path: /{consul_mount_path}/roles/{name}
-  update:
-    method: POST
-    path: /{consul_mount_path}/roles/{name}
-  delete:
-    method: DELETE
-    path: /{consul_mount_path}/roles/{name}
-  params:
-  - name: consul_mount_path
-    field: consulMountPath
-  - name: name
-    field: name
-  compare:
-    policies: unordered
-    consul_policies: unordered
-  compareReturnedOnly: true
-  envelope: data
-  terraform:
-  - vault_consul_secret_backend_role
-  sample:
-    consulMountPath: example-consul-mount-path
-    name: example-name
-    consul_namespace: example-consul-namespace
-  readiness: live
 - kind: DatabaseSecretBackendRole
   group: database.vault.hfl.dev
   version: v1alpha1
@@ -5364,6 +5333,41 @@ kinds:
     subscription_id: 00000000-0000-0000-0000-000000000003
     tenant_id: 00000000-0000-0000-0000-000000000001
     client_id: 00000000-0000-0000-0000-000000000002
+  readiness: live
+- kind: ConsulSecretBackendRole
+  group: consul.vault.hfl.dev
+  version: v1alpha1
+  plural: consulsecretbackendroles
+  shape: upsert
+  read:
+    method: GET
+    path: /{consul_mount_path}/roles/{name}
+  update:
+    method: POST
+    path: /{consul_mount_path}/roles/{name}
+  delete:
+    method: DELETE
+    path: /{consul_mount_path}/roles/{name}
+  params:
+  - name: consul_mount_path
+    field: consulMountPath
+  - name: name
+    field: name
+  envelope: data
+  compare:
+    consul_policies: unordered
+    policies: unordered
+    consul_roles: unordered
+    service_identities: unordered
+    node_identities: unordered
+  terraform:
+  - vault_consul_secret_backend_role
+  sample:
+    consulMountPath: consul
+    name: example
+    consul_policies:
+    - read-only
+    ttl: 1h
   readiness: live
 - kind: DatabaseSecretBackendConnection
   group: database.vault.hfl.dev

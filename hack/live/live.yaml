@@ -1387,9 +1387,9 @@ kinds:
   - {method: DELETE, path: "/sys/mounts/{{name}}-consul", ok: [404]}
   replaceSample: true
   # Vault's old name for consul_policies; a read has the new one only.
-  spec: {consulMountPath: "{{name}}-consul", name: "{{name}}", policies: [hfl-live-b, hfl-live-a], ttl: 1h}
-  change: {ttl: 2h}
-  drift: 3h
+  spec: {consulMountPath: "{{name}}-consul", name: "{{name}}", policies: [hfl-live-b, hfl-live-a], service_identities: [web], ttl: 1h}
+  change: {service_identities: [api]}
+  drift: []
   driftFull: true
   driftOmit: [name, policies]
 

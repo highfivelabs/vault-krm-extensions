@@ -195,6 +195,7 @@ in that somebody lifted in Vault, and put it back. The one exception is
 `bound_labels`, which Vault reads back in another form. Login roles take
 Vault's old names for the token fields (`ttl`, `policies` and others) and send
 them as the `token_*` names, so a change to one is put back too.
+`ConsulSecretBackendRole` sees an emptied list in the same way.
 
 `SshSecretBackendCa` makes or takes in an SSH engine's signing key once. Vault
 keeps the private half and takes no change to it. Deleting the object waits for
