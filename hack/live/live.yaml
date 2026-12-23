@@ -1258,7 +1258,7 @@ kinds:
   after:
   - {method: DELETE, path: "/sys/auth/{{name}}-okta", ok: [404]}
   replaceSample: true
-  spec: {oktaMountPath: "{{name}}-okta", org_name: hfl-live, api_token: hfl-live-not-a-secret, base_url: okta.example, token_policies: [hfl-live-b, hfl-live-a], token_ttl: 1h}
+  spec: {oktaMountPath: "{{name}}-okta", org_name: hfl-live, api_token: hfl-live-not-a-secret, base_url: okta.example, token_policies: [hfl-live-b, hfl-live-a], ttl: 1h}
   change: {base_url: okta-2.example}
   drift: okta-drift.example
 
@@ -1336,7 +1336,7 @@ kinds:
     name: "{{name}}"
     display_name: hfl-live
     allowed_common_names: [b.example, a.example]
-    token_policies: [hfl-live-b, hfl-live-a]
+    policies: [hfl-live-b, hfl-live-a]   # the old name: read back as token_policies too
     token_ttl: 1h
     certificate: |
       -----BEGIN CERTIFICATE-----

@@ -192,7 +192,9 @@ only copy. `skip_import_rotation` is sent only when the role is made.
 
 `GcpAuthBackendRole` and `KubernetesAuthBackendRole` see a limit on who may log
 in that somebody lifted in Vault, and put it back. The one exception is
-`bound_labels`, which Vault reads back in another form.
+`bound_labels`, which Vault reads back in another form. Login roles take
+Vault's old names for the token fields (`ttl`, `policies` and others) and send
+them as the `token_*` names, so a change to one is put back too.
 
 `QuotaRateLimit` with no `path` limits every request to Vault, this
 manager's included.

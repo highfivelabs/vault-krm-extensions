@@ -6,10 +6,12 @@ package extensions
 import (
 	"net/http"
 	"net/http/httptest"
+	"os"
 	"reflect"
 	"slices"
 	"testing"
 
+	"github.com/highfivelabs/krm-rest-runtime/crdcheck"
 	"github.com/highfivelabs/krm-rest-runtime/descriptor"
 	"github.com/highfivelabs/krm-rest-runtime/rest"
 )
@@ -76,6 +78,39 @@ func TestOldTokenFieldsAreSentUnderTheirNewNames(t *testing.T) {
 	want := map[string]any{"token_ttl": "1h", "token_policies": []any{"a"}, "token_period": "2h", "audience": "x"}
 	if !reflect.DeepEqual(body, want) {
 		t.Errorf("sent %v, want %v", body, want)
+	}
+}
+
+// Every kind that has one of tokenNames beside the name that replaced it
+// sends it under the new one.
+func TestEveryOldTokenFieldIsRenamed(t *testing.T) {
+	types, err := descriptor.Parse(Types)
+	if err != nil {
+		t.Fatal(err)
+	}
+	crds, err := crdcheck.Load(os.DirFS("config/crds"))
+	if err != nil {
+		t.Fatal(err)
+	}
+	for _, kind := range types.Kinds {
+		if kind.Kind == "TokenAuthBackendRole" {
+			continue // a read of one has both names of the times, and neither of an empty bound_cidrs
+		}
+		spec := crdcheck.Schema(crds[kind.Kind+"."+kind.Group], kind.Version).Properties["spec"]
+		for old, name := range tokenNames {
+			if spec.Properties[old].Type == "" || spec.Properties[name].Type == "" {
+				continue
+			}
+			body := map[string]any{old: "x"}
+			for _, h := range Hooks[kind.Kind] {
+				if err := h(t.Context(), nil, &kind, nil, body); err != nil {
+					t.Fatal(err)
+				}
+			}
+			if body[name] != "x" || body[old] != nil {
+				t.Errorf("%s: %s must be sent as %s (hooks.go)", kind.Kind, old, name)
+			}
+		}
 	}
 }
 
