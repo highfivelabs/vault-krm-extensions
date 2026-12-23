@@ -33,3 +33,21 @@ func fakeAPIs(t *testing.T, list []byte) (rest, mount []byte) {
 	mount = append(bytes.Clone(head), list[at+1:end]...)
 	return rest, append(mount, '\n')
 }
+
+// withoutProtection drops a set kind's deletion protection, for EveryKind
+// alone: its steps for a set delete the object without the annotation the
+// protection waits for. The live run and its replay delete with it.
+func withoutProtection(t *testing.T, types []byte, kind string) []byte {
+	t.Helper()
+	at := bytes.Index(types, []byte("\n- kind: "+kind+"\n"))
+	if at < 0 {
+		t.Fatalf("no kind %s", kind)
+	}
+	from := bytes.Index(types[at:], []byte("\n  protect: "))
+	if from < 0 {
+		t.Fatalf("%s is not protected", kind)
+	}
+	from += at
+	to := bytes.IndexByte(types[from+1:], '\n')
+	return append(bytes.Clone(types[:from]), types[from+1+to:]...)
+}

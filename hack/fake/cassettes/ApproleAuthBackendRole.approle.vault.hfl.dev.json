@@ -31,24 +31,24 @@
     {
       "method": "POST",
       "path": "/auth/{{name}}-approle/role/{{name}}",
-      "body": "{\"secret_id_num_uses\":5,\"secret_id_ttl\":\"{{redacted}}\",\"token_max_ttl\":\"24h\",\"token_policies\":[\"hfl-live-b\",\"hfl-live-a\"],\"token_ttl\":\"1h\"}",
+      "body": "{\"local_secret_ids\":true,\"secret_id_num_uses\":5,\"secret_id_ttl\":\"{{redacted}}\",\"token_max_ttl\":\"24h\",\"token_policies\":[\"hfl-live-b\",\"hfl-live-a\"],\"token_ttl\":\"1h\"}",
       "status": 200,
       "contentType": "application/json",
-      "response": "{\"data\":{\"secret_id_num_uses\":5,\"secret_id_ttl\":\"{{redacted}}\",\"token_max_ttl\":\"24h\",\"token_policies\":[\"hfl-live-a\",\"hfl-live-b\"],\"token_ttl\":\"1h\"}}"
+      "response": "{\"data\":{\"local_secret_ids\":true,\"secret_id_num_uses\":5,\"secret_id_ttl\":\"{{redacted}}\",\"token_max_ttl\":\"24h\",\"token_policies\":[\"hfl-live-a\",\"hfl-live-b\"],\"token_ttl\":\"1h\"}}"
     },
     {
       "method": "GET",
       "path": "/auth/{{name}}-approle/role/{{name}}",
       "status": 200,
       "contentType": "application/json",
-      "response": "{\"data\":{\"secret_id_num_uses\":5,\"secret_id_ttl\":\"{{redacted}}\",\"token_max_ttl\":\"24h\",\"token_policies\":[\"hfl-live-a\",\"hfl-live-b\"],\"token_ttl\":\"1h\"}}"
+      "response": "{\"data\":{\"local_secret_ids\":true,\"secret_id_num_uses\":5,\"secret_id_ttl\":\"{{redacted}}\",\"token_max_ttl\":\"24h\",\"token_policies\":[\"hfl-live-a\",\"hfl-live-b\"],\"token_ttl\":\"1h\"}}"
     },
     {
       "method": "GET",
       "path": "/auth/{{name}}-approle/role/{{name}}",
       "status": 200,
       "contentType": "application/json",
-      "response": "{\"data\":{\"secret_id_num_uses\":5,\"secret_id_ttl\":\"{{redacted}}\",\"token_max_ttl\":\"24h\",\"token_policies\":[\"hfl-live-a\",\"hfl-live-b\"],\"token_ttl\":\"1h\"}}"
+      "response": "{\"data\":{\"local_secret_ids\":true,\"secret_id_num_uses\":5,\"secret_id_ttl\":\"{{redacted}}\",\"token_max_ttl\":\"24h\",\"token_policies\":[\"hfl-live-a\",\"hfl-live-b\"],\"token_ttl\":\"1h\"}}"
     },
     {
       "method": "POST",
@@ -56,14 +56,14 @@
       "body": "{\"secret_id_num_uses\":5,\"secret_id_ttl\":\"{{redacted}}\",\"token_max_ttl\":\"24h\",\"token_policies\":[\"hfl-live-b\",\"hfl-live-a\"],\"token_ttl\":\"2h\"}",
       "status": 200,
       "contentType": "application/json",
-      "response": "{\"data\":{\"secret_id_num_uses\":5,\"secret_id_ttl\":\"{{redacted}}\",\"token_max_ttl\":\"24h\",\"token_policies\":[\"hfl-live-a\",\"hfl-live-b\"],\"token_ttl\":\"2h\"}}"
+      "response": "{\"data\":{\"local_secret_ids\":true,\"secret_id_num_uses\":5,\"secret_id_ttl\":\"{{redacted}}\",\"token_max_ttl\":\"24h\",\"token_policies\":[\"hfl-live-a\",\"hfl-live-b\"],\"token_ttl\":\"2h\"}}"
     },
     {
       "method": "GET",
       "path": "/auth/{{name}}-approle/role/{{name}}",
       "status": 200,
       "contentType": "application/json",
-      "response": "{\"data\":{\"secret_id_num_uses\":5,\"secret_id_ttl\":\"{{redacted}}\",\"token_max_ttl\":\"24h\",\"token_policies\":[\"hfl-live-a\",\"hfl-live-b\"],\"token_ttl\":\"2h\"}}"
+      "response": "{\"data\":{\"local_secret_ids\":true,\"secret_id_num_uses\":5,\"secret_id_ttl\":\"{{redacted}}\",\"token_max_ttl\":\"24h\",\"token_policies\":[\"hfl-live-a\",\"hfl-live-b\"],\"token_ttl\":\"2h\"}}"
     },
     {
       "method": "POST",
@@ -71,14 +71,14 @@
       "body": "{\"token_ttl\":\"3h\"}",
       "status": 200,
       "contentType": "application/json",
-      "response": "{\"data\":{\"secret_id_num_uses\":5,\"secret_id_ttl\":\"{{redacted}}\",\"token_max_ttl\":\"24h\",\"token_policies\":[\"hfl-live-a\",\"hfl-live-b\"],\"token_ttl\":\"3h\"}}"
+      "response": "{\"data\":{\"local_secret_ids\":true,\"secret_id_num_uses\":5,\"secret_id_ttl\":\"{{redacted}}\",\"token_max_ttl\":\"24h\",\"token_policies\":[\"hfl-live-a\",\"hfl-live-b\"],\"token_ttl\":\"3h\"}}"
     },
     {
       "method": "GET",
       "path": "/auth/{{name}}-approle/role/{{name}}",
       "status": 200,
       "contentType": "application/json",
-      "response": "{\"data\":{\"secret_id_num_uses\":5,\"secret_id_ttl\":\"{{redacted}}\",\"token_max_ttl\":\"24h\",\"token_policies\":[\"hfl-live-a\",\"hfl-live-b\"],\"token_ttl\":\"3h\"}}"
+      "response": "{\"data\":{\"local_secret_ids\":true,\"secret_id_num_uses\":5,\"secret_id_ttl\":\"{{redacted}}\",\"token_max_ttl\":\"24h\",\"token_policies\":[\"hfl-live-a\",\"hfl-live-b\"],\"token_ttl\":\"3h\"}}"
     },
     {
       "method": "POST",
@@ -86,14 +86,14 @@
       "body": "{\"secret_id_num_uses\":5,\"secret_id_ttl\":\"{{redacted}}\",\"token_max_ttl\":\"24h\",\"token_policies\":[\"hfl-live-b\",\"hfl-live-a\"],\"token_ttl\":\"2h\"}",
       "status": 200,
       "contentType": "application/json",
-      "response": "{\"data\":{\"secret_id_num_uses\":5,\"secret_id_ttl\":\"{{redacted}}\",\"token_max_ttl\":\"24h\",\"token_policies\":[\"hfl-live-a\",\"hfl-live-b\"],\"token_ttl\":\"2h\"}}"
+      "response": "{\"data\":{\"local_secret_ids\":true,\"secret_id_num_uses\":5,\"secret_id_ttl\":\"{{redacted}}\",\"token_max_ttl\":\"24h\",\"token_policies\":[\"hfl-live-a\",\"hfl-live-b\"],\"token_ttl\":\"2h\"}}"
     },
     {
       "method": "GET",
       "path": "/auth/{{name}}-approle/role/{{name}}",
       "status": 200,
       "contentType": "application/json",
-      "response": "{\"data\":{\"secret_id_num_uses\":5,\"secret_id_ttl\":\"{{redacted}}\",\"token_max_ttl\":\"24h\",\"token_policies\":[\"hfl-live-a\",\"hfl-live-b\"],\"token_ttl\":\"2h\"}}"
+      "response": "{\"data\":{\"local_secret_ids\":true,\"secret_id_num_uses\":5,\"secret_id_ttl\":\"{{redacted}}\",\"token_max_ttl\":\"24h\",\"token_policies\":[\"hfl-live-a\",\"hfl-live-b\"],\"token_ttl\":\"2h\"}}"
     },
     {
       "method": "DELETE",

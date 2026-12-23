@@ -155,8 +155,9 @@ in the annotation `krm.hfl.dev/adopt-id`. `type`, `local`, `seal_wrap` and
 `external_entropy_access` are fixed once the mount exists. Deleting a mount
 destroys what it holds, so deleting the object waits for the annotation
 `krm.hfl.dev/deletion-policy: delete` (or `abandon`, which leaves the mount).
-`Audit` and `TransitSecretBackendKey` wait for it too, but they do take over
-a device or key that already has their path or name. User lockout settings
+`DatabaseSecretsMount`, `Audit` and `TransitSecretBackendKey` wait for it
+too, but they do take over a mount, device or key that already has their path
+or name. User lockout settings
 are not fields of `AuthBackend`: Vault takes them in one form and answers
 them in another.
 
@@ -183,7 +184,7 @@ manager's included.
 | `approle.vault.hfl.dev/v1alpha1` `ApproleAuthBackendRoleSecretId` | `vault_approle_auth_backend_role_secret_id` | crud | `POST /auth/{approle_mount_path}/role/{role_name}/secret-id-accessor/lookup` |
 | `audit.vault.hfl.dev/v1alpha1` `Audit` | `vault_audit` | upsert | `GET /sys/audit` (finds `{path}/`) |
 | `audit.vault.hfl.dev/v1alpha1` `AuditRequestHeader` | `vault_audit_request_header` | upsert | `GET /sys/config/auditing/request-headers/{header}` (finds `{header}`) |
-| `auth.vault.hfl.dev/v1alpha1` `AuthBackend` | `vault_auth_backend` | upsert | `GET /sys/auth/{path}` |
+| `auth.vault.hfl.dev/v1alpha1` `AuthBackend` | `vault_auth_backend` | crud | `GET /sys/auth/{id}` |
 | `aws.vault.hfl.dev/v1alpha1` `AwsAuthBackendCert` | `vault_aws_auth_backend_cert` | upsert | `GET /auth/{aws_mount_path}/config/certificate/{cert_name}` |
 | `aws.vault.hfl.dev/v1alpha1` `AwsAuthBackendIdentityWhitelist` | `vault_aws_auth_backend_identity_whitelist` | upsert | `GET /auth/{aws_mount_path}/config/tidy/identity-whitelist` |
 | `aws.vault.hfl.dev/v1alpha1` `AwsAuthBackendRoletagBlacklist` | `vault_aws_auth_backend_roletag_blacklist` | upsert | `GET /auth/{aws_mount_path}/roletag-blacklist/{role_tag}` |
@@ -253,7 +254,7 @@ manager's included.
 | `mfa.vault.hfl.dev/v1alpha1` `MfaOkta` | `vault_mfa_okta` | upsert | `GET /sys/mfa/method/okta/{name}` |
 | `mfa.vault.hfl.dev/v1alpha1` `MfaPingid` | `vault_mfa_pingid` | upsert | `GET /sys/mfa/method/pingid/{name}` |
 | `mfa.vault.hfl.dev/v1alpha1` `MfaTotp` | `vault_mfa_totp` | upsert | `GET /sys/mfa/method/totp/{name}` |
-| `mount.vault.hfl.dev/v1alpha1` `Mount` | `vault_mount` | upsert | `GET /sys/mounts/{path}` |
+| `mount.vault.hfl.dev/v1alpha1` `Mount` | `vault_mount` | crud | `GET /sys/mounts/{id}` |
 | `nomad.vault.hfl.dev/v1alpha1` `NomadSecretBackendLeaseConfig` | | upsert | `GET /{nomad_mount_path}/config/lease` |
 | `oauth.vault.hfl.dev/v1alpha1` `OauthResourceServerConfigProfile` | `vault_oauth_resource_server_config_profile` | upsert | `GET /sys/config/oauth-resource-server/{name}` |
 | `okta.vault.hfl.dev/v1alpha1` `OktaAuthBackendUser` | `vault_okta_auth_backend_user` | upsert | `GET /auth/{okta_mount_path}/users/{name}` |

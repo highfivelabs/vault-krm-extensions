@@ -715,6 +715,7 @@ kinds:
   spec:
     approleMountPath: "{{name}}-approle"
     roleName: "{{name}}"
+    local_secret_ids: true
     token_policies: [hfl-live-b, hfl-live-a]
     token_ttl: 1h
     token_max_ttl: 24h
