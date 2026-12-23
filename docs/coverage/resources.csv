@@ -159,7 +159,7 @@ config,/{azure_mount_path}/config,upsert,,,AzureSecretBackend
 roles,/{azure_mount_path}/roles/{name},upsert,vault_azure_secret_backend_role,,AzureSecretBackendRole
 static-roles,/{azure_mount_path}/static-roles/{name},upsert,vault_azure_secret_backend_static_role,,AzureSecretBackendStaticRole
 config,/{consul_mount_path}/config/access,settings,vault_consul_secret_backend,,ConsulSecretBackend
-roles,/{consul_mount_path}/roles/{name},upsert,vault_consul_secret_backend_role,,ConsulSecretBackendRole
+roles,/{consul_mount_path}/roles/{name},upsert,,,ConsulSecretBackendRole
 config,/{database_mount_path}/config/{name},upsert,,,DatabaseSecretBackendConnection
 roles,/{database_mount_path}/roles/{name},upsert,vault_database_secret_backend_role,,DatabaseSecretBackendRole
 static-roles,/{database_mount_path}/static-roles/{name},upsert,,,DatabaseSecretBackendStaticRole
