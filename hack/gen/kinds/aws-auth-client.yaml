@@ -1,0 +1,36 @@
+# Sources: Vault API docs (auth/aws, "Configure client") and Vault 2.2.2's answers;
+# hashicorp/vault 5.14.0 for the Terraform type.
+#
+# Protected: Vault can rotate this secret itself, and then holds the only copy.
+# access_key is not compared: a rotation changes it in Vault, and it would be
+# put back to the key the rotation deleted.
+terraform: [vault_aws_auth_backend_client]
+kind: AwsAuthBackendClient
+shape: upsert
+params:
+  awsMountPath: {type: string, placeholder: aws_mount_path}
+fields:
+  access_key: {type: string}
+  secret_key: {type: string}
+  role_arn: {type: string}
+  identity_token_audience: {type: string}
+  identity_token_ttl: {type: string}
+  endpoint: {type: string}
+  iam_endpoint: {type: string}
+  sts_endpoint: {type: string}
+  sts_region: {type: string}
+  use_sts_region_from_client: {type: boolean}
+  iam_server_id_header_value: {type: string}
+  allowed_sts_header_values: {type: array, items: {type: string}}
+  max_retries: {type: integer}
+compareReturnedOnly: true
+writeOnly: [access_key, secret_key]
+envelope: data
+protect: Deleting this configuration deletes the AWS key Vault logs in with; one that Vault rotated is known nowhere else.
+sample:
+  awsMountPath: aws
+  access_key: AKIAIOSFODNN7EXAMPLE
+  sts_region: us-east-1
+read: {method: GET, path: "/auth/{aws_mount_path}/config/client"}
+update: {method: POST, path: "/auth/{aws_mount_path}/config/client"}
+delete: {method: DELETE, path: "/auth/{aws_mount_path}/config/client"}

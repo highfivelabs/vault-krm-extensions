@@ -1013,3 +1013,174 @@ kinds:
   spec: {githubMountPath: "{{name}}-github", key: hfl-live, value: "hfl-live-b,hfl-live-a"}
   change: {value: hfl-live-c}
   drift: hfl-live-drift
+
+# Cloud logins and engines. Vault stores these settings without calling the
+# cloud; only a login, a credential or a root rotation would.
+- kind: AwsAuthBackendClient
+  before:
+  - {method: POST, path: "/sys/auth/{{name}}-aws", body: {type: aws}}
+  after:
+  - {method: DELETE, path: "/sys/auth/{{name}}-aws", ok: [404]}
+  replaceSample: true
+  spec: {awsMountPath: "{{name}}-aws", access_key: hfl-live, secret_key: hfl-live-not-a-secret, sts_endpoint: "https://sts.example", sts_region: us-east-1, allowed_sts_header_values: [X-Custom-B, X-Custom-A]}
+  change: {sts_region: us-east-2}
+  drift: us-west-2
+
+- kind: AwsAuthBackendConfigIdentity
+  before:
+  - {method: POST, path: "/sys/auth/{{name}}-aws", body: {type: aws}}
+  after:
+  - {method: DELETE, path: "/sys/auth/{{name}}-aws", ok: [404]}
+  replaceSample: true
+  spec: {awsMountPath: "{{name}}-aws", iam_alias: unique_id, iam_metadata: [auth_type, account_id]}
+  change: {iam_alias: full_arn}
+  drift: role_id
+
+- kind: AwsAuthBackendRole
+  before:
+  - {method: POST, path: "/sys/auth/{{name}}-aws", body: {type: aws}}
+  after:
+  - {method: DELETE, path: "/sys/auth/{{name}}-aws", ok: [404]}
+  replaceSample: true
+  # resolve_aws_unique_ids: false keeps Vault from asking AWS about the ARN.
+  spec: {awsMountPath: "{{name}}-aws", role: "{{name}}", auth_type: iam, bound_iam_principal_arn: ["arn:aws:iam::123456789012:role/b", "arn:aws:iam::123456789012:role/a"], resolve_aws_unique_ids: false, token_policies: [hfl-live-b, hfl-live-a], token_ttl: 1h}
+  change: {token_ttl: 2h}
+  drift: 3h
+
+- kind: AwsSecretBackend
+  before:
+  - {method: POST, path: "/sys/mounts/{{name}}-aws", body: {type: aws}}
+  after:
+  - {method: DELETE, path: "/sys/mounts/{{name}}-aws", ok: [404]}
+  replaceSample: true
+  spec: {awsMountPath: "{{name}}-aws", access_key: hfl-live, secret_key: hfl-live-not-a-secret, region: us-east-1, iam_endpoint: "https://iam.example", sts_endpoint: "https://sts.example"}
+  change: {region: us-east-2}
+  drift: us-west-2
+
+- kind: AwsSecretBackendRole
+  before:
+  - {method: POST, path: "/sys/mounts/{{name}}-aws", body: {type: aws}}
+  after:
+  - {method: DELETE, path: "/sys/mounts/{{name}}-aws", ok: [404]}
+  replaceSample: true
+  # A policy over several lines: Vault answers it on one.
+  spec:
+    awsMountPath: "{{name}}-aws"
+    name: "{{name}}"
+    credential_type: iam_user
+    policy_arns: ["arn:aws:iam::aws:policy/ReadOnlyAccess", "arn:aws:iam::aws:policy/AWSSupportAccess"]
+    policy_document: "{\n  \"Version\": \"2012-10-17\",\n  \"Statement\": []\n}\n"
+    iam_groups: [b, a]
+    iam_tags: {team: hfl-live}
+  change: {iam_tags: {team: hfl-live-2}}
+  drift: {team: drift}
+  driftFull: true                  # a write without the credential type is refused
+
+- kind: AzureAuthBackendConfig
+  before:
+  - {method: POST, path: "/sys/auth/{{name}}-azure", body: {type: azure}}
+  after:
+  - {method: DELETE, path: "/sys/auth/{{name}}-azure", ok: [404]}
+  replaceSample: true
+  spec: {azureMountPath: "{{name}}-azure", tenant_id: 00000000-0000-0000-0000-000000000001, client_id: 00000000-0000-0000-0000-000000000002, client_secret: hfl-live-not-a-secret, resource: "https://hfl-live.example"}
+  change: {resource: "https://hfl-live-2.example"}
+  drift: "https://drift.example"
+  driftFull: true
+  driftOmit: [max_retry_delay, retry_delay]   # read back in nanoseconds, which a write refuses
+
+- kind: AzureAuthBackendRole
+  before:
+  - {method: POST, path: "/sys/auth/{{name}}-azure", body: {type: azure}}
+  after:
+  - {method: DELETE, path: "/sys/auth/{{name}}-azure", ok: [404]}
+  replaceSample: true
+  spec: {azureMountPath: "{{name}}-azure", name: "{{name}}", bound_subscription_ids: [hfl-live-b, hfl-live-a], token_policies: [hfl-live-b, hfl-live-a], token_ttl: 1h}
+  change: {token_ttl: 2h}
+  drift: 3h
+
+- kind: AzureSecretBackend
+  before:
+  - {method: POST, path: "/sys/mounts/{{name}}-azure", body: {type: azure}}
+  after:
+  - {method: DELETE, path: "/sys/mounts/{{name}}-azure", ok: [404]}
+  replaceSample: true
+  spec: {azureMountPath: "{{name}}-azure", subscription_id: 00000000-0000-0000-0000-000000000003, tenant_id: 00000000-0000-0000-0000-000000000001, client_id: 00000000-0000-0000-0000-000000000002, client_secret: hfl-live-not-a-secret}
+  change: {subscription_id: 00000000-0000-0000-0000-000000000004}
+  drift: 00000000-0000-0000-0000-000000000005
+
+- kind: GcpAuthBackend
+  before:
+  - {method: POST, path: "/sys/auth/{{name}}-gcp", body: {type: gcp}}
+  after:
+  - {method: DELETE, path: "/sys/auth/{{name}}-gcp", ok: [404]}
+  replaceSample: true
+  spec: {gcpMountPath: "{{name}}-gcp", iam_alias: unique_id, iam_metadata: [role, project_id]}
+  change: {iam_alias: role_id}
+  drift: unique_id
+
+- kind: GcpAuthBackendRole
+  before:
+  - {method: POST, path: "/sys/auth/{{name}}-gcp", body: {type: gcp}}
+  after:
+  - {method: DELETE, path: "/sys/auth/{{name}}-gcp", ok: [404]}
+  replaceSample: true
+  spec: {gcpMountPath: "{{name}}-gcp", name: "{{name}}", type: gce, bound_projects: [hfl-live-b, hfl-live-a], bound_zones: [us-east1-b, us-central1-a], bound_labels: ["team:hfl-live", "env:test"], token_policies: [hfl-live-b, hfl-live-a], token_ttl: 1h}
+  change: {token_ttl: 2h}
+  drift: 3h
+  driftFull: true                  # a write names the role's type
+  driftOmit: [bound_labels, role_id] # read back in a form a write refuses
+
+- kind: GcpSecretBackend
+  before:
+  - {method: POST, path: "/sys/mounts/{{name}}-gcp", body: {type: gcp}}
+  after:
+  - {method: DELETE, path: "/sys/mounts/{{name}}-gcp", ok: [404]}
+  replaceSample: true
+  spec: {gcpMountPath: "{{name}}-gcp", ttl: 1h, max_ttl: 24h}
+  change: {ttl: 2h}
+  drift: 3h
+
+- kind: AlicloudAuthBackendRole
+  before:
+  - {method: POST, path: "/sys/auth/{{name}}-alicloud", body: {type: alicloud}}
+  after:
+  - {method: DELETE, path: "/sys/auth/{{name}}-alicloud", ok: [404]}
+  replaceSample: true
+  spec: {alicloudMountPath: "{{name}}-alicloud", role: "{{name}}", arn: "acs:ram::1234567890123456:role/{{name}}", token_policies: [hfl-live-b, hfl-live-a], token_ttl: 1h}
+  change: {token_ttl: 2h}
+  drift: 3h
+
+- kind: OciAuthBackend
+  before:
+  - {method: POST, path: "/sys/auth/{{name}}-oci", body: {type: oci}}
+  after:
+  - {method: DELETE, path: "/sys/auth/{{name}}-oci", ok: [404]}
+  replaceSample: true
+  spec: {ociMountPath: "{{name}}-oci", home_tenancy_id: ocid1.tenancy.oc1..hflliveaaaa}
+  change: {home_tenancy_id: ocid1.tenancy.oc1..hfllivebbbb}
+  drift: ocid1.tenancy.oc1..hfllivedrift
+
+- kind: OciAuthBackendRole
+  before:
+  - {method: POST, path: "/sys/auth/{{name}}-oci", body: {type: oci}}
+  after:
+  - {method: DELETE, path: "/sys/auth/{{name}}-oci", ok: [404]}
+  replaceSample: true
+  spec: {ociMountPath: "{{name}}-oci", role: "{{name}}", ocid_list: [ocid1.group.oc1..hflliveb, ocid1.group.oc1..hfllivea], token_policies: [hfl-live-b, hfl-live-a], token_ttl: 1h}
+  change: {token_ttl: 2h}
+  drift: 3h
+
+- kind: CfAuthBackendRole
+  before:
+  - {method: POST, path: "/sys/auth/{{name}}-cf", body: {type: cf}}
+  after:
+  - {method: DELETE, path: "/sys/auth/{{name}}-cf", ok: [404]}
+  replaceSample: true
+  spec: {cfMountPath: "{{name}}-cf", role: "{{name}}", bound_application_ids: [hfl-live-b, hfl-live-a], token_policies: [hfl-live-b, hfl-live-a], token_ttl: 1h}
+  change: {token_ttl: 2h}
+  drift: 3h
+
+- {kind: CfAuthBackendConfig, skip: "needs a Cloud Foundry API: Vault calls it when the settings are written (on the dev server: 400, no such host)"}
+- {kind: AzureSecretBackendRole, skip: "needs real Azure credentials: Vault looks the application or roles up when a role is written"}
+- {kind: GcpSecretRoleset, skip: "needs real GCP credentials: writing a roleset creates a service account"}
+- {kind: GcpSecretStaticAccount, skip: "needs real GCP credentials: Vault looks the service account up and changes its IAM bindings"}

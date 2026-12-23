@@ -2,10 +2,10 @@ service,resources_total,resources_official,resources_ours_beyond,pct_covered
 /,1,0,1,100.0
 agent-registry,1,0,1,100.0
 alphabet,1,0,1,100.0
-auth,68,0,26,38.2
+auth,68,0,38,55.9
 ca,3,0,3,100.0
 cache-config,1,0,1,100.0
-config,37,0,26,70.3
+config,37,0,29,78.4
 cubbyhole,1,0,0,0.0
 data,1,0,0,0.0
 eab,1,0,1,100.0
@@ -20,10 +20,10 @@ library,1,0,1,100.0
 listener,1,0,1,100.0
 metadata,1,0,1,100.0
 role,7,0,4,57.1
-roles,9,0,2,22.2
-roleset,3,0,0,0.0
+roles,9,0,4,44.4
+roleset,3,0,1,33.3
 scope,2,0,2,100.0
-static-account,3,0,0,0.0
+static-account,3,0,1,33.3
 static-role,1,0,0,0.0
 static-roles,3,0,3,100.0
 stores,1,0,1,100.0

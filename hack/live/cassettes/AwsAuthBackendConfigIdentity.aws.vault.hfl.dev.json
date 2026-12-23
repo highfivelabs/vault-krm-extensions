@@ -1,0 +1,124 @@
+{
+  "recorded": "2026-12-23T14:36:37Z",
+  "target": "Vault dev server 2.2.2",
+  "interactions": [
+    {
+      "method": "POST",
+      "path": "/sys/auth/{{name}}-aws",
+      "body": "{\"type\":\"aws\"}",
+      "status": 204,
+      "contentType": "application/json"
+    },
+    {
+      "method": "GET",
+      "path": "/auth/{{name}}-aws/config/identity",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"request_id\":\"dfc45932-6b73-245d-4f99-392f60f611b6\",\"lease_id\":\"\",\"renewable\":false,\"lease_duration\":0,\"data\":{\"ec2_alias\":\"role_id\",\"ec2_metadata\":[\"account_id\",\"auth_type\"],\"iam_alias\":\"role_id\",\"iam_metadata\":[\"account_id\",\"auth_type\"]},\"wrap_info\":null,\"warnings\":null,\"auth\":null,\"mount_type\":\"aws\"}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/auth/{{name}}-aws/config/identity",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"request_id\":\"4b705e1c-ea7a-ed59-fc2f-efb2135b836d\",\"lease_id\":\"\",\"renewable\":false,\"lease_duration\":0,\"data\":{\"ec2_alias\":\"role_id\",\"ec2_metadata\":[\"account_id\",\"auth_type\"],\"iam_alias\":\"role_id\",\"iam_metadata\":[\"account_id\",\"auth_type\"]},\"wrap_info\":null,\"warnings\":null,\"auth\":null,\"mount_type\":\"aws\"}\n"
+    },
+    {
+      "method": "POST",
+      "path": "/auth/{{name}}-aws/config/identity",
+      "body": "{\"iam_alias\":\"unique_id\",\"iam_metadata\":[\"auth_type\",\"account_id\"]}",
+      "status": 204,
+      "contentType": "application/json"
+    },
+    {
+      "method": "GET",
+      "path": "/auth/{{name}}-aws/config/identity",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"request_id\":\"e0943b22-18d9-0491-0a6a-909b046d5a82\",\"lease_id\":\"\",\"renewable\":false,\"lease_duration\":0,\"data\":{\"ec2_alias\":\"role_id\",\"ec2_metadata\":[\"account_id\",\"auth_type\"],\"iam_alias\":\"unique_id\",\"iam_metadata\":[\"account_id\",\"auth_type\"]},\"wrap_info\":null,\"warnings\":null,\"auth\":null,\"mount_type\":\"aws\"}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/auth/{{name}}-aws/config/identity",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"request_id\":\"2771537e-3bdf-bb9a-f27c-06d5a731b997\",\"lease_id\":\"\",\"renewable\":false,\"lease_duration\":0,\"data\":{\"ec2_alias\":\"role_id\",\"ec2_metadata\":[\"account_id\",\"auth_type\"],\"iam_alias\":\"unique_id\",\"iam_metadata\":[\"account_id\",\"auth_type\"]},\"wrap_info\":null,\"warnings\":null,\"auth\":null,\"mount_type\":\"aws\"}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/auth/{{name}}-aws/config/identity",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"request_id\":\"1c529792-ed65-888b-8026-5963cb8c858c\",\"lease_id\":\"\",\"renewable\":false,\"lease_duration\":0,\"data\":{\"ec2_alias\":\"role_id\",\"ec2_metadata\":[\"account_id\",\"auth_type\"],\"iam_alias\":\"unique_id\",\"iam_metadata\":[\"account_id\",\"auth_type\"]},\"wrap_info\":null,\"warnings\":null,\"auth\":null,\"mount_type\":\"aws\"}\n"
+    },
+    {
+      "method": "POST",
+      "path": "/auth/{{name}}-aws/config/identity",
+      "body": "{\"iam_alias\":\"full_arn\",\"iam_metadata\":[\"auth_type\",\"account_id\"]}",
+      "status": 204,
+      "contentType": "application/json"
+    },
+    {
+      "method": "GET",
+      "path": "/auth/{{name}}-aws/config/identity",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"request_id\":\"9566e4e2-f454-3224-c572-e3ffb6198151\",\"lease_id\":\"\",\"renewable\":false,\"lease_duration\":0,\"data\":{\"ec2_alias\":\"role_id\",\"ec2_metadata\":[\"account_id\",\"auth_type\"],\"iam_alias\":\"full_arn\",\"iam_metadata\":[\"account_id\",\"auth_type\"]},\"wrap_info\":null,\"warnings\":null,\"auth\":null,\"mount_type\":\"aws\"}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/auth/{{name}}-aws/config/identity",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"request_id\":\"e2f0b316-880d-0cc6-3d64-f9f11e642481\",\"lease_id\":\"\",\"renewable\":false,\"lease_duration\":0,\"data\":{\"ec2_alias\":\"role_id\",\"ec2_metadata\":[\"account_id\",\"auth_type\"],\"iam_alias\":\"full_arn\",\"iam_metadata\":[\"account_id\",\"auth_type\"]},\"wrap_info\":null,\"warnings\":null,\"auth\":null,\"mount_type\":\"aws\"}\n"
+    },
+    {
+      "method": "POST",
+      "path": "/auth/{{name}}-aws/config/identity",
+      "body": "{\"iam_alias\":\"role_id\"}",
+      "status": 204,
+      "contentType": "application/json"
+    },
+    {
+      "method": "GET",
+      "path": "/auth/{{name}}-aws/config/identity",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"request_id\":\"99bf4949-4695-19c5-c5c2-88acfd721cfc\",\"lease_id\":\"\",\"renewable\":false,\"lease_duration\":0,\"data\":{\"ec2_alias\":\"role_id\",\"ec2_metadata\":[\"account_id\",\"auth_type\"],\"iam_alias\":\"role_id\",\"iam_metadata\":[\"account_id\",\"auth_type\"]},\"wrap_info\":null,\"warnings\":null,\"auth\":null,\"mount_type\":\"aws\"}\n"
+    },
+    {
+      "method": "POST",
+      "path": "/auth/{{name}}-aws/config/identity",
+      "body": "{\"iam_alias\":\"full_arn\",\"iam_metadata\":[\"auth_type\",\"account_id\"]}",
+      "status": 204,
+      "contentType": "application/json"
+    },
+    {
+      "method": "GET",
+      "path": "/auth/{{name}}-aws/config/identity",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"request_id\":\"8a260389-d51d-3621-c89d-cb1cb857801f\",\"lease_id\":\"\",\"renewable\":false,\"lease_duration\":0,\"data\":{\"ec2_alias\":\"role_id\",\"ec2_metadata\":[\"account_id\",\"auth_type\"],\"iam_alias\":\"full_arn\",\"iam_metadata\":[\"account_id\",\"auth_type\"]},\"wrap_info\":null,\"warnings\":null,\"auth\":null,\"mount_type\":\"aws\"}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/auth/{{name}}-aws/config/identity",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"request_id\":\"7053664f-2356-5854-7a82-1d3cf80f45f9\",\"lease_id\":\"\",\"renewable\":false,\"lease_duration\":0,\"data\":{\"ec2_alias\":\"role_id\",\"ec2_metadata\":[\"account_id\",\"auth_type\"],\"iam_alias\":\"full_arn\",\"iam_metadata\":[\"account_id\",\"auth_type\"]},\"wrap_info\":null,\"warnings\":null,\"auth\":null,\"mount_type\":\"aws\"}\n"
+    },
+    {
+      "method": "POST",
+      "path": "/auth/{{name}}-aws/config/identity",
+      "body": "{\"iam_alias\":\"role_id\",\"iam_metadata\":[\"account_id\",\"auth_type\"]}",
+      "status": 204,
+      "contentType": "application/json"
+    },
+    {
+      "method": "DELETE",
+      "path": "/sys/auth/{{name}}-aws",
+      "status": 204,
+      "contentType": "application/json"
+    }
+  ]
+}

@@ -1,0 +1,124 @@
+{
+  "recorded": "2026-12-23T14:36:37Z",
+  "target": "Vault dev server 2.2.2",
+  "interactions": [
+    {
+      "method": "POST",
+      "path": "/sys/auth/{{name}}-gcp",
+      "body": "{\"type\":\"gcp\"}",
+      "status": 204,
+      "contentType": "application/json"
+    },
+    {
+      "method": "GET",
+      "path": "/auth/{{name}}-gcp/config",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"request_id\":\"67fbe590-6942-93a2-b5e2-5886d33551ea\",\"lease_id\":\"\",\"renewable\":false,\"lease_duration\":0,\"data\":{\"disable_automated_rotation\":false,\"gce_metadata\":[\"instance_creation_timestamp\",\"instance_id\",\"instance_name\",\"project_id\",\"project_number\",\"role\",\"service_account_id\",\"service_account_email\",\"zone\"],\"iam_metadata\":[\"project_id\",\"role\",\"service_account_id\",\"service_account_email\"],\"identity_token_audience\":\"\",\"identity_token_ttl\":0,\"rotation_period\":0,\"rotation_policy\":\"\",\"rotation_schedule\":\"\",\"rotation_window\":0},\"wrap_info\":null,\"warnings\":null,\"auth\":null,\"mount_type\":\"gcp\"}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/auth/{{name}}-gcp/config",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"request_id\":\"f411cb00-e2a7-1f5b-cc36-efd59dcd909b\",\"lease_id\":\"\",\"renewable\":false,\"lease_duration\":0,\"data\":{\"disable_automated_rotation\":false,\"gce_metadata\":[\"instance_creation_timestamp\",\"instance_id\",\"instance_name\",\"project_id\",\"project_number\",\"role\",\"service_account_id\",\"service_account_email\",\"zone\"],\"iam_metadata\":[\"project_id\",\"role\",\"service_account_id\",\"service_account_email\"],\"identity_token_audience\":\"\",\"identity_token_ttl\":0,\"rotation_period\":0,\"rotation_policy\":\"\",\"rotation_schedule\":\"\",\"rotation_window\":0},\"wrap_info\":null,\"warnings\":null,\"auth\":null,\"mount_type\":\"gcp\"}\n"
+    },
+    {
+      "method": "POST",
+      "path": "/auth/{{name}}-gcp/config",
+      "body": "{\"iam_alias\":\"unique_id\",\"iam_metadata\":[\"role\",\"project_id\"]}",
+      "status": 204,
+      "contentType": "application/json"
+    },
+    {
+      "method": "GET",
+      "path": "/auth/{{name}}-gcp/config",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"request_id\":\"5ed6be54-66a4-b3b4-7172-146fa0b8e8ec\",\"lease_id\":\"\",\"renewable\":false,\"lease_duration\":0,\"data\":{\"disable_automated_rotation\":false,\"gce_metadata\":[\"instance_creation_timestamp\",\"instance_id\",\"instance_name\",\"project_id\",\"project_number\",\"role\",\"service_account_id\",\"service_account_email\",\"zone\"],\"iam_alias\":\"unique_id\",\"iam_metadata\":[\"project_id\",\"role\"],\"identity_token_audience\":\"\",\"identity_token_ttl\":0,\"rotation_period\":0,\"rotation_policy\":\"\",\"rotation_schedule\":\"\",\"rotation_window\":0},\"wrap_info\":null,\"warnings\":null,\"auth\":null,\"mount_type\":\"gcp\"}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/auth/{{name}}-gcp/config",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"request_id\":\"adef4d91-6216-8946-543d-e10aa826b7fb\",\"lease_id\":\"\",\"renewable\":false,\"lease_duration\":0,\"data\":{\"disable_automated_rotation\":false,\"gce_metadata\":[\"instance_creation_timestamp\",\"instance_id\",\"instance_name\",\"project_id\",\"project_number\",\"role\",\"service_account_id\",\"service_account_email\",\"zone\"],\"iam_alias\":\"unique_id\",\"iam_metadata\":[\"project_id\",\"role\"],\"identity_token_audience\":\"\",\"identity_token_ttl\":0,\"rotation_period\":0,\"rotation_policy\":\"\",\"rotation_schedule\":\"\",\"rotation_window\":0},\"wrap_info\":null,\"warnings\":null,\"auth\":null,\"mount_type\":\"gcp\"}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/auth/{{name}}-gcp/config",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"request_id\":\"85ebfe48-1335-a3ad-5490-dfb09725cdcc\",\"lease_id\":\"\",\"renewable\":false,\"lease_duration\":0,\"data\":{\"disable_automated_rotation\":false,\"gce_metadata\":[\"instance_creation_timestamp\",\"instance_id\",\"instance_name\",\"project_id\",\"project_number\",\"role\",\"service_account_id\",\"service_account_email\",\"zone\"],\"iam_alias\":\"unique_id\",\"iam_metadata\":[\"project_id\",\"role\"],\"identity_token_audience\":\"\",\"identity_token_ttl\":0,\"rotation_period\":0,\"rotation_policy\":\"\",\"rotation_schedule\":\"\",\"rotation_window\":0},\"wrap_info\":null,\"warnings\":null,\"auth\":null,\"mount_type\":\"gcp\"}\n"
+    },
+    {
+      "method": "POST",
+      "path": "/auth/{{name}}-gcp/config",
+      "body": "{\"iam_alias\":\"role_id\",\"iam_metadata\":[\"role\",\"project_id\"]}",
+      "status": 204,
+      "contentType": "application/json"
+    },
+    {
+      "method": "GET",
+      "path": "/auth/{{name}}-gcp/config",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"request_id\":\"def055ff-ae76-1d8e-60d9-3650f0c733b5\",\"lease_id\":\"\",\"renewable\":false,\"lease_duration\":0,\"data\":{\"disable_automated_rotation\":false,\"gce_metadata\":[\"instance_creation_timestamp\",\"instance_id\",\"instance_name\",\"project_id\",\"project_number\",\"role\",\"service_account_id\",\"service_account_email\",\"zone\"],\"iam_alias\":\"role_id\",\"iam_metadata\":[\"project_id\",\"role\"],\"identity_token_audience\":\"\",\"identity_token_ttl\":0,\"rotation_period\":0,\"rotation_policy\":\"\",\"rotation_schedule\":\"\",\"rotation_window\":0},\"wrap_info\":null,\"warnings\":null,\"auth\":null,\"mount_type\":\"gcp\"}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/auth/{{name}}-gcp/config",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"request_id\":\"4fecf799-0835-dcfd-3d4a-d088651cfa6d\",\"lease_id\":\"\",\"renewable\":false,\"lease_duration\":0,\"data\":{\"disable_automated_rotation\":false,\"gce_metadata\":[\"instance_creation_timestamp\",\"instance_id\",\"instance_name\",\"project_id\",\"project_number\",\"role\",\"service_account_id\",\"service_account_email\",\"zone\"],\"iam_alias\":\"role_id\",\"iam_metadata\":[\"project_id\",\"role\"],\"identity_token_audience\":\"\",\"identity_token_ttl\":0,\"rotation_period\":0,\"rotation_policy\":\"\",\"rotation_schedule\":\"\",\"rotation_window\":0},\"wrap_info\":null,\"warnings\":null,\"auth\":null,\"mount_type\":\"gcp\"}\n"
+    },
+    {
+      "method": "POST",
+      "path": "/auth/{{name}}-gcp/config",
+      "body": "{\"iam_alias\":\"unique_id\"}",
+      "status": 204,
+      "contentType": "application/json"
+    },
+    {
+      "method": "GET",
+      "path": "/auth/{{name}}-gcp/config",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"request_id\":\"aaea8090-e601-64a6-c178-fa9760eb421f\",\"lease_id\":\"\",\"renewable\":false,\"lease_duration\":0,\"data\":{\"disable_automated_rotation\":false,\"gce_metadata\":[\"instance_creation_timestamp\",\"instance_id\",\"instance_name\",\"project_id\",\"project_number\",\"role\",\"service_account_id\",\"service_account_email\",\"zone\"],\"iam_alias\":\"unique_id\",\"iam_metadata\":[\"project_id\",\"role\"],\"identity_token_audience\":\"\",\"identity_token_ttl\":0,\"rotation_period\":0,\"rotation_policy\":\"\",\"rotation_schedule\":\"\",\"rotation_window\":0},\"wrap_info\":null,\"warnings\":null,\"auth\":null,\"mount_type\":\"gcp\"}\n"
+    },
+    {
+      "method": "POST",
+      "path": "/auth/{{name}}-gcp/config",
+      "body": "{\"iam_alias\":\"role_id\",\"iam_metadata\":[\"role\",\"project_id\"]}",
+      "status": 204,
+      "contentType": "application/json"
+    },
+    {
+      "method": "GET",
+      "path": "/auth/{{name}}-gcp/config",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"request_id\":\"22b1fdd9-0790-c8da-fa8d-63fb813cf815\",\"lease_id\":\"\",\"renewable\":false,\"lease_duration\":0,\"data\":{\"disable_automated_rotation\":false,\"gce_metadata\":[\"instance_creation_timestamp\",\"instance_id\",\"instance_name\",\"project_id\",\"project_number\",\"role\",\"service_account_id\",\"service_account_email\",\"zone\"],\"iam_alias\":\"role_id\",\"iam_metadata\":[\"project_id\",\"role\"],\"identity_token_audience\":\"\",\"identity_token_ttl\":0,\"rotation_period\":0,\"rotation_policy\":\"\",\"rotation_schedule\":\"\",\"rotation_window\":0},\"wrap_info\":null,\"warnings\":null,\"auth\":null,\"mount_type\":\"gcp\"}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/auth/{{name}}-gcp/config",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"request_id\":\"7dbe75b9-021a-4e35-ad8b-19b094872b1c\",\"lease_id\":\"\",\"renewable\":false,\"lease_duration\":0,\"data\":{\"disable_automated_rotation\":false,\"gce_metadata\":[\"instance_creation_timestamp\",\"instance_id\",\"instance_name\",\"project_id\",\"project_number\",\"role\",\"service_account_id\",\"service_account_email\",\"zone\"],\"iam_alias\":\"role_id\",\"iam_metadata\":[\"project_id\",\"role\"],\"identity_token_audience\":\"\",\"identity_token_ttl\":0,\"rotation_period\":0,\"rotation_policy\":\"\",\"rotation_schedule\":\"\",\"rotation_window\":0},\"wrap_info\":null,\"warnings\":null,\"auth\":null,\"mount_type\":\"gcp\"}\n"
+    },
+    {
+      "method": "POST",
+      "path": "/auth/{{name}}-gcp/config",
+      "body": "{\"iam_metadata\":[\"project_id\",\"role\",\"service_account_id\",\"service_account_email\"]}",
+      "status": 204,
+      "contentType": "application/json"
+    },
+    {
+      "method": "DELETE",
+      "path": "/sys/auth/{{name}}-gcp",
+      "status": 204,
+      "contentType": "application/json"
+    }
+  ]
+}

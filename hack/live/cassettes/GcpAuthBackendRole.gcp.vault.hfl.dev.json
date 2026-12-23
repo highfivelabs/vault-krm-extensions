@@ -1,0 +1,134 @@
+{
+  "recorded": "2026-12-23T14:36:37Z",
+  "target": "Vault dev server 2.2.2",
+  "interactions": [
+    {
+      "method": "POST",
+      "path": "/sys/auth/{{name}}-gcp",
+      "body": "{\"type\":\"gcp\"}",
+      "status": 204,
+      "contentType": "application/json"
+    },
+    {
+      "method": "GET",
+      "path": "/auth/{{name}}-gcp/role/{{name}}",
+      "status": 404,
+      "contentType": "application/json",
+      "response": "{\"errors\":[]}\n"
+    },
+    {
+      "method": "POST",
+      "path": "/auth/{{name}}-gcp/role/{{name}}",
+      "body": "{\"bound_labels\":[\"team:hfl-live\",\"env:test\"],\"bound_projects\":[\"hfl-live-b\",\"hfl-live-a\"],\"bound_zones\":[\"us-east1-b\",\"us-central1-a\"],\"token_policies\":[\"hfl-live-b\",\"hfl-live-a\"],\"token_ttl\":\"1h\",\"type\":\"gce\"}",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"request_id\":\"8a3c72f3-f679-e6ac-3725-48d9843e7297\",\"lease_id\":\"\",\"renewable\":false,\"lease_duration\":0,\"data\":null,\"wrap_info\":null,\"warnings\":null,\"auth\":null,\"mount_type\":\"gcp\"}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/auth/{{name}}-gcp/role/{{name}}",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"request_id\":\"cfe3288f-8f8e-2b23-1cc8-faf19086e390\",\"lease_id\":\"\",\"renewable\":false,\"lease_duration\":0,\"data\":{\"add_group_aliases\":false,\"alias_metadata\":{},\"bound_labels\":{\"env\":\"test\",\"team\":\"hfl-live\"},\"bound_projects\":[\"hfl-live-a\",\"hfl-live-b\"],\"bound_zones\":[\"us-central1-a\",\"us-east1-b\"],\"role_id\":\"5a7f2dab-a637-9703-c260-5c93fe39de2f\",\"token_bound_cidrs\":[],\"token_explicit_max_ttl\":0,\"token_max_ttl\":0,\"token_no_default_policy\":false,\"token_num_uses\":0,\"token_period\":0,\"token_policies\":[\"hfl-live-a\",\"hfl-live-b\"],\"token_ttl\":3600,\"token_type\":\"default\",\"type\":\"gce\"},\"wrap_info\":null,\"warnings\":null,\"auth\":null,\"mount_type\":\"gcp\"}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/auth/{{name}}-gcp/role/{{name}}",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"request_id\":\"5ea898fe-0fd0-629c-d2a0-ffb88a3b7b20\",\"lease_id\":\"\",\"renewable\":false,\"lease_duration\":0,\"data\":{\"add_group_aliases\":false,\"alias_metadata\":{},\"bound_labels\":{\"env\":\"test\",\"team\":\"hfl-live\"},\"bound_projects\":[\"hfl-live-a\",\"hfl-live-b\"],\"bound_zones\":[\"us-central1-a\",\"us-east1-b\"],\"role_id\":\"5a7f2dab-a637-9703-c260-5c93fe39de2f\",\"token_bound_cidrs\":[],\"token_explicit_max_ttl\":0,\"token_max_ttl\":0,\"token_no_default_policy\":false,\"token_num_uses\":0,\"token_period\":0,\"token_policies\":[\"hfl-live-a\",\"hfl-live-b\"],\"token_ttl\":3600,\"token_type\":\"default\",\"type\":\"gce\"},\"wrap_info\":null,\"warnings\":null,\"auth\":null,\"mount_type\":\"gcp\"}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/auth/{{name}}-gcp/role/{{name}}",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"request_id\":\"b1e05fca-9c26-6289-2969-cc28b7e01be5\",\"lease_id\":\"\",\"renewable\":false,\"lease_duration\":0,\"data\":{\"add_group_aliases\":false,\"alias_metadata\":{},\"bound_labels\":{\"env\":\"test\",\"team\":\"hfl-live\"},\"bound_projects\":[\"hfl-live-a\",\"hfl-live-b\"],\"bound_zones\":[\"us-central1-a\",\"us-east1-b\"],\"role_id\":\"5a7f2dab-a637-9703-c260-5c93fe39de2f\",\"token_bound_cidrs\":[],\"token_explicit_max_ttl\":0,\"token_max_ttl\":0,\"token_no_default_policy\":false,\"token_num_uses\":0,\"token_period\":0,\"token_policies\":[\"hfl-live-a\",\"hfl-live-b\"],\"token_ttl\":3600,\"token_type\":\"default\",\"type\":\"gce\"},\"wrap_info\":null,\"warnings\":null,\"auth\":null,\"mount_type\":\"gcp\"}\n"
+    },
+    {
+      "method": "POST",
+      "path": "/auth/{{name}}-gcp/role/{{name}}",
+      "body": "{\"bound_labels\":[\"team:hfl-live\",\"env:test\"],\"bound_projects\":[\"hfl-live-b\",\"hfl-live-a\"],\"bound_zones\":[\"us-east1-b\",\"us-central1-a\"],\"token_policies\":[\"hfl-live-b\",\"hfl-live-a\"],\"token_ttl\":\"2h\",\"type\":\"gce\"}",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"request_id\":\"7f34e977-6ed5-f8e2-8c83-0962ad4d4617\",\"lease_id\":\"\",\"renewable\":false,\"lease_duration\":0,\"data\":null,\"wrap_info\":null,\"warnings\":null,\"auth\":null,\"mount_type\":\"gcp\"}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/auth/{{name}}-gcp/role/{{name}}",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"request_id\":\"a11fe6f4-575c-9ead-f10d-7f3246b85831\",\"lease_id\":\"\",\"renewable\":false,\"lease_duration\":0,\"data\":{\"add_group_aliases\":false,\"alias_metadata\":{},\"bound_labels\":{\"env\":\"test\",\"team\":\"hfl-live\"},\"bound_projects\":[\"hfl-live-a\",\"hfl-live-b\"],\"bound_zones\":[\"us-central1-a\",\"us-east1-b\"],\"role_id\":\"5a7f2dab-a637-9703-c260-5c93fe39de2f\",\"token_bound_cidrs\":[],\"token_explicit_max_ttl\":0,\"token_max_ttl\":0,\"token_no_default_policy\":false,\"token_num_uses\":0,\"token_period\":0,\"token_policies\":[\"hfl-live-a\",\"hfl-live-b\"],\"token_ttl\":7200,\"token_type\":\"default\",\"type\":\"gce\"},\"wrap_info\":null,\"warnings\":null,\"auth\":null,\"mount_type\":\"gcp\"}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/auth/{{name}}-gcp/role/{{name}}",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"request_id\":\"e43e1ee9-bf59-7d28-52ea-9fda2ca67cfd\",\"lease_id\":\"\",\"renewable\":false,\"lease_duration\":0,\"data\":{\"add_group_aliases\":false,\"alias_metadata\":{},\"bound_labels\":{\"env\":\"test\",\"team\":\"hfl-live\"},\"bound_projects\":[\"hfl-live-a\",\"hfl-live-b\"],\"bound_zones\":[\"us-central1-a\",\"us-east1-b\"],\"role_id\":\"5a7f2dab-a637-9703-c260-5c93fe39de2f\",\"token_bound_cidrs\":[],\"token_explicit_max_ttl\":0,\"token_max_ttl\":0,\"token_no_default_policy\":false,\"token_num_uses\":0,\"token_period\":0,\"token_policies\":[\"hfl-live-a\",\"hfl-live-b\"],\"token_ttl\":7200,\"token_type\":\"default\",\"type\":\"gce\"},\"wrap_info\":null,\"warnings\":null,\"auth\":null,\"mount_type\":\"gcp\"}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/auth/{{name}}-gcp/role/{{name}}",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"request_id\":\"60c4cb85-cf48-aaa8-7876-52adbb2780d3\",\"lease_id\":\"\",\"renewable\":false,\"lease_duration\":0,\"data\":{\"add_group_aliases\":false,\"alias_metadata\":{},\"bound_labels\":{\"env\":\"test\",\"team\":\"hfl-live\"},\"bound_projects\":[\"hfl-live-a\",\"hfl-live-b\"],\"bound_zones\":[\"us-central1-a\",\"us-east1-b\"],\"role_id\":\"5a7f2dab-a637-9703-c260-5c93fe39de2f\",\"token_bound_cidrs\":[],\"token_explicit_max_ttl\":0,\"token_max_ttl\":0,\"token_no_default_policy\":false,\"token_num_uses\":0,\"token_period\":0,\"token_policies\":[\"hfl-live-a\",\"hfl-live-b\"],\"token_ttl\":7200,\"token_type\":\"default\",\"type\":\"gce\"},\"wrap_info\":null,\"warnings\":null,\"auth\":null,\"mount_type\":\"gcp\"}\n"
+    },
+    {
+      "method": "POST",
+      "path": "/auth/{{name}}-gcp/role/{{name}}",
+      "body": "{\"add_group_aliases\":false,\"alias_metadata\":{},\"bound_projects\":[\"hfl-live-a\",\"hfl-live-b\"],\"bound_zones\":[\"us-central1-a\",\"us-east1-b\"],\"token_bound_cidrs\":[],\"token_explicit_max_ttl\":0,\"token_max_ttl\":0,\"token_no_default_policy\":false,\"token_num_uses\":0,\"token_period\":0,\"token_policies\":[\"hfl-live-a\",\"hfl-live-b\"],\"token_ttl\":\"3h\",\"token_type\":\"default\",\"type\":\"gce\"}",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"request_id\":\"8e421d30-305e-15d3-ebca-51dea1b9b72a\",\"lease_id\":\"\",\"renewable\":false,\"lease_duration\":0,\"data\":null,\"wrap_info\":null,\"warnings\":null,\"auth\":null,\"mount_type\":\"gcp\"}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/auth/{{name}}-gcp/role/{{name}}",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"request_id\":\"437ffb85-6157-c427-cc07-c9b229f101ca\",\"lease_id\":\"\",\"renewable\":false,\"lease_duration\":0,\"data\":{\"add_group_aliases\":false,\"alias_metadata\":{},\"bound_labels\":{\"env\":\"test\",\"team\":\"hfl-live\"},\"bound_projects\":[\"hfl-live-a\",\"hfl-live-b\"],\"bound_zones\":[\"us-central1-a\",\"us-east1-b\"],\"role_id\":\"5a7f2dab-a637-9703-c260-5c93fe39de2f\",\"token_bound_cidrs\":[],\"token_explicit_max_ttl\":0,\"token_max_ttl\":0,\"token_no_default_policy\":false,\"token_num_uses\":0,\"token_period\":0,\"token_policies\":[\"hfl-live-a\",\"hfl-live-b\"],\"token_ttl\":10800,\"token_type\":\"default\",\"type\":\"gce\"},\"wrap_info\":null,\"warnings\":null,\"auth\":null,\"mount_type\":\"gcp\"}\n"
+    },
+    {
+      "method": "POST",
+      "path": "/auth/{{name}}-gcp/role/{{name}}",
+      "body": "{\"bound_labels\":[\"team:hfl-live\",\"env:test\"],\"bound_projects\":[\"hfl-live-b\",\"hfl-live-a\"],\"bound_zones\":[\"us-east1-b\",\"us-central1-a\"],\"token_policies\":[\"hfl-live-b\",\"hfl-live-a\"],\"token_ttl\":\"2h\",\"type\":\"gce\"}",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"request_id\":\"c7665d4a-6ad2-8331-5199-2c3b7ac52e7f\",\"lease_id\":\"\",\"renewable\":false,\"lease_duration\":0,\"data\":null,\"wrap_info\":null,\"warnings\":null,\"auth\":null,\"mount_type\":\"gcp\"}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/auth/{{name}}-gcp/role/{{name}}",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"request_id\":\"3d39ff3e-c03c-4943-e1ca-e01a8542ed31\",\"lease_id\":\"\",\"renewable\":false,\"lease_duration\":0,\"data\":{\"add_group_aliases\":false,\"alias_metadata\":{},\"bound_labels\":{\"env\":\"test\",\"team\":\"hfl-live\"},\"bound_projects\":[\"hfl-live-a\",\"hfl-live-b\"],\"bound_zones\":[\"us-central1-a\",\"us-east1-b\"],\"role_id\":\"5a7f2dab-a637-9703-c260-5c93fe39de2f\",\"token_bound_cidrs\":[],\"token_explicit_max_ttl\":0,\"token_max_ttl\":0,\"token_no_default_policy\":false,\"token_num_uses\":0,\"token_period\":0,\"token_policies\":[\"hfl-live-a\",\"hfl-live-b\"],\"token_ttl\":7200,\"token_type\":\"default\",\"type\":\"gce\"},\"wrap_info\":null,\"warnings\":null,\"auth\":null,\"mount_type\":\"gcp\"}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/auth/{{name}}-gcp/role/{{name}}",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"request_id\":\"1eb86290-00e5-6d67-149c-12436a93b4cb\",\"lease_id\":\"\",\"renewable\":false,\"lease_duration\":0,\"data\":{\"add_group_aliases\":false,\"alias_metadata\":{},\"bound_labels\":{\"env\":\"test\",\"team\":\"hfl-live\"},\"bound_projects\":[\"hfl-live-a\",\"hfl-live-b\"],\"bound_zones\":[\"us-central1-a\",\"us-east1-b\"],\"role_id\":\"5a7f2dab-a637-9703-c260-5c93fe39de2f\",\"token_bound_cidrs\":[],\"token_explicit_max_ttl\":0,\"token_max_ttl\":0,\"token_no_default_policy\":false,\"token_num_uses\":0,\"token_period\":0,\"token_policies\":[\"hfl-live-a\",\"hfl-live-b\"],\"token_ttl\":7200,\"token_type\":\"default\",\"type\":\"gce\"},\"wrap_info\":null,\"warnings\":null,\"auth\":null,\"mount_type\":\"gcp\"}\n"
+    },
+    {
+      "method": "DELETE",
+      "path": "/auth/{{name}}-gcp/role/{{name}}",
+      "status": 204,
+      "contentType": "application/json"
+    },
+    {
+      "method": "GET",
+      "path": "/auth/{{name}}-gcp/role/{{name}}",
+      "status": 404,
+      "contentType": "application/json",
+      "response": "{\"errors\":[]}\n"
+    },
+    {
+      "method": "DELETE",
+      "path": "/sys/auth/{{name}}-gcp",
+      "status": 204,
+      "contentType": "application/json"
+    }
+  ]
+}

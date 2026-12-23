@@ -1,0 +1,123 @@
+{
+  "recorded": "2026-12-23T14:36:37Z",
+  "target": "Vault dev server 2.2.2",
+  "interactions": [
+    {
+      "method": "POST",
+      "path": "/sys/auth/{{name}}-aws",
+      "body": "{\"type\":\"aws\"}",
+      "status": 204,
+      "contentType": "application/json"
+    },
+    {
+      "method": "GET",
+      "path": "/auth/{{name}}-aws/config/client",
+      "status": 404,
+      "contentType": "application/json",
+      "response": "{\"errors\":[]}\n"
+    },
+    {
+      "method": "POST",
+      "path": "/auth/{{name}}-aws/config/client",
+      "body": "{\"access_key\":\"{{redacted}}\",\"allowed_sts_header_values\":[\"X-Custom-B\",\"X-Custom-A\"],\"secret_key\":\"{{redacted}}\",\"sts_endpoint\":\"https://sts.example\",\"sts_region\":\"us-east-1\"}",
+      "status": 204,
+      "contentType": "application/json"
+    },
+    {
+      "method": "GET",
+      "path": "/auth/{{name}}-aws/config/client",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"auth\":null,\"data\":{\"access_key\":\"{{redacted}}\",\"allowed_sts_header_values\":[\"X-Custom-B\",\"X-Custom-A\"],\"disable_automated_rotation\":false,\"endpoint\":\"\",\"iam_endpoint\":\"\",\"iam_server_id_header_value\":\"\",\"identity_token_audience\":\"\",\"identity_token_ttl\":0,\"max_retries\":-1,\"role_arn\":\"\",\"rotation_period\":0,\"rotation_policy\":\"\",\"rotation_schedule\":\"\",\"rotation_window\":0,\"sts_endpoint\":\"https://sts.example\",\"sts_region\":\"us-east-1\",\"use_sts_region_from_client\":false},\"lease_duration\":0,\"lease_id\":\"\",\"mount_type\":\"aws\",\"renewable\":false,\"request_id\":\"1c5c94cb-d91c-9e90-89bd-186ba3e67768\",\"warnings\":null,\"wrap_info\":null}"
+    },
+    {
+      "method": "GET",
+      "path": "/auth/{{name}}-aws/config/client",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"auth\":null,\"data\":{\"access_key\":\"{{redacted}}\",\"allowed_sts_header_values\":[\"X-Custom-B\",\"X-Custom-A\"],\"disable_automated_rotation\":false,\"endpoint\":\"\",\"iam_endpoint\":\"\",\"iam_server_id_header_value\":\"\",\"identity_token_audience\":\"\",\"identity_token_ttl\":0,\"max_retries\":-1,\"role_arn\":\"\",\"rotation_period\":0,\"rotation_policy\":\"\",\"rotation_schedule\":\"\",\"rotation_window\":0,\"sts_endpoint\":\"https://sts.example\",\"sts_region\":\"us-east-1\",\"use_sts_region_from_client\":false},\"lease_duration\":0,\"lease_id\":\"\",\"mount_type\":\"aws\",\"renewable\":false,\"request_id\":\"d357c6a7-9254-921b-022a-7c0f799ed5ef\",\"warnings\":null,\"wrap_info\":null}"
+    },
+    {
+      "method": "GET",
+      "path": "/auth/{{name}}-aws/config/client",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"auth\":null,\"data\":{\"access_key\":\"{{redacted}}\",\"allowed_sts_header_values\":[\"X-Custom-B\",\"X-Custom-A\"],\"disable_automated_rotation\":false,\"endpoint\":\"\",\"iam_endpoint\":\"\",\"iam_server_id_header_value\":\"\",\"identity_token_audience\":\"\",\"identity_token_ttl\":0,\"max_retries\":-1,\"role_arn\":\"\",\"rotation_period\":0,\"rotation_policy\":\"\",\"rotation_schedule\":\"\",\"rotation_window\":0,\"sts_endpoint\":\"https://sts.example\",\"sts_region\":\"us-east-1\",\"use_sts_region_from_client\":false},\"lease_duration\":0,\"lease_id\":\"\",\"mount_type\":\"aws\",\"renewable\":false,\"request_id\":\"ad1ee3f3-6b80-b68a-566d-bf5a6e17d115\",\"warnings\":null,\"wrap_info\":null}"
+    },
+    {
+      "method": "POST",
+      "path": "/auth/{{name}}-aws/config/client",
+      "body": "{\"access_key\":\"{{redacted}}\",\"allowed_sts_header_values\":[\"X-Custom-B\",\"X-Custom-A\"],\"secret_key\":\"{{redacted}}\",\"sts_endpoint\":\"https://sts.example\",\"sts_region\":\"us-east-2\"}",
+      "status": 204,
+      "contentType": "application/json"
+    },
+    {
+      "method": "GET",
+      "path": "/auth/{{name}}-aws/config/client",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"auth\":null,\"data\":{\"access_key\":\"{{redacted}}\",\"allowed_sts_header_values\":[\"X-Custom-B\",\"X-Custom-A\"],\"disable_automated_rotation\":false,\"endpoint\":\"\",\"iam_endpoint\":\"\",\"iam_server_id_header_value\":\"\",\"identity_token_audience\":\"\",\"identity_token_ttl\":0,\"max_retries\":-1,\"role_arn\":\"\",\"rotation_period\":0,\"rotation_policy\":\"\",\"rotation_schedule\":\"\",\"rotation_window\":0,\"sts_endpoint\":\"https://sts.example\",\"sts_region\":\"us-east-2\",\"use_sts_region_from_client\":false},\"lease_duration\":0,\"lease_id\":\"\",\"mount_type\":\"aws\",\"renewable\":false,\"request_id\":\"ff0daf61-b358-b31f-5119-9cdfc137248d\",\"warnings\":null,\"wrap_info\":null}"
+    },
+    {
+      "method": "GET",
+      "path": "/auth/{{name}}-aws/config/client",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"auth\":null,\"data\":{\"access_key\":\"{{redacted}}\",\"allowed_sts_header_values\":[\"X-Custom-B\",\"X-Custom-A\"],\"disable_automated_rotation\":false,\"endpoint\":\"\",\"iam_endpoint\":\"\",\"iam_server_id_header_value\":\"\",\"identity_token_audience\":\"\",\"identity_token_ttl\":0,\"max_retries\":-1,\"role_arn\":\"\",\"rotation_period\":0,\"rotation_policy\":\"\",\"rotation_schedule\":\"\",\"rotation_window\":0,\"sts_endpoint\":\"https://sts.example\",\"sts_region\":\"us-east-2\",\"use_sts_region_from_client\":false},\"lease_duration\":0,\"lease_id\":\"\",\"mount_type\":\"aws\",\"renewable\":false,\"request_id\":\"01b5d5c6-a453-b803-43f9-41888ccbc53e\",\"warnings\":null,\"wrap_info\":null}"
+    },
+    {
+      "method": "POST",
+      "path": "/auth/{{name}}-aws/config/client",
+      "body": "{\"sts_region\":\"us-west-2\"}",
+      "status": 204,
+      "contentType": "application/json"
+    },
+    {
+      "method": "GET",
+      "path": "/auth/{{name}}-aws/config/client",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"auth\":null,\"data\":{\"access_key\":\"{{redacted}}\",\"allowed_sts_header_values\":[\"X-Custom-B\",\"X-Custom-A\"],\"disable_automated_rotation\":false,\"endpoint\":\"\",\"iam_endpoint\":\"\",\"iam_server_id_header_value\":\"\",\"identity_token_audience\":\"\",\"identity_token_ttl\":0,\"max_retries\":-1,\"role_arn\":\"\",\"rotation_period\":0,\"rotation_policy\":\"\",\"rotation_schedule\":\"\",\"rotation_window\":0,\"sts_endpoint\":\"https://sts.example\",\"sts_region\":\"us-west-2\",\"use_sts_region_from_client\":false},\"lease_duration\":0,\"lease_id\":\"\",\"mount_type\":\"aws\",\"renewable\":false,\"request_id\":\"34143a37-5fdb-375a-5458-998d43727b24\",\"warnings\":null,\"wrap_info\":null}"
+    },
+    {
+      "method": "POST",
+      "path": "/auth/{{name}}-aws/config/client",
+      "body": "{\"access_key\":\"{{redacted}}\",\"allowed_sts_header_values\":[\"X-Custom-B\",\"X-Custom-A\"],\"secret_key\":\"{{redacted}}\",\"sts_endpoint\":\"https://sts.example\",\"sts_region\":\"us-east-2\"}",
+      "status": 204,
+      "contentType": "application/json"
+    },
+    {
+      "method": "GET",
+      "path": "/auth/{{name}}-aws/config/client",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"auth\":null,\"data\":{\"access_key\":\"{{redacted}}\",\"allowed_sts_header_values\":[\"X-Custom-B\",\"X-Custom-A\"],\"disable_automated_rotation\":false,\"endpoint\":\"\",\"iam_endpoint\":\"\",\"iam_server_id_header_value\":\"\",\"identity_token_audience\":\"\",\"identity_token_ttl\":0,\"max_retries\":-1,\"role_arn\":\"\",\"rotation_period\":0,\"rotation_policy\":\"\",\"rotation_schedule\":\"\",\"rotation_window\":0,\"sts_endpoint\":\"https://sts.example\",\"sts_region\":\"us-east-2\",\"use_sts_region_from_client\":false},\"lease_duration\":0,\"lease_id\":\"\",\"mount_type\":\"aws\",\"renewable\":false,\"request_id\":\"8c3bed34-05c4-d143-b690-5f569992fd67\",\"warnings\":null,\"wrap_info\":null}"
+    },
+    {
+      "method": "GET",
+      "path": "/auth/{{name}}-aws/config/client",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"auth\":null,\"data\":{\"access_key\":\"{{redacted}}\",\"allowed_sts_header_values\":[\"X-Custom-B\",\"X-Custom-A\"],\"disable_automated_rotation\":false,\"endpoint\":\"\",\"iam_endpoint\":\"\",\"iam_server_id_header_value\":\"\",\"identity_token_audience\":\"\",\"identity_token_ttl\":0,\"max_retries\":-1,\"role_arn\":\"\",\"rotation_period\":0,\"rotation_policy\":\"\",\"rotation_schedule\":\"\",\"rotation_window\":0,\"sts_endpoint\":\"https://sts.example\",\"sts_region\":\"us-east-2\",\"use_sts_region_from_client\":false},\"lease_duration\":0,\"lease_id\":\"\",\"mount_type\":\"aws\",\"renewable\":false,\"request_id\":\"6d85f7e1-76c0-841b-b4e4-ca31ca661467\",\"warnings\":null,\"wrap_info\":null}"
+    },
+    {
+      "method": "DELETE",
+      "path": "/auth/{{name}}-aws/config/client",
+      "status": 204,
+      "contentType": "application/json"
+    },
+    {
+      "method": "GET",
+      "path": "/auth/{{name}}-aws/config/client",
+      "status": 404,
+      "contentType": "application/json",
+      "response": "{\"errors\":[]}\n"
+    },
+    {
+      "method": "DELETE",
+      "path": "/sys/auth/{{name}}-aws",
+      "status": 204,
+      "contentType": "application/json"
+    }
+  ]
+}

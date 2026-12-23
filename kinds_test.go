@@ -18,8 +18,8 @@ import (
 // it does not prove Vault's API behaves as the descriptors say.
 func TestEveryKindOnFake(t *testing.T) {
 	rest, own := fakeAPIs(t, Types)
-	kindtest.EveryKind(t, withoutProtection(t, rest, "DatabaseSecretsMount"), Vendor, nil)
-	kindtest.EveryKind(t, own, Vendor, nil)
+	kindtest.EveryKind(t, withoutProtection(t, rest, "DatabaseSecretsMount"), Vendor, Hooks)
+	kindtest.EveryKind(t, own, Vendor, Hooks)
 }
 
 // Vault's metadata DELETE also permanently deletes all versions of the secret.
