@@ -94,3 +94,21 @@ func TestPolicyListsCompareUnordered(t *testing.T) {
 		}
 	}
 }
+
+// A set's status is its elements as the spec has them: a connection's
+// password would be copied into it.
+func TestDatabaseConnectionsStayOutOfStatus(t *testing.T) {
+	types, err := descriptor.Parse(Types)
+	if err != nil {
+		t.Fatal(err)
+	}
+	for _, kind := range types.Kinds {
+		if kind.Kind == "DatabaseSecretsMount" {
+			if !kind.IsWriteOnly("connections") {
+				t.Fatal("DatabaseSecretsMount would copy its connections, passwords included, into status.atProvider")
+			}
+			return
+		}
+	}
+	t.Fatal("missing DatabaseSecretsMount")
+}

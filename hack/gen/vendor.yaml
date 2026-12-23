@@ -482,6 +482,8 @@ describe:
     spec.local: Fixed once the auth method exists.
     spec.seal_wrap: Fixed once the auth method exists.
     spec.external_entropy_access: Fixed once the auth method exists.
+  DatabaseSecretsMount:
+    spec.connections: The connections the mount holds; one that is not listed is removed. On a connection that exists, a changed plugin_name, allowed_roles or verify_connection is applied. A change to its URL, username or password alone is not seen; change one of those fields with it, or remove the connection and add it back.
   Audit:
     spec.options: The device's own options, such as file_path. Vault cannot change an audit device; a changed field is reported as drift. Make a new object with another path instead.
   Policy:
