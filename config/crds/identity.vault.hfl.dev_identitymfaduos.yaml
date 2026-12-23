@@ -49,25 +49,18 @@ spec:
             type: object
             properties:
               api_hostname:
-                description: API host name for Duo.
                 type: string
               integration_key:
-                description: Integration key for Duo.
                 type: string
               method_name:
-                description: The unique name identifier for this MFA method.
                 type: string
               push_info:
-                description: Push information for Duo.
                 type: string
               secret_key:
-                description: Secret key for Duo.
                 type: string
               use_passcode:
-                description: If true, the user is reminded to use the passcode upon MFA validation. This option does not enforce using the passcode. Defaults to false.
                 type: boolean
               username_format:
-                description: "A template string for mapping Identity names to MFA method names. Values to subtitute should be placed in {{}}. For example, \"{{alias.name}}@example.com\". Currently-supported mappings: alias.name: The name returned by the mount configured via the mount_accessor parameter If blank, the Alias's name field will be used as-is."
                 type: string
               connectionRef:
                 type: object

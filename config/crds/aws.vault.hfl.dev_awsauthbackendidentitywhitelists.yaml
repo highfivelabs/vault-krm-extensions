@@ -52,10 +52,8 @@ spec:
                 type: string
                 description: Fills {aws_mount_path} in /auth/{aws_mount_path}/config/tidy/identity-whitelist.
               disable_periodic_tidy:
-                description: If set to 'true', disables the periodic tidying of the 'identity-accesslist/<instance_id>' entries.
                 type: boolean
               safety_buffer:
-                description: The amount of extra time that must have passed beyond the identity's expiration, before it is removed from the backend storage.
                 type: string
               connectionRef:
                 type: object

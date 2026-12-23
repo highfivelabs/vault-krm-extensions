@@ -55,12 +55,10 @@ spec:
                 type: string
                 description: Fills {name} in /auth/{ldap_mount_path}/users/{name}.
               groups:
-                description: Comma-separated list of additional groups associated with the user.
                 type: array
                 items:
                   type: string
               policies:
-                description: Comma-separated list of policies associated with the user.
                 type: array
                 items:
                   type: string

@@ -49,31 +49,22 @@ spec:
             type: object
             properties:
               algorithm:
-                description: The hashing algorithm used to generate the TOTP token. Options include SHA1, SHA256 and SHA512.
                 type: string
               digits:
-                description: The number of digits in the generated TOTP token. This value can either be 6 or 8.
                 type: integer
               issuer:
-                description: The name of the key's issuing organization.
                 type: string
               key_size:
-                description: Determines the size in bytes of the generated key.
                 type: integer
               max_validation_attempts:
-                description: Max number of allowed validation attempts.
                 type: integer
               method_name:
-                description: The unique name identifier for this MFA method.
                 type: string
               period:
-                description: The length of time used to generate a counter for the TOTP token calculation.
                 type: string
               qr_size:
-                description: The pixel size of the generated square QR code.
                 type: integer
               skew:
-                description: The number of delay periods that are allowed when validating a TOTP token. This value can either be 0 or 1.
                 type: integer
               connectionRef:
                 type: object
