@@ -2,7 +2,7 @@ service,resources_total,resources_official,resources_ours_beyond,pct_covered
 /,1,0,1,100.0
 agent-registry,1,0,1,100.0
 alphabet,1,0,1,100.0
-auth,68,0,49,72.1
+auth,50,0,49,98.0
 ca,3,0,3,100.0
 cache-config,1,0,1,100.0
 config,37,0,37,100.0
@@ -10,8 +10,8 @@ cubbyhole,1,0,0,0.0
 data,1,0,0,0.0
 eab,1,0,1,100.0
 hosts,2,0,2,100.0
-identity,27,0,23,85.2
-impersonated-account,2,0,1,50.0
+identity,23,0,23,100.0
+impersonated-account,1,0,1,100.0
 issuer,4,0,4,100.0
 key,3,0,3,100.0
 keys,3,0,3,100.0
@@ -21,13 +21,13 @@ listener,1,0,1,100.0
 metadata,1,0,1,100.0
 role,7,0,7,100.0
 roles,9,0,9,100.0
-roleset,3,0,1,33.3
+roleset,1,0,1,100.0
 scope,2,0,2,100.0
-static-account,3,0,1,33.3
+static-account,1,0,1,100.0
 static-role,1,0,1,100.0
 static-roles,3,0,3,100.0
 stores,1,0,1,100.0
-sys,48,0,37,77.1
+sys,39,0,37,94.9
 template,1,0,1,100.0
 tokenization,1,0,1,100.0
 transformation,1,0,1,100.0
