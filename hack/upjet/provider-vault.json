@@ -3,21 +3,123 @@
  "generatedBy": "factory upjet sync (upjet/README.md in highfivelabs/factory)",
  "provider": {
   "repo": "upbound/provider-vault",
-  "tag": "v4.1.1",
-  "commit": "0f3c7d139f7dbb152d265f316009e3e275a3302a",
-  "commitDate": "2026-11-25T13:16:16Z",
+  "tag": "v4.1.2",
+  "commit": "6728776bb3fd9b8c7f7d2073dace9d39eb2680ad",
+  "commitDate": "2026-12-23T21:06:56Z",
   "licence": "Apache-2.0"
  },
  "join": "types.yaml terraform",
  "counts": {
-  "ours": 117,
-  "matched": 49,
-  "references": 38,
-  "referencesOur": 8,
-  "handExamples": 7,
+  "ours": 203,
+  "matched": 115,
+  "references": 82,
+  "referencesOur": 81,
+  "handExamples": 14,
   "notTested": 0
  },
  "entries": [
+  {
+   "ours": {
+    "kind": "AlicloudAuthBackendRole",
+    "group": "alicloud.vault.hfl.dev"
+   },
+   "facts": {
+    "terraform": "vault_alicloud_auth_backend_role",
+    "group": "alicloud.vault.upbound.io",
+    "version": "v1alpha1",
+    "kind": "AuthBackendRole",
+    "tested": true,
+    "generated": true,
+    "externalName": {
+     "style": "provider",
+     "expr": "config.IdentifierFromProvider",
+     "at": "config/externalname.go:22"
+    },
+    "references": [
+     {
+      "field": "backend",
+      "target": "vault_auth_backend",
+      "targetKind": "auth.vault.upbound.io/Backend",
+      "extractor": "github.com/crossplane/upjet/v2/pkg/resource.ExtractParamPath(\"path\",false)",
+      "source": "inferred",
+      "at": "apis/cluster/alicloud/v1alpha1/zz_authbackendrole_types.go:215"
+     }
+    ],
+    "examples": [
+     {
+      "id": "alicloud/v1alpha1/authbackendrole",
+      "at": "examples-generated/cluster/alicloud/v1alpha1/authbackendrole.yaml",
+      "origin": "generated",
+      "with": [
+       "vault_auth_backend"
+      ],
+      "fields": [
+       "arn",
+       "role"
+      ],
+      "refFields": [
+       "backend"
+      ]
+     }
+    ]
+   },
+   "targetsOurs": {
+    "vault_auth_backend": [
+     "auth.vault.hfl.dev/AuthBackend"
+    ]
+   }
+  },
+  {
+   "ours": {
+    "kind": "ApproleAuthBackendRole",
+    "group": "approle.vault.hfl.dev"
+   },
+   "facts": {
+    "terraform": "vault_approle_auth_backend_role",
+    "group": "approle.vault.upbound.io",
+    "version": "v1alpha1",
+    "kind": "AuthBackendRole",
+    "tested": true,
+    "generated": true,
+    "externalName": {
+     "style": "provider",
+     "expr": "config.IdentifierFromProvider",
+     "at": "config/externalname.go:24"
+    },
+    "references": [
+     {
+      "field": "backend",
+      "target": "vault_auth_backend",
+      "targetKind": "auth.vault.upbound.io/Backend",
+      "extractor": "github.com/crossplane/upjet/v2/pkg/resource.ExtractParamPath(\"path\",false)",
+      "source": "inferred",
+      "at": "apis/cluster/approle/v1alpha1/zz_authbackendrole_types.go:268"
+     }
+    ],
+    "examples": [
+     {
+      "id": "approle/v1alpha1/authbackendrole",
+      "at": "examples-generated/cluster/approle/v1alpha1/authbackendrole.yaml",
+      "origin": "generated",
+      "with": [
+       "vault_auth_backend"
+      ],
+      "fields": [
+       "role_name",
+       "token_policies"
+      ],
+      "refFields": [
+       "backend"
+      ]
+     }
+    ]
+   },
+   "targetsOurs": {
+    "vault_auth_backend": [
+     "auth.vault.hfl.dev/AuthBackend"
+    ]
+   }
+  },
   {
    "ours": {
     "kind": "ApproleAuthBackendRoleCustomSecretId",
@@ -70,6 +172,14 @@
        "role_name"
       ]
      }
+    ]
+   },
+   "targetsOurs": {
+    "vault_approle_auth_backend_role": [
+     "approle.vault.hfl.dev/ApproleAuthBackendRole"
+    ],
+    "vault_auth_backend": [
+     "auth.vault.hfl.dev/AuthBackend"
     ]
    }
   },
@@ -126,6 +236,118 @@
       ]
      }
     ]
+   },
+   "targetsOurs": {
+    "vault_approle_auth_backend_role": [
+     "approle.vault.hfl.dev/ApproleAuthBackendRole"
+    ],
+    "vault_auth_backend": [
+     "auth.vault.hfl.dev/AuthBackend"
+    ]
+   }
+  },
+  {
+   "ours": {
+    "kind": "Audit",
+    "group": "audit.vault.hfl.dev"
+   },
+   "facts": {
+    "terraform": "vault_audit",
+    "group": "vault.vault.upbound.io",
+    "version": "v1alpha1",
+    "kind": "Audit",
+    "tested": true,
+    "generated": true,
+    "externalName": {
+     "style": "provider",
+     "expr": "config.IdentifierFromProvider",
+     "at": "config/externalname.go:26"
+    },
+    "examples": [
+     {
+      "id": "vault/v1alpha1/audit",
+      "at": "examples-generated/cluster/vault/v1alpha1/audit.yaml",
+      "origin": "generated",
+      "fields": [
+       "options",
+       "type"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "ours": {
+    "kind": "AuditRequestHeader",
+    "group": "audit.vault.hfl.dev"
+   },
+   "facts": {
+    "terraform": "vault_audit_request_header",
+    "group": "audit.vault.upbound.io",
+    "version": "v1alpha1",
+    "kind": "RequestHeader",
+    "tested": true,
+    "generated": true,
+    "externalName": {
+     "style": "provider",
+     "expr": "config.IdentifierFromProvider",
+     "at": "config/externalname.go:27"
+    },
+    "examples": [
+     {
+      "id": "audit/v1alpha1/requestheader",
+      "at": "examples-generated/cluster/audit/v1alpha1/requestheader.yaml",
+      "origin": "generated",
+      "fields": [
+       "hmac",
+       "name"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "ours": {
+    "kind": "AuthBackend",
+    "group": "auth.vault.hfl.dev"
+   },
+   "facts": {
+    "terraform": "vault_auth_backend",
+    "group": "auth.vault.upbound.io",
+    "version": "v1alpha1",
+    "kind": "Backend",
+    "tested": true,
+    "generated": true,
+    "externalName": {
+     "style": "provider",
+     "expr": "config.IdentifierFromProvider",
+     "at": "config/externalname.go:28"
+    },
+    "examples": [
+     {
+      "id": "auth/v1alpha1/backend",
+      "at": "examples-generated/cluster/auth/v1alpha1/backend.yaml",
+      "origin": "generated",
+      "fields": [
+       "tune",
+       "tune.listing_visibility",
+       "tune.max_lease_ttl",
+       "type"
+      ]
+     },
+     {
+      "at": "examples/cluster/auth/authbackend.yaml",
+      "origin": "hand",
+      "fields": [
+       "description",
+       "type"
+      ],
+      "values": {
+       "description": "GitHub generic auth backend for UXP managed Vault",
+       "type": "github"
+      }
+     }
+    ]
    }
   },
   {
@@ -172,6 +394,112 @@
       ]
      }
     ]
+   },
+   "targetsOurs": {
+    "vault_auth_backend": [
+     "auth.vault.hfl.dev/AuthBackend"
+    ]
+   }
+  },
+  {
+   "ours": {
+    "kind": "AwsAuthBackendClient",
+    "group": "aws.vault.hfl.dev"
+   },
+   "facts": {
+    "terraform": "vault_aws_auth_backend_client",
+    "group": "aws.vault.upbound.io",
+    "version": "v1alpha1",
+    "kind": "AuthBackendClient",
+    "tested": true,
+    "generated": true,
+    "externalName": {
+     "style": "provider",
+     "expr": "config.IdentifierFromProvider",
+     "at": "config/externalname.go:30"
+    },
+    "references": [
+     {
+      "field": "backend",
+      "target": "vault_auth_backend",
+      "targetKind": "auth.vault.upbound.io/Backend",
+      "extractor": "github.com/crossplane/upjet/v2/pkg/resource.ExtractParamPath(\"path\",false)",
+      "source": "inferred",
+      "at": "apis/cluster/aws/v1alpha1/zz_authbackendclient_types.go:270"
+     }
+    ],
+    "examples": [
+     {
+      "id": "aws/v1alpha1/authbackendclient",
+      "at": "examples-generated/cluster/aws/v1alpha1/authbackendclient.yaml",
+      "origin": "generated",
+      "with": [
+       "vault_auth_backend"
+      ],
+      "fields": [
+       "secret_key_wo_version"
+      ],
+      "refFields": [
+       "backend"
+      ]
+     }
+    ]
+   },
+   "targetsOurs": {
+    "vault_auth_backend": [
+     "auth.vault.hfl.dev/AuthBackend"
+    ]
+   }
+  },
+  {
+   "ours": {
+    "kind": "AwsAuthBackendConfigIdentity",
+    "group": "aws.vault.hfl.dev"
+   },
+   "facts": {
+    "terraform": "vault_aws_auth_backend_config_identity",
+    "group": "aws.vault.upbound.io",
+    "version": "v1alpha1",
+    "kind": "AuthBackendConfigIdentity",
+    "tested": true,
+    "generated": true,
+    "externalName": {
+     "style": "provider",
+     "expr": "config.IdentifierFromProvider",
+     "at": "config/externalname.go:31"
+    },
+    "references": [
+     {
+      "field": "backend",
+      "target": "vault_auth_backend",
+      "targetKind": "auth.vault.upbound.io/Backend",
+      "extractor": "github.com/crossplane/upjet/v2/pkg/resource.ExtractParamPath(\"path\",false)",
+      "source": "inferred",
+      "at": "apis/cluster/aws/v1alpha1/zz_authbackendconfigidentity_types.go:110"
+     }
+    ],
+    "examples": [
+     {
+      "id": "aws/v1alpha1/authbackendconfigidentity",
+      "at": "examples-generated/cluster/aws/v1alpha1/authbackendconfigidentity.yaml",
+      "origin": "generated",
+      "with": [
+       "vault_auth_backend"
+      ],
+      "fields": [
+       "iam_alias",
+       "iam_metadata"
+      ],
+      "refFields": [
+       "backend"
+      ]
+     }
+    ]
+   },
+   "targetsOurs": {
+    "vault_auth_backend": [
+     "auth.vault.hfl.dev/AuthBackend"
+    ]
    }
   },
   {
@@ -216,6 +544,73 @@
        "backend"
       ]
      }
+    ]
+   },
+   "targetsOurs": {
+    "vault_auth_backend": [
+     "auth.vault.hfl.dev/AuthBackend"
+    ]
+   }
+  },
+  {
+   "ours": {
+    "kind": "AwsAuthBackendRole",
+    "group": "aws.vault.hfl.dev"
+   },
+   "facts": {
+    "terraform": "vault_aws_auth_backend_role",
+    "group": "aws.vault.upbound.io",
+    "version": "v1alpha1",
+    "kind": "AuthBackendRole",
+    "tested": true,
+    "generated": true,
+    "externalName": {
+     "style": "provider",
+     "expr": "config.IdentifierFromProvider",
+     "at": "config/externalname.go:34"
+    },
+    "references": [
+     {
+      "field": "backend",
+      "target": "vault_auth_backend",
+      "targetKind": "auth.vault.upbound.io/Backend",
+      "extractor": "github.com/crossplane/upjet/v2/pkg/resource.ExtractParamPath(\"path\",false)",
+      "source": "inferred",
+      "at": "apis/cluster/aws/v1alpha1/zz_authbackendrole_types.go:465"
+     }
+    ],
+    "examples": [
+     {
+      "id": "aws/v1alpha1/authbackendrole",
+      "at": "examples-generated/cluster/aws/v1alpha1/authbackendrole.yaml",
+      "origin": "generated",
+      "with": [
+       "vault_auth_backend"
+      ],
+      "fields": [
+       "auth_type",
+       "bound_account_ids",
+       "bound_ami_ids",
+       "bound_iam_instance_profile_arns",
+       "bound_iam_role_arns",
+       "bound_subnet_ids",
+       "bound_vpc_ids",
+       "inferred_aws_region",
+       "inferred_entity_type",
+       "role",
+       "token_max_ttl",
+       "token_policies",
+       "token_ttl"
+      ],
+      "refFields": [
+       "backend"
+      ]
+     }
+    ]
+   },
+   "targetsOurs": {
+    "vault_auth_backend": [
+     "auth.vault.hfl.dev/AuthBackend"
     ]
    }
   },
@@ -262,6 +657,11 @@
       ]
      }
     ]
+   },
+   "targetsOurs": {
+    "vault_auth_backend": [
+     "auth.vault.hfl.dev/AuthBackend"
+    ]
    }
   },
   {
@@ -307,6 +707,613 @@
        "backend"
       ]
      }
+    ]
+   },
+   "targetsOurs": {
+    "vault_auth_backend": [
+     "auth.vault.hfl.dev/AuthBackend"
+    ]
+   }
+  },
+  {
+   "ours": {
+    "kind": "AwsSecretBackend",
+    "group": "aws.vault.hfl.dev"
+   },
+   "facts": {
+    "terraform": "vault_aws_secret_backend",
+    "group": "aws.vault.upbound.io",
+    "version": "v1alpha1",
+    "kind": "SecretBackend",
+    "tested": true,
+    "generated": true,
+    "externalName": {
+     "style": "provider",
+     "expr": "config.IdentifierFromProvider",
+     "at": "config/externalname.go:38"
+    },
+    "examples": [
+     {
+      "id": "aws/v1alpha1/secretbackend",
+      "at": "examples-generated/cluster/aws/v1alpha1/secretbackend.yaml",
+      "origin": "generated",
+      "fields": [
+       "rotation_schedule",
+       "rotation_window"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "ours": {
+    "kind": "AwsSecretBackendRole",
+    "group": "aws.vault.hfl.dev"
+   },
+   "facts": {
+    "terraform": "vault_aws_secret_backend_role",
+    "group": "aws.vault.upbound.io",
+    "version": "v1alpha1",
+    "kind": "SecretBackendRole",
+    "tested": true,
+    "generated": true,
+    "externalName": {
+     "style": "provider",
+     "expr": "config.IdentifierFromProvider",
+     "at": "config/externalname.go:39"
+    },
+    "references": [
+     {
+      "field": "backend",
+      "target": "vault_aws_secret_backend",
+      "targetKind": "aws.vault.upbound.io/SecretBackend",
+      "extractor": "github.com/crossplane/upjet/v2/pkg/resource.ExtractParamPath(\"path\",false)",
+      "source": "inferred",
+      "at": "apis/cluster/aws/v1alpha1/zz_secretbackendrole_types.go:256"
+     }
+    ],
+    "examples": [
+     {
+      "id": "aws/v1alpha1/secretbackendrole",
+      "at": "examples-generated/cluster/aws/v1alpha1/secretbackendrole.yaml",
+      "origin": "generated",
+      "with": [
+       "vault_aws_secret_backend"
+      ],
+      "fields": [
+       "credential_type",
+       "name",
+       "policy_document"
+      ],
+      "refFields": [
+       "backend"
+      ]
+     }
+    ]
+   },
+   "targetsOurs": {
+    "vault_aws_secret_backend": [
+     "aws.vault.hfl.dev/AwsSecretBackend"
+    ]
+   }
+  },
+  {
+   "ours": {
+    "kind": "AzureAuthBackendConfig",
+    "group": "azure.vault.hfl.dev"
+   },
+   "facts": {
+    "terraform": "vault_azure_auth_backend_config",
+    "group": "azure.vault.upbound.io",
+    "version": "v1alpha1",
+    "kind": "AuthBackendConfig",
+    "tested": true,
+    "generated": true,
+    "externalName": {
+     "style": "provider",
+     "expr": "config.IdentifierFromProvider",
+     "at": "config/externalname.go:40"
+    },
+    "references": [
+     {
+      "field": "backend",
+      "target": "vault_auth_backend",
+      "targetKind": "auth.vault.upbound.io/Backend",
+      "extractor": "github.com/crossplane/upjet/v2/pkg/resource.ExtractParamPath(\"path\",false)",
+      "source": "inferred",
+      "at": "apis/cluster/azure/v1alpha1/zz_authbackendconfig_types.go:222"
+     }
+    ],
+    "examples": [
+     {
+      "id": "azure/v1alpha1/authbackendconfig",
+      "at": "examples-generated/cluster/azure/v1alpha1/authbackendconfig.yaml",
+      "origin": "generated",
+      "with": [
+       "vault_auth_backend"
+      ],
+      "fields": [
+       "identity_token_audience",
+       "identity_token_ttl",
+       "rotation_schedule",
+       "rotation_window"
+      ],
+      "refFields": [
+       "backend"
+      ]
+     }
+    ]
+   },
+   "targetsOurs": {
+    "vault_auth_backend": [
+     "auth.vault.hfl.dev/AuthBackend"
+    ]
+   }
+  },
+  {
+   "ours": {
+    "kind": "AzureAuthBackendRole",
+    "group": "azure.vault.hfl.dev"
+   },
+   "facts": {
+    "terraform": "vault_azure_auth_backend_role",
+    "group": "azure.vault.upbound.io",
+    "version": "v1alpha1",
+    "kind": "AuthBackendRole",
+    "tested": true,
+    "generated": true,
+    "externalName": {
+     "style": "provider",
+     "expr": "config.IdentifierFromProvider",
+     "at": "config/externalname.go:41"
+    },
+    "references": [
+     {
+      "field": "backend",
+      "target": "vault_auth_backend",
+      "targetKind": "auth.vault.upbound.io/Backend",
+      "extractor": "github.com/crossplane/upjet/v2/pkg/resource.ExtractParamPath(\"path\",false)",
+      "source": "inferred",
+      "at": "apis/cluster/azure/v1alpha1/zz_authbackendrole_types.go:266"
+     }
+    ],
+    "examples": [
+     {
+      "id": "azure/v1alpha1/authbackendrole",
+      "at": "examples-generated/cluster/azure/v1alpha1/authbackendrole.yaml",
+      "origin": "generated",
+      "with": [
+       "vault_auth_backend"
+      ],
+      "fields": [
+       "bound_resource_groups",
+       "bound_subscription_ids",
+       "role",
+       "token_max_ttl",
+       "token_policies",
+       "token_ttl"
+      ],
+      "refFields": [
+       "backend"
+      ]
+     }
+    ]
+   },
+   "targetsOurs": {
+    "vault_auth_backend": [
+     "auth.vault.hfl.dev/AuthBackend"
+    ]
+   }
+  },
+  {
+   "ours": {
+    "kind": "AzureSecretBackend",
+    "group": "azure.vault.hfl.dev"
+   },
+   "facts": {
+    "terraform": "vault_azure_secret_backend",
+    "group": "azure.vault.upbound.io",
+    "version": "v1alpha1",
+    "kind": "SecretBackend",
+    "tested": true,
+    "generated": true,
+    "externalName": {
+     "style": "provider",
+     "expr": "config.IdentifierFromProvider",
+     "at": "config/externalname.go:42"
+    },
+    "examples": [
+     {
+      "id": "azure/v1alpha1/secretbackend",
+      "at": "examples-generated/cluster/azure/v1alpha1/secretbackend.yaml",
+      "origin": "generated",
+      "fields": [
+       "identity_token_audience",
+       "identity_token_ttl",
+       "rotation_schedule",
+       "rotation_window"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "ours": {
+    "kind": "AzureSecretBackendRole",
+    "group": "azure.vault.hfl.dev"
+   },
+   "facts": {
+    "terraform": "vault_azure_secret_backend_role",
+    "group": "azure.vault.upbound.io",
+    "version": "v1alpha1",
+    "kind": "SecretBackendRole",
+    "tested": true,
+    "generated": true,
+    "externalName": {
+     "style": "provider",
+     "expr": "config.IdentifierFromProvider",
+     "at": "config/externalname.go:43"
+    },
+    "references": [
+     {
+      "field": "backend",
+      "target": "vault_azure_secret_backend",
+      "targetKind": "azure.vault.upbound.io/SecretBackend",
+      "extractor": "github.com/crossplane/upjet/v2/pkg/resource.ExtractParamPath(\"path\",false)",
+      "source": "inferred",
+      "at": "apis/cluster/azure/v1alpha1/zz_secretbackendrole_types.go:233"
+     }
+    ],
+    "examples": [
+     {
+      "id": "azure/v1alpha1/secretbackendrole",
+      "at": "examples-generated/cluster/azure/v1alpha1/secretbackendrole.yaml",
+      "origin": "generated",
+      "with": [
+       "vault_azure_secret_backend"
+      ],
+      "fields": [
+       "azure_roles",
+       "azure_roles.role_name",
+       "azure_roles.scope",
+       "max_ttl",
+       "metadata",
+       "role",
+       "sign_in_audience",
+       "tags",
+       "ttl"
+      ],
+      "refFields": [
+       "backend"
+      ]
+     }
+    ]
+   },
+   "targetsOurs": {
+    "vault_azure_secret_backend": [
+     "azure.vault.hfl.dev/AzureSecretBackend"
+    ]
+   }
+  },
+  {
+   "ours": {
+    "kind": "CertAuthBackendRole",
+    "group": "cert.vault.hfl.dev"
+   },
+   "facts": {
+    "terraform": "vault_cert_auth_backend_role",
+    "group": "cert.vault.upbound.io",
+    "version": "v1alpha1",
+    "kind": "AuthBackendRole",
+    "tested": true,
+    "generated": true,
+    "externalName": {
+     "style": "provider",
+     "expr": "config.IdentifierFromProvider",
+     "at": "config/externalname.go:44"
+    },
+    "references": [
+     {
+      "field": "backend",
+      "target": "vault_auth_backend",
+      "targetKind": "auth.vault.upbound.io/Backend",
+      "extractor": "github.com/crossplane/upjet/v2/pkg/resource.ExtractParamPath(\"path\",false)",
+      "source": "inferred",
+      "at": "apis/cluster/cert/v1alpha1/zz_authbackendrole_types.go:390"
+     }
+    ],
+    "examples": [
+     {
+      "id": "cert/v1alpha1/authbackendrole",
+      "at": "examples-generated/cluster/cert/v1alpha1/authbackendrole.yaml",
+      "origin": "generated",
+      "with": [
+       "vault_auth_backend"
+      ],
+      "fields": [
+       "allowed_names",
+       "certificate",
+       "name",
+       "token_max_ttl",
+       "token_policies",
+       "token_ttl"
+      ],
+      "refFields": [
+       "backend"
+      ]
+     }
+    ]
+   },
+   "targetsOurs": {
+    "vault_auth_backend": [
+     "auth.vault.hfl.dev/AuthBackend"
+    ]
+   }
+  },
+  {
+   "ours": {
+    "kind": "ConsulSecretBackend",
+    "group": "consul.vault.hfl.dev"
+   },
+   "facts": {
+    "terraform": "vault_consul_secret_backend",
+    "group": "consul.vault.upbound.io",
+    "version": "v1alpha1",
+    "kind": "SecretBackend",
+    "tested": true,
+    "generated": true,
+    "externalName": {
+     "style": "provider",
+     "expr": "config.IdentifierFromProvider",
+     "at": "config/externalname.go:45"
+    },
+    "examples": [
+     {
+      "id": "consul/v1alpha1/secretbackend",
+      "at": "examples-generated/cluster/consul/v1alpha1/secretbackend.yaml",
+      "origin": "generated",
+      "fields": [
+       "address",
+       "description",
+       "path"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "ours": {
+    "kind": "ConsulSecretBackendRole",
+    "group": "consul.vault.hfl.dev"
+   },
+   "facts": {
+    "terraform": "vault_consul_secret_backend_role",
+    "group": "consul.vault.upbound.io",
+    "version": "v1alpha1",
+    "kind": "SecretBackendRole",
+    "tested": true,
+    "generated": true,
+    "externalName": {
+     "style": "provider",
+     "expr": "config.IdentifierFromProvider",
+     "at": "config/externalname.go:46"
+    },
+    "references": [
+     {
+      "field": "backend",
+      "target": "vault_consul_secret_backend",
+      "targetKind": "consul.vault.upbound.io/SecretBackend",
+      "extractor": "github.com/crossplane/upjet/v2/pkg/resource.ExtractParamPath(\"path\",false)",
+      "source": "inferred",
+      "at": "apis/cluster/consul/v1alpha1/zz_secretbackendrole_types.go:177"
+     }
+    ],
+    "examples": [
+     {
+      "id": "consul/v1alpha1/secretbackendrole",
+      "at": "examples-generated/cluster/consul/v1alpha1/secretbackendrole.yaml",
+      "origin": "generated",
+      "with": [
+       "vault_consul_secret_backend"
+      ],
+      "fields": [
+       "consul_policies",
+       "name"
+      ],
+      "refFields": [
+       "backend"
+      ]
+     }
+    ]
+   },
+   "targetsOurs": {
+    "vault_consul_secret_backend": [
+     "consul.vault.hfl.dev/ConsulSecretBackend"
+    ]
+   }
+  },
+  {
+   "ours": {
+    "kind": "DatabaseSecretBackendConnection",
+    "group": "database.vault.hfl.dev"
+   },
+   "facts": {
+    "terraform": "vault_database_secret_backend_connection",
+    "group": "database.vault.upbound.io",
+    "version": "v1alpha1",
+    "kind": "SecretBackendConnection",
+    "tested": true,
+    "generated": true,
+    "externalName": {
+     "style": "provider",
+     "expr": "config.IdentifierFromProvider",
+     "at": "config/externalname.go:47"
+    },
+    "references": [
+     {
+      "field": "backend",
+      "target": "vault_mount",
+      "targetKind": "vault.vault.upbound.io/Mount",
+      "extractor": "github.com/crossplane/upjet/v2/pkg/resource.ExtractParamPath(\"path\",false)",
+      "source": "inferred",
+      "at": "apis/cluster/database/v1alpha1/zz_secretbackendconnection_types.go:2999"
+     }
+    ],
+    "examples": [
+     {
+      "id": "database/v1alpha1/secretbackendconnection",
+      "at": "examples-generated/cluster/database/v1alpha1/secretbackendconnection.yaml",
+      "origin": "generated",
+      "with": [
+       "vault_mount"
+      ],
+      "fields": [
+       "allowed_roles",
+       "name",
+       "postgresql",
+       "postgresql.connection_url",
+       "rotation_schedule",
+       "rotation_window"
+      ],
+      "refFields": [
+       "backend"
+      ]
+     }
+    ]
+   },
+   "targetsOurs": {
+    "vault_mount": [
+     "mount.vault.hfl.dev/Mount"
+    ]
+   }
+  },
+  {
+   "ours": {
+    "kind": "DatabaseSecretBackendRole",
+    "group": "database.vault.hfl.dev"
+   },
+   "facts": {
+    "terraform": "vault_database_secret_backend_role",
+    "group": "database.vault.upbound.io",
+    "version": "v1alpha1",
+    "kind": "SecretBackendRole",
+    "tested": true,
+    "generated": true,
+    "externalName": {
+     "style": "provider",
+     "expr": "config.IdentifierFromProvider",
+     "at": "config/externalname.go:48"
+    },
+    "references": [
+     {
+      "field": "backend",
+      "target": "vault_mount",
+      "targetKind": "vault.vault.upbound.io/Mount",
+      "extractor": "github.com/crossplane/upjet/v2/pkg/resource.ExtractParamPath(\"path\",false)",
+      "source": "inferred",
+      "at": "apis/cluster/database/v1alpha1/zz_secretbackendrole_types.go:175"
+     },
+     {
+      "field": "db_name",
+      "target": "vault_database_secret_backend_connection",
+      "targetKind": "database.vault.upbound.io/SecretBackendConnection",
+      "extractor": "github.com/crossplane/upjet/v2/pkg/resource.ExtractParamPath(\"name\",false)",
+      "source": "inferred",
+      "at": "apis/cluster/database/v1alpha1/zz_secretbackendrole_types.go:211"
+     }
+    ],
+    "examples": [
+     {
+      "id": "database/v1alpha1/secretbackendrole",
+      "at": "examples-generated/cluster/database/v1alpha1/secretbackendrole.yaml",
+      "origin": "generated",
+      "with": [
+       "vault_database_secret_backend_connection",
+       "vault_mount"
+      ],
+      "fields": [
+       "creation_statements",
+       "name"
+      ],
+      "refFields": [
+       "backend",
+       "db_name"
+      ]
+     }
+    ]
+   },
+   "targetsOurs": {
+    "vault_database_secret_backend_connection": [
+     "database.vault.hfl.dev/DatabaseSecretBackendConnection"
+    ],
+    "vault_mount": [
+     "mount.vault.hfl.dev/Mount"
+    ]
+   }
+  },
+  {
+   "ours": {
+    "kind": "DatabaseSecretBackendStaticRole",
+    "group": "database.vault.hfl.dev"
+   },
+   "facts": {
+    "terraform": "vault_database_secret_backend_static_role",
+    "group": "database.vault.upbound.io",
+    "version": "v1alpha1",
+    "kind": "SecretBackendStaticRole",
+    "tested": true,
+    "generated": true,
+    "externalName": {
+     "style": "provider",
+     "expr": "config.IdentifierFromProvider",
+     "at": "config/externalname.go:49"
+    },
+    "references": [
+     {
+      "field": "backend",
+      "target": "vault_mount",
+      "targetKind": "vault.vault.upbound.io/Mount",
+      "extractor": "github.com/crossplane/upjet/v2/pkg/resource.ExtractParamPath(\"path\",false)",
+      "source": "inferred",
+      "at": "apis/cluster/database/v1alpha1/zz_secretbackendstaticrole_types.go:190"
+     },
+     {
+      "field": "db_name",
+      "target": "vault_database_secret_backend_connection",
+      "targetKind": "database.vault.upbound.io/SecretBackendConnection",
+      "extractor": "github.com/crossplane/upjet/v2/pkg/resource.ExtractParamPath(\"name\",false)",
+      "source": "inferred",
+      "at": "apis/cluster/database/v1alpha1/zz_secretbackendstaticrole_types.go:214"
+     }
+    ],
+    "examples": [
+     {
+      "id": "database/v1alpha1/secretbackendstaticrole",
+      "at": "examples-generated/cluster/database/v1alpha1/secretbackendstaticrole.yaml",
+      "origin": "generated",
+      "with": [
+       "vault_database_secret_backend_connection",
+       "vault_mount"
+      ],
+      "fields": [
+       "name",
+       "rotation_period",
+       "rotation_statements",
+       "username"
+      ],
+      "refFields": [
+       "backend",
+       "db_name"
+      ]
+     }
+    ]
+   },
+   "targetsOurs": {
+    "vault_database_secret_backend_connection": [
+     "database.vault.hfl.dev/DatabaseSecretBackendConnection"
+    ],
+    "vault_mount": [
+     "mount.vault.hfl.dev/Mount"
     ]
    }
   },
@@ -397,6 +1404,116 @@
   },
   {
    "ours": {
+    "kind": "GcpAuthBackend",
+    "group": "gcp.vault.hfl.dev"
+   },
+   "facts": {
+    "terraform": "vault_gcp_auth_backend",
+    "group": "gcp.vault.upbound.io",
+    "version": "v1alpha1",
+    "kind": "AuthBackend",
+    "tested": true,
+    "generated": true,
+    "externalName": {
+     "style": "provider",
+     "expr": "config.IdentifierFromProvider",
+     "at": "config/externalname.go:52"
+    }
+   }
+  },
+  {
+   "ours": {
+    "kind": "GcpAuthBackendRole",
+    "group": "gcp.vault.hfl.dev"
+   },
+   "facts": {
+    "terraform": "vault_gcp_auth_backend_role",
+    "group": "gcp.vault.upbound.io",
+    "version": "v1alpha1",
+    "kind": "AuthBackendRole",
+    "tested": true,
+    "generated": true,
+    "externalName": {
+     "style": "provider",
+     "expr": "config.IdentifierFromProvider",
+     "at": "config/externalname.go:53"
+    },
+    "references": [
+     {
+      "field": "backend",
+      "target": "vault_auth_backend",
+      "targetKind": "auth.vault.upbound.io/Backend",
+      "extractor": "github.com/crossplane/upjet/v2/pkg/resource.ExtractParamPath(\"path\",false)",
+      "source": "inferred",
+      "at": "apis/cluster/gcp/v1alpha1/zz_authbackendrole_types.go:275"
+     }
+    ],
+    "examples": [
+     {
+      "id": "gcp/v1alpha1/authbackendrole",
+      "at": "examples-generated/cluster/gcp/v1alpha1/authbackendrole.yaml",
+      "origin": "generated",
+      "with": [
+       "vault_auth_backend"
+      ],
+      "fields": [
+       "add_group_aliases",
+       "bound_projects",
+       "bound_service_accounts",
+       "role",
+       "token_max_ttl",
+       "token_policies",
+       "token_ttl",
+       "type"
+      ],
+      "refFields": [
+       "backend"
+      ]
+     }
+    ]
+   },
+   "targetsOurs": {
+    "vault_auth_backend": [
+     "auth.vault.hfl.dev/AuthBackend"
+    ]
+   }
+  },
+  {
+   "ours": {
+    "kind": "GcpSecretBackend",
+    "group": "gcp.vault.hfl.dev"
+   },
+   "facts": {
+    "terraform": "vault_gcp_secret_backend",
+    "group": "gcp.vault.upbound.io",
+    "version": "v1alpha1",
+    "kind": "SecretBackend",
+    "tested": true,
+    "generated": true,
+    "externalName": {
+     "style": "provider",
+     "expr": "config.IdentifierFromProvider",
+     "at": "config/externalname.go:54"
+    },
+    "examples": [
+     {
+      "id": "gcp/v1alpha1/secretbackend",
+      "at": "examples-generated/cluster/gcp/v1alpha1/secretbackend.yaml",
+      "origin": "generated",
+      "fields": [
+       "identity_token_audience",
+       "identity_token_key",
+       "identity_token_ttl",
+       "rotation_schedule",
+       "rotation_window",
+       "service_account_email"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "ours": {
     "kind": "GcpSecretImpersonatedAccount",
     "group": "gcp.vault.hfl.dev"
    },
@@ -440,6 +1557,123 @@
       ]
      }
     ]
+   },
+   "targetsOurs": {
+    "vault_gcp_secret_backend": [
+     "gcp.vault.hfl.dev/GcpSecretBackend"
+    ]
+   }
+  },
+  {
+   "ours": {
+    "kind": "GcpSecretRoleset",
+    "group": "gcp.vault.hfl.dev"
+   },
+   "facts": {
+    "terraform": "vault_gcp_secret_roleset",
+    "group": "gcp.vault.upbound.io",
+    "version": "v1alpha1",
+    "kind": "SecretRoleset",
+    "tested": true,
+    "generated": true,
+    "externalName": {
+     "style": "provider",
+     "expr": "config.IdentifierFromProvider",
+     "at": "config/externalname.go:56"
+    },
+    "references": [
+     {
+      "field": "backend",
+      "target": "vault_gcp_secret_backend",
+      "targetKind": "gcp.vault.upbound.io/SecretBackend",
+      "extractor": "github.com/crossplane/upjet/v2/pkg/resource.ExtractParamPath(\"path\",false)",
+      "source": "inferred",
+      "at": "apis/cluster/gcp/v1alpha1/zz_secretroleset_types.go:145"
+     }
+    ],
+    "examples": [
+     {
+      "id": "gcp/v1alpha1/secretroleset",
+      "at": "examples-generated/cluster/gcp/v1alpha1/secretroleset.yaml",
+      "origin": "generated",
+      "with": [
+       "vault_gcp_secret_backend"
+      ],
+      "fields": [
+       "binding",
+       "binding.resource",
+       "binding.roles",
+       "project",
+       "roleset",
+       "secret_type",
+       "token_scopes"
+      ],
+      "refFields": [
+       "backend"
+      ]
+     }
+    ]
+   },
+   "targetsOurs": {
+    "vault_gcp_secret_backend": [
+     "gcp.vault.hfl.dev/GcpSecretBackend"
+    ]
+   }
+  },
+  {
+   "ours": {
+    "kind": "GcpSecretStaticAccount",
+    "group": "gcp.vault.hfl.dev"
+   },
+   "facts": {
+    "terraform": "vault_gcp_secret_static_account",
+    "group": "gcp.vault.upbound.io",
+    "version": "v1alpha1",
+    "kind": "SecretStaticAccount",
+    "tested": true,
+    "generated": true,
+    "externalName": {
+     "style": "provider",
+     "expr": "config.IdentifierFromProvider",
+     "at": "config/externalname.go:57"
+    },
+    "references": [
+     {
+      "field": "backend",
+      "target": "vault_gcp_secret_backend",
+      "targetKind": "gcp.vault.upbound.io/SecretBackend",
+      "extractor": "github.com/crossplane/upjet/v2/pkg/resource.ExtractParamPath(\"path\",false)",
+      "source": "inferred",
+      "at": "apis/cluster/gcp/v1alpha1/zz_secretstaticaccount_types.go:145"
+     }
+    ],
+    "examples": [
+     {
+      "id": "gcp/v1alpha1/secretstaticaccount",
+      "at": "examples-generated/cluster/gcp/v1alpha1/secretstaticaccount.yaml",
+      "origin": "generated",
+      "with": [
+       "vault_gcp_secret_backend"
+      ],
+      "fields": [
+       "binding",
+       "binding.resource",
+       "binding.roles",
+       "secret_type",
+       "service_account_email",
+       "static_account",
+       "token_scopes"
+      ],
+      "refFields": [
+       "backend"
+      ]
+     }
+    ]
+   },
+   "targetsOurs": {
+    "vault_gcp_secret_backend": [
+     "gcp.vault.hfl.dev/GcpSecretBackend"
+    ]
    }
   },
   {
@@ -470,6 +1704,230 @@
       "fields": [
        "ignore_absent_fields",
        "path"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "ours": {
+    "kind": "GithubAuthBackend",
+    "group": "github.vault.hfl.dev"
+   },
+   "facts": {
+    "terraform": "vault_github_auth_backend",
+    "group": "github.vault.upbound.io",
+    "version": "v1alpha1",
+    "kind": "AuthBackend",
+    "tested": true,
+    "generated": true,
+    "externalName": {
+     "style": "provider",
+     "expr": "config.IdentifierFromProvider",
+     "at": "config/externalname.go:60"
+    },
+    "examples": [
+     {
+      "id": "github/v1alpha1/authbackend",
+      "at": "examples-generated/cluster/github/v1alpha1/authbackend.yaml",
+      "origin": "generated",
+      "fields": [
+       "organization"
+      ]
+     },
+     {
+      "id": "github/v1alpha1/authbackend",
+      "at": "examples/cluster/githubauthbackend/githubauthbackend.yaml",
+      "origin": "hand",
+      "fields": [
+       "description",
+       "organization",
+       "path"
+      ],
+      "values": {
+       "description": "GitHub specific auth backend for UXP managed Vault",
+       "organization": "default-org-test",
+       "path": "auth/github-specific"
+      }
+     }
+    ]
+   }
+  },
+  {
+   "ours": {
+    "kind": "GithubTeam",
+    "group": "github.vault.hfl.dev"
+   },
+   "facts": {
+    "terraform": "vault_github_team",
+    "group": "github.vault.upbound.io",
+    "version": "v1alpha1",
+    "kind": "Team",
+    "tested": true,
+    "generated": true,
+    "externalName": {
+     "style": "provider",
+     "expr": "config.IdentifierFromProvider",
+     "at": "config/externalname.go:61"
+    },
+    "references": [
+     {
+      "field": "backend",
+      "target": "vault_github_auth_backend",
+      "targetKind": "github.vault.upbound.io/AuthBackend",
+      "extractor": "github.com/crossplane/upjet/v2/pkg/resource.ExtractResourceID()",
+      "source": "inferred",
+      "at": "apis/cluster/github/v1alpha1/zz_team_types.go:82"
+     }
+    ],
+    "examples": [
+     {
+      "id": "github/v1alpha1/team",
+      "at": "examples-generated/cluster/github/v1alpha1/team.yaml",
+      "origin": "generated",
+      "with": [
+       "vault_github_auth_backend"
+      ],
+      "fields": [
+       "policies",
+       "team"
+      ],
+      "refFields": [
+       "backend"
+      ]
+     },
+     {
+      "id": "github/v1alpha1/team",
+      "at": "examples/cluster/githubteam/githubteam.yaml",
+      "origin": "hand",
+      "with": [
+       "vault_auth_backend"
+      ],
+      "fields": [
+       "backend",
+       "team"
+      ],
+      "values": {
+       "backend": "github",
+       "team": "everyone"
+      }
+     }
+    ]
+   },
+   "targetsOurs": {
+    "vault_github_auth_backend": [
+     "github.vault.hfl.dev/GithubAuthBackend"
+    ]
+   }
+  },
+  {
+   "ours": {
+    "kind": "GithubUser",
+    "group": "github.vault.hfl.dev"
+   },
+   "facts": {
+    "terraform": "vault_github_user",
+    "group": "github.vault.upbound.io",
+    "version": "v1alpha1",
+    "kind": "User",
+    "tested": true,
+    "generated": true,
+    "externalName": {
+     "style": "provider",
+     "expr": "config.IdentifierFromProvider",
+     "at": "config/externalname.go:62"
+    },
+    "references": [
+     {
+      "field": "backend",
+      "target": "vault_github_auth_backend",
+      "targetKind": "github.vault.upbound.io/AuthBackend",
+      "extractor": "github.com/crossplane/upjet/v2/pkg/resource.ExtractResourceID()",
+      "source": "inferred",
+      "at": "apis/cluster/github/v1alpha1/zz_user_types.go:84"
+     }
+    ],
+    "examples": [
+     {
+      "id": "github/v1alpha1/user",
+      "at": "examples-generated/cluster/github/v1alpha1/user.yaml",
+      "origin": "generated",
+      "with": [
+       "vault_github_auth_backend"
+      ],
+      "fields": [
+       "policies",
+       "user"
+      ],
+      "refFields": [
+       "backend"
+      ]
+     }
+    ]
+   },
+   "targetsOurs": {
+    "vault_github_auth_backend": [
+     "github.vault.hfl.dev/GithubAuthBackend"
+    ]
+   }
+  },
+  {
+   "ours": {
+    "kind": "IdentityEntity",
+    "group": "identity.vault.hfl.dev"
+   },
+   "facts": {
+    "terraform": "vault_identity_entity",
+    "group": "identity.vault.upbound.io",
+    "version": "v1alpha1",
+    "kind": "Entity",
+    "tested": true,
+    "generated": true,
+    "externalName": {
+     "style": "provider",
+     "expr": "config.IdentifierFromProvider",
+     "at": "config/externalname.go:63"
+    },
+    "examples": [
+     {
+      "id": "identity/v1alpha1/entity",
+      "at": "examples-generated/cluster/identity/v1alpha1/entity.yaml",
+      "origin": "generated",
+      "fields": [
+       "metadata",
+       "name",
+       "policies"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "ours": {
+    "kind": "IdentityEntityAlias",
+    "group": "identity.vault.hfl.dev"
+   },
+   "facts": {
+    "terraform": "vault_identity_entity_alias",
+    "group": "identity.vault.upbound.io",
+    "version": "v1alpha1",
+    "kind": "EntityAlias",
+    "tested": true,
+    "generated": true,
+    "externalName": {
+     "style": "provider",
+     "expr": "config.IdentifierFromProvider",
+     "at": "config/externalname.go:64"
+    },
+    "examples": [
+     {
+      "id": "identity/v1alpha1/entityalias",
+      "at": "examples-generated/cluster/identity/v1alpha1/entityalias.yaml",
+      "origin": "generated",
+      "fields": [
+       "canonical_id",
+       "mount_accessor",
+       "name"
       ]
      }
     ]
@@ -518,6 +1976,106 @@
        "entity_id"
       ]
      }
+    ]
+   },
+   "targetsOurs": {
+    "vault_identity_entity": [
+     "identity.vault.hfl.dev/IdentityEntity"
+    ]
+   }
+  },
+  {
+   "ours": {
+    "kind": "IdentityGroup",
+    "group": "identity.vault.hfl.dev"
+   },
+   "facts": {
+    "terraform": "vault_identity_group",
+    "group": "identity.vault.upbound.io",
+    "version": "v1alpha1",
+    "kind": "Group",
+    "tested": true,
+    "generated": true,
+    "externalName": {
+     "style": "provider",
+     "expr": "config.IdentifierFromProvider",
+     "at": "config/externalname.go:66"
+    },
+    "examples": [
+     {
+      "id": "identity/v1alpha1/group",
+      "at": "examples-generated/cluster/identity/v1alpha1/group.yaml",
+      "origin": "generated",
+      "fields": [
+       "metadata",
+       "name",
+       "policies",
+       "type"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "ours": {
+    "kind": "IdentityGroupAlias",
+    "group": "identity.vault.hfl.dev"
+   },
+   "facts": {
+    "terraform": "vault_identity_group_alias",
+    "group": "identity.vault.upbound.io",
+    "version": "v1alpha1",
+    "kind": "GroupAlias",
+    "tested": true,
+    "generated": true,
+    "externalName": {
+     "style": "provider",
+     "expr": "config.IdentifierFromProvider",
+     "at": "config/externalname.go:67"
+    },
+    "references": [
+     {
+      "field": "canonical_id",
+      "target": "vault_identity_group",
+      "targetKind": "identity.vault.upbound.io/Group",
+      "extractor": "github.com/crossplane/upjet/v2/pkg/resource.ExtractResourceID()",
+      "source": "inferred",
+      "at": "apis/cluster/identity/v1alpha1/zz_groupalias_types.go:90"
+     },
+     {
+      "field": "mount_accessor",
+      "target": "vault_auth_backend",
+      "targetKind": "auth.vault.upbound.io/Backend",
+      "extractor": "github.com/crossplane/upjet/v2/pkg/resource.ExtractParamPath(\"accessor\",true)",
+      "source": "inferred",
+      "at": "apis/cluster/identity/v1alpha1/zz_groupalias_types.go:105"
+     }
+    ],
+    "examples": [
+     {
+      "id": "identity/v1alpha1/groupalias",
+      "at": "examples-generated/cluster/identity/v1alpha1/groupalias.yaml",
+      "origin": "generated",
+      "with": [
+       "vault_auth_backend",
+       "vault_identity_group"
+      ],
+      "fields": [
+       "name"
+      ],
+      "refFields": [
+       "canonical_id",
+       "mount_accessor"
+      ]
+     }
+    ]
+   },
+   "targetsOurs": {
+    "vault_auth_backend": [
+     "auth.vault.hfl.dev/AuthBackend"
+    ],
+    "vault_identity_group": [
+     "identity.vault.hfl.dev/IdentityGroup"
     ]
    }
   },
@@ -574,6 +2132,14 @@
       ]
      }
     ]
+   },
+   "targetsOurs": {
+    "vault_identity_entity": [
+     "identity.vault.hfl.dev/IdentityEntity"
+    ],
+    "vault_identity_group": [
+     "identity.vault.hfl.dev/IdentityGroup"
+    ]
    }
   },
   {
@@ -628,6 +2194,11 @@
       ]
      }
     ]
+   },
+   "targetsOurs": {
+    "vault_identity_group": [
+     "identity.vault.hfl.dev/IdentityGroup"
+    ]
    }
   },
   {
@@ -673,6 +2244,11 @@
        "group_id"
       ]
      }
+    ]
+   },
+   "targetsOurs": {
+    "vault_identity_group": [
+     "identity.vault.hfl.dev/IdentityGroup"
     ]
    }
   },
@@ -845,6 +2421,185 @@
   },
   {
    "ours": {
+    "kind": "IdentityOidc",
+    "group": "identity.vault.hfl.dev"
+   },
+   "facts": {
+    "terraform": "vault_identity_oidc",
+    "group": "identity.vault.upbound.io",
+    "version": "v1alpha1",
+    "kind": "Oidc",
+    "tested": true,
+    "generated": true,
+    "externalName": {
+     "style": "provider",
+     "expr": "config.IdentifierFromProvider",
+     "at": "config/externalname.go:76"
+    },
+    "examples": [
+     {
+      "id": "identity/v1alpha1/oidc",
+      "at": "examples-generated/cluster/identity/v1alpha1/oidc.yaml",
+      "origin": "generated",
+      "fields": [
+       "issuer"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "ours": {
+    "kind": "IdentityOidcAssignment",
+    "group": "identity.vault.hfl.dev"
+   },
+   "facts": {
+    "terraform": "vault_identity_oidc_assignment",
+    "group": "identity.vault.upbound.io",
+    "version": "v1alpha1",
+    "kind": "OidcAssignment",
+    "tested": true,
+    "generated": true,
+    "externalName": {
+     "style": "provider",
+     "expr": "config.IdentifierFromProvider",
+     "at": "config/externalname.go:77"
+    },
+    "references": [
+     {
+      "field": "entity_ids",
+      "target": "vault_identity_entity",
+      "targetKind": "identity.vault.upbound.io/Entity",
+      "extractor": "github.com/crossplane/upjet/v2/pkg/resource.ExtractResourceID()",
+      "source": "inferred",
+      "at": "apis/cluster/identity/v1alpha1/zz_oidcassignment_types.go:94"
+     },
+     {
+      "field": "group_ids",
+      "target": "vault_identity_group",
+      "targetKind": "identity.vault.upbound.io/Group",
+      "extractor": "github.com/crossplane/upjet/v2/pkg/resource.ExtractResourceID()",
+      "source": "inferred",
+      "at": "apis/cluster/identity/v1alpha1/zz_oidcassignment_types.go:110"
+     }
+    ],
+    "examples": [
+     {
+      "id": "identity/v1alpha1/oidcassignment",
+      "at": "examples-generated/cluster/identity/v1alpha1/oidcassignment.yaml",
+      "origin": "generated",
+      "with": [
+       "vault_identity_entity",
+       "vault_identity_group"
+      ],
+      "fields": [
+       "name"
+      ],
+      "refFields": [
+       "entity_ids",
+       "group_ids"
+      ]
+     }
+    ]
+   },
+   "targetsOurs": {
+    "vault_identity_entity": [
+     "identity.vault.hfl.dev/IdentityEntity"
+    ],
+    "vault_identity_group": [
+     "identity.vault.hfl.dev/IdentityGroup"
+    ]
+   }
+  },
+  {
+   "ours": {
+    "kind": "IdentityOidcClient",
+    "group": "identity.vault.hfl.dev"
+   },
+   "facts": {
+    "terraform": "vault_identity_oidc_client",
+    "group": "identity.vault.upbound.io",
+    "version": "v1alpha1",
+    "kind": "OidcClient",
+    "tested": true,
+    "generated": true,
+    "externalName": {
+     "style": "provider",
+     "expr": "config.IdentifierFromProvider",
+     "at": "config/externalname.go:78"
+    },
+    "references": [
+     {
+      "field": "assignments",
+      "target": "vault_identity_oidc_assignment",
+      "targetKind": "identity.vault.upbound.io/OidcAssignment",
+      "extractor": "github.com/crossplane/upjet/v2/pkg/resource.ExtractParamPath(\"name\",false)",
+      "source": "inferred",
+      "at": "apis/cluster/identity/v1alpha1/zz_oidcclient_types.go:137"
+     }
+    ],
+    "examples": [
+     {
+      "id": "identity/v1alpha1/oidcclient",
+      "at": "examples-generated/cluster/identity/v1alpha1/oidcclient.yaml",
+      "origin": "generated",
+      "with": [
+       "vault_identity_oidc_assignment"
+      ],
+      "fields": [
+       "access_token_ttl",
+       "id_token_ttl",
+       "name",
+       "redirect_uris"
+      ],
+      "refFields": [
+       "assignments"
+      ]
+     }
+    ]
+   },
+   "targetsOurs": {
+    "vault_identity_oidc_assignment": [
+     "identity.vault.hfl.dev/IdentityOidcAssignment"
+    ]
+   }
+  },
+  {
+   "ours": {
+    "kind": "IdentityOidcKey",
+    "group": "identity.vault.hfl.dev"
+   },
+   "facts": {
+    "terraform": "vault_identity_oidc_key",
+    "group": "identity.vault.upbound.io",
+    "version": "v1alpha1",
+    "kind": "OidcKey",
+    "tested": true,
+    "generated": true,
+    "externalName": {
+     "style": "provider",
+     "expr": "config.IdentifierFromProvider",
+     "at": "config/externalname.go:79"
+    },
+    "examples": [
+     {
+      "id": "identity/v1alpha1/oidckey",
+      "at": "examples-generated/cluster/identity/v1alpha1/oidckey.yaml",
+      "origin": "generated",
+      "with": [
+       "vault_identity_oidc_key_allowed_client_id",
+       "vault_identity_oidc_role"
+      ],
+      "fields": [
+       "algorithm",
+       "name"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "ours": {
     "kind": "IdentityOidcKeyAllowedClientId",
     "group": "identity.vault.hfl.dev"
    },
@@ -892,6 +2647,249 @@
        "key_name"
       ]
      }
+    ]
+   },
+   "targetsOurs": {
+    "vault_identity_oidc_key": [
+     "identity.vault.hfl.dev/IdentityOidcKey"
+    ],
+    "vault_identity_oidc_role": [
+     "identity.vault.hfl.dev/IdentityOidcRole"
+    ]
+   }
+  },
+  {
+   "ours": {
+    "kind": "IdentityOidcProvider",
+    "group": "identity.vault.hfl.dev"
+   },
+   "facts": {
+    "terraform": "vault_identity_oidc_provider",
+    "group": "identity.vault.upbound.io",
+    "version": "v1alpha1",
+    "kind": "OidcProvider",
+    "tested": true,
+    "generated": true,
+    "externalName": {
+     "style": "provider",
+     "expr": "config.IdentifierFromProvider",
+     "at": "config/externalname.go:81"
+    },
+    "references": [
+     {
+      "field": "allowed_client_ids",
+      "target": "vault_identity_oidc_client",
+      "targetKind": "identity.vault.upbound.io/OidcClient",
+      "extractor": "github.com/crossplane/upjet/v2/pkg/resource.ExtractParamPath(\"client_id\",true)",
+      "source": "inferred",
+      "at": "apis/cluster/identity/v1alpha1/zz_oidcprovider_types.go:119"
+     },
+     {
+      "field": "scopes_supported",
+      "target": "vault_identity_oidc_scope",
+      "targetKind": "identity.vault.upbound.io/OidcScope",
+      "extractor": "github.com/crossplane/upjet/v2/pkg/resource.ExtractParamPath(\"name\",false)",
+      "source": "inferred",
+      "at": "apis/cluster/identity/v1alpha1/zz_oidcprovider_types.go:158"
+     }
+    ],
+    "examples": [
+     {
+      "id": "identity/v1alpha1/oidcprovider",
+      "at": "examples-generated/cluster/identity/v1alpha1/oidcprovider.yaml",
+      "origin": "generated",
+      "with": [
+       "vault_identity_oidc_assignment",
+       "vault_identity_oidc_client",
+       "vault_identity_oidc_key",
+       "vault_identity_oidc_scope"
+      ],
+      "fields": [
+       "https_enabled",
+       "issuer_host",
+       "name"
+      ],
+      "refFields": [
+       "allowed_client_ids",
+       "scopes_supported"
+      ]
+     }
+    ]
+   },
+   "targetsOurs": {
+    "vault_identity_oidc_client": [
+     "identity.vault.hfl.dev/IdentityOidcClient"
+    ],
+    "vault_identity_oidc_scope": [
+     "identity.vault.hfl.dev/IdentityOidcScope"
+    ]
+   }
+  },
+  {
+   "ours": {
+    "kind": "IdentityOidcRole",
+    "group": "identity.vault.hfl.dev"
+   },
+   "facts": {
+    "terraform": "vault_identity_oidc_role",
+    "group": "identity.vault.upbound.io",
+    "version": "v1alpha1",
+    "kind": "OidcRole",
+    "tested": true,
+    "generated": true,
+    "externalName": {
+     "style": "provider",
+     "expr": "config.IdentifierFromProvider",
+     "at": "config/externalname.go:82"
+    },
+    "references": [
+     {
+      "field": "key",
+      "target": "vault_identity_oidc_key",
+      "targetKind": "identity.vault.upbound.io/OidcKey",
+      "extractor": "github.com/crossplane/upjet/v2/pkg/resource.ExtractParamPath(\"name\",false)",
+      "source": "inferred",
+      "at": "apis/cluster/identity/v1alpha1/zz_oidcrole_types.go:113"
+     }
+    ],
+    "examples": [
+     {
+      "id": "identity/v1alpha1/oidcrole",
+      "at": "examples-generated/cluster/identity/v1alpha1/oidcrole.yaml",
+      "origin": "generated",
+      "with": [
+       "vault_identity_oidc_key"
+      ],
+      "fields": [
+       "name"
+      ],
+      "refFields": [
+       "key"
+      ]
+     }
+    ]
+   },
+   "targetsOurs": {
+    "vault_identity_oidc_key": [
+     "identity.vault.hfl.dev/IdentityOidcKey"
+    ]
+   }
+  },
+  {
+   "ours": {
+    "kind": "IdentityOidcScope",
+    "group": "identity.vault.hfl.dev"
+   },
+   "facts": {
+    "terraform": "vault_identity_oidc_scope",
+    "group": "identity.vault.upbound.io",
+    "version": "v1alpha1",
+    "kind": "OidcScope",
+    "tested": true,
+    "generated": true,
+    "externalName": {
+     "style": "provider",
+     "expr": "config.IdentifierFromProvider",
+     "at": "config/externalname.go:83"
+    },
+    "examples": [
+     {
+      "id": "identity/v1alpha1/oidcscope",
+      "at": "examples-generated/cluster/identity/v1alpha1/oidcscope.yaml",
+      "origin": "generated",
+      "fields": [
+       "description",
+       "name",
+       "template"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "ours": {
+    "kind": "JwtAuthBackend",
+    "group": "jwt.vault.hfl.dev"
+   },
+   "facts": {
+    "terraform": "vault_jwt_auth_backend",
+    "group": "jwt.vault.upbound.io",
+    "version": "v1alpha1",
+    "kind": "AuthBackend",
+    "tested": true,
+    "generated": true,
+    "externalName": {
+     "style": "provider",
+     "expr": "config.IdentifierFromProvider",
+     "at": "config/externalname.go:84"
+    },
+    "examples": [
+     {
+      "id": "jwt/v1alpha1/authbackend",
+      "at": "examples-generated/cluster/jwt/v1alpha1/authbackend.yaml",
+      "origin": "generated",
+      "fields": [
+       "bound_issuer",
+       "description",
+       "oidc_discovery_url",
+       "path"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "ours": {
+    "kind": "JwtAuthBackendRole",
+    "group": "jwt.vault.hfl.dev"
+   },
+   "facts": {
+    "terraform": "vault_jwt_auth_backend_role",
+    "group": "jwt.vault.upbound.io",
+    "version": "v1alpha1",
+    "kind": "AuthBackendRole",
+    "tested": true,
+    "generated": true,
+    "externalName": {
+     "style": "provider",
+     "expr": "config.IdentifierFromProvider",
+     "at": "config/externalname.go:85"
+    },
+    "references": [
+     {
+      "field": "backend",
+      "target": "vault_jwt_auth_backend",
+      "targetKind": "jwt.vault.upbound.io/AuthBackend",
+      "extractor": "github.com/crossplane/upjet/v2/pkg/resource.ExtractParamPath(\"path\",false)",
+      "source": "inferred",
+      "at": "apis/cluster/jwt/v1alpha1/zz_authbackendrole_types.go:401"
+     }
+    ],
+    "examples": [
+     {
+      "id": "jwt/v1alpha1/authbackendrole",
+      "at": "examples-generated/cluster/jwt/v1alpha1/authbackendrole.yaml",
+      "origin": "generated",
+      "with": [
+       "vault_jwt_auth_backend"
+      ],
+      "fields": [
+       "bound_audiences",
+       "bound_claims",
+       "role_name",
+       "role_type",
+       "token_policies",
+       "user_claim"
+      ],
+      "refFields": [
+       "backend"
+      ]
+     }
+    ]
+   },
+   "targetsOurs": {
+    "vault_jwt_auth_backend": [
+     "jwt.vault.hfl.dev/JwtAuthBackend"
     ]
    }
   },
@@ -1051,6 +3049,207 @@
   },
   {
    "ours": {
+    "kind": "KubernetesAuthBackendConfig",
+    "group": "kubernetes.vault.hfl.dev"
+   },
+   "facts": {
+    "terraform": "vault_kubernetes_auth_backend_config",
+    "group": "kubernetes.vault.upbound.io",
+    "version": "v1alpha1",
+    "kind": "AuthBackendConfig",
+    "tested": true,
+    "generated": true,
+    "externalName": {
+     "style": "provider",
+     "expr": "config.IdentifierFromProvider",
+     "at": "config/externalname.go:89"
+    },
+    "references": [
+     {
+      "field": "backend",
+      "target": "vault_auth_backend",
+      "targetKind": "auth.vault.upbound.io/Backend",
+      "extractor": "github.com/crossplane/upjet/v2/pkg/resource.ExtractParamPath(\"path\",false)",
+      "source": "inferred",
+      "at": "apis/cluster/kubernetes/v1alpha1/zz_authbackendconfig_types.go:135"
+     }
+    ],
+    "examples": [
+     {
+      "id": "kubernetes/v1alpha1/authbackendconfig",
+      "at": "examples-generated/cluster/kubernetes/v1alpha1/authbackendconfig.yaml",
+      "origin": "generated",
+      "with": [
+       "vault_auth_backend"
+      ],
+      "fields": [
+       "disable_iss_validation",
+       "issuer",
+       "kubernetes_ca_cert",
+       "kubernetes_host"
+      ],
+      "refFields": [
+       "backend"
+      ]
+     }
+    ]
+   },
+   "targetsOurs": {
+    "vault_auth_backend": [
+     "auth.vault.hfl.dev/AuthBackend"
+    ]
+   }
+  },
+  {
+   "ours": {
+    "kind": "KubernetesAuthBackendRole",
+    "group": "kubernetes.vault.hfl.dev"
+   },
+   "facts": {
+    "terraform": "vault_kubernetes_auth_backend_role",
+    "group": "kubernetes.vault.upbound.io",
+    "version": "v1alpha1",
+    "kind": "AuthBackendRole",
+    "tested": true,
+    "generated": true,
+    "externalName": {
+     "style": "provider",
+     "expr": "config.IdentifierFromProvider",
+     "at": "config/externalname.go:90"
+    },
+    "references": [
+     {
+      "field": "backend",
+      "target": "vault_auth_backend",
+      "targetKind": "auth.vault.upbound.io/Backend",
+      "extractor": "github.com/crossplane/upjet/v2/pkg/resource.ExtractParamPath(\"path\",false)",
+      "source": "inferred",
+      "at": "apis/cluster/kubernetes/v1alpha1/zz_authbackendrole_types.go:250"
+     }
+    ],
+    "examples": [
+     {
+      "id": "kubernetes/v1alpha1/authbackendrole",
+      "at": "examples-generated/cluster/kubernetes/v1alpha1/authbackendrole.yaml",
+      "origin": "generated",
+      "with": [
+       "vault_auth_backend"
+      ],
+      "fields": [
+       "audience",
+       "bound_service_account_names",
+       "bound_service_account_namespaces",
+       "role_name",
+       "token_policies",
+       "token_ttl"
+      ],
+      "refFields": [
+       "backend"
+      ]
+     }
+    ]
+   },
+   "targetsOurs": {
+    "vault_auth_backend": [
+     "auth.vault.hfl.dev/AuthBackend"
+    ]
+   }
+  },
+  {
+   "ours": {
+    "kind": "KubernetesSecretBackend",
+    "group": "kubernetes.vault.hfl.dev"
+   },
+   "facts": {
+    "terraform": "vault_kubernetes_secret_backend",
+    "group": "kubernetes.vault.upbound.io",
+    "version": "v1alpha1",
+    "kind": "SecretBackend",
+    "tested": true,
+    "generated": true,
+    "externalName": {
+     "style": "provider",
+     "expr": "config.IdentifierFromProvider",
+     "at": "config/externalname.go:91"
+    },
+    "examples": [
+     {
+      "id": "kubernetes/v1alpha1/secretbackend",
+      "at": "examples-generated/cluster/kubernetes/v1alpha1/secretbackend.yaml",
+      "origin": "generated",
+      "fields": [
+       "default_lease_ttl_seconds",
+       "description",
+       "disable_local_ca_jwt",
+       "kubernetes_ca_cert",
+       "kubernetes_host",
+       "max_lease_ttl_seconds",
+       "path",
+       "service_account_jwt_wo_version"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "ours": {
+    "kind": "KubernetesSecretBackendRole",
+    "group": "kubernetes.vault.hfl.dev"
+   },
+   "facts": {
+    "terraform": "vault_kubernetes_secret_backend_role",
+    "group": "kubernetes.vault.upbound.io",
+    "version": "v1alpha1",
+    "kind": "SecretBackendRole",
+    "tested": true,
+    "generated": true,
+    "externalName": {
+     "style": "provider",
+     "expr": "config.IdentifierFromProvider",
+     "at": "config/externalname.go:92"
+    },
+    "references": [
+     {
+      "field": "backend",
+      "target": "vault_kubernetes_secret_backend",
+      "targetKind": "kubernetes.vault.upbound.io/SecretBackend",
+      "extractor": "github.com/crossplane/upjet/v2/pkg/resource.ExtractParamPath(\"path\",false)",
+      "source": "inferred",
+      "at": "apis/cluster/kubernetes/v1alpha1/zz_secretbackendrole_types.go:229"
+     }
+    ],
+    "examples": [
+     {
+      "id": "kubernetes/v1alpha1/secretbackendrole",
+      "at": "examples-generated/cluster/kubernetes/v1alpha1/secretbackendrole.yaml",
+      "origin": "generated",
+      "with": [
+       "vault_kubernetes_secret_backend"
+      ],
+      "fields": [
+       "allowed_kubernetes_namespaces",
+       "extra_annotations",
+       "extra_labels",
+       "name",
+       "service_account_name",
+       "token_default_audiences",
+       "token_default_ttl",
+       "token_max_ttl"
+      ],
+      "refFields": [
+       "backend"
+      ]
+     }
+    ]
+   },
+   "targetsOurs": {
+    "vault_kubernetes_secret_backend": [
+     "kubernetes.vault.hfl.dev/KubernetesSecretBackend"
+    ]
+   }
+  },
+  {
+   "ours": {
     "kind": "KvSecret",
     "group": "kv.vault.hfl.dev"
    },
@@ -1183,6 +3382,49 @@
       ]
      }
     ]
+   },
+   "targetsOurs": {
+    "vault_mount": [
+     "mount.vault.hfl.dev/Mount"
+    ]
+   }
+  },
+  {
+   "ours": {
+    "kind": "LdapAuthBackend",
+    "group": "ldap.vault.hfl.dev"
+   },
+   "facts": {
+    "terraform": "vault_ldap_auth_backend",
+    "group": "ldap.vault.upbound.io",
+    "version": "v1alpha1",
+    "kind": "AuthBackend",
+    "tested": true,
+    "generated": true,
+    "externalName": {
+     "style": "provider",
+     "expr": "config.IdentifierFromProvider",
+     "at": "config/externalname.go:96"
+    }
+   }
+  },
+  {
+   "ours": {
+    "kind": "LdapAuthBackendGroup",
+    "group": "ldap.vault.hfl.dev"
+   },
+   "facts": {
+    "terraform": "vault_ldap_auth_backend_group",
+    "group": "ldap.vault.upbound.io",
+    "version": "v1alpha1",
+    "kind": "AuthBackendGroup",
+    "tested": true,
+    "generated": true,
+    "externalName": {
+     "style": "provider",
+     "expr": "config.IdentifierFromProvider",
+     "at": "config/externalname.go:97"
+    }
    }
   },
   {
@@ -1201,22 +3443,6 @@
      "style": "provider",
      "expr": "config.IdentifierFromProvider",
      "at": "config/externalname.go:98"
-    }
-   }
-  },
-  {
-   "ours": {
-    "kind": "LdapSecretBackendLibrarySet",
-    "group": "ldap.vault.hfl.dev"
-   },
-   "facts": {
-    "terraform": "vault_ad_secret_backend_library",
-    "tested": true,
-    "generated": false,
-    "externalName": {
-     "style": "provider",
-     "expr": "config.IdentifierFromProvider",
-     "at": "config/externalname.go:20"
     }
    }
   },
@@ -1302,6 +3528,11 @@
       ]
      }
     ]
+   },
+   "targetsOurs": {
+    "vault_auth_backend": [
+     "auth.vault.hfl.dev/AuthBackend"
+    ]
    }
   },
   {
@@ -1348,6 +3579,11 @@
        "mount_accessor"
       ]
      }
+    ]
+   },
+   "targetsOurs": {
+    "vault_auth_backend": [
+     "auth.vault.hfl.dev/AuthBackend"
     ]
    }
   },
@@ -1396,6 +3632,11 @@
       ]
      }
     ]
+   },
+   "targetsOurs": {
+    "vault_auth_backend": [
+     "auth.vault.hfl.dev/AuthBackend"
+    ]
    }
   },
   {
@@ -1434,6 +3675,359 @@
   },
   {
    "ours": {
+    "kind": "MongodbatlasSecretBackend",
+    "group": "mongodbatlas.vault.hfl.dev"
+   },
+   "facts": {
+    "terraform": "vault_mongodbatlas_secret_backend",
+    "group": "mongodbatlas.vault.upbound.io",
+    "version": "v1alpha1",
+    "kind": "SecretBackend",
+    "tested": true,
+    "generated": true,
+    "externalName": {
+     "style": "provider",
+     "expr": "config.IdentifierFromProvider",
+     "at": "config/externalname.go:104"
+    },
+    "references": [
+     {
+      "field": "mount",
+      "target": "vault_mount",
+      "targetKind": "vault.vault.upbound.io/Mount",
+      "extractor": "github.com/crossplane/upjet/v2/pkg/resource.ExtractParamPath(\"path\",false)",
+      "source": "inferred",
+      "at": "apis/cluster/mongodbatlas/v1alpha1/zz_secretbackend_types.go:93"
+     }
+    ],
+    "examples": [
+     {
+      "id": "mongodbatlas/v1alpha1/secretbackend",
+      "at": "examples-generated/cluster/mongodbatlas/v1alpha1/secretbackend.yaml",
+      "origin": "generated",
+      "with": [
+       "vault_mount"
+      ],
+      "fields": [
+       "public_key"
+      ],
+      "refFields": [
+       "mount"
+      ]
+     }
+    ]
+   },
+   "targetsOurs": {
+    "vault_mount": [
+     "mount.vault.hfl.dev/Mount"
+    ]
+   }
+  },
+  {
+   "ours": {
+    "kind": "MongodbatlasSecretRole",
+    "group": "mongodbatlas.vault.hfl.dev"
+   },
+   "facts": {
+    "terraform": "vault_mongodbatlas_secret_role",
+    "group": "mongodbatlas.vault.upbound.io",
+    "version": "v1alpha1",
+    "kind": "SecretRole",
+    "tested": true,
+    "generated": true,
+    "externalName": {
+     "style": "provider",
+     "expr": "config.IdentifierFromProvider",
+     "at": "config/externalname.go:105"
+    },
+    "references": [
+     {
+      "field": "mount",
+      "target": "vault_mount",
+      "targetKind": "vault.vault.upbound.io/Mount",
+      "extractor": "github.com/crossplane/upjet/v2/pkg/resource.ExtractParamPath(\"path\",false)",
+      "source": "inferred",
+      "at": "apis/cluster/mongodbatlas/v1alpha1/zz_secretrole_types.go:154"
+     }
+    ],
+    "examples": [
+     {
+      "id": "mongodbatlas/v1alpha1/secretrole",
+      "at": "examples-generated/cluster/mongodbatlas/v1alpha1/secretrole.yaml",
+      "origin": "generated",
+      "with": [
+       "vault_mongodbatlas_secret_backend",
+       "vault_mount"
+      ],
+      "fields": [
+       "cidr_blocks",
+       "ip_addresses",
+       "max_ttl",
+       "name",
+       "organization_id",
+       "project_id",
+       "project_roles",
+       "roles",
+       "ttl"
+      ],
+      "refFields": [
+       "mount"
+      ]
+     }
+    ]
+   },
+   "targetsOurs": {
+    "vault_mount": [
+     "mount.vault.hfl.dev/Mount"
+    ]
+   }
+  },
+  {
+   "ours": {
+    "kind": "Mount",
+    "group": "mount.vault.hfl.dev"
+   },
+   "facts": {
+    "terraform": "vault_mount",
+    "group": "vault.vault.upbound.io",
+    "version": "v1alpha1",
+    "kind": "Mount",
+    "tested": true,
+    "generated": true,
+    "externalName": {
+     "style": "provider",
+     "expr": "config.IdentifierFromProvider",
+     "at": "config/externalname.go:106"
+    },
+    "examples": [
+     {
+      "id": "vault/v1alpha1/mount",
+      "at": "examples-generated/cluster/vault/v1alpha1/mount.yaml",
+      "origin": "generated",
+      "fields": [
+       "description",
+       "path",
+       "type"
+      ]
+     },
+     {
+      "id": "vault/v1alpha1/mount",
+      "at": "examples/cluster/mount/mount-generic-secrets.yaml",
+      "origin": "hand",
+      "fields": [
+       "path",
+       "type"
+      ],
+      "values": {
+       "path": "generic",
+       "type": "generic"
+      }
+     },
+     {
+      "id": "vault/v1alpha1/mount",
+      "at": "examples/cluster/mount/mount-kv-v1.yaml",
+      "origin": "hand",
+      "fields": [
+       "path",
+       "type"
+      ],
+      "values": {
+       "path": "kvv1",
+       "type": "kv-v1"
+      }
+     },
+     {
+      "id": "vault/v1alpha1/mount",
+      "at": "examples/cluster/mount/mount-kv-v2.yaml",
+      "origin": "hand",
+      "fields": [
+       "path",
+       "type"
+      ],
+      "values": {
+       "path": "kvv2",
+       "type": "kv-v2"
+      }
+     }
+    ]
+   }
+  },
+  {
+   "ours": {
+    "kind": "Namespace",
+    "group": "namespace.vault.hfl.dev"
+   },
+   "facts": {
+    "terraform": "vault_namespace",
+    "group": "vault.vault.upbound.io",
+    "version": "v1alpha1",
+    "kind": "VaultNamespace",
+    "tested": true,
+    "generated": true,
+    "externalName": {
+     "style": "provider",
+     "expr": "config.IdentifierFromProvider",
+     "at": "config/externalname.go:107"
+    },
+    "references": [
+     {
+      "field": "namespace",
+      "target": "vault_namespace",
+      "targetKind": "vault.vault.upbound.io/VaultNamespace",
+      "extractor": "github.com/crossplane/upjet/v2/pkg/resource.ExtractParamPath(\"path\",false)",
+      "source": "inferred",
+      "at": "apis/cluster/vault/v1alpha1/zz_vaultnamespace_types.go:100"
+     }
+    ],
+    "examples": [
+     {
+      "id": "vault/v1alpha1/vaultnamespace",
+      "at": "examples-generated/cluster/vault/v1alpha1/vaultnamespace.yaml",
+      "origin": "generated",
+      "fields": [
+       "path"
+      ]
+     }
+    ],
+    "renamed": {
+     "kind": "VaultNamespace",
+     "shortGroup": "vault",
+     "at": "config/vault/config.go:9"
+    }
+   },
+   "targetsOurs": {
+    "vault_namespace": [
+     "namespace.vault.hfl.dev/Namespace"
+    ]
+   }
+  },
+  {
+   "ours": {
+    "kind": "NomadSecretBackend",
+    "group": "nomad.vault.hfl.dev"
+   },
+   "facts": {
+    "terraform": "vault_nomad_secret_backend",
+    "group": "nomad.vault.upbound.io",
+    "version": "v1alpha1",
+    "kind": "SecretBackend",
+    "tested": true,
+    "generated": true,
+    "externalName": {
+     "style": "provider",
+     "expr": "config.IdentifierFromProvider",
+     "at": "config/externalname.go:108"
+    },
+    "examples": [
+     {
+      "id": "nomad/v1alpha1/secretbackend",
+      "at": "examples-generated/cluster/nomad/v1alpha1/secretbackend.yaml",
+      "origin": "generated",
+      "fields": [
+       "address",
+       "backend",
+       "default_lease_ttl_seconds",
+       "description",
+       "max_lease_ttl_seconds",
+       "max_ttl",
+       "ttl"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "ours": {
+    "kind": "NomadSecretRole",
+    "group": "nomad.vault.hfl.dev"
+   },
+   "facts": {
+    "terraform": "vault_nomad_secret_role",
+    "group": "nomad.vault.upbound.io",
+    "version": "v1alpha1",
+    "kind": "SecretRole",
+    "tested": true,
+    "generated": true,
+    "externalName": {
+     "style": "provider",
+     "expr": "config.IdentifierFromProvider",
+     "at": "config/externalname.go:109"
+    },
+    "references": [
+     {
+      "field": "backend",
+      "target": "vault_nomad_secret_backend",
+      "targetKind": "nomad.vault.upbound.io/SecretBackend",
+      "extractor": "github.com/crossplane/upjet/v2/pkg/resource.ExtractParamPath(\"backend\",false)",
+      "source": "inferred",
+      "at": "apis/cluster/nomad/v1alpha1/zz_secretrole_types.go:103"
+     }
+    ],
+    "examples": [
+     {
+      "id": "nomad/v1alpha1/secretrole",
+      "at": "examples-generated/cluster/nomad/v1alpha1/secretrole.yaml",
+      "origin": "generated",
+      "with": [
+       "vault_nomad_secret_backend"
+      ],
+      "fields": [
+       "policies",
+       "role",
+       "type"
+      ],
+      "refFields": [
+       "backend"
+      ]
+     }
+    ]
+   },
+   "targetsOurs": {
+    "vault_nomad_secret_backend": [
+     "nomad.vault.hfl.dev/NomadSecretBackend"
+    ]
+   }
+  },
+  {
+   "ours": {
+    "kind": "OktaAuthBackend",
+    "group": "okta.vault.hfl.dev"
+   },
+   "facts": {
+    "terraform": "vault_okta_auth_backend",
+    "group": "okta.vault.upbound.io",
+    "version": "v1alpha1",
+    "kind": "AuthBackend",
+    "tested": true,
+    "generated": true,
+    "externalName": {
+     "style": "provider",
+     "expr": "config.IdentifierFromProvider",
+     "at": "config/externalname.go:110"
+    }
+   }
+  },
+  {
+   "ours": {
+    "kind": "OktaAuthBackendGroup",
+    "group": "okta.vault.hfl.dev"
+   },
+   "facts": {
+    "terraform": "vault_okta_auth_backend_group",
+    "group": "okta.vault.upbound.io",
+    "version": "v1alpha1",
+    "kind": "AuthBackendGroup",
+    "tested": true,
+    "generated": true,
+    "externalName": {
+     "style": "provider",
+     "expr": "config.IdentifierFromProvider",
+     "at": "config/externalname.go:111"
+    }
+   }
+  },
+  {
+   "ours": {
     "kind": "OktaAuthBackendUser",
     "group": "okta.vault.hfl.dev"
    },
@@ -1449,6 +4043,50 @@
      "expr": "config.IdentifierFromProvider",
      "at": "config/externalname.go:112"
     }
+   }
+  },
+  {
+   "ours": {
+    "kind": "PasswordPolicy",
+    "group": "password.vault.hfl.dev"
+   },
+   "facts": {
+    "terraform": "vault_password_policy",
+    "group": "password.vault.upbound.io",
+    "version": "v1alpha1",
+    "kind": "Policy",
+    "framework": true,
+    "tested": true,
+    "generated": true,
+    "externalName": {
+     "style": "custom",
+     "base": "provider",
+     "expr": "vaultPasswordPolicy()",
+     "at": "config/externalname.go:149"
+    },
+    "examples": [
+     {
+      "id": "password/v1alpha1/policy",
+      "at": "examples-generated/cluster/password/v1alpha1/policy.yaml",
+      "origin": "generated",
+      "fields": [
+       "name",
+       "policy"
+      ]
+     },
+     {
+      "at": "examples/cluster/password/passwordpolicy.yaml",
+      "origin": "hand",
+      "fields": [
+       "name",
+       "policy"
+      ],
+      "values": {
+       "name": "example-password-policy",
+       "policy": "length = 20\nrule \"charset\" {\n  charset = \"abcdefghijklmnopqrstuvwxyz\"\n  min-chars = 1\n}\nrule \"charset\" {\n  charset = \"ABCDEFGHIJKLMNOPQRSTUVWXYZ\"\n  min-chars = 1\n}\nrule \"charset\" {\n  charset = \"0123456789\"\n  min-chars = 1\n}\nrule \"charset\" {\n  charset = \"!@#$%^\u0026*()-_=+[]{}|;:,.\u003c\u003e?\"\n  min-chars = 1\n}\n"
+      }
+     }
+    ]
    }
   },
   {
@@ -1487,6 +4125,61 @@
        "backend"
       ]
      }
+    ]
+   },
+   "targetsOurs": {
+    "vault_mount": [
+     "mount.vault.hfl.dev/Mount"
+    ]
+   }
+  },
+  {
+   "ours": {
+    "kind": "PkiSecretBackendConfigUrls",
+    "group": "pki.vault.hfl.dev"
+   },
+   "facts": {
+    "terraform": "vault_pki_secret_backend_config_urls",
+    "group": "pki.vault.upbound.io",
+    "version": "v1alpha1",
+    "kind": "SecretBackendConfigUrls",
+    "tested": true,
+    "generated": true,
+    "externalName": {
+     "style": "provider",
+     "expr": "config.IdentifierFromProvider",
+     "at": "config/externalname.go:115"
+    },
+    "references": [
+     {
+      "field": "backend",
+      "target": "vault_mount",
+      "targetKind": "vault.vault.upbound.io/Mount",
+      "extractor": "github.com/crossplane/upjet/v2/pkg/resource.ExtractParamPath(\"path\",false)",
+      "source": "inferred",
+      "at": "apis/cluster/pki/v1alpha1/zz_secretbackendconfigurls_types.go:95"
+     }
+    ],
+    "examples": [
+     {
+      "id": "pki/v1alpha1/secretbackendconfigurls",
+      "at": "examples-generated/cluster/pki/v1alpha1/secretbackendconfigurls.yaml",
+      "origin": "generated",
+      "with": [
+       "vault_mount"
+      ],
+      "fields": [
+       "issuing_certificates"
+      ],
+      "refFields": [
+       "backend"
+      ]
+     }
+    ]
+   },
+   "targetsOurs": {
+    "vault_mount": [
+     "mount.vault.hfl.dev/Mount"
     ]
    }
   },
@@ -1534,6 +4227,11 @@
       ]
      }
     ]
+   },
+   "targetsOurs": {
+    "vault_mount": [
+     "mount.vault.hfl.dev/Mount"
+    ]
    }
   },
   {
@@ -1576,6 +4274,11 @@
        "backend"
       ]
      }
+    ]
+   },
+   "targetsOurs": {
+    "vault_mount": [
+     "mount.vault.hfl.dev/Mount"
     ]
    }
   },
@@ -1630,6 +4333,67 @@
       ]
      }
     ]
+   },
+   "targetsOurs": {
+    "vault_mount": [
+     "mount.vault.hfl.dev/Mount"
+    ]
+   }
+  },
+  {
+   "ours": {
+    "kind": "PkiSecretBackendRole",
+    "group": "pki.vault.hfl.dev"
+   },
+   "facts": {
+    "terraform": "vault_pki_secret_backend_role",
+    "group": "pki.vault.upbound.io",
+    "version": "v1alpha1",
+    "kind": "SecretBackendRole",
+    "tested": true,
+    "generated": true,
+    "externalName": {
+     "style": "provider",
+     "expr": "config.IdentifierFromProvider",
+     "at": "config/externalname.go:119"
+    },
+    "references": [
+     {
+      "field": "backend",
+      "target": "vault_mount",
+      "targetKind": "vault.vault.upbound.io/Mount",
+      "extractor": "github.com/crossplane/upjet/v2/pkg/resource.ExtractParamPath(\"path\",false)",
+      "source": "inferred",
+      "at": "apis/cluster/pki/v1alpha1/zz_secretbackendrole_types.go:593"
+     }
+    ],
+    "examples": [
+     {
+      "id": "pki/v1alpha1/secretbackendrole",
+      "at": "examples-generated/cluster/pki/v1alpha1/secretbackendrole.yaml",
+      "origin": "generated",
+      "with": [
+       "vault_mount"
+      ],
+      "fields": [
+       "allow_ip_sans",
+       "allow_subdomains",
+       "allowed_domains",
+       "key_bits",
+       "key_type",
+       "name",
+       "ttl"
+      ],
+      "refFields": [
+       "backend"
+      ]
+     }
+    ]
+   },
+   "targetsOurs": {
+    "vault_mount": [
+     "mount.vault.hfl.dev/Mount"
+    ]
    }
   },
   {
@@ -1680,6 +4444,11 @@
        "backend"
       ]
      }
+    ]
+   },
+   "targetsOurs": {
+    "vault_mount": [
+     "mount.vault.hfl.dev/Mount"
     ]
    }
   },
@@ -1873,6 +4642,189 @@
   },
   {
    "ours": {
+    "kind": "Policy",
+    "group": "policy.vault.hfl.dev"
+   },
+   "facts": {
+    "terraform": "vault_policy",
+    "group": "vault.vault.upbound.io",
+    "version": "v1alpha1",
+    "kind": "Policy",
+    "tested": true,
+    "generated": true,
+    "externalName": {
+     "style": "provider",
+     "expr": "config.IdentifierFromProvider",
+     "at": "config/externalname.go:123"
+    },
+    "examples": [
+     {
+      "id": "vault/v1alpha1/policy",
+      "at": "examples-generated/cluster/vault/v1alpha1/policy.yaml",
+      "origin": "generated",
+      "fields": [
+       "name",
+       "policy"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "ours": {
+    "kind": "QuotaLeaseCount",
+    "group": "quota.vault.hfl.dev"
+   },
+   "facts": {
+    "terraform": "vault_quota_lease_count",
+    "group": "quota.vault.upbound.io",
+    "version": "v1alpha1",
+    "kind": "LeaseCount",
+    "tested": true,
+    "generated": true,
+    "externalName": {
+     "style": "provider",
+     "expr": "config.IdentifierFromProvider",
+     "at": "config/externalname.go:124"
+    },
+    "examples": [
+     {
+      "id": "quota/v1alpha1/leasecount",
+      "at": "examples-generated/cluster/quota/v1alpha1/leasecount.yaml",
+      "origin": "generated",
+      "fields": [
+       "max_leases",
+       "name",
+       "path"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "ours": {
+    "kind": "QuotaRateLimit",
+    "group": "quota.vault.hfl.dev"
+   },
+   "facts": {
+    "terraform": "vault_quota_rate_limit",
+    "group": "quota.vault.upbound.io",
+    "version": "v1alpha1",
+    "kind": "RateLimit",
+    "tested": true,
+    "generated": true,
+    "externalName": {
+     "style": "provider",
+     "expr": "config.IdentifierFromProvider",
+     "at": "config/externalname.go:125"
+    },
+    "examples": [
+     {
+      "id": "quota/v1alpha1/ratelimit",
+      "at": "examples-generated/cluster/quota/v1alpha1/ratelimit.yaml",
+      "origin": "generated",
+      "fields": [
+       "name",
+       "path",
+       "rate"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "ours": {
+    "kind": "RabbitmqSecretBackend",
+    "group": "rabbitmq.vault.hfl.dev"
+   },
+   "facts": {
+    "terraform": "vault_rabbitmq_secret_backend",
+    "group": "rabbitmq.vault.upbound.io",
+    "version": "v1alpha1",
+    "kind": "SecretBackend",
+    "tested": true,
+    "generated": true,
+    "externalName": {
+     "style": "provider",
+     "expr": "config.IdentifierFromProvider",
+     "at": "config/externalname.go:128"
+    },
+    "examples": [
+     {
+      "id": "rabbitmq/v1alpha1/secretbackend",
+      "at": "examples-generated/cluster/rabbitmq/v1alpha1/secretbackend.yaml",
+      "origin": "generated",
+      "fields": [
+       "connection_uri"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "ours": {
+    "kind": "RabbitmqSecretBackendRole",
+    "group": "rabbitmq.vault.hfl.dev"
+   },
+   "facts": {
+    "terraform": "vault_rabbitmq_secret_backend_role",
+    "group": "rabbitmq.vault.upbound.io",
+    "version": "v1alpha1",
+    "kind": "SecretBackendRole",
+    "tested": true,
+    "generated": true,
+    "externalName": {
+     "style": "provider",
+     "expr": "config.IdentifierFromProvider",
+     "at": "config/externalname.go:129"
+    },
+    "references": [
+     {
+      "field": "backend",
+      "target": "vault_rabbitmq_secret_backend",
+      "targetKind": "rabbitmq.vault.upbound.io/SecretBackend",
+      "extractor": "github.com/crossplane/upjet/v2/pkg/resource.ExtractParamPath(\"path\",false)",
+      "source": "inferred",
+      "at": "apis/cluster/rabbitmq/v1alpha1/zz_secretbackendrole_types.go:100"
+     }
+    ],
+    "examples": [
+     {
+      "id": "rabbitmq/v1alpha1/secretbackendrole",
+      "at": "examples-generated/cluster/rabbitmq/v1alpha1/secretbackendrole.yaml",
+      "origin": "generated",
+      "with": [
+       "vault_rabbitmq_secret_backend"
+      ],
+      "fields": [
+       "name",
+       "tags",
+       "vhost",
+       "vhost.configure",
+       "vhost.host",
+       "vhost.read",
+       "vhost.write",
+       "vhost_topic",
+       "vhost_topic.host",
+       "vhost_topic.vhost",
+       "vhost_topic.vhost.read",
+       "vhost_topic.vhost.topic",
+       "vhost_topic.vhost.write"
+      ],
+      "refFields": [
+       "backend"
+      ]
+     }
+    ]
+   },
+   "targetsOurs": {
+    "vault_rabbitmq_secret_backend": [
+     "rabbitmq.vault.hfl.dev/RabbitmqSecretBackend"
+    ]
+   }
+  },
+  {
+   "ours": {
     "kind": "RaftAutopilot",
     "group": "raft.vault.hfl.dev"
    },
@@ -1975,6 +4927,187 @@
        "policy"
       ]
      }
+    ]
+   }
+  },
+  {
+   "ours": {
+    "kind": "SshSecretBackendCa",
+    "group": "ssh.vault.hfl.dev"
+   },
+   "facts": {
+    "terraform": "vault_ssh_secret_backend_ca",
+    "group": "ssh.vault.upbound.io",
+    "version": "v1alpha1",
+    "kind": "SecretBackendCA",
+    "tested": true,
+    "generated": true,
+    "externalName": {
+     "style": "provider",
+     "expr": "config.IdentifierFromProvider",
+     "at": "config/externalname.go:133"
+    },
+    "references": [
+     {
+      "field": "backend",
+      "target": "vault_mount",
+      "targetKind": "vault.vault.upbound.io/Mount",
+      "extractor": "github.com/crossplane/upjet/v2/pkg/resource.ExtractParamPath(\"path\",false)",
+      "source": "inferred",
+      "at": "apis/cluster/ssh/v1alpha1/zz_secretbackendca_types.go:115"
+     }
+    ],
+    "examples": [
+     {
+      "id": "ssh/v1alpha1/secretbackendca",
+      "at": "examples-generated/cluster/ssh/v1alpha1/secretbackendca.yaml",
+      "origin": "generated",
+      "with": [
+       "vault_mount"
+      ],
+      "refFields": [
+       "backend"
+      ]
+     }
+    ]
+   },
+   "targetsOurs": {
+    "vault_mount": [
+     "mount.vault.hfl.dev/Mount"
+    ]
+   }
+  },
+  {
+   "ours": {
+    "kind": "SshSecretBackendRole",
+    "group": "ssh.vault.hfl.dev"
+   },
+   "facts": {
+    "terraform": "vault_ssh_secret_backend_role",
+    "group": "ssh.vault.upbound.io",
+    "version": "v1alpha1",
+    "kind": "SecretBackendRole",
+    "tested": true,
+    "generated": true,
+    "externalName": {
+     "style": "provider",
+     "expr": "config.IdentifierFromProvider",
+     "at": "config/externalname.go:134"
+    },
+    "references": [
+     {
+      "field": "backend",
+      "target": "vault_mount",
+      "targetKind": "vault.vault.upbound.io/Mount",
+      "extractor": "github.com/crossplane/upjet/v2/pkg/resource.ExtractParamPath(\"path\",false)",
+      "source": "inferred",
+      "at": "apis/cluster/ssh/v1alpha1/zz_secretbackendrole_types.go:384"
+     }
+    ],
+    "examples": [
+     {
+      "id": "ssh/v1alpha1/secretbackendrole",
+      "at": "examples-generated/cluster/ssh/v1alpha1/secretbackendrole.yaml",
+      "origin": "generated",
+      "with": [
+       "vault_mount"
+      ],
+      "fields": [
+       "allow_user_certificates",
+       "key_type",
+       "name"
+      ],
+      "refFields": [
+       "backend"
+      ]
+     }
+    ]
+   },
+   "targetsOurs": {
+    "vault_mount": [
+     "mount.vault.hfl.dev/Mount"
+    ]
+   }
+  },
+  {
+   "ours": {
+    "kind": "TerraformCloudSecretBackend",
+    "group": "terraform.vault.hfl.dev"
+   },
+   "facts": {
+    "terraform": "vault_terraform_cloud_secret_backend",
+    "group": "terraform.vault.upbound.io",
+    "version": "v1alpha1",
+    "kind": "CloudSecretBackend",
+    "tested": true,
+    "generated": true,
+    "externalName": {
+     "style": "provider",
+     "expr": "config.IdentifierFromProvider",
+     "at": "config/externalname.go:135"
+    },
+    "examples": [
+     {
+      "id": "terraform/v1alpha1/cloudsecretbackend",
+      "at": "examples-generated/cluster/terraform/v1alpha1/cloudsecretbackend.yaml",
+      "origin": "generated",
+      "fields": [
+       "backend",
+       "description"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "ours": {
+    "kind": "TerraformCloudSecretRole",
+    "group": "terraform.vault.hfl.dev"
+   },
+   "facts": {
+    "terraform": "vault_terraform_cloud_secret_role",
+    "group": "terraform.vault.upbound.io",
+    "version": "v1alpha1",
+    "kind": "CloudSecretRole",
+    "tested": true,
+    "generated": true,
+    "externalName": {
+     "style": "provider",
+     "expr": "config.IdentifierFromProvider",
+     "at": "config/externalname.go:137"
+    },
+    "references": [
+     {
+      "field": "backend",
+      "target": "vault_terraform_cloud_secret_backend",
+      "targetKind": "terraform.vault.upbound.io/CloudSecretBackend",
+      "extractor": "github.com/crossplane/upjet/v2/pkg/resource.ExtractParamPath(\"backend\",false)",
+      "source": "inferred",
+      "at": "apis/cluster/terraform/v1alpha1/zz_cloudsecretrole_types.go:120"
+     }
+    ],
+    "examples": [
+     {
+      "id": "terraform/v1alpha1/cloudsecretrole",
+      "at": "examples-generated/cluster/terraform/v1alpha1/cloudsecretrole.yaml",
+      "origin": "generated",
+      "with": [
+       "vault_terraform_cloud_secret_backend"
+      ],
+      "fields": [
+       "name",
+       "organization",
+       "team_id"
+      ],
+      "refFields": [
+       "backend"
+      ]
+     }
+    ]
+   },
+   "targetsOurs": {
+    "vault_terraform_cloud_secret_backend": [
+     "terraform.vault.hfl.dev/TerraformCloudSecretBackend"
     ]
    }
   },
@@ -2125,6 +5258,11 @@
       ]
      }
     ]
+   },
+   "targetsOurs": {
+    "vault_mount": [
+     "mount.vault.hfl.dev/Mount"
+    ]
    }
   },
   {
@@ -2170,6 +5308,11 @@
        "path"
       ]
      }
+    ]
+   },
+   "targetsOurs": {
+    "vault_mount": [
+     "mount.vault.hfl.dev/Mount"
     ]
    }
   },
@@ -2276,22 +5419,61 @@
       ]
      }
     ]
+   },
+   "targetsOurs": {
+    "vault_mount": [
+     "mount.vault.hfl.dev/Mount"
+    ]
    }
   },
   {
    "ours": {
-    "kind": "TransitSecretBackendCacheConfig",
+    "kind": "TransitSecretBackendKey",
     "group": "transit.vault.hfl.dev"
    },
    "facts": {
-    "terraform": "vault_transit_secret_backend_cache_config",
+    "terraform": "vault_transit_secret_backend_key",
+    "group": "transit.vault.upbound.io",
+    "version": "v1alpha1",
+    "kind": "SecretBackendKey",
     "tested": true,
-    "generated": false,
+    "generated": true,
     "externalName": {
      "style": "provider",
      "expr": "config.IdentifierFromProvider",
-     "at": "config/externalname.go:144"
-    }
+     "at": "config/externalname.go:145"
+    },
+    "references": [
+     {
+      "field": "backend",
+      "target": "vault_mount",
+      "targetKind": "vault.vault.upbound.io/Mount",
+      "extractor": "github.com/crossplane/upjet/v2/pkg/resource.ExtractParamPath(\"path\",false)",
+      "source": "inferred",
+      "at": "apis/cluster/transit/v1alpha1/zz_secretbackendkey_types.go:254"
+     }
+    ],
+    "examples": [
+     {
+      "id": "transit/v1alpha1/secretbackendkey",
+      "at": "examples-generated/cluster/transit/v1alpha1/secretbackendkey.yaml",
+      "origin": "generated",
+      "with": [
+       "vault_mount"
+      ],
+      "fields": [
+       "name"
+      ],
+      "refFields": [
+       "backend"
+      ]
+     }
+    ]
+   },
+   "targetsOurs": {
+    "vault_mount": [
+     "mount.vault.hfl.dev/Mount"
+    ]
    }
   }
  ],
@@ -2302,6 +5484,8 @@
   "alicloud.vault.hfl.dev/AlicloudSecretBackendRole",
   "aws.vault.hfl.dev/AwsSecretBackendStaticRole",
   "azure.vault.hfl.dev/AzureSecretBackendStaticRole",
+  "cf.vault.hfl.dev/CfAuthBackendConfig",
+  "cf.vault.hfl.dev/CfAuthBackendRole",
   "config.vault.hfl.dev/ConfigControlGroup",
   "config.vault.hfl.dev/ConfigGroupPolicyApplication",
   "config.vault.hfl.dev/ConfigUiCustomMessage",
@@ -2311,13 +5495,22 @@
   "gcpkms.vault.hfl.dev/GcpkmsSecretBackendKey",
   "identity.vault.hfl.dev/IdentityTpm",
   "identity.vault.hfl.dev/IdentityTpmGroup",
+  "kerberos.vault.hfl.dev/KerberosAuthBackendConfig",
+  "kerberos.vault.hfl.dev/KerberosAuthBackendGroup",
+  "kerberos.vault.hfl.dev/KerberosAuthBackendLdapConfig",
   "keymgmt.vault.hfl.dev/KeymgmtDistributeKey",
   "keymgmt.vault.hfl.dev/KeymgmtKey",
   "keymgmt.vault.hfl.dev/KeymgmtKmsProvider",
   "kmip.vault.hfl.dev/KmipSecretCaGenerated",
   "kmip.vault.hfl.dev/KmipSecretCaImported",
   "kmip.vault.hfl.dev/KmipSecretListener",
+  "ldap.vault.hfl.dev/LdapSecretBackend",
+  "ldap.vault.hfl.dev/LdapSecretBackendDynamicRole",
+  "ldap.vault.hfl.dev/LdapSecretBackendLibrarySet",
+  "ldap.vault.hfl.dev/LdapSecretBackendStaticRole",
   "oauth.vault.hfl.dev/OauthResourceServerConfigProfile",
+  "oci.vault.hfl.dev/OciAuthBackend",
+  "oci.vault.hfl.dev/OciAuthBackendRole",
   "os.vault.hfl.dev/OsSecretBackend",
   "os.vault.hfl.dev/OsSecretBackendAccount",
   "os.vault.hfl.dev/OsSecretBackendHost",
@@ -2340,7 +5533,10 @@
   "pki.vault.hfl.dev/PkiSecretBackendIssuer",
   "pki.vault.hfl.dev/PkiSecretBackendKey",
   "pki.vault.hfl.dev/PkiSecretBackendWrappedKeyImport",
+  "quota.vault.hfl.dev/QuotaConfig",
+  "radius.vault.hfl.dev/RadiusAuthBackend",
   "radius.vault.hfl.dev/RadiusAuthBackendUser",
+  "rotation.vault.hfl.dev/RotationPolicy",
   "saml.vault.hfl.dev/SamlAuthBackend",
   "saml.vault.hfl.dev/SamlAuthBackendRole",
   "scep.vault.hfl.dev/ScepAuthBackendRole",
@@ -2361,8 +5557,14 @@
   "tpm.vault.hfl.dev/TpmAuthBackendConfig",
   "tpm.vault.hfl.dev/TpmAuthBackendRole",
   "transform.vault.hfl.dev/TransformKeyConfiguration",
+  "transform.vault.hfl.dev/TransformTransformationFpe",
+  "transform.vault.hfl.dev/TransformTransformationFpeImportedKey",
+  "transform.vault.hfl.dev/TransformTransformationMasking",
   "transform.vault.hfl.dev/TransformTransformationTokenization",
+  "transform.vault.hfl.dev/TransformTransformationTokenizationImportedKey",
   "transform.vault.hfl.dev/TransformTransformationTokenizationStore",
+  "transit.vault.hfl.dev/TransitSecretBackendCacheConfig",
+  "transit.vault.hfl.dev/TransitSecretBackendImportedKey",
   "userpass.vault.hfl.dev/UserpassAuthBackendUser"
  ]
 }
